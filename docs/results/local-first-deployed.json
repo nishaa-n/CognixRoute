@@ -1,0 +1,4040 @@
+{
+  "traces": [
+    {
+      "evaluation_only": false,
+      "id": "c135e6a672d04bd0aa3eae4e6eda6c6a",
+      "engine_version": "3.0",
+      "client_request_id": null,
+      "mode": "live",
+      "document_ids": [],
+      "attachment_ids": [],
+      "prompt": "How many days between 2024-02-28 and 2024-03-01?",
+      "profile": "auto",
+      "baseline": false,
+      "candidate": null,
+      "budget": {
+        "memory_mb": null,
+        "model_calls": 0,
+        "tool_calls": 12,
+        "escalations": 2,
+        "seconds": 60,
+        "output_tokens": 1536,
+        "input_tokens": 60000,
+        "max_cost": null
+      },
+      "optimization_weights": {
+        "quality": 0.55,
+        "cost": 0.15,
+        "latency": 0.15,
+        "risk": 0.15
+      },
+      "threshold": 0.95,
+      "status": "completed",
+      "analysis": {
+        "complexity_prediction": null,
+        "intent": "date_time",
+        "operation": "date_time",
+        "secondary_intents": [],
+        "group": "deterministic",
+        "category": "simple",
+        "complexity": "simple",
+        "score": 0.092,
+        "risk": "normal",
+        "capabilities": [
+          "date_time"
+        ],
+        "tools": [
+          "calculator"
+        ],
+        "modalities": [
+          "text"
+        ],
+        "retrieval": false,
+        "verification": "deterministic",
+        "parameters": {
+          "parsed": true,
+          "params": {
+            "kind": "difference",
+            "start": "2024-02-28",
+            "end": "2024-03-01",
+            "unit": "day"
+          }
+        },
+        "confidence": 0.99,
+        "source": "rules",
+        "classifier": {
+          "label": "unit_conversion",
+          "confidence": 0.2618,
+          "top": [
+            [
+              "unit_conversion",
+              0.2618
+            ],
+            [
+              "multi_step_reasoning",
+              0.2055
+            ],
+            [
+              "financial_other",
+              0.1063
+            ],
+            [
+              "explanation",
+              0.0877
+            ],
+            [
+              "document_comparison",
+              0.0538
+            ],
+            [
+              "document_calculation",
+              0.0305
+            ]
+          ]
+        },
+        "needs_llm_classification": false,
+        "current_evidence_missing": false,
+        "rationale": "Deterministic parser matched 'date_time'"
+      },
+      "plans": [
+        {
+          "id": "local-deterministic",
+          "family": "local",
+          "nodes": [
+            {
+              "id": "parse",
+              "component": "calculator",
+              "operation": "parse",
+              "dependencies": [],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {
+                "operation_name": "date_time"
+              },
+              "status": "completed",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0.209,
+              "usage": {},
+              "cost": null,
+              "input": {
+                "text": "How many days between 2024-02-28 and 2024-03-01?",
+                "operation": "date_time"
+              },
+              "output": {
+                "recognised_operation": "date_time",
+                "params": {
+                  "kind": "difference",
+                  "start": "2024-02-28",
+                  "end": "2024-03-01",
+                  "unit": "day"
+                }
+              },
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compute",
+              "component": "calculator",
+              "operation": "compute",
+              "dependencies": [
+                "parse"
+              ],
+              "kind": "tool",
+              "provider": "local",
+              "model": null,
+              "params": {
+                "operation_name": "date_time"
+              },
+              "status": "completed",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0.029,
+              "usage": {},
+              "cost": null,
+              "input": {
+                "operation": "date_time",
+                "parameters": {
+                  "recognised_operation": "date_time",
+                  "params": {
+                    "kind": "difference",
+                    "start": "2024-02-28",
+                    "end": "2024-03-01",
+                    "unit": "day"
+                  }
+                }
+              },
+              "output": {
+                "operation": "date_time",
+                "params": {
+                  "kind": "difference",
+                  "start": "2024-02-28",
+                  "end": "2024-03-01",
+                  "unit": "day"
+                },
+                "value": 2.0,
+                "formatted": "2 days",
+                "steps": [
+                  "Calendar arithmetic uses explicit ISO dates; differences are signed end minus start. Fixed UTC offsets are respected; no daylight-saving adjustment is applied."
+                ]
+              },
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "verify",
+              "component": "deterministic-verifier",
+              "operation": "verify_numeric",
+              "dependencies": [
+                "compute"
+              ],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {
+                "operation_name": "date_time"
+              },
+              "status": "completed",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0.017,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": {
+                "result": {
+                  "operation": "date_time",
+                  "params": {
+                    "kind": "difference",
+                    "start": "2024-02-28",
+                    "end": "2024-03-01",
+                    "unit": "day"
+                  },
+                  "value": 2.0,
+                  "formatted": "2 days",
+                  "steps": [
+                    "Calendar arithmetic uses explicit ISO dates; differences are signed end minus start. Fixed UTC offsets are respected; no daylight-saving adjustment is applied."
+                  ]
+                },
+                "verification": {
+                  "passed": true,
+                  "method": "Independent Gregorian weekday or ordinal/UTC-second invariant check"
+                }
+              },
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compose",
+              "component": "composer",
+              "operation": "compose",
+              "dependencies": [
+                "verify"
+              ],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {},
+              "status": "completed",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0.021,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": {
+                "answer": "2 days",
+                "steps": [
+                  "Calendar arithmetic uses explicit ISO dates; differences are signed end minus start. Fixed UTC offsets are respected; no daylight-saving adjustment is applied."
+                ],
+                "verification_status": "deterministically_verified",
+                "checks": [
+                  "Independent Gregorian weekday or ordinal/UTC-second invariant check"
+                ]
+              },
+              "error": null,
+              "failure_category": null
+            }
+          ],
+          "score": 0.54392,
+          "predicted_latency_ms": 16.0,
+          "expected_quality": 0.99,
+          "expected_cost": 0.0,
+          "cost_status": "zero external charge (local tools)",
+          "reliability": 1.0,
+          "model_calls": 0,
+          "tool_calls": 1,
+          "rationale": "local-deterministic: expected quality 0.99 (prior), predicted 0.02s, 0 model / 1 tool calls, cost zero external charge (local tools). Utility 0.544 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+          "rejections": [],
+          "not_selected_reason": null,
+          "independent_verifier": null,
+          "learned_performance": {
+            "estimated_from": "validated historical live execution models",
+            "predictions": {
+              "latency_ms": 5.891205382419224,
+              "tokens": 0.16312793223632832,
+              "route_success": 0.9038383834016513
+            },
+            "note": "Small historical sample; these are predictions, not measured request outcomes."
+          }
+        }
+      ],
+      "alternatives": [],
+      "events": [
+        {
+          "event": "analysis",
+          "request_id": "c135e6a672d04bd0aa3eae4e6eda6c6a",
+          "elapsed_ms": 2.73,
+          "analysis": {
+            "complexity_prediction": null,
+            "intent": "date_time",
+            "operation": "date_time",
+            "secondary_intents": [],
+            "group": "deterministic",
+            "category": "simple",
+            "complexity": "simple",
+            "score": 0.092,
+            "risk": "normal",
+            "capabilities": [
+              "date_time"
+            ],
+            "tools": [
+              "calculator"
+            ],
+            "modalities": [
+              "text"
+            ],
+            "retrieval": false,
+            "verification": "deterministic",
+            "parameters": {
+              "parsed": true,
+              "params": {
+                "kind": "difference",
+                "start": "2024-02-28",
+                "end": "2024-03-01",
+                "unit": "day"
+              }
+            },
+            "confidence": 0.99,
+            "source": "rules",
+            "classifier": {
+              "label": "unit_conversion",
+              "confidence": 0.2618,
+              "top": [
+                [
+                  "unit_conversion",
+                  0.2618
+                ],
+                [
+                  "multi_step_reasoning",
+                  0.2055
+                ],
+                [
+                  "financial_other",
+                  0.1063
+                ],
+                [
+                  "explanation",
+                  0.0877
+                ],
+                [
+                  "document_comparison",
+                  0.0538
+                ],
+                [
+                  "document_calculation",
+                  0.0305
+                ]
+              ]
+            },
+            "needs_llm_classification": false,
+            "current_evidence_missing": false,
+            "rationale": "Deterministic parser matched 'date_time'"
+          }
+        },
+        {
+          "event": "plan",
+          "request_id": "c135e6a672d04bd0aa3eae4e6eda6c6a",
+          "elapsed_ms": 5.01,
+          "plan": {
+            "id": "local-deterministic",
+            "family": "local",
+            "nodes": [
+              {
+                "id": "parse",
+                "component": "calculator",
+                "operation": "parse",
+                "dependencies": [],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {
+                  "operation_name": "date_time"
+                },
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compute",
+                "component": "calculator",
+                "operation": "compute",
+                "dependencies": [
+                  "parse"
+                ],
+                "kind": "tool",
+                "provider": "local",
+                "model": null,
+                "params": {
+                  "operation_name": "date_time"
+                },
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "verify",
+                "component": "deterministic-verifier",
+                "operation": "verify_numeric",
+                "dependencies": [
+                  "compute"
+                ],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {
+                  "operation_name": "date_time"
+                },
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "verify"
+                ],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.54392,
+            "predicted_latency_ms": 16.0,
+            "expected_quality": 0.99,
+            "expected_cost": 0.0,
+            "cost_status": "zero external charge (local tools)",
+            "reliability": 1.0,
+            "model_calls": 0,
+            "tool_calls": 1,
+            "rationale": "local-deterministic: expected quality 0.99 (prior), predicted 0.02s, 0 model / 1 tool calls, cost zero external charge (local tools). Utility 0.544 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+            "rejections": [],
+            "not_selected_reason": null,
+            "independent_verifier": null,
+            "learned_performance": {
+              "estimated_from": "validated historical live execution models",
+              "predictions": {
+                "latency_ms": 5.891205382419224,
+                "tokens": 0.16312793223632832,
+                "route_success": 0.9038383834016513
+              },
+              "note": "Small historical sample; these are predictions, not measured request outcomes."
+            }
+          },
+          "alternatives": [],
+          "attempt": 0
+        },
+        {
+          "event": "node_started",
+          "request_id": "c135e6a672d04bd0aa3eae4e6eda6c6a",
+          "elapsed_ms": 5.68,
+          "node": {
+            "id": "parse",
+            "component": "calculator",
+            "operation": "parse",
+            "dependencies": [],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {
+              "operation_name": "date_time"
+            },
+            "status": "running",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "error": null,
+            "failure_category": null
+          }
+        },
+        {
+          "event": "node_finished",
+          "request_id": "c135e6a672d04bd0aa3eae4e6eda6c6a",
+          "elapsed_ms": 5.72,
+          "node": {
+            "id": "parse",
+            "component": "calculator",
+            "operation": "parse",
+            "dependencies": [],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {
+              "operation_name": "date_time"
+            },
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.209,
+            "usage": {},
+            "cost": null,
+            "input": {
+              "text": "How many days between 2024-02-28 and 2024-03-01?",
+              "operation": "date_time"
+            },
+            "output": {
+              "recognised_operation": "date_time",
+              "params": {
+                "kind": "difference",
+                "start": "2024-02-28",
+                "end": "2024-03-01",
+                "unit": "day"
+              }
+            },
+            "error": null,
+            "failure_category": null
+          }
+        },
+        {
+          "event": "node_started",
+          "request_id": "c135e6a672d04bd0aa3eae4e6eda6c6a",
+          "elapsed_ms": 6.01,
+          "node": {
+            "id": "compute",
+            "component": "calculator",
+            "operation": "compute",
+            "dependencies": [
+              "parse"
+            ],
+            "kind": "tool",
+            "provider": "local",
+            "model": null,
+            "params": {
+              "operation_name": "date_time"
+            },
+            "status": "running",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "error": null,
+            "failure_category": null
+          }
+        },
+        {
+          "event": "node_finished",
+          "request_id": "c135e6a672d04bd0aa3eae4e6eda6c6a",
+          "elapsed_ms": 6.04,
+          "node": {
+            "id": "compute",
+            "component": "calculator",
+            "operation": "compute",
+            "dependencies": [
+              "parse"
+            ],
+            "kind": "tool",
+            "provider": "local",
+            "model": null,
+            "params": {
+              "operation_name": "date_time"
+            },
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.029,
+            "usage": {},
+            "cost": null,
+            "input": {
+              "operation": "date_time",
+              "parameters": {
+                "recognised_operation": "date_time",
+                "params": {
+                  "kind": "difference",
+                  "start": "2024-02-28",
+                  "end": "2024-03-01",
+                  "unit": "day"
+                }
+              }
+            },
+            "output": {
+              "operation": "date_time",
+              "params": {
+                "kind": "difference",
+                "start": "2024-02-28",
+                "end": "2024-03-01",
+                "unit": "day"
+              },
+              "value": 2.0,
+              "formatted": "2 days",
+              "steps": [
+                "Calendar arithmetic uses explicit ISO dates; differences are signed end minus start. Fixed UTC offsets are respected; no daylight-saving adjustment is applied."
+              ]
+            },
+            "error": null,
+            "failure_category": null
+          }
+        },
+        {
+          "event": "node_started",
+          "request_id": "c135e6a672d04bd0aa3eae4e6eda6c6a",
+          "elapsed_ms": 6.13,
+          "node": {
+            "id": "verify",
+            "component": "deterministic-verifier",
+            "operation": "verify_numeric",
+            "dependencies": [
+              "compute"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {
+              "operation_name": "date_time"
+            },
+            "status": "running",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "error": null,
+            "failure_category": null
+          }
+        },
+        {
+          "event": "node_finished",
+          "request_id": "c135e6a672d04bd0aa3eae4e6eda6c6a",
+          "elapsed_ms": 6.15,
+          "node": {
+            "id": "verify",
+            "component": "deterministic-verifier",
+            "operation": "verify_numeric",
+            "dependencies": [
+              "compute"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {
+              "operation_name": "date_time"
+            },
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.017,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": {
+              "result": {
+                "operation": "date_time",
+                "params": {
+                  "kind": "difference",
+                  "start": "2024-02-28",
+                  "end": "2024-03-01",
+                  "unit": "day"
+                },
+                "value": 2.0,
+                "formatted": "2 days",
+                "steps": [
+                  "Calendar arithmetic uses explicit ISO dates; differences are signed end minus start. Fixed UTC offsets are respected; no daylight-saving adjustment is applied."
+                ]
+              },
+              "verification": {
+                "passed": true,
+                "method": "Independent Gregorian weekday or ordinal/UTC-second invariant check"
+              }
+            },
+            "error": null,
+            "failure_category": null
+          }
+        },
+        {
+          "event": "node_started",
+          "request_id": "c135e6a672d04bd0aa3eae4e6eda6c6a",
+          "elapsed_ms": 6.21,
+          "node": {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "verify"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "running",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "error": null,
+            "failure_category": null
+          }
+        },
+        {
+          "event": "node_finished",
+          "request_id": "c135e6a672d04bd0aa3eae4e6eda6c6a",
+          "elapsed_ms": 6.23,
+          "node": {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "verify"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.021,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": {
+              "answer": "2 days",
+              "steps": [
+                "Calendar arithmetic uses explicit ISO dates; differences are signed end minus start. Fixed UTC offsets are respected; no daylight-saving adjustment is applied."
+              ],
+              "verification_status": "deterministically_verified",
+              "checks": [
+                "Independent Gregorian weekday or ordinal/UTC-second invariant check"
+              ]
+            },
+            "error": null,
+            "failure_category": null
+          }
+        },
+        {
+          "event": "done",
+          "request_id": "c135e6a672d04bd0aa3eae4e6eda6c6a",
+          "elapsed_ms": 7.24,
+          "trace": {
+            "evaluation_only": false,
+            "id": "c135e6a672d04bd0aa3eae4e6eda6c6a",
+            "engine_version": "3.0",
+            "client_request_id": null,
+            "mode": "live",
+            "document_ids": [],
+            "attachment_ids": [],
+            "prompt": "How many days between 2024-02-28 and 2024-03-01?",
+            "profile": "auto",
+            "baseline": false,
+            "candidate": null,
+            "budget": {
+              "memory_mb": null,
+              "model_calls": 0,
+              "tool_calls": 12,
+              "escalations": 2,
+              "seconds": 60,
+              "output_tokens": 1536,
+              "input_tokens": 60000,
+              "max_cost": null
+            },
+            "optimization_weights": {
+              "quality": 0.55,
+              "cost": 0.15,
+              "latency": 0.15,
+              "risk": 0.15
+            },
+            "threshold": 0.95,
+            "status": "completed",
+            "analysis": {
+              "complexity_prediction": null,
+              "intent": "date_time",
+              "operation": "date_time",
+              "secondary_intents": [],
+              "group": "deterministic",
+              "category": "simple",
+              "complexity": "simple",
+              "score": 0.092,
+              "risk": "normal",
+              "capabilities": [
+                "date_time"
+              ],
+              "tools": [
+                "calculator"
+              ],
+              "modalities": [
+                "text"
+              ],
+              "retrieval": false,
+              "verification": "deterministic",
+              "parameters": {
+                "parsed": true,
+                "params": {
+                  "kind": "difference",
+                  "start": "2024-02-28",
+                  "end": "2024-03-01",
+                  "unit": "day"
+                }
+              },
+              "confidence": 0.99,
+              "source": "rules",
+              "classifier": {
+                "label": "unit_conversion",
+                "confidence": 0.2618,
+                "top": [
+                  [
+                    "unit_conversion",
+                    0.2618
+                  ],
+                  [
+                    "multi_step_reasoning",
+                    0.2055
+                  ],
+                  [
+                    "financial_other",
+                    0.1063
+                  ],
+                  [
+                    "explanation",
+                    0.0877
+                  ],
+                  [
+                    "document_comparison",
+                    0.0538
+                  ],
+                  [
+                    "document_calculation",
+                    0.0305
+                  ]
+                ]
+              },
+              "needs_llm_classification": false,
+              "current_evidence_missing": false,
+              "rationale": "Deterministic parser matched 'date_time'"
+            },
+            "plans": [
+              {
+                "id": "local-deterministic",
+                "family": "local",
+                "nodes": [
+                  {
+                    "id": "parse",
+                    "component": "calculator",
+                    "operation": "parse",
+                    "dependencies": [],
+                    "kind": "internal",
+                    "provider": "internal",
+                    "model": null,
+                    "params": {
+                      "operation_name": "date_time"
+                    },
+                    "status": "completed",
+                    "timeout": 45.0,
+                    "retries": 0,
+                    "attempts": 0,
+                    "max_tokens": 1536,
+                    "expected_cost": null,
+                    "duration_ms": 0.209,
+                    "usage": {},
+                    "cost": null,
+                    "input": {
+                      "text": "How many days between 2024-02-28 and 2024-03-01?",
+                      "operation": "date_time"
+                    },
+                    "output": {
+                      "recognised_operation": "date_time",
+                      "params": {
+                        "kind": "difference",
+                        "start": "2024-02-28",
+                        "end": "2024-03-01",
+                        "unit": "day"
+                      }
+                    },
+                    "error": null,
+                    "failure_category": null
+                  },
+                  {
+                    "id": "compute",
+                    "component": "calculator",
+                    "operation": "compute",
+                    "dependencies": [
+                      "parse"
+                    ],
+                    "kind": "tool",
+                    "provider": "local",
+                    "model": null,
+                    "params": {
+                      "operation_name": "date_time"
+                    },
+                    "status": "completed",
+                    "timeout": 45.0,
+                    "retries": 0,
+                    "attempts": 0,
+                    "max_tokens": 1536,
+                    "expected_cost": null,
+                    "duration_ms": 0.029,
+                    "usage": {},
+                    "cost": null,
+                    "input": {
+                      "operation": "date_time",
+                      "parameters": {
+                        "recognised_operation": "date_time",
+                        "params": {
+                          "kind": "difference",
+                          "start": "2024-02-28",
+                          "end": "2024-03-01",
+                          "unit": "day"
+                        }
+                      }
+                    },
+                    "output": {
+                      "operation": "date_time",
+                      "params": {
+                        "kind": "difference",
+                        "start": "2024-02-28",
+                        "end": "2024-03-01",
+                        "unit": "day"
+                      },
+                      "value": 2.0,
+                      "formatted": "2 days",
+                      "steps": [
+                        "Calendar arithmetic uses explicit ISO dates; differences are signed end minus start. Fixed UTC offsets are respected; no daylight-saving adjustment is applied."
+                      ]
+                    },
+                    "error": null,
+                    "failure_category": null
+                  },
+                  {
+                    "id": "verify",
+                    "component": "deterministic-verifier",
+                    "operation": "verify_numeric",
+                    "dependencies": [
+                      "compute"
+                    ],
+                    "kind": "internal",
+                    "provider": "internal",
+                    "model": null,
+                    "params": {
+                      "operation_name": "date_time"
+                    },
+                    "status": "completed",
+                    "timeout": 45.0,
+                    "retries": 0,
+                    "attempts": 0,
+                    "max_tokens": 1536,
+                    "expected_cost": null,
+                    "duration_ms": 0.017,
+                    "usage": {},
+                    "cost": null,
+                    "input": null,
+                    "output": {
+                      "result": {
+                        "operation": "date_time",
+                        "params": {
+                          "kind": "difference",
+                          "start": "2024-02-28",
+                          "end": "2024-03-01",
+                          "unit": "day"
+                        },
+                        "value": 2.0,
+                        "formatted": "2 days",
+                        "steps": [
+                          "Calendar arithmetic uses explicit ISO dates; differences are signed end minus start. Fixed UTC offsets are respected; no daylight-saving adjustment is applied."
+                        ]
+                      },
+                      "verification": {
+                        "passed": true,
+                        "method": "Independent Gregorian weekday or ordinal/UTC-second invariant check"
+                      }
+                    },
+                    "error": null,
+                    "failure_category": null
+                  },
+                  {
+                    "id": "compose",
+                    "component": "composer",
+                    "operation": "compose",
+                    "dependencies": [
+                      "verify"
+                    ],
+                    "kind": "internal",
+                    "provider": "internal",
+                    "model": null,
+                    "params": {},
+                    "status": "completed",
+                    "timeout": 45.0,
+                    "retries": 0,
+                    "attempts": 0,
+                    "max_tokens": 1536,
+                    "expected_cost": null,
+                    "duration_ms": 0.021,
+                    "usage": {},
+                    "cost": null,
+                    "input": null,
+                    "output": {
+                      "answer": "2 days",
+                      "steps": [
+                        "Calendar arithmetic uses explicit ISO dates; differences are signed end minus start. Fixed UTC offsets are respected; no daylight-saving adjustment is applied."
+                      ],
+                      "verification_status": "deterministically_verified",
+                      "checks": [
+                        "Independent Gregorian weekday or ordinal/UTC-second invariant check"
+                      ]
+                    },
+                    "error": null,
+                    "failure_category": null
+                  }
+                ],
+                "score": 0.54392,
+                "predicted_latency_ms": 16.0,
+                "expected_quality": 0.99,
+                "expected_cost": 0.0,
+                "cost_status": "zero external charge (local tools)",
+                "reliability": 1.0,
+                "model_calls": 0,
+                "tool_calls": 1,
+                "rationale": "local-deterministic: expected quality 0.99 (prior), predicted 0.02s, 0 model / 1 tool calls, cost zero external charge (local tools). Utility 0.544 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+                "rejections": [],
+                "not_selected_reason": null,
+                "independent_verifier": null,
+                "learned_performance": {
+                  "estimated_from": "validated historical live execution models",
+                  "predictions": {
+                    "latency_ms": 5.891205382419224,
+                    "tokens": 0.16312793223632832,
+                    "route_success": 0.9038383834016513
+                  },
+                  "note": "Small historical sample; these are predictions, not measured request outcomes."
+                }
+              }
+            ],
+            "alternatives": [],
+            "answer": "2 days",
+            "steps": [
+              "Calendar arithmetic uses explicit ISO dates; differences are signed end minus start. Fixed UTC offsets are respected; no daylight-saving adjustment is applied."
+            ],
+            "citations": [],
+            "verification": {
+              "status": "deterministically_verified",
+              "checks": [
+                "Independent Gregorian weekday or ordinal/UTC-second invariant check"
+              ]
+            },
+            "confidence": {
+              "score": 1.0,
+              "raw_route_quality": 0.99,
+              "features": [
+                0.092,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.99
+              ],
+              "calibrated_probability": null,
+              "kind": "deterministic proof (not a statistical probability)",
+              "status": "deterministically_verified",
+              "verified": true,
+              "category": "high",
+              "calibrated": false,
+              "threshold": 0.95,
+              "meets_requirement": true,
+              "policy": "Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+              "checks": [
+                "Independent Gregorian weekday or ordinal/UTC-second invariant check"
+              ],
+              "uncertainty": []
+            },
+            "model_calls": 0,
+            "provider_attempts": 0,
+            "tool_calls": 1,
+            "tokens": 0,
+            "token_breakdown": {
+              "input": 0,
+              "output": 0,
+              "thinking": 0
+            },
+            "cost": 0.0,
+            "cost_status": "zero external API charge (local tools only)",
+            "cost_by_model": {},
+            "models_used": [],
+            "tools_used": [
+              "calculator"
+            ],
+            "duration_ms": 7.236,
+            "timing": {
+              "planner_ms": 4.51,
+              "model_ms": 0,
+              "tool_ms": 0.26,
+              "retrieval_ms": 0,
+              "verification_ms": 0.02,
+              "escalation_ms": 0
+            },
+            "escalations": 0,
+            "escalation_log": [],
+            "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+            "error": null,
+            "simulated": false,
+            "provider_mode": "HYBRID_FREE",
+            "successful": true
+          }
+        }
+      ],
+      "answer": "2 days",
+      "steps": [
+        "Calendar arithmetic uses explicit ISO dates; differences are signed end minus start. Fixed UTC offsets are respected; no daylight-saving adjustment is applied."
+      ],
+      "citations": [],
+      "verification": {
+        "status": "deterministically_verified",
+        "checks": [
+          "Independent Gregorian weekday or ordinal/UTC-second invariant check"
+        ]
+      },
+      "confidence": {
+        "score": 1.0,
+        "raw_route_quality": 0.99,
+        "features": [
+          0.092,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.99
+        ],
+        "calibrated_probability": null,
+        "kind": "deterministic proof (not a statistical probability)",
+        "status": "deterministically_verified",
+        "verified": true,
+        "category": "high",
+        "calibrated": false,
+        "threshold": 0.95,
+        "meets_requirement": true,
+        "policy": "Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+        "checks": [
+          "Independent Gregorian weekday or ordinal/UTC-second invariant check"
+        ],
+        "uncertainty": []
+      },
+      "model_calls": 0,
+      "provider_attempts": 0,
+      "tool_calls": 1,
+      "tokens": 0,
+      "token_breakdown": {
+        "input": 0,
+        "output": 0,
+        "thinking": 0
+      },
+      "cost": 0.0,
+      "cost_status": "zero external API charge (local tools only)",
+      "cost_by_model": {},
+      "models_used": [],
+      "tools_used": [
+        "calculator"
+      ],
+      "duration_ms": 7.236,
+      "timing": {
+        "planner_ms": 4.51,
+        "model_ms": 0,
+        "tool_ms": 0.26,
+        "retrieval_ms": 0,
+        "verification_ms": 0.02,
+        "escalation_ms": 0
+      },
+      "escalations": 0,
+      "escalation_log": [],
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+      "error": null,
+      "simulated": false,
+      "provider_mode": "HYBRID_FREE",
+      "successful": true,
+      "created": "2026-12-06 11:38:24",
+      "legacy": false
+    },
+    {
+      "evaluation_only": false,
+      "id": "3908d86433434d7f8366895ff092caef",
+      "engine_version": "3.0",
+      "client_request_id": null,
+      "mode": "live",
+      "document_ids": [],
+      "attachment_ids": [],
+      "prompt": "Count words: alpha beta gamma",
+      "profile": "auto",
+      "baseline": false,
+      "candidate": null,
+      "budget": {
+        "memory_mb": null,
+        "model_calls": 0,
+        "tool_calls": 12,
+        "escalations": 2,
+        "seconds": 60,
+        "output_tokens": 1536,
+        "input_tokens": 60000,
+        "max_cost": null
+      },
+      "optimization_weights": {
+        "quality": 0.55,
+        "cost": 0.15,
+        "latency": 0.15,
+        "risk": 0.15
+      },
+      "threshold": 0.95,
+      "status": "completed",
+      "analysis": {
+        "complexity_prediction": null,
+        "intent": "text_processing",
+        "operation": "text_processing",
+        "secondary_intents": [],
+        "group": "deterministic",
+        "category": "simple",
+        "complexity": "simple",
+        "score": 0.088,
+        "risk": "normal",
+        "capabilities": [
+          "text_processing"
+        ],
+        "tools": [
+          "calculator"
+        ],
+        "modalities": [
+          "text"
+        ],
+        "retrieval": false,
+        "verification": "deterministic",
+        "parameters": {
+          "parsed": true,
+          "params": {
+            "kind": "words",
+            "text": "alpha beta gamma"
+          }
+        },
+        "confidence": 0.99,
+        "source": "rules",
+        "classifier": {
+          "label": "audio_transcription",
+          "confidence": 0.6534,
+          "top": [
+            [
+              "audio_transcription",
+              0.6534
+            ],
+            [
+              "compound_interest",
+              0.0322
+            ],
+            [
+              "arithmetic",
+              0.0246
+            ],
+            [
+              "conversation",
+              0.0221
+            ],
+            [
+              "complex_reasoning",
+              0.0188
+            ],
+            [
+              "explanation",
+              0.0176
+            ]
+          ]
+        },
+        "needs_llm_classification": false,
+        "current_evidence_missing": false,
+        "rationale": "Deterministic parser matched 'text_processing'"
+      },
+      "plans": [
+        {
+          "id": "local-deterministic",
+          "family": "local",
+          "nodes": [
+            {
+              "id": "parse",
+              "component": "calculator",
+              "operation": "parse",
+              "dependencies": [],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {
+                "operation_name": "text_processing"
+              },
+              "status": "completed",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0.019,
+              "usage": {},
+              "cost": null,
+              "input": {
+                "text": "Count words: alpha beta gamma",
+                "operation": "text_processing"
+              },
+              "output": {
+                "recognised_operation": "text_processing",
+                "params": {
+                  "kind": "words",
+                  "text": "alpha beta gamma"
+                }
+              },
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compute",
+              "component": "calculator",
+              "operation": "compute",
+              "dependencies": [
+                "parse"
+              ],
+              "kind": "tool",
+              "provider": "local",
+              "model": null,
+              "params": {
+                "operation_name": "text_processing"
+              },
+              "status": "completed",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0.018,
+              "usage": {},
+              "cost": null,
+              "input": {
+                "operation": "text_processing",
+                "parameters": {
+                  "recognised_operation": "text_processing",
+                  "params": {
+                    "kind": "words",
+                    "text": "alpha beta gamma"
+                  }
+                }
+              },
+              "output": {
+                "operation": "text_processing",
+                "params": {
+                  "kind": "words",
+                  "text": "alpha beta gamma"
+                },
+                "value": 3,
+                "formatted": "3 words",
+                "steps": [
+                  "Literal text only. Words are whitespace-separated; lines use Unicode splitlines; ordering is case-sensitive Unicode order. No code is executed."
+                ]
+              },
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "verify",
+              "component": "deterministic-verifier",
+              "operation": "verify_numeric",
+              "dependencies": [
+                "compute"
+              ],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {
+                "operation_name": "text_processing"
+              },
+              "status": "completed",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0.048,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": {
+                "result": {
+                  "operation": "text_processing",
+                  "params": {
+                    "kind": "words",
+                    "text": "alpha beta gamma"
+                  },
+                  "value": 3,
+                  "formatted": "3 words",
+                  "steps": [
+                    "Literal text only. Words are whitespace-separated; lines use Unicode splitlines; ordering is case-sensitive Unicode order. No code is executed."
+                  ]
+                },
+                "verification": {
+                  "passed": true,
+                  "method": "Independent literal-content count/transformation checks; no language-model confidence"
+                }
+              },
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compose",
+              "component": "composer",
+              "operation": "compose",
+              "dependencies": [
+                "verify"
+              ],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {},
+              "status": "completed",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0.012,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": {
+                "answer": "3 words",
+                "steps": [
+                  "Literal text only. Words are whitespace-separated; lines use Unicode splitlines; ordering is case-sensitive Unicode order. No code is executed."
+                ],
+                "verification_status": "deterministically_verified",
+                "checks": [
+                  "Independent literal-content count/transformation checks; no language-model confidence"
+                ]
+              },
+              "error": null,
+              "failure_category": null
+            }
+          ],
+          "score": 0.54392,
+          "predicted_latency_ms": 16.0,
+          "expected_quality": 0.99,
+          "expected_cost": 0.0,
+          "cost_status": "zero external charge (local tools)",
+          "reliability": 1.0,
+          "model_calls": 0,
+          "tool_calls": 1,
+          "rationale": "local-deterministic: expected quality 0.99 (prior), predicted 0.02s, 0 model / 1 tool calls, cost zero external charge (local tools). Utility 0.544 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+          "rejections": [],
+          "not_selected_reason": null,
+          "independent_verifier": null,
+          "learned_performance": {
+            "estimated_from": "validated historical live execution models",
+            "predictions": {
+              "latency_ms": 5.884493158691065,
+              "tokens": 0.1620423297309091,
+              "route_success": 0.9038725610079487
+            },
+            "note": "Small historical sample; these are predictions, not measured request outcomes."
+          }
+        }
+      ],
+      "alternatives": [],
+      "events": [
+        {
+          "event": "analysis",
+          "request_id": "3908d86433434d7f8366895ff092caef",
+          "elapsed_ms": 0.99,
+          "analysis": {
+            "complexity_prediction": null,
+            "intent": "text_processing",
+            "operation": "text_processing",
+            "secondary_intents": [],
+            "group": "deterministic",
+            "category": "simple",
+            "complexity": "simple",
+            "score": 0.088,
+            "risk": "normal",
+            "capabilities": [
+              "text_processing"
+            ],
+            "tools": [
+              "calculator"
+            ],
+            "modalities": [
+              "text"
+            ],
+            "retrieval": false,
+            "verification": "deterministic",
+            "parameters": {
+              "parsed": true,
+              "params": {
+                "kind": "words",
+                "text": "alpha beta gamma"
+              }
+            },
+            "confidence": 0.99,
+            "source": "rules",
+            "classifier": {
+              "label": "audio_transcription",
+              "confidence": 0.6534,
+              "top": [
+                [
+                  "audio_transcription",
+                  0.6534
+                ],
+                [
+                  "compound_interest",
+                  0.0322
+                ],
+                [
+                  "arithmetic",
+                  0.0246
+                ],
+                [
+                  "conversation",
+                  0.0221
+                ],
+                [
+                  "complex_reasoning",
+                  0.0188
+                ],
+                [
+                  "explanation",
+                  0.0176
+                ]
+              ]
+            },
+            "needs_llm_classification": false,
+            "current_evidence_missing": false,
+            "rationale": "Deterministic parser matched 'text_processing'"
+          }
+        },
+        {
+          "event": "plan",
+          "request_id": "3908d86433434d7f8366895ff092caef",
+          "elapsed_ms": 2.34,
+          "plan": {
+            "id": "local-deterministic",
+            "family": "local",
+            "nodes": [
+              {
+                "id": "parse",
+                "component": "calculator",
+                "operation": "parse",
+                "dependencies": [],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {
+                  "operation_name": "text_processing"
+                },
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compute",
+                "component": "calculator",
+                "operation": "compute",
+                "dependencies": [
+                  "parse"
+                ],
+                "kind": "tool",
+                "provider": "local",
+                "model": null,
+                "params": {
+                  "operation_name": "text_processing"
+                },
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "verify",
+                "component": "deterministic-verifier",
+                "operation": "verify_numeric",
+                "dependencies": [
+                  "compute"
+                ],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {
+                  "operation_name": "text_processing"
+                },
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "verify"
+                ],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.54392,
+            "predicted_latency_ms": 16.0,
+            "expected_quality": 0.99,
+            "expected_cost": 0.0,
+            "cost_status": "zero external charge (local tools)",
+            "reliability": 1.0,
+            "model_calls": 0,
+            "tool_calls": 1,
+            "rationale": "local-deterministic: expected quality 0.99 (prior), predicted 0.02s, 0 model / 1 tool calls, cost zero external charge (local tools). Utility 0.544 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+            "rejections": [],
+            "not_selected_reason": null,
+            "independent_verifier": null,
+            "learned_performance": {
+              "estimated_from": "validated historical live execution models",
+              "predictions": {
+                "latency_ms": 5.884493158691065,
+                "tokens": 0.1620423297309091,
+                "route_success": 0.9038725610079487
+              },
+              "note": "Small historical sample; these are predictions, not measured request outcomes."
+            }
+          },
+          "alternatives": [],
+          "attempt": 0
+        },
+        {
+          "event": "node_started",
+          "request_id": "3908d86433434d7f8366895ff092caef",
+          "elapsed_ms": 2.92,
+          "node": {
+            "id": "parse",
+            "component": "calculator",
+            "operation": "parse",
+            "dependencies": [],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {
+              "operation_name": "text_processing"
+            },
+            "status": "running",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "error": null,
+            "failure_category": null
+          }
+        },
+        {
+          "event": "node_finished",
+          "request_id": "3908d86433434d7f8366895ff092caef",
+          "elapsed_ms": 2.94,
+          "node": {
+            "id": "parse",
+            "component": "calculator",
+            "operation": "parse",
+            "dependencies": [],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {
+              "operation_name": "text_processing"
+            },
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.019,
+            "usage": {},
+            "cost": null,
+            "input": {
+              "text": "Count words: alpha beta gamma",
+              "operation": "text_processing"
+            },
+            "output": {
+              "recognised_operation": "text_processing",
+              "params": {
+                "kind": "words",
+                "text": "alpha beta gamma"
+              }
+            },
+            "error": null,
+            "failure_category": null
+          }
+        },
+        {
+          "event": "node_started",
+          "request_id": "3908d86433434d7f8366895ff092caef",
+          "elapsed_ms": 3.19,
+          "node": {
+            "id": "compute",
+            "component": "calculator",
+            "operation": "compute",
+            "dependencies": [
+              "parse"
+            ],
+            "kind": "tool",
+            "provider": "local",
+            "model": null,
+            "params": {
+              "operation_name": "text_processing"
+            },
+            "status": "running",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "error": null,
+            "failure_category": null
+          }
+        },
+        {
+          "event": "node_finished",
+          "request_id": "3908d86433434d7f8366895ff092caef",
+          "elapsed_ms": 3.21,
+          "node": {
+            "id": "compute",
+            "component": "calculator",
+            "operation": "compute",
+            "dependencies": [
+              "parse"
+            ],
+            "kind": "tool",
+            "provider": "local",
+            "model": null,
+            "params": {
+              "operation_name": "text_processing"
+            },
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.018,
+            "usage": {},
+            "cost": null,
+            "input": {
+              "operation": "text_processing",
+              "parameters": {
+                "recognised_operation": "text_processing",
+                "params": {
+                  "kind": "words",
+                  "text": "alpha beta gamma"
+                }
+              }
+            },
+            "output": {
+              "operation": "text_processing",
+              "params": {
+                "kind": "words",
+                "text": "alpha beta gamma"
+              },
+              "value": 3,
+              "formatted": "3 words",
+              "steps": [
+                "Literal text only. Words are whitespace-separated; lines use Unicode splitlines; ordering is case-sensitive Unicode order. No code is executed."
+              ]
+            },
+            "error": null,
+            "failure_category": null
+          }
+        },
+        {
+          "event": "node_started",
+          "request_id": "3908d86433434d7f8366895ff092caef",
+          "elapsed_ms": 3.3,
+          "node": {
+            "id": "verify",
+            "component": "deterministic-verifier",
+            "operation": "verify_numeric",
+            "dependencies": [
+              "compute"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {
+              "operation_name": "text_processing"
+            },
+            "status": "running",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "error": null,
+            "failure_category": null
+          }
+        },
+        {
+          "event": "node_finished",
+          "request_id": "3908d86433434d7f8366895ff092caef",
+          "elapsed_ms": 3.35,
+          "node": {
+            "id": "verify",
+            "component": "deterministic-verifier",
+            "operation": "verify_numeric",
+            "dependencies": [
+              "compute"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {
+              "operation_name": "text_processing"
+            },
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.048,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": {
+              "result": {
+                "operation": "text_processing",
+                "params": {
+                  "kind": "words",
+                  "text": "alpha beta gamma"
+                },
+                "value": 3,
+                "formatted": "3 words",
+                "steps": [
+                  "Literal text only. Words are whitespace-separated; lines use Unicode splitlines; ordering is case-sensitive Unicode order. No code is executed."
+                ]
+              },
+              "verification": {
+                "passed": true,
+                "method": "Independent literal-content count/transformation checks; no language-model confidence"
+              }
+            },
+            "error": null,
+            "failure_category": null
+          }
+        },
+        {
+          "event": "node_started",
+          "request_id": "3908d86433434d7f8366895ff092caef",
+          "elapsed_ms": 3.41,
+          "node": {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "verify"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "running",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "error": null,
+            "failure_category": null
+          }
+        },
+        {
+          "event": "node_finished",
+          "request_id": "3908d86433434d7f8366895ff092caef",
+          "elapsed_ms": 3.42,
+          "node": {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "verify"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.012,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": {
+              "answer": "3 words",
+              "steps": [
+                "Literal text only. Words are whitespace-separated; lines use Unicode splitlines; ordering is case-sensitive Unicode order. No code is executed."
+              ],
+              "verification_status": "deterministically_verified",
+              "checks": [
+                "Independent literal-content count/transformation checks; no language-model confidence"
+              ]
+            },
+            "error": null,
+            "failure_category": null
+          }
+        },
+        {
+          "event": "done",
+          "request_id": "3908d86433434d7f8366895ff092caef",
+          "elapsed_ms": 4.01,
+          "trace": {
+            "evaluation_only": false,
+            "id": "3908d86433434d7f8366895ff092caef",
+            "engine_version": "3.0",
+            "client_request_id": null,
+            "mode": "live",
+            "document_ids": [],
+            "attachment_ids": [],
+            "prompt": "Count words: alpha beta gamma",
+            "profile": "auto",
+            "baseline": false,
+            "candidate": null,
+            "budget": {
+              "memory_mb": null,
+              "model_calls": 0,
+              "tool_calls": 12,
+              "escalations": 2,
+              "seconds": 60,
+              "output_tokens": 1536,
+              "input_tokens": 60000,
+              "max_cost": null
+            },
+            "optimization_weights": {
+              "quality": 0.55,
+              "cost": 0.15,
+              "latency": 0.15,
+              "risk": 0.15
+            },
+            "threshold": 0.95,
+            "status": "completed",
+            "analysis": {
+              "complexity_prediction": null,
+              "intent": "text_processing",
+              "operation": "text_processing",
+              "secondary_intents": [],
+              "group": "deterministic",
+              "category": "simple",
+              "complexity": "simple",
+              "score": 0.088,
+              "risk": "normal",
+              "capabilities": [
+                "text_processing"
+              ],
+              "tools": [
+                "calculator"
+              ],
+              "modalities": [
+                "text"
+              ],
+              "retrieval": false,
+              "verification": "deterministic",
+              "parameters": {
+                "parsed": true,
+                "params": {
+                  "kind": "words",
+                  "text": "alpha beta gamma"
+                }
+              },
+              "confidence": 0.99,
+              "source": "rules",
+              "classifier": {
+                "label": "audio_transcription",
+                "confidence": 0.6534,
+                "top": [
+                  [
+                    "audio_transcription",
+                    0.6534
+                  ],
+                  [
+                    "compound_interest",
+                    0.0322
+                  ],
+                  [
+                    "arithmetic",
+                    0.0246
+                  ],
+                  [
+                    "conversation",
+                    0.0221
+                  ],
+                  [
+                    "complex_reasoning",
+                    0.0188
+                  ],
+                  [
+                    "explanation",
+                    0.0176
+                  ]
+                ]
+              },
+              "needs_llm_classification": false,
+              "current_evidence_missing": false,
+              "rationale": "Deterministic parser matched 'text_processing'"
+            },
+            "plans": [
+              {
+                "id": "local-deterministic",
+                "family": "local",
+                "nodes": [
+                  {
+                    "id": "parse",
+                    "component": "calculator",
+                    "operation": "parse",
+                    "dependencies": [],
+                    "kind": "internal",
+                    "provider": "internal",
+                    "model": null,
+                    "params": {
+                      "operation_name": "text_processing"
+                    },
+                    "status": "completed",
+                    "timeout": 45.0,
+                    "retries": 0,
+                    "attempts": 0,
+                    "max_tokens": 1536,
+                    "expected_cost": null,
+                    "duration_ms": 0.019,
+                    "usage": {},
+                    "cost": null,
+                    "input": {
+                      "text": "Count words: alpha beta gamma",
+                      "operation": "text_processing"
+                    },
+                    "output": {
+                      "recognised_operation": "text_processing",
+                      "params": {
+                        "kind": "words",
+                        "text": "alpha beta gamma"
+                      }
+                    },
+                    "error": null,
+                    "failure_category": null
+                  },
+                  {
+                    "id": "compute",
+                    "component": "calculator",
+                    "operation": "compute",
+                    "dependencies": [
+                      "parse"
+                    ],
+                    "kind": "tool",
+                    "provider": "local",
+                    "model": null,
+                    "params": {
+                      "operation_name": "text_processing"
+                    },
+                    "status": "completed",
+                    "timeout": 45.0,
+                    "retries": 0,
+                    "attempts": 0,
+                    "max_tokens": 1536,
+                    "expected_cost": null,
+                    "duration_ms": 0.018,
+                    "usage": {},
+                    "cost": null,
+                    "input": {
+                      "operation": "text_processing",
+                      "parameters": {
+                        "recognised_operation": "text_processing",
+                        "params": {
+                          "kind": "words",
+                          "text": "alpha beta gamma"
+                        }
+                      }
+                    },
+                    "output": {
+                      "operation": "text_processing",
+                      "params": {
+                        "kind": "words",
+                        "text": "alpha beta gamma"
+                      },
+                      "value": 3,
+                      "formatted": "3 words",
+                      "steps": [
+                        "Literal text only. Words are whitespace-separated; lines use Unicode splitlines; ordering is case-sensitive Unicode order. No code is executed."
+                      ]
+                    },
+                    "error": null,
+                    "failure_category": null
+                  },
+                  {
+                    "id": "verify",
+                    "component": "deterministic-verifier",
+                    "operation": "verify_numeric",
+                    "dependencies": [
+                      "compute"
+                    ],
+                    "kind": "internal",
+                    "provider": "internal",
+                    "model": null,
+                    "params": {
+                      "operation_name": "text_processing"
+                    },
+                    "status": "completed",
+                    "timeout": 45.0,
+                    "retries": 0,
+                    "attempts": 0,
+                    "max_tokens": 1536,
+                    "expected_cost": null,
+                    "duration_ms": 0.048,
+                    "usage": {},
+                    "cost": null,
+                    "input": null,
+                    "output": {
+                      "result": {
+                        "operation": "text_processing",
+                        "params": {
+                          "kind": "words",
+                          "text": "alpha beta gamma"
+                        },
+                        "value": 3,
+                        "formatted": "3 words",
+                        "steps": [
+                          "Literal text only. Words are whitespace-separated; lines use Unicode splitlines; ordering is case-sensitive Unicode order. No code is executed."
+                        ]
+                      },
+                      "verification": {
+                        "passed": true,
+                        "method": "Independent literal-content count/transformation checks; no language-model confidence"
+                      }
+                    },
+                    "error": null,
+                    "failure_category": null
+                  },
+                  {
+                    "id": "compose",
+                    "component": "composer",
+                    "operation": "compose",
+                    "dependencies": [
+                      "verify"
+                    ],
+                    "kind": "internal",
+                    "provider": "internal",
+                    "model": null,
+                    "params": {},
+                    "status": "completed",
+                    "timeout": 45.0,
+                    "retries": 0,
+                    "attempts": 0,
+                    "max_tokens": 1536,
+                    "expected_cost": null,
+                    "duration_ms": 0.012,
+                    "usage": {},
+                    "cost": null,
+                    "input": null,
+                    "output": {
+                      "answer": "3 words",
+                      "steps": [
+                        "Literal text only. Words are whitespace-separated; lines use Unicode splitlines; ordering is case-sensitive Unicode order. No code is executed."
+                      ],
+                      "verification_status": "deterministically_verified",
+                      "checks": [
+                        "Independent literal-content count/transformation checks; no language-model confidence"
+                      ]
+                    },
+                    "error": null,
+                    "failure_category": null
+                  }
+                ],
+                "score": 0.54392,
+                "predicted_latency_ms": 16.0,
+                "expected_quality": 0.99,
+                "expected_cost": 0.0,
+                "cost_status": "zero external charge (local tools)",
+                "reliability": 1.0,
+                "model_calls": 0,
+                "tool_calls": 1,
+                "rationale": "local-deterministic: expected quality 0.99 (prior), predicted 0.02s, 0 model / 1 tool calls, cost zero external charge (local tools). Utility 0.544 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+                "rejections": [],
+                "not_selected_reason": null,
+                "independent_verifier": null,
+                "learned_performance": {
+                  "estimated_from": "validated historical live execution models",
+                  "predictions": {
+                    "latency_ms": 5.884493158691065,
+                    "tokens": 0.1620423297309091,
+                    "route_success": 0.9038725610079487
+                  },
+                  "note": "Small historical sample; these are predictions, not measured request outcomes."
+                }
+              }
+            ],
+            "alternatives": [],
+            "answer": "3 words",
+            "steps": [
+              "Literal text only. Words are whitespace-separated; lines use Unicode splitlines; ordering is case-sensitive Unicode order. No code is executed."
+            ],
+            "citations": [],
+            "verification": {
+              "status": "deterministically_verified",
+              "checks": [
+                "Independent literal-content count/transformation checks; no language-model confidence"
+              ]
+            },
+            "confidence": {
+              "score": 1.0,
+              "raw_route_quality": 0.99,
+              "features": [
+                0.088,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.99
+              ],
+              "calibrated_probability": null,
+              "kind": "deterministic proof (not a statistical probability)",
+              "status": "deterministically_verified",
+              "verified": true,
+              "category": "high",
+              "calibrated": false,
+              "threshold": 0.95,
+              "meets_requirement": true,
+              "policy": "Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+              "checks": [
+                "Independent literal-content count/transformation checks; no language-model confidence"
+              ],
+              "uncertainty": []
+            },
+            "model_calls": 0,
+            "provider_attempts": 0,
+            "tool_calls": 1,
+            "tokens": 0,
+            "token_breakdown": {
+              "input": 0,
+              "output": 0,
+              "thinking": 0
+            },
+            "cost": 0.0,
+            "cost_status": "zero external API charge (local tools only)",
+            "cost_by_model": {},
+            "models_used": [],
+            "tools_used": [
+              "calculator"
+            ],
+            "duration_ms": 4.003,
+            "timing": {
+              "planner_ms": 2.0,
+              "model_ms": 0,
+              "tool_ms": 0.05,
+              "retrieval_ms": 0,
+              "verification_ms": 0.05,
+              "escalation_ms": 0
+            },
+            "escalations": 0,
+            "escalation_log": [],
+            "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+            "error": null,
+            "simulated": false,
+            "provider_mode": "HYBRID_FREE",
+            "successful": true
+          }
+        }
+      ],
+      "answer": "3 words",
+      "steps": [
+        "Literal text only. Words are whitespace-separated; lines use Unicode splitlines; ordering is case-sensitive Unicode order. No code is executed."
+      ],
+      "citations": [],
+      "verification": {
+        "status": "deterministically_verified",
+        "checks": [
+          "Independent literal-content count/transformation checks; no language-model confidence"
+        ]
+      },
+      "confidence": {
+        "score": 1.0,
+        "raw_route_quality": 0.99,
+        "features": [
+          0.088,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.99
+        ],
+        "calibrated_probability": null,
+        "kind": "deterministic proof (not a statistical probability)",
+        "status": "deterministically_verified",
+        "verified": true,
+        "category": "high",
+        "calibrated": false,
+        "threshold": 0.95,
+        "meets_requirement": true,
+        "policy": "Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+        "checks": [
+          "Independent literal-content count/transformation checks; no language-model confidence"
+        ],
+        "uncertainty": []
+      },
+      "model_calls": 0,
+      "provider_attempts": 0,
+      "tool_calls": 1,
+      "tokens": 0,
+      "token_breakdown": {
+        "input": 0,
+        "output": 0,
+        "thinking": 0
+      },
+      "cost": 0.0,
+      "cost_status": "zero external API charge (local tools only)",
+      "cost_by_model": {},
+      "models_used": [],
+      "tools_used": [
+        "calculator"
+      ],
+      "duration_ms": 4.003,
+      "timing": {
+        "planner_ms": 2.0,
+        "model_ms": 0,
+        "tool_ms": 0.05,
+        "retrieval_ms": 0,
+        "verification_ms": 0.05,
+        "escalation_ms": 0
+      },
+      "escalations": 0,
+      "escalation_log": [],
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+      "error": null,
+      "simulated": false,
+      "provider_mode": "HYBRID_FREE",
+      "successful": true,
+      "created": "2026-12-06 11:38:24",
+      "legacy": false
+    },
+    {
+      "evaluation_only": false,
+      "id": "b6b88d917a4d48d785465a7d7b9b3ee4",
+      "engine_version": "3.0",
+      "client_request_id": null,
+      "mode": "live",
+      "document_ids": [],
+      "attachment_ids": [],
+      "prompt": "What date is 2 days after 2026-02-30?",
+      "profile": "auto",
+      "baseline": false,
+      "candidate": null,
+      "budget": {
+        "memory_mb": null,
+        "model_calls": 0,
+        "tool_calls": 12,
+        "escalations": 2,
+        "seconds": 60,
+        "output_tokens": 1536,
+        "input_tokens": 60000,
+        "max_cost": null
+      },
+      "optimization_weights": {
+        "quality": 0.55,
+        "cost": 0.15,
+        "latency": 0.15,
+        "risk": 0.15
+      },
+      "threshold": 0.95,
+      "status": "needs_clarification",
+      "analysis": {
+        "complexity_prediction": null,
+        "intent": "ambiguous",
+        "operation": "ambiguous",
+        "secondary_intents": [],
+        "group": "simple_text",
+        "category": "simple",
+        "complexity": "simple",
+        "score": 0.232,
+        "risk": "normal",
+        "capabilities": [
+          "generation"
+        ],
+        "tools": [],
+        "modalities": [
+          "text"
+        ],
+        "retrieval": false,
+        "verification": "proportionate",
+        "parameters": {
+          "missing_parameters": [
+            "valid ISO dates; timestamps must consistently include or omit UTC offsets"
+          ]
+        },
+        "confidence": 0.99,
+        "source": "rules",
+        "classifier": {
+          "label": "financial_other",
+          "confidence": 0.1952,
+          "top": [
+            [
+              "financial_other",
+              0.1952
+            ],
+            [
+              "statistics",
+              0.1485
+            ],
+            [
+              "multi_step_reasoning",
+              0.0935
+            ],
+            [
+              "arithmetic",
+              0.0589
+            ],
+            [
+              "ambiguous",
+              0.0589
+            ],
+            [
+              "complex_reasoning",
+              0.0368
+            ]
+          ]
+        },
+        "needs_llm_classification": false,
+        "current_evidence_missing": false,
+        "rationale": "Deterministic parser matched 'ambiguous'"
+      },
+      "plans": [
+        {
+          "id": "clarify",
+          "family": "local",
+          "nodes": [
+            {
+              "id": "compose",
+              "component": "composer",
+              "operation": "clarify",
+              "dependencies": [],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {},
+              "status": "completed",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0.022,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": {
+                "answer": "Please provide the valid ISO dates; timestamps must consistently include or omit UTC offsets before I continue.",
+                "steps": [],
+                "verification_status": "unverified",
+                "checks": []
+              },
+              "error": null,
+              "failure_category": null
+            }
+          ],
+          "score": 0.38485,
+          "predicted_latency_ms": 4.0,
+          "expected_quality": 0.7,
+          "expected_cost": 0.0,
+          "cost_status": "zero external charge (local tools)",
+          "reliability": 1.0,
+          "model_calls": 0,
+          "tool_calls": 0,
+          "rationale": "clarify: expected quality 0.70 (prior), predicted 0.00s, 0 model / 0 tool calls, cost zero external charge (local tools). Utility 0.385 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+          "rejections": [],
+          "not_selected_reason": null,
+          "independent_verifier": null,
+          "learned_performance": {
+            "estimated_from": "validated historical live execution models",
+            "predictions": {
+              "latency_ms": 39.78085145520844,
+              "tokens": 2.9399740189548242,
+              "route_success": 0.9701926813766915
+            },
+            "note": "Small historical sample; these are predictions, not measured request outcomes."
+          }
+        }
+      ],
+      "alternatives": [],
+      "events": [
+        {
+          "event": "analysis",
+          "request_id": "b6b88d917a4d48d785465a7d7b9b3ee4",
+          "elapsed_ms": 0.77,
+          "analysis": {
+            "complexity_prediction": null,
+            "intent": "ambiguous",
+            "operation": "ambiguous",
+            "secondary_intents": [],
+            "group": "simple_text",
+            "category": "simple",
+            "complexity": "simple",
+            "score": 0.232,
+            "risk": "normal",
+            "capabilities": [
+              "generation"
+            ],
+            "tools": [],
+            "modalities": [
+              "text"
+            ],
+            "retrieval": false,
+            "verification": "proportionate",
+            "parameters": {
+              "missing_parameters": [
+                "valid ISO dates; timestamps must consistently include or omit UTC offsets"
+              ]
+            },
+            "confidence": 0.99,
+            "source": "rules",
+            "classifier": {
+              "label": "financial_other",
+              "confidence": 0.1952,
+              "top": [
+                [
+                  "financial_other",
+                  0.1952
+                ],
+                [
+                  "statistics",
+                  0.1485
+                ],
+                [
+                  "multi_step_reasoning",
+                  0.0935
+                ],
+                [
+                  "arithmetic",
+                  0.0589
+                ],
+                [
+                  "ambiguous",
+                  0.0589
+                ],
+                [
+                  "complex_reasoning",
+                  0.0368
+                ]
+              ]
+            },
+            "needs_llm_classification": false,
+            "current_evidence_missing": false,
+            "rationale": "Deterministic parser matched 'ambiguous'"
+          }
+        },
+        {
+          "event": "plan",
+          "request_id": "b6b88d917a4d48d785465a7d7b9b3ee4",
+          "elapsed_ms": 1.61,
+          "plan": {
+            "id": "clarify",
+            "family": "local",
+            "nodes": [
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "clarify",
+                "dependencies": [],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.38485,
+            "predicted_latency_ms": 4.0,
+            "expected_quality": 0.7,
+            "expected_cost": 0.0,
+            "cost_status": "zero external charge (local tools)",
+            "reliability": 1.0,
+            "model_calls": 0,
+            "tool_calls": 0,
+            "rationale": "clarify: expected quality 0.70 (prior), predicted 0.00s, 0 model / 0 tool calls, cost zero external charge (local tools). Utility 0.385 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+            "rejections": [],
+            "not_selected_reason": null,
+            "independent_verifier": null,
+            "learned_performance": {
+              "estimated_from": "validated historical live execution models",
+              "predictions": {
+                "latency_ms": 39.78085145520844,
+                "tokens": 2.9399740189548242,
+                "route_success": 0.9701926813766915
+              },
+              "note": "Small historical sample; these are predictions, not measured request outcomes."
+            }
+          },
+          "alternatives": [],
+          "attempt": 0
+        },
+        {
+          "event": "node_started",
+          "request_id": "b6b88d917a4d48d785465a7d7b9b3ee4",
+          "elapsed_ms": 2.06,
+          "node": {
+            "id": "compose",
+            "component": "composer",
+            "operation": "clarify",
+            "dependencies": [],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "running",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "error": null,
+            "failure_category": null
+          }
+        },
+        {
+          "event": "node_finished",
+          "request_id": "b6b88d917a4d48d785465a7d7b9b3ee4",
+          "elapsed_ms": 2.08,
+          "node": {
+            "id": "compose",
+            "component": "composer",
+            "operation": "clarify",
+            "dependencies": [],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.022,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": {
+              "answer": "Please provide the valid ISO dates; timestamps must consistently include or omit UTC offsets before I continue.",
+              "steps": [],
+              "verification_status": "unverified",
+              "checks": []
+            },
+            "error": null,
+            "failure_category": null
+          }
+        },
+        {
+          "event": "done",
+          "request_id": "b6b88d917a4d48d785465a7d7b9b3ee4",
+          "elapsed_ms": 2.51,
+          "trace": {
+            "evaluation_only": false,
+            "id": "b6b88d917a4d48d785465a7d7b9b3ee4",
+            "engine_version": "3.0",
+            "client_request_id": null,
+            "mode": "live",
+            "document_ids": [],
+            "attachment_ids": [],
+            "prompt": "What date is 2 days after 2026-02-30?",
+            "profile": "auto",
+            "baseline": false,
+            "candidate": null,
+            "budget": {
+              "memory_mb": null,
+              "model_calls": 0,
+              "tool_calls": 12,
+              "escalations": 2,
+              "seconds": 60,
+              "output_tokens": 1536,
+              "input_tokens": 60000,
+              "max_cost": null
+            },
+            "optimization_weights": {
+              "quality": 0.55,
+              "cost": 0.15,
+              "latency": 0.15,
+              "risk": 0.15
+            },
+            "threshold": 0.95,
+            "status": "needs_clarification",
+            "analysis": {
+              "complexity_prediction": null,
+              "intent": "ambiguous",
+              "operation": "ambiguous",
+              "secondary_intents": [],
+              "group": "simple_text",
+              "category": "simple",
+              "complexity": "simple",
+              "score": 0.232,
+              "risk": "normal",
+              "capabilities": [
+                "generation"
+              ],
+              "tools": [],
+              "modalities": [
+                "text"
+              ],
+              "retrieval": false,
+              "verification": "proportionate",
+              "parameters": {
+                "missing_parameters": [
+                  "valid ISO dates; timestamps must consistently include or omit UTC offsets"
+                ]
+              },
+              "confidence": 0.99,
+              "source": "rules",
+              "classifier": {
+                "label": "financial_other",
+                "confidence": 0.1952,
+                "top": [
+                  [
+                    "financial_other",
+                    0.1952
+                  ],
+                  [
+                    "statistics",
+                    0.1485
+                  ],
+                  [
+                    "multi_step_reasoning",
+                    0.0935
+                  ],
+                  [
+                    "arithmetic",
+                    0.0589
+                  ],
+                  [
+                    "ambiguous",
+                    0.0589
+                  ],
+                  [
+                    "complex_reasoning",
+                    0.0368
+                  ]
+                ]
+              },
+              "needs_llm_classification": false,
+              "current_evidence_missing": false,
+              "rationale": "Deterministic parser matched 'ambiguous'"
+            },
+            "plans": [
+              {
+                "id": "clarify",
+                "family": "local",
+                "nodes": [
+                  {
+                    "id": "compose",
+                    "component": "composer",
+                    "operation": "clarify",
+                    "dependencies": [],
+                    "kind": "internal",
+                    "provider": "internal",
+                    "model": null,
+                    "params": {},
+                    "status": "completed",
+                    "timeout": 45.0,
+                    "retries": 0,
+                    "attempts": 0,
+                    "max_tokens": 1536,
+                    "expected_cost": null,
+                    "duration_ms": 0.022,
+                    "usage": {},
+                    "cost": null,
+                    "input": null,
+                    "output": {
+                      "answer": "Please provide the valid ISO dates; timestamps must consistently include or omit UTC offsets before I continue.",
+                      "steps": [],
+                      "verification_status": "unverified",
+                      "checks": []
+                    },
+                    "error": null,
+                    "failure_category": null
+                  }
+                ],
+                "score": 0.38485,
+                "predicted_latency_ms": 4.0,
+                "expected_quality": 0.7,
+                "expected_cost": 0.0,
+                "cost_status": "zero external charge (local tools)",
+                "reliability": 1.0,
+                "model_calls": 0,
+                "tool_calls": 0,
+                "rationale": "clarify: expected quality 0.70 (prior), predicted 0.00s, 0 model / 0 tool calls, cost zero external charge (local tools). Utility 0.385 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+                "rejections": [],
+                "not_selected_reason": null,
+                "independent_verifier": null,
+                "learned_performance": {
+                  "estimated_from": "validated historical live execution models",
+                  "predictions": {
+                    "latency_ms": 39.78085145520844,
+                    "tokens": 2.9399740189548242,
+                    "route_success": 0.9701926813766915
+                  },
+                  "note": "Small historical sample; these are predictions, not measured request outcomes."
+                }
+              }
+            ],
+            "alternatives": [],
+            "answer": "Please provide the valid ISO dates; timestamps must consistently include or omit UTC offsets before I continue.",
+            "steps": [],
+            "citations": [],
+            "verification": {
+              "status": "unverified",
+              "checks": []
+            },
+            "confidence": {
+              "score": null,
+              "raw_route_quality": 0.7,
+              "features": [
+                0.232,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.7
+              ],
+              "calibrated_probability": null,
+              "kind": "uncalibrated; probability unavailable",
+              "status": "unverified",
+              "verified": false,
+              "category": "unavailable",
+              "calibrated": false,
+              "threshold": 0.95,
+              "meets_requirement": false,
+              "policy": "Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+              "checks": [],
+              "uncertainty": [
+                "Insufficient validated calibration data; no numerical correctness probability is claimed"
+              ]
+            },
+            "model_calls": 0,
+            "provider_attempts": 0,
+            "tool_calls": 0,
+            "tokens": 0,
+            "token_breakdown": {
+              "input": 0,
+              "output": 0,
+              "thinking": 0
+            },
+            "cost": 0.0,
+            "cost_status": "zero external API charge (local tools only)",
+            "cost_by_model": {},
+            "models_used": [],
+            "tools_used": [],
+            "duration_ms": 2.505,
+            "timing": {
+              "planner_ms": 1.19,
+              "model_ms": 0,
+              "tool_ms": 0.02,
+              "retrieval_ms": 0,
+              "verification_ms": 0,
+              "escalation_ms": 0
+            },
+            "escalations": 0,
+            "escalation_log": [],
+            "termination": "Essential input parameters are missing",
+            "error": null,
+            "simulated": false,
+            "provider_mode": "HYBRID_FREE",
+            "successful": false
+          }
+        }
+      ],
+      "answer": "Please provide the valid ISO dates; timestamps must consistently include or omit UTC offsets before I continue.",
+      "steps": [],
+      "citations": [],
+      "verification": {
+        "status": "unverified",
+        "checks": []
+      },
+      "confidence": {
+        "score": null,
+        "raw_route_quality": 0.7,
+        "features": [
+          0.232,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.7
+        ],
+        "calibrated_probability": null,
+        "kind": "uncalibrated; probability unavailable",
+        "status": "unverified",
+        "verified": false,
+        "category": "unavailable",
+        "calibrated": false,
+        "threshold": 0.95,
+        "meets_requirement": false,
+        "policy": "Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+        "checks": [],
+        "uncertainty": [
+          "Insufficient validated calibration data; no numerical correctness probability is claimed"
+        ]
+      },
+      "model_calls": 0,
+      "provider_attempts": 0,
+      "tool_calls": 0,
+      "tokens": 0,
+      "token_breakdown": {
+        "input": 0,
+        "output": 0,
+        "thinking": 0
+      },
+      "cost": 0.0,
+      "cost_status": "zero external API charge (local tools only)",
+      "cost_by_model": {},
+      "models_used": [],
+      "tools_used": [],
+      "duration_ms": 2.505,
+      "timing": {
+        "planner_ms": 1.19,
+        "model_ms": 0,
+        "tool_ms": 0.02,
+        "retrieval_ms": 0,
+        "verification_ms": 0,
+        "escalation_ms": 0
+      },
+      "escalations": 0,
+      "escalation_log": [],
+      "termination": "Essential input parameters are missing",
+      "error": null,
+      "simulated": false,
+      "provider_mode": "HYBRID_FREE",
+      "successful": false,
+      "created": "2026-12-06 11:38:24",
+      "legacy": false
+    },
+    {
+      "evaluation_only": false,
+      "id": "5002f493980d42db9906cc5687651904",
+      "engine_version": "3.0",
+      "client_request_id": null,
+      "mode": "live",
+      "document_ids": [],
+      "attachment_ids": [],
+      "prompt": "Divide 50 by zero.",
+      "profile": "auto",
+      "baseline": false,
+      "candidate": null,
+      "budget": {
+        "memory_mb": null,
+        "model_calls": 0,
+        "tool_calls": 12,
+        "escalations": 2,
+        "seconds": 60,
+        "output_tokens": 1536,
+        "input_tokens": 60000,
+        "max_cost": null
+      },
+      "optimization_weights": {
+        "quality": 0.55,
+        "cost": 0.15,
+        "latency": 0.15,
+        "risk": 0.15
+      },
+      "threshold": 0.95,
+      "status": "completed",
+      "analysis": {
+        "complexity_prediction": null,
+        "intent": "arithmetic",
+        "operation": "arithmetic",
+        "secondary_intents": [],
+        "group": "deterministic",
+        "category": "simple",
+        "complexity": "simple",
+        "score": 0.087,
+        "risk": "normal",
+        "capabilities": [
+          "math"
+        ],
+        "tools": [
+          "calculator"
+        ],
+        "modalities": [
+          "text"
+        ],
+        "retrieval": false,
+        "verification": "deterministic",
+        "parameters": {
+          "expression": "(50)/(0)"
+        },
+        "confidence": 0.99,
+        "source": "rules",
+        "classifier": {
+          "label": "arithmetic",
+          "confidence": 0.978,
+          "top": [
+            [
+              "arithmetic",
+              0.978
+            ],
+            [
+              "algebra",
+              0.0021
+            ],
+            [
+              "high_risk",
+              0.0011
+            ],
+            [
+              "explanation",
+              0.001
+            ],
+            [
+              "csv_analysis",
+              0.001
+            ],
+            [
+              "complex_reasoning",
+              0.001
+            ]
+          ]
+        },
+        "needs_llm_classification": false,
+        "current_evidence_missing": false,
+        "rationale": "Deterministic parser matched 'arithmetic'"
+      },
+      "plans": [
+        {
+          "id": "local-deterministic",
+          "family": "local",
+          "nodes": [
+            {
+              "id": "parse",
+              "component": "calculator",
+              "operation": "parse",
+              "dependencies": [],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {
+                "operation_name": "arithmetic"
+              },
+              "status": "completed",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0.033,
+              "usage": {},
+              "cost": null,
+              "input": {
+                "text": "Divide 50 by zero.",
+                "operation": "arithmetic"
+              },
+              "output": {
+                "expression": "(50)/(0)"
+              },
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compute",
+              "component": "calculator",
+              "operation": "compute",
+              "dependencies": [
+                "parse"
+              ],
+              "kind": "tool",
+              "provider": "local",
+              "model": null,
+              "params": {
+                "operation_name": "arithmetic"
+              },
+              "status": "failed",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0.138,
+              "usage": {},
+              "cost": null,
+              "input": {
+                "operation": "arithmetic",
+                "parameters": {
+                  "expression": "(50)/(0)"
+                }
+              },
+              "output": null,
+              "error": "Division by zero is undefined",
+              "failure_category": "undefined_operation"
+            },
+            {
+              "id": "verify",
+              "component": "deterministic-verifier",
+              "operation": "verify_numeric",
+              "dependencies": [
+                "compute"
+              ],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {
+                "operation_name": "arithmetic"
+              },
+              "status": "skipped",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compose",
+              "component": "composer",
+              "operation": "compose",
+              "dependencies": [
+                "verify"
+              ],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {},
+              "status": "skipped",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            }
+          ],
+          "score": 0.54392,
+          "predicted_latency_ms": 16.0,
+          "expected_quality": 0.99,
+          "expected_cost": 0.0,
+          "cost_status": "zero external charge (local tools)",
+          "reliability": 1.0,
+          "model_calls": 0,
+          "tool_calls": 1,
+          "rationale": "local-deterministic: expected quality 0.99 (prior), predicted 0.02s, 0 model / 1 tool calls, cost zero external charge (local tools). Utility 0.544 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+          "rejections": [],
+          "not_selected_reason": null,
+          "independent_verifier": null,
+          "learned_performance": {
+            "estimated_from": "validated historical live execution models",
+            "predictions": {
+              "latency_ms": 5.8828161245533055,
+              "tokens": 0.1617710874609398,
+              "route_success": 0.9038811037131927
+            },
+            "note": "Small historical sample; these are predictions, not measured request outcomes."
+          }
+        }
+      ],
+      "alternatives": [],
+      "events": [
+        {
+          "event": "analysis",
+          "request_id": "5002f493980d42db9906cc5687651904",
+          "elapsed_ms": 12.67,
+          "analysis": {
+            "complexity_prediction": null,
+            "intent": "arithmetic",
+            "operation": "arithmetic",
+            "secondary_intents": [],
+            "group": "deterministic",
+            "category": "simple",
+            "complexity": "simple",
+            "score": 0.087,
+            "risk": "normal",
+            "capabilities": [
+              "math"
+            ],
+            "tools": [
+              "calculator"
+            ],
+            "modalities": [
+              "text"
+            ],
+            "retrieval": false,
+            "verification": "deterministic",
+            "parameters": {
+              "expression": "(50)/(0)"
+            },
+            "confidence": 0.99,
+            "source": "rules",
+            "classifier": {
+              "label": "arithmetic",
+              "confidence": 0.978,
+              "top": [
+                [
+                  "arithmetic",
+                  0.978
+                ],
+                [
+                  "algebra",
+                  0.0021
+                ],
+                [
+                  "high_risk",
+                  0.0011
+                ],
+                [
+                  "explanation",
+                  0.001
+                ],
+                [
+                  "csv_analysis",
+                  0.001
+                ],
+                [
+                  "complex_reasoning",
+                  0.001
+                ]
+              ]
+            },
+            "needs_llm_classification": false,
+            "current_evidence_missing": false,
+            "rationale": "Deterministic parser matched 'arithmetic'"
+          }
+        },
+        {
+          "event": "plan",
+          "request_id": "5002f493980d42db9906cc5687651904",
+          "elapsed_ms": 13.96,
+          "plan": {
+            "id": "local-deterministic",
+            "family": "local",
+            "nodes": [
+              {
+                "id": "parse",
+                "component": "calculator",
+                "operation": "parse",
+                "dependencies": [],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {
+                  "operation_name": "arithmetic"
+                },
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compute",
+                "component": "calculator",
+                "operation": "compute",
+                "dependencies": [
+                  "parse"
+                ],
+                "kind": "tool",
+                "provider": "local",
+                "model": null,
+                "params": {
+                  "operation_name": "arithmetic"
+                },
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "verify",
+                "component": "deterministic-verifier",
+                "operation": "verify_numeric",
+                "dependencies": [
+                  "compute"
+                ],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {
+                  "operation_name": "arithmetic"
+                },
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "verify"
+                ],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.54392,
+            "predicted_latency_ms": 16.0,
+            "expected_quality": 0.99,
+            "expected_cost": 0.0,
+            "cost_status": "zero external charge (local tools)",
+            "reliability": 1.0,
+            "model_calls": 0,
+            "tool_calls": 1,
+            "rationale": "local-deterministic: expected quality 0.99 (prior), predicted 0.02s, 0 model / 1 tool calls, cost zero external charge (local tools). Utility 0.544 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+            "rejections": [],
+            "not_selected_reason": null,
+            "independent_verifier": null,
+            "learned_performance": {
+              "estimated_from": "validated historical live execution models",
+              "predictions": {
+                "latency_ms": 5.8828161245533055,
+                "tokens": 0.1617710874609398,
+                "route_success": 0.9038811037131927
+              },
+              "note": "Small historical sample; these are predictions, not measured request outcomes."
+            }
+          },
+          "alternatives": [],
+          "attempt": 0
+        },
+        {
+          "event": "node_started",
+          "request_id": "5002f493980d42db9906cc5687651904",
+          "elapsed_ms": 14.42,
+          "node": {
+            "id": "parse",
+            "component": "calculator",
+            "operation": "parse",
+            "dependencies": [],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {
+              "operation_name": "arithmetic"
+            },
+            "status": "running",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "error": null,
+            "failure_category": null
+          }
+        },
+        {
+          "event": "node_finished",
+          "request_id": "5002f493980d42db9906cc5687651904",
+          "elapsed_ms": 14.46,
+          "node": {
+            "id": "parse",
+            "component": "calculator",
+            "operation": "parse",
+            "dependencies": [],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {
+              "operation_name": "arithmetic"
+            },
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.033,
+            "usage": {},
+            "cost": null,
+            "input": {
+              "text": "Divide 50 by zero.",
+              "operation": "arithmetic"
+            },
+            "output": {
+              "expression": "(50)/(0)"
+            },
+            "error": null,
+            "failure_category": null
+          }
+        },
+        {
+          "event": "node_started",
+          "request_id": "5002f493980d42db9906cc5687651904",
+          "elapsed_ms": 14.68,
+          "node": {
+            "id": "compute",
+            "component": "calculator",
+            "operation": "compute",
+            "dependencies": [
+              "parse"
+            ],
+            "kind": "tool",
+            "provider": "local",
+            "model": null,
+            "params": {
+              "operation_name": "arithmetic"
+            },
+            "status": "running",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "error": null,
+            "failure_category": null
+          }
+        },
+        {
+          "event": "node_finished",
+          "request_id": "5002f493980d42db9906cc5687651904",
+          "elapsed_ms": 14.82,
+          "node": {
+            "id": "compute",
+            "component": "calculator",
+            "operation": "compute",
+            "dependencies": [
+              "parse"
+            ],
+            "kind": "tool",
+            "provider": "local",
+            "model": null,
+            "params": {
+              "operation_name": "arithmetic"
+            },
+            "status": "failed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.138,
+            "usage": {},
+            "cost": null,
+            "input": {
+              "operation": "arithmetic",
+              "parameters": {
+                "expression": "(50)/(0)"
+              }
+            },
+            "output": null,
+            "error": "Division by zero is undefined",
+            "failure_category": "undefined_operation"
+          }
+        },
+        {
+          "event": "done",
+          "request_id": "5002f493980d42db9906cc5687651904",
+          "elapsed_ms": 15.23,
+          "trace": {
+            "evaluation_only": false,
+            "id": "5002f493980d42db9906cc5687651904",
+            "engine_version": "3.0",
+            "client_request_id": null,
+            "mode": "live",
+            "document_ids": [],
+            "attachment_ids": [],
+            "prompt": "Divide 50 by zero.",
+            "profile": "auto",
+            "baseline": false,
+            "candidate": null,
+            "budget": {
+              "memory_mb": null,
+              "model_calls": 0,
+              "tool_calls": 12,
+              "escalations": 2,
+              "seconds": 60,
+              "output_tokens": 1536,
+              "input_tokens": 60000,
+              "max_cost": null
+            },
+            "optimization_weights": {
+              "quality": 0.55,
+              "cost": 0.15,
+              "latency": 0.15,
+              "risk": 0.15
+            },
+            "threshold": 0.95,
+            "status": "completed",
+            "analysis": {
+              "complexity_prediction": null,
+              "intent": "arithmetic",
+              "operation": "arithmetic",
+              "secondary_intents": [],
+              "group": "deterministic",
+              "category": "simple",
+              "complexity": "simple",
+              "score": 0.087,
+              "risk": "normal",
+              "capabilities": [
+                "math"
+              ],
+              "tools": [
+                "calculator"
+              ],
+              "modalities": [
+                "text"
+              ],
+              "retrieval": false,
+              "verification": "deterministic",
+              "parameters": {
+                "expression": "(50)/(0)"
+              },
+              "confidence": 0.99,
+              "source": "rules",
+              "classifier": {
+                "label": "arithmetic",
+                "confidence": 0.978,
+                "top": [
+                  [
+                    "arithmetic",
+                    0.978
+                  ],
+                  [
+                    "algebra",
+                    0.0021
+                  ],
+                  [
+                    "high_risk",
+                    0.0011
+                  ],
+                  [
+                    "explanation",
+                    0.001
+                  ],
+                  [
+                    "csv_analysis",
+                    0.001
+                  ],
+                  [
+                    "complex_reasoning",
+                    0.001
+                  ]
+                ]
+              },
+              "needs_llm_classification": false,
+              "current_evidence_missing": false,
+              "rationale": "Deterministic parser matched 'arithmetic'"
+            },
+            "plans": [
+              {
+                "id": "local-deterministic",
+                "family": "local",
+                "nodes": [
+                  {
+                    "id": "parse",
+                    "component": "calculator",
+                    "operation": "parse",
+                    "dependencies": [],
+                    "kind": "internal",
+                    "provider": "internal",
+                    "model": null,
+                    "params": {
+                      "operation_name": "arithmetic"
+                    },
+                    "status": "completed",
+                    "timeout": 45.0,
+                    "retries": 0,
+                    "attempts": 0,
+                    "max_tokens": 1536,
+                    "expected_cost": null,
+                    "duration_ms": 0.033,
+                    "usage": {},
+                    "cost": null,
+                    "input": {
+                      "text": "Divide 50 by zero.",
+                      "operation": "arithmetic"
+                    },
+                    "output": {
+                      "expression": "(50)/(0)"
+                    },
+                    "error": null,
+                    "failure_category": null
+                  },
+                  {
+                    "id": "compute",
+                    "component": "calculator",
+                    "operation": "compute",
+                    "dependencies": [
+                      "parse"
+                    ],
+                    "kind": "tool",
+                    "provider": "local",
+                    "model": null,
+                    "params": {
+                      "operation_name": "arithmetic"
+                    },
+                    "status": "failed",
+                    "timeout": 45.0,
+                    "retries": 0,
+                    "attempts": 0,
+                    "max_tokens": 1536,
+                    "expected_cost": null,
+                    "duration_ms": 0.138,
+                    "usage": {},
+                    "cost": null,
+                    "input": {
+                      "operation": "arithmetic",
+                      "parameters": {
+                        "expression": "(50)/(0)"
+                      }
+                    },
+                    "output": null,
+                    "error": "Division by zero is undefined",
+                    "failure_category": "undefined_operation"
+                  },
+                  {
+                    "id": "verify",
+                    "component": "deterministic-verifier",
+                    "operation": "verify_numeric",
+                    "dependencies": [
+                      "compute"
+                    ],
+                    "kind": "internal",
+                    "provider": "internal",
+                    "model": null,
+                    "params": {
+                      "operation_name": "arithmetic"
+                    },
+                    "status": "skipped",
+                    "timeout": 45.0,
+                    "retries": 0,
+                    "attempts": 0,
+                    "max_tokens": 1536,
+                    "expected_cost": null,
+                    "duration_ms": 0,
+                    "usage": {},
+                    "cost": null,
+                    "input": null,
+                    "output": null,
+                    "error": null,
+                    "failure_category": null
+                  },
+                  {
+                    "id": "compose",
+                    "component": "composer",
+                    "operation": "compose",
+                    "dependencies": [
+                      "verify"
+                    ],
+                    "kind": "internal",
+                    "provider": "internal",
+                    "model": null,
+                    "params": {},
+                    "status": "skipped",
+                    "timeout": 45.0,
+                    "retries": 0,
+                    "attempts": 0,
+                    "max_tokens": 1536,
+                    "expected_cost": null,
+                    "duration_ms": 0,
+                    "usage": {},
+                    "cost": null,
+                    "input": null,
+                    "output": null,
+                    "error": null,
+                    "failure_category": null
+                  }
+                ],
+                "score": 0.54392,
+                "predicted_latency_ms": 16.0,
+                "expected_quality": 0.99,
+                "expected_cost": 0.0,
+                "cost_status": "zero external charge (local tools)",
+                "reliability": 1.0,
+                "model_calls": 0,
+                "tool_calls": 1,
+                "rationale": "local-deterministic: expected quality 0.99 (prior), predicted 0.02s, 0 model / 1 tool calls, cost zero external charge (local tools). Utility 0.544 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+                "rejections": [],
+                "not_selected_reason": null,
+                "independent_verifier": null,
+                "learned_performance": {
+                  "estimated_from": "validated historical live execution models",
+                  "predictions": {
+                    "latency_ms": 5.8828161245533055,
+                    "tokens": 0.1617710874609398,
+                    "route_success": 0.9038811037131927
+                  },
+                  "note": "Small historical sample; these are predictions, not measured request outcomes."
+                }
+              }
+            ],
+            "alternatives": [],
+            "answer": "Undefined: Division by zero is undefined. No numerical result exists for this operation.",
+            "steps": [],
+            "citations": [],
+            "verification": {
+              "status": "deterministically_verified",
+              "checks": [
+                "safe evaluator detected an undefined operation"
+              ]
+            },
+            "confidence": {
+              "score": null,
+              "kind": "deterministic proof (undefined domain; not a statistical probability)",
+              "status": "deterministically_verified",
+              "verified": true,
+              "category": "high",
+              "calibrated": false,
+              "threshold": 0.95,
+              "meets_requirement": true,
+              "policy": "deterministic",
+              "checks": [
+                "Division by zero is undefined"
+              ],
+              "uncertainty": []
+            },
+            "model_calls": 0,
+            "provider_attempts": 0,
+            "tool_calls": 1,
+            "tokens": 0,
+            "token_breakdown": {
+              "input": 0,
+              "output": 0,
+              "thinking": 0
+            },
+            "cost": 0.0,
+            "cost_status": "zero external API charge (local tools only)",
+            "cost_by_model": {},
+            "models_used": [],
+            "tools_used": [
+              "calculator"
+            ],
+            "duration_ms": 15.225,
+            "timing": {
+              "planner_ms": 13.52,
+              "model_ms": 0,
+              "tool_ms": 0.17,
+              "retrieval_ms": 0,
+              "verification_ms": 0,
+              "escalation_ms": 0
+            },
+            "escalations": 0,
+            "escalation_log": [],
+            "termination": "deterministic evaluation proved the operation undefined",
+            "error": {
+              "category": "undefined_operation",
+              "message": "Division by zero is undefined",
+              "node": "compute"
+            },
+            "simulated": false,
+            "provider_mode": "HYBRID_FREE",
+            "successful": true
+          }
+        }
+      ],
+      "answer": "Undefined: Division by zero is undefined. No numerical result exists for this operation.",
+      "steps": [],
+      "citations": [],
+      "verification": {
+        "status": "deterministically_verified",
+        "checks": [
+          "safe evaluator detected an undefined operation"
+        ]
+      },
+      "confidence": {
+        "score": null,
+        "kind": "deterministic proof (undefined domain; not a statistical probability)",
+        "status": "deterministically_verified",
+        "verified": true,
+        "category": "high",
+        "calibrated": false,
+        "threshold": 0.95,
+        "meets_requirement": true,
+        "policy": "deterministic",
+        "checks": [
+          "Division by zero is undefined"
+        ],
+        "uncertainty": []
+      },
+      "model_calls": 0,
+      "provider_attempts": 0,
+      "tool_calls": 1,
+      "tokens": 0,
+      "token_breakdown": {
+        "input": 0,
+        "output": 0,
+        "thinking": 0
+      },
+      "cost": 0.0,
+      "cost_status": "zero external API charge (local tools only)",
+      "cost_by_model": {},
+      "models_used": [],
+      "tools_used": [
+        "calculator"
+      ],
+      "duration_ms": 15.225,
+      "timing": {
+        "planner_ms": 13.52,
+        "model_ms": 0,
+        "tool_ms": 0.17,
+        "retrieval_ms": 0,
+        "verification_ms": 0,
+        "escalation_ms": 0
+      },
+      "escalations": 0,
+      "escalation_log": [],
+      "termination": "deterministic evaluation proved the operation undefined",
+      "error": {
+        "category": "undefined_operation",
+        "message": "Division by zero is undefined",
+        "node": "compute"
+      },
+      "simulated": false,
+      "provider_mode": "HYBRID_FREE",
+      "successful": true,
+      "created": "2026-12-06 11:38:24",
+      "legacy": false
+    }
+  ],
+  "key_configured": true,
+  "available": 9,
+  "components": 9
+}

@@ -1,0 +1,23 @@
+{
+  "provider_mode": {
+    "provider_mode": "HYBRID_FREE"
+  },
+  "hybrid_available": 9,
+  "local_available": 8,
+  "logical_components": 9,
+  "local_policy": {
+    "status": "active",
+    "provider_mode": "LOCAL_ONLY",
+    "dataset_version": "hybrid-family-disjoint-v2",
+    "training_samples": 90,
+    "validation_samples": 30,
+    "validated": true
+  },
+  "calibration_status": "active",
+  "browser": {
+    "desktop": "Overview/Registry/Learning/Benchmark inspected",
+    "mobile_viewport": 390,
+    "document_width": 390,
+    "provider_selection_restored": "HYBRID_FREE"
+  }
+}

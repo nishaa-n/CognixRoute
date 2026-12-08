@@ -1,0 +1,343 @@
+{
+  "baseline_samples": 257,
+  "all_recorded_errors": [
+    {
+      "text": "Which country is Isaac Newton from?",
+      "true": "factual",
+      "pred": "arithmetic",
+      "root_cause": "Insufficient paraphrase coverage in a sparse word/character classifier."
+    },
+    {
+      "text": "Which country is Ada Lovelace from?",
+      "true": "factual",
+      "pred": "arithmetic",
+      "root_cause": "Insufficient paraphrase coverage in a sparse word/character classifier."
+    },
+    {
+      "text": "please Which country is Isaac Newton from?",
+      "true": "factual",
+      "pred": "chart_interpretation",
+      "root_cause": "Insufficient paraphrase coverage in a sparse word/character classifier."
+    },
+    {
+      "text": "Which country is Nikola Tesla from?",
+      "true": "factual",
+      "pred": "arithmetic",
+      "root_cause": "Insufficient paraphrase coverage in a sparse word/character classifier."
+    },
+    {
+      "text": "which country is marie curie from?",
+      "true": "factual",
+      "pred": "arithmetic",
+      "root_cause": "Insufficient paraphrase coverage in a sparse word/character classifier."
+    },
+    {
+      "text": "Which country is C. V. Raman from",
+      "true": "factual",
+      "pred": "arithmetic",
+      "root_cause": "Insufficient paraphrase coverage in a sparse word/character classifier."
+    },
+    {
+      "text": "Which country is Alan Turing from?",
+      "true": "factual",
+      "pred": "arithmetic",
+      "root_cause": "Insufficient paraphrase coverage in a sparse word/character classifier."
+    },
+    {
+      "text": "please Which country is Rosalind Franklin from?",
+      "true": "factual",
+      "pred": "chart_interpretation",
+      "root_cause": "Insufficient paraphrase coverage in a sparse word/character classifier."
+    },
+    {
+      "text": "Which country is C. V. Raman from?",
+      "true": "factual",
+      "pred": "arithmetic",
+      "root_cause": "Insufficient paraphrase coverage in a sparse word/character classifier."
+    },
+    {
+      "text": "hey, what's up",
+      "true": "conversation",
+      "pred": "arithmetic",
+      "root_cause": "Insufficient paraphrase coverage in a sparse word/character classifier."
+    },
+    {
+      "text": "can you tell me: hey, what's up",
+      "true": "conversation",
+      "pred": "arithmetic",
+      "root_cause": "Insufficient paraphrase coverage in a sparse word/character classifier."
+    },
+    {
+      "text": "please hey, what's up",
+      "true": "conversation",
+      "pred": "arithmetic",
+      "root_cause": "Insufficient paraphrase coverage in a sparse word/character classifier."
+    },
+    {
+      "text": "hey, hey, what's up",
+      "true": "conversation",
+      "pred": "arithmetic",
+      "root_cause": "Insufficient paraphrase coverage in a sparse word/character classifier."
+    },
+    {
+      "text": "How does DSN work?",
+      "true": "explanation",
+      "pred": "multi_step_reasoning",
+      "root_cause": "Insufficient paraphrase coverage in a sparse word/character classifier."
+    },
+    {
+      "text": "Summarize the chapter in three bullet points.",
+      "true": "summarization",
+      "pred": "document_summary",
+      "root_cause": "Summarization overlaps document/audio/chart tasks without explicit modality context."
+    },
+    {
+      "text": "Summarize this email thread in three bullet points.",
+      "true": "summarization",
+      "pred": "document_summary",
+      "root_cause": "Summarization overlaps document/audio/chart tasks without explicit modality context."
+    },
+    {
+      "text": "Summarize the quarterly earnings in three bullet points.",
+      "true": "summarization",
+      "pred": "document_summary",
+      "root_cause": "Summarization overlaps document/audio/chart tasks without explicit modality context."
+    },
+    {
+      "text": "summarize the research paper in three bullet points.",
+      "true": "summarization",
+      "pred": "document_summary",
+      "root_cause": "Summarization overlaps document/audio/chart tasks without explicit modality context."
+    },
+    {
+      "text": "hey, Summarize the quatrerly earnings in three bullet points.",
+      "true": "summarization",
+      "pred": "document_summary",
+      "root_cause": "Summarization overlaps document/audio/chart tasks without explicit modality context."
+    },
+    {
+      "text": "Summarize the chapter in three bullet points",
+      "true": "summarization",
+      "pred": "document_summary",
+      "root_cause": "Summarization overlaps document/audio/chart tasks without explicit modality context."
+    },
+    {
+      "text": "Summarize this article in three bullet points",
+      "true": "summarization",
+      "pred": "document_summary",
+      "root_cause": "Summarization overlaps document/audio/chart tasks without explicit modality context."
+    },
+    {
+      "text": "Summarize the meeting notes in three bullet points.",
+      "true": "summarization",
+      "pred": "audio_understanding",
+      "root_cause": "Summarization overlaps document/audio/chart tasks without explicit modality context."
+    },
+    {
+      "text": "Summarize the quarterly earninsg in three bullet points.",
+      "true": "summarization",
+      "pred": "document_summary",
+      "root_cause": "Summarization overlaps document/audio/chart tasks without explicit modality context."
+    },
+    {
+      "text": "find the root of 7 - n = 2",
+      "true": "algebra",
+      "pred": "scientific",
+      "root_cause": "Shared operation vocabulary; deterministic parser context is required."
+    },
+    {
+      "text": "Find the root of x^2 = 49",
+      "true": "algebra",
+      "pred": "scientific",
+      "root_cause": "Shared operation vocabulary; deterministic parser context is required."
+    },
+    {
+      "text": "please Find the root of x^2 - 5x + 6 = 0",
+      "true": "algebra",
+      "pred": "scientific",
+      "root_cause": "Shared operation vocabulary; deterministic parser context is required."
+    },
+    {
+      "text": "Find the root of 4z/2 = 10",
+      "true": "algebra",
+      "pred": "scientific",
+      "root_cause": "Shared operation vocabulary; deterministic parser context is required."
+    },
+    {
+      "text": "quick question: find the root of x^2 = 49",
+      "true": "algebra",
+      "pred": "scientific",
+      "root_cause": "Shared operation vocabulary; deterministic parser context is required."
+    },
+    {
+      "text": "Find the root of 3(a + 2) = 21",
+      "true": "algebra",
+      "pred": "scientific",
+      "root_cause": "Shared operation vocabulary; deterministic parser context is required."
+    },
+    {
+      "text": "can you tell me: Find the root of 4z/2 = 10",
+      "true": "algebra",
+      "pred": "scientific",
+      "root_cause": "Shared operation vocabulary; deterministic parser context is required."
+    },
+    {
+      "text": "hey, Find the root of 3(a + 2) = 21",
+      "true": "algebra",
+      "pred": "scientific",
+      "root_cause": "Shared operation vocabulary; deterministic parser context is required."
+    },
+    {
+      "text": "hey, find the root of 7 - n = 2",
+      "true": "algebra",
+      "pred": "scientific",
+      "root_cause": "Shared operation vocabulary; deterministic parser context is required."
+    },
+    {
+      "text": "Apply a 40% discount to $1,200",
+      "true": "financial_other",
+      "pred": "percentage",
+      "root_cause": "Shared operation vocabulary; deterministic parser context is required."
+    },
+    {
+      "text": "Apply a 75% discount to \u20b975,000",
+      "true": "financial_other",
+      "pred": "percentage",
+      "root_cause": "Shared operation vocabulary; deterministic parser context is required."
+    },
+    {
+      "text": "Apply a 22% discount to $1,200",
+      "true": "financial_other",
+      "pred": "percentage",
+      "root_cause": "Shared operation vocabulary; deterministic parser context is required."
+    },
+    {
+      "text": "Apply a 40% discount to \u20b975,000",
+      "true": "financial_other",
+      "pred": "percentage",
+      "root_cause": "Shared operation vocabulary; deterministic parser context is required."
+    },
+    {
+      "text": "Apply a 22% discount to \u20ac2,500",
+      "true": "financial_other",
+      "pred": "percentage",
+      "root_cause": "Shared operation vocabulary; deterministic parser context is required."
+    },
+    {
+      "text": "Apply a 75% discount to 5000 dollars",
+      "true": "financial_other",
+      "pred": "percentage",
+      "root_cause": "Shared operation vocabulary; deterministic parser context is required."
+    },
+    {
+      "text": "Apply a 75% discount to \u00a38,000",
+      "true": "financial_other",
+      "pred": "percentage",
+      "root_cause": "Shared operation vocabulary; deterministic parser context is required."
+    },
+    {
+      "text": "Summarize the data in the line chart",
+      "true": "chart_interpretation",
+      "pred": "document_summary",
+      "root_cause": "Summarization overlaps document/audio/chart tasks without explicit modality context."
+    },
+    {
+      "text": "Summarize the data in hte attached chart",
+      "true": "chart_interpretation",
+      "pred": "document_summary",
+      "root_cause": "Summarization overlaps document/audio/chart tasks without explicit modality context."
+    },
+    {
+      "text": "summarize the data in the attached chart",
+      "true": "chart_interpretation",
+      "pred": "document_summary",
+      "root_cause": "Summarization overlaps document/audio/chart tasks without explicit modality context."
+    },
+    {
+      "text": "please Summarize the data in this plot",
+      "true": "chart_interpretation",
+      "pred": "document_summary",
+      "root_cause": "Summarization overlaps document/audio/chart tasks without explicit modality context."
+    },
+    {
+      "text": "Summarize the data in the graph",
+      "true": "chart_interpretation",
+      "pred": "document_summary",
+      "root_cause": "Summarization overlaps document/audio/chart tasks without explicit modality context."
+    },
+    {
+      "text": "can you tell me: Summarize the data in this plot",
+      "true": "chart_interpretation",
+      "pred": "document_summary",
+      "root_cause": "Summarization overlaps document/audio/chart tasks without explicit modality context."
+    },
+    {
+      "text": "summarize the data in this plot",
+      "true": "chart_interpretation",
+      "pred": "document_summary",
+      "root_cause": "Summarization overlaps document/audio/chart tasks without explicit modality context."
+    },
+    {
+      "text": "can you tell me: Summarize the data in tihs plot",
+      "true": "chart_interpretation",
+      "pred": "document_summary",
+      "root_cause": "Summarization overlaps document/audio/chart tasks without explicit modality context."
+    },
+    {
+      "text": "If Alice is older than Bob and Bob is older than Carol, who is youngest, and how do you know?",
+      "true": "multi_step_reasoning",
+      "pred": "translation",
+      "root_cause": "Insufficient paraphrase coverage in a sparse word/character classifier."
+    },
+    {
+      "text": "please if alice is older than bob and bob is older than carol, who is youngest, and how do you know?",
+      "true": "multi_step_reasoning",
+      "pred": "translation",
+      "root_cause": "Insufficient paraphrase coverage in a sparse word/character classifier."
+    },
+    {
+      "text": "can you tell me: if alice is older than bob and bob is older than carol, who is youngest, and how do you know?",
+      "true": "multi_step_reasoning",
+      "pred": "translation",
+      "root_cause": "Insufficient paraphrase coverage in a sparse word/character classifier."
+    },
+    {
+      "text": "If Alice is older than Bob and Bob is older tahn Carol, who is youngest, and how do you know?",
+      "true": "multi_step_reasoning",
+      "pred": "translation",
+      "root_cause": "Insufficient paraphrase coverage in a sparse word/character classifier."
+    },
+    {
+      "text": "If Alice is older than Bob and Bob is older than Carol, who is youngest, and how do you know",
+      "true": "multi_step_reasoning",
+      "pred": "translation",
+      "root_cause": "Insufficient paraphrase coverage in a sparse word/character classifier."
+    },
+    {
+      "text": "If Alice is older than Bob and Bob is older than Carol, who is youngest, and how do you nkow?",
+      "true": "multi_step_reasoning",
+      "pred": "translation",
+      "root_cause": "Insufficient paraphrase coverage in a sparse word/character classifier."
+    },
+    {
+      "text": "quick question: If Alice is older than Bob and Bob is older than Carol, who is youngest, and how do you know",
+      "true": "multi_step_reasoning",
+      "pred": "translation",
+      "root_cause": "Insufficient paraphrase coverage in a sparse word/character classifier."
+    },
+    {
+      "text": "hey, If Alice is older than Bob and Bob is older than Carol, who is youngest, and how do you know?",
+      "true": "multi_step_reasoning",
+      "pred": "translation",
+      "root_cause": "Insufficient paraphrase coverage in a sparse word/character classifier."
+    },
+    {
+      "text": "If Alice is older than Bob and Bob is older than Carol, who is youngest, nad how do you know?",
+      "true": "multi_step_reasoning",
+      "pred": "translation",
+      "root_cause": "Insufficient paraphrase coverage in a sparse word/character classifier."
+    }
+  ],
+  "error_count": 56,
+  "requested_20_error_run": "Not present in installed artifacts; cannot reconstruct without original run."
+}

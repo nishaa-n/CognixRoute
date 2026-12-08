@@ -1,0 +1,279 @@
+{
+  "providers": [
+    {
+      "provider": "groq",
+      "configured": true,
+      "status": "Available",
+      "catalog_updated_at": 1796560847.387912,
+      "model_count": 11,
+      "remaining_quota": null,
+      "quota_basis": "Unknown until response headers report limits",
+      "free_plan_basis": "operator confirmed",
+      "models": [
+        {
+          "model": "groq:openai/gpt-oss-20b",
+          "available": true,
+          "status": "available",
+          "reason": "available",
+          "last_success": 1796560695.326776,
+          "last_failure": null,
+          "last_error": null,
+          "last_error_category": null,
+          "last_test": null,
+          "cooldown_until": null,
+          "recovery_at": null,
+          "provider": "groq",
+          "quota_headers": {
+            "x-ratelimit-limit-requests": "1000",
+            "x-ratelimit-limit-tokens": "8000",
+            "x-ratelimit-remaining-requests": "997",
+            "x-ratelimit-remaining-tokens": "7651",
+            "x-ratelimit-reset-requests": "4m19.2s",
+            "x-ratelimit-reset-tokens": "2.617s"
+          },
+          "quota_updated_at": 1796560695.3266208,
+          "provider_status": "Available",
+          "remaining_provider_quota": "997",
+          "quota_note": "Provider remaining balance is not exposed; counters cover this app's observed requests only",
+          "success_count": 3,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "median_success_latency_ms": 481.3,
+          "requests_today": 3,
+          "limits": {},
+          "capabilities": {
+            "modalities": [
+              "text"
+            ],
+            "basis": "provider catalog; undeclared media capabilities excluded",
+            "verified": []
+          },
+          "pricing": {
+            "input": 0.16999999999999998,
+            "output": 0.36,
+            "source": "https://api.groq.com/openai/v1/models",
+            "basis": "provider catalog estimated list price",
+            "currency": "USD"
+          }
+        },
+        {
+          "model": "groq:openai/gpt-oss-120b",
+          "available": true,
+          "status": "available",
+          "reason": "available",
+          "last_success": 1796560694.6100538,
+          "last_failure": null,
+          "last_error": null,
+          "last_error_category": null,
+          "last_test": null,
+          "cooldown_until": null,
+          "recovery_at": null,
+          "provider": "groq",
+          "quota_headers": {
+            "x-ratelimit-limit-requests": "1000",
+            "x-ratelimit-limit-tokens": "8000",
+            "x-ratelimit-remaining-requests": "998",
+            "x-ratelimit-remaining-tokens": "7316",
+            "x-ratelimit-reset-requests": "2m52.8s",
+            "x-ratelimit-reset-tokens": "5.13s"
+          },
+          "quota_updated_at": 1796560694.609948,
+          "provider_status": "Available",
+          "remaining_provider_quota": "998",
+          "quota_note": "Provider remaining balance is not exposed; counters cover this app's observed requests only",
+          "success_count": 2,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "median_success_latency_ms": 2042.6,
+          "requests_today": 2,
+          "limits": {},
+          "capabilities": {
+            "modalities": [
+              "text"
+            ],
+            "basis": "provider catalog; undeclared media capabilities excluded",
+            "verified": []
+          },
+          "pricing": {
+            "input": 0.33,
+            "output": 0.71,
+            "source": "https://api.groq.com/openai/v1/models",
+            "basis": "provider catalog estimated list price",
+            "currency": "USD"
+          }
+        }
+      ]
+    },
+    {
+      "provider": "openrouter",
+      "configured": true,
+      "status": "Available",
+      "catalog_updated_at": 1796560848.032661,
+      "model_count": 424,
+      "remaining_quota": null,
+      "quota_basis": "Unknown until response headers report limits",
+      "free_plan_basis": "model pricing validation",
+      "models": [
+        {
+          "model": "openrouter:liquid/lfm-3-1.7b:free",
+          "available": true,
+          "status": "available",
+          "reason": "available",
+          "last_success": 1796560696.70827,
+          "last_failure": null,
+          "last_error": null,
+          "last_error_category": null,
+          "last_test": null,
+          "cooldown_until": null,
+          "recovery_at": null,
+          "provider": "openrouter",
+          "quota_headers": {},
+          "quota_updated_at": 1796560696.7081752,
+          "provider_status": "Available",
+          "remaining_provider_quota": null,
+          "quota_note": "Provider remaining balance is not exposed; counters cover this app's observed requests only",
+          "success_count": 2,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "median_success_latency_ms": 1371.2,
+          "requests_today": 2,
+          "limits": {},
+          "capabilities": {
+            "modalities": [
+              "text",
+              "structured_output"
+            ],
+            "basis": "provider catalog; undeclared media capabilities excluded",
+            "verified": []
+          },
+          "pricing": {
+            "input": 0,
+            "output": 0,
+            "source": "https://openrouter.ai/api/v1/models",
+            "basis": "verified zero-price catalog entry",
+            "currency": "USD"
+          }
+        },
+        {
+          "model": "openrouter:nvidia/nemotron-3.5-lightning:free",
+          "available": true,
+          "status": "unverified",
+          "reason": "unverified",
+          "last_success": null,
+          "last_failure": null,
+          "last_error": null,
+          "last_error_category": null,
+          "last_test": null,
+          "cooldown_until": null,
+          "recovery_at": null,
+          "provider": "openrouter",
+          "quota_headers": {},
+          "quota_updated_at": null,
+          "provider_status": "Unknown",
+          "remaining_provider_quota": null,
+          "quota_note": "Provider remaining balance is not exposed; counters cover this app's observed requests only",
+          "success_count": 0,
+          "failure_count": 0,
+          "failure_rate": null,
+          "median_success_latency_ms": null,
+          "requests_today": 0,
+          "limits": {},
+          "capabilities": {
+            "modalities": [
+              "text"
+            ],
+            "basis": "provider catalog; undeclared media capabilities excluded",
+            "verified": []
+          },
+          "pricing": {
+            "input": 0,
+            "output": 0,
+            "source": "https://openrouter.ai/api/v1/models",
+            "basis": "verified zero-price catalog entry",
+            "currency": "USD"
+          }
+        },
+        {
+          "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+          "available": true,
+          "status": "unverified",
+          "reason": "unverified",
+          "last_success": null,
+          "last_failure": null,
+          "last_error": null,
+          "last_error_category": null,
+          "last_test": null,
+          "cooldown_until": null,
+          "recovery_at": null,
+          "provider": "openrouter",
+          "quota_headers": {},
+          "quota_updated_at": null,
+          "provider_status": "Unknown",
+          "remaining_provider_quota": null,
+          "quota_note": "Provider remaining balance is not exposed; counters cover this app's observed requests only",
+          "success_count": 0,
+          "failure_count": 0,
+          "failure_rate": null,
+          "median_success_latency_ms": null,
+          "requests_today": 0,
+          "limits": {},
+          "capabilities": {
+            "modalities": [
+              "text"
+            ],
+            "basis": "provider catalog; undeclared media capabilities excluded",
+            "verified": []
+          },
+          "pricing": {
+            "input": 0,
+            "output": 0,
+            "source": "https://openrouter.ai/api/v1/models",
+            "basis": "verified zero-price catalog entry",
+            "currency": "USD"
+          }
+        },
+        {
+          "model": "openrouter:google/gemma-4-26b-a4b-it:free",
+          "available": true,
+          "status": "unverified",
+          "reason": "unverified",
+          "last_success": null,
+          "last_failure": null,
+          "last_error": null,
+          "last_error_category": null,
+          "last_test": null,
+          "cooldown_until": null,
+          "recovery_at": null,
+          "provider": "openrouter",
+          "quota_headers": {},
+          "quota_updated_at": null,
+          "provider_status": "Unknown",
+          "remaining_provider_quota": null,
+          "quota_note": "Provider remaining balance is not exposed; counters cover this app's observed requests only",
+          "success_count": 0,
+          "failure_count": 0,
+          "failure_rate": null,
+          "median_success_latency_ms": null,
+          "requests_today": 0,
+          "limits": {},
+          "capabilities": {
+            "modalities": [
+              "text",
+              "structured_output"
+            ],
+            "basis": "provider catalog; undeclared media capabilities excluded",
+            "verified": []
+          },
+          "pricing": {
+            "input": 0,
+            "output": 0,
+            "source": "https://openrouter.ai/api/v1/models",
+            "basis": "verified zero-price catalog entry",
+            "currency": "USD"
+          }
+        }
+      ]
+    }
+  ],
+  "free_tier_only": true
+}

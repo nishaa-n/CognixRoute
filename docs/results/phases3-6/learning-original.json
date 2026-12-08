@@ -1,0 +1,127 @@
+{
+  "samples": {
+    "train": 18,
+    "validation": 9,
+    "test": 9
+  },
+  "policy": {
+    "version": 3,
+    "mode": "live",
+    "kind": "smoothed_route_table",
+    "dataset_version": "phase5-independent-v2-reference-correction",
+    "trained": "2026-12-06T12:08:05Z",
+    "training_samples": 18,
+    "validated_feedback_samples": 0,
+    "validation_samples": 9,
+    "provider_mode": "HYBRID_FREE",
+    "min_samples": 5,
+    "table": [
+      {
+        "intent_group": "deterministic",
+        "route_family": "baseline:fixed_light",
+        "samples": 6,
+        "successes": 5,
+        "smoothed_success": 0.7778,
+        "reliability": 0.9286,
+        "success_latency_ms": 800.1,
+        "mean_model_calls": 1.0,
+        "mean_cost_usd": 9.066666666666667e-05,
+        "observed_models": [
+          "gemini-3.1-flash-lite"
+        ]
+      },
+      {
+        "intent_group": "deterministic",
+        "route_family": "local",
+        "samples": 6,
+        "successes": 6,
+        "smoothed_success": 0.8889,
+        "reliability": 0.9286,
+        "success_latency_ms": 8.0,
+        "mean_model_calls": 0.0,
+        "mean_cost_usd": 0.0,
+        "observed_models": []
+      },
+      {
+        "intent_group": "simple_text",
+        "route_family": "llm:light",
+        "samples": 6,
+        "successes": 6,
+        "smoothed_success": 0.8889,
+        "reliability": 0.9286,
+        "success_latency_ms": 1535.0,
+        "mean_model_calls": 1.0,
+        "mean_cost_usd": 8.625e-05,
+        "observed_models": [
+          "gemini-3.1-flash-lite"
+        ]
+      }
+    ],
+    "supervised": null,
+    "validation": {
+      "samples": 9,
+      "brier_prior": 0.0599,
+      "brier_table": 0.0247
+    },
+    "validated": true,
+    "status": "active",
+    "llm_route_families_observed": [
+      "baseline:fixed_light",
+      "llm:light"
+    ],
+    "limitations": [],
+    "feature_schema": [
+      "bias",
+      "complexity",
+      "baseline:fixed_light",
+      "deterministic",
+      "llm:light",
+      "local",
+      "simple_text"
+    ],
+    "heldout": {
+      "purpose": "held_out_counterfactual_route_evaluation",
+      "mode": "live",
+      "cases": 6,
+      "results": {
+        "policy": {
+          "routing_accuracy": 0.8333,
+          "mean_model_calls": 0.5,
+          "mean_latency_ms": 470.5
+        },
+        "heuristic": {
+          "routing_accuracy": 0.8333,
+          "mean_model_calls": 0.5,
+          "mean_latency_ms": 470.5
+        }
+      },
+      "oracle_accuracy": 0.8333,
+      "policy_not_worse": true,
+      "limitations": "Small dataset; one execution per route; expected-answer grading proxy."
+    },
+    "activated": 1796558885.6325052
+  },
+  "heldout": {
+    "purpose": "held_out_counterfactual_route_evaluation",
+    "mode": "live",
+    "cases": 6,
+    "results": {
+      "policy": {
+        "routing_accuracy": 0.8333,
+        "mean_model_calls": 0.5,
+        "mean_latency_ms": 470.5
+      },
+      "heuristic": {
+        "routing_accuracy": 0.8333,
+        "mean_model_calls": 0.5,
+        "mean_latency_ms": 470.5
+      }
+    },
+    "oracle_accuracy": 0.8333,
+    "policy_not_worse": true,
+    "limitations": "Small dataset; one execution per route; expected-answer grading proxy."
+  },
+  "activated": true,
+  "grading_corrections": [],
+  "limitations": "Small independently partitioned numerical/simple-factual observation collection; no generalized95% routing claim. Provider failures retained."
+}

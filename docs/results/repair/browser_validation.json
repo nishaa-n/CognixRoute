@@ -1,0 +1,103 @@
+{
+  "tested_build": "production Vite preview, final candidate",
+  "desktop": [
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "document": [
+        1280,
+        720
+      ],
+      "main_x": 220,
+      "page_width": 1060
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        900
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "document": [
+      390,
+      3164
+    ],
+    "response_width": 358,
+    "horizontal_overflow": false
+  },
+  "advanced_details": {
+    "viewport": [
+      1280,
+      720
+    ],
+    "document": [
+      1280,
+      720
+    ],
+    "route_client_height": 432,
+    "route_scroll_height": 1526
+  },
+  "real_long_response": {
+    "source": "actual metadata execution on eight selected documents",
+    "tables": 8,
+    "text_characters": 1184,
+    "answer_client_height": 241,
+    "answer_scroll_height": 3645,
+    "viewport": [
+      1418,
+      739
+    ],
+    "document": [
+      1418,
+      739
+    ]
+  },
+  "arithmetic": {
+    "question": "Calculate 12*13",
+    "actual_answer": 156,
+    "graph_bottom": 355.2421875,
+    "answer_top": 367.2421875,
+    "borders": [
+      "1px",
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "benchmark_editor": {
+    "manual_fields": [
+      "Dataset name",
+      "Question",
+      "Expected answer"
+    ],
+    "saved_dataset": "Browser validation benchmark",
+    "saved_case": "Calculate 29 * 13",
+    "expected_answer": "377",
+    "status": "Benchmark saved and selected"
+  },
+  "history_and_documents": {
+    "documents_indexed": 11,
+    "document_scroll": [
+      1437.5,
+      1438
+    ],
+    "older_history_wheel_scroll": [
+      9285,
+      9285
+    ],
+    "final_repopulated_actual_executions": 50
+  },
+  "console_errors": [],
+  "caveat": "Browser screenshots/DOM checks cover listed resolutions and flows, not every browser/device or arbitrary zoom level."
+}

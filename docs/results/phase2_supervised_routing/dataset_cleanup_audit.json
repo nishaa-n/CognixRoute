@@ -1,0 +1,29 @@
+{
+  "total_records": 7500,
+  "split_counts": {
+    "training": 4210,
+    "validation": 1740,
+    "testing": 1550
+  },
+  "exact_duplicate_questions": 0,
+  "cross_split_leakage_groups_overlap": 0,
+  "malformed_context_json": 0,
+  "inconsistencies_identified": {
+    "unsupported_current_labelled_clarify": 50,
+    "validation_pathways_absent_from_training": [
+      "local-metadata"
+    ],
+    "testing_pathways_absent_from_training": [
+      "rag-local-calc"
+    ],
+    "high_risk_absent_from_training": true
+  },
+  "pending_label_audit": {
+    "total_pending": 4050,
+    "requires_human_validation_true": 4050,
+    "deterministic_answer_proofs_passed_with_0_mismatch": 1050,
+    "automatic_approvals_permitted_by_rules": 0,
+    "retained_for_human_review": 4050,
+    "reason": "Existing approval rules separate deterministic answer proofs from route, complexity, safety, and perceptual image/audio sign-off (requires_human_validation=True, automatic_approval=False)."
+  }
+}

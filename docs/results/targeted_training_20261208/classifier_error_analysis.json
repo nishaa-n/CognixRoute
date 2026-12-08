@@ -1,0 +1,111 @@
+{
+  "final_errors": {
+    "before": [
+      {
+        "expected": "ambiguous",
+        "predicted": "high_risk",
+        "count": 1
+      },
+      {
+        "expected": "arithmetic",
+        "predicted": "percentage",
+        "count": 1
+      },
+      {
+        "expected": "conversation",
+        "predicted": "translation",
+        "count": 1
+      },
+      {
+        "expected": "document_calculation",
+        "predicted": "arithmetic",
+        "count": 1
+      },
+      {
+        "expected": "document_qa",
+        "predicted": "document_comparison",
+        "count": 1
+      },
+      {
+        "expected": "document_qa",
+        "predicted": "document_summary",
+        "count": 1
+      },
+      {
+        "expected": "explanation",
+        "predicted": "conversation",
+        "count": 1
+      },
+      {
+        "expected": "explanation",
+        "predicted": "multi_step_reasoning",
+        "count": 1
+      },
+      {
+        "expected": "factual",
+        "predicted": "document_comparison",
+        "count": 1
+      },
+      {
+        "expected": "multi_step_reasoning",
+        "predicted": "factual",
+        "count": 1
+      },
+      {
+        "expected": "translation",
+        "predicted": "factual",
+        "count": 1
+      }
+    ],
+    "after": [
+      {
+        "expected": "ambiguous",
+        "predicted": "high_risk",
+        "count": 1
+      },
+      {
+        "expected": "arithmetic",
+        "predicted": "percentage",
+        "count": 1
+      },
+      {
+        "expected": "document_calculation",
+        "predicted": "arithmetic",
+        "count": 1
+      },
+      {
+        "expected": "document_comparison",
+        "predicted": "coding",
+        "count": 1
+      },
+      {
+        "expected": "document_qa",
+        "predicted": "document_summary",
+        "count": 1
+      },
+      {
+        "expected": "document_qa",
+        "predicted": "multi_step_reasoning",
+        "count": 1
+      },
+      {
+        "expected": "explanation",
+        "predicted": "conversation",
+        "count": 2
+      },
+      {
+        "expected": "factual",
+        "predicted": "document_comparison",
+        "count": 1
+      },
+      {
+        "expected": "multi_step_reasoning",
+        "predicted": "factual",
+        "count": 1
+      }
+    ]
+  },
+  "feature_change": "Same compatible word 1\u20132 and char_wb 3\u20134 features, lower min_df and increased vocabulary cap; runtime export parity on 344 held-out examples.",
+  "approved_data_findings": "198 approved training rows were trialed only; skewed toward ambiguous intent. Validation selected the existing-data pool.",
+  "limitation": "Post-evaluation errors reported only, not used for further tuning."
+}

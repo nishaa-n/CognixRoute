@@ -1,0 +1,17 @@
+
+> neuroroute-studio@0.2.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /Users/nisha/Documents/Codex/2026-12-05/g/work/NeuroRoute-repair/frontend
+
+ ✓ src/currency.test.tsx (3 tests) 69ms
+ ✓ src/RouteIntelligence.test.tsx (3 tests) 32ms
+ ✓ src/Response.test.tsx (5 tests) 123ms
+ ✓ src/App.test.tsx (10 tests) 495ms
+
+ Test Files  4 passed (4)
+      Tests  21 passed (21)
+   Start at  02:27:50
+   Duration  1.64s (transform 449ms, setup 0ms, collect 1.87s, tests 719ms, environment 1.63s, prepare 184ms)
+

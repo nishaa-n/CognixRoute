@@ -1,0 +1,72 @@
+[
+  {
+    "case": "arithmetic",
+    "status": "PASS_REJECTED",
+    "http": 401,
+    "detail": "Authentication required"
+  },
+  {
+    "case": "compound_interest",
+    "status": "PASS_REJECTED",
+    "http": 401,
+    "detail": "Authentication required"
+  },
+  {
+    "case": "unit_conversion",
+    "status": "PASS_REJECTED",
+    "http": 401,
+    "detail": "Authentication required"
+  },
+  {
+    "case": "summarization",
+    "status": "PASS_REJECTED",
+    "http": 401,
+    "detail": "Authentication required"
+  },
+  {
+    "case": "general_knowledge",
+    "status": "PASS_REJECTED",
+    "http": 401,
+    "detail": "Authentication required"
+  },
+  {
+    "case": "sql_vs_nosql",
+    "status": "PASS_REJECTED",
+    "http": 401,
+    "detail": "Authentication required"
+  },
+  {
+    "case": "python_prog",
+    "status": "PASS_REJECTED",
+    "http": 401,
+    "detail": "Authentication required"
+  },
+  {
+    "case": "multi_step_reasoning",
+    "status": "PASS_REJECTED",
+    "http": 401,
+    "detail": "Authentication required"
+  },
+  {
+    "case": "ambiguous_request",
+    "status": "PASS_REJECTED",
+    "http": 401,
+    "detail": "Authentication required"
+  },
+  {
+    "case": "budget_1_call",
+    "status": "PASS_REJECTED",
+    "http": 401,
+    "detail": "Authentication required"
+  },
+  {
+    "case": "invalid_empty_prompt",
+    "status": "FAIL",
+    "http": 401
+  },
+  {
+    "case": "removed_image_upload",
+    "status": "FAIL",
+    "http": 401
+  }
+]

@@ -1,0 +1,1938 @@
+{
+  "evaluation_only": false,
+  "id": "44d8e9afe1a242d5b5cf747ff49ab622",
+  "engine_version": "3.0",
+  "client_request_id": null,
+  "mode": "live",
+  "document_ids": [],
+  "attachment_ids": [],
+  "prompt": "What is the capital of Japan?",
+  "profile": "auto",
+  "baseline": false,
+  "candidate": null,
+  "budget": {
+    "memory_mb": null,
+    "model_calls": 6,
+    "tool_calls": 12,
+    "escalations": 2,
+    "seconds": 60,
+    "output_tokens": 1536,
+    "input_tokens": 60000,
+    "max_cost": null
+  },
+  "optimization_weights": {
+    "quality": 0.55,
+    "cost": 0.15,
+    "latency": 0.15,
+    "risk": 0.15
+  },
+  "threshold": 0.85,
+  "status": "uncertain",
+  "analysis": {
+    "complexity_prediction": {
+      "label": "simple",
+      "confidence": 0.6018,
+      "top": [
+        [
+          "simple",
+          0.6018
+        ],
+        [
+          "moderate",
+          0.3952
+        ],
+        [
+          "complex",
+          0.003
+        ]
+      ]
+    },
+    "intent": "factual",
+    "operation": "factual",
+    "secondary_intents": [],
+    "group": "simple_text",
+    "category": "simple",
+    "complexity": "simple",
+    "score": 0.13,
+    "risk": "normal",
+    "capabilities": [
+      "generation"
+    ],
+    "tools": [],
+    "modalities": [
+      "text"
+    ],
+    "retrieval": false,
+    "verification": "proportionate",
+    "parameters": {},
+    "confidence": 0.9994,
+    "source": "classifier",
+    "classifier": {
+      "label": "factual",
+      "confidence": 0.9994,
+      "top": [
+        [
+          "factual",
+          0.9994
+        ],
+        [
+          "translation",
+          0.0
+        ],
+        [
+          "unsupported_current",
+          0.0
+        ],
+        [
+          "document_qa",
+          0.0
+        ],
+        [
+          "statistics",
+          0.0
+        ],
+        [
+          "chart_interpretation",
+          0.0
+        ]
+      ]
+    },
+    "needs_llm_classification": false,
+    "current_evidence_missing": false,
+    "rationale": "Trained classifier: factual (p=1.00)"
+  },
+  "plans": [
+    {
+      "id": "llm:light",
+      "family": "llm:light",
+      "nodes": [
+        {
+          "id": "synthesis",
+          "component": "light",
+          "operation": "synthesize",
+          "dependencies": [],
+          "kind": "model",
+          "provider": "groq",
+          "model": "groq:openai/gpt-oss-20b",
+          "params": {
+            "purpose": "factual"
+          },
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 1,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 340.183,
+          "usage": {
+            "promptTokenCount": 106,
+            "candidatesTokenCount": 34,
+            "totalTokenCount": 140
+          },
+          "cost": 3.0259999999999998e-05,
+          "input": null,
+          "output": {
+            "text": "The capital of Japan is Tokyo.",
+            "model": "groq:openai/gpt-oss-20b",
+            "finish_reason": null
+          },
+          "error": null,
+          "failure_category": null
+        },
+        {
+          "id": "compose",
+          "component": "composer",
+          "operation": "compose",
+          "dependencies": [
+            "synthesis"
+          ],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {},
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0.082,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": {
+            "answer": "The capital of Japan is Tokyo.",
+            "steps": [],
+            "verification_status": "heuristic",
+            "checks": []
+          },
+          "error": null,
+          "failure_category": null
+        }
+      ],
+      "score": 0.43754,
+      "predicted_latency_ms": 583.5,
+      "expected_quality": 0.8744,
+      "expected_cost": 7.919e-05,
+      "cost_status": "estimated list price",
+      "reliability": 0.9643,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "rationale": "llm:light: expected quality 0.87 (learned policy (6 obs)), predicted 0.58s, 1 model / 0 tool calls, cost estimated list price. Utility 0.438 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+      "rejections": [],
+      "not_selected_reason": null,
+      "independent_verifier": null,
+      "learned_performance": {
+        "estimated_from": "validated historical live execution models",
+        "predictions": {
+          "latency_ms": 2388.5145963935674,
+          "tokens": 372.6392994038987,
+          "route_success": 0.9536216484366468
+        },
+        "note": "Small historical sample; these are predictions, not measured request outcomes."
+      }
+    },
+    {
+      "id": "verify-existing",
+      "family": "llm:verify-existing",
+      "nodes": [
+        {
+          "id": "synthesis",
+          "component": "composer",
+          "operation": "reuse_response",
+          "dependencies": [],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {
+            "text": "The capital of Japan is Tokyo.",
+            "source_model": "groq:openai/gpt-oss-20b"
+          },
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0.016,
+          "usage": {},
+          "cost": null,
+          "input": {
+            "source": "Completed response from the preceding attempt",
+            "source_model": "groq:openai/gpt-oss-20b"
+          },
+          "output": {
+            "text": "The capital of Japan is Tokyo.",
+            "model": "groq:openai/gpt-oss-20b",
+            "finish_reason": "STOP"
+          },
+          "error": null,
+          "failure_category": null
+        },
+        {
+          "id": "verification",
+          "component": "verifier",
+          "operation": "verify_model",
+          "dependencies": [
+            "synthesis"
+          ],
+          "kind": "model",
+          "provider": "groq",
+          "model": "groq:openai/gpt-oss-120b",
+          "params": {},
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 1,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 901.992,
+          "usage": {
+            "promptTokenCount": 190,
+            "candidatesTokenCount": 238,
+            "totalTokenCount": 428
+          },
+          "cost": 0.00023168,
+          "input": null,
+          "output": {
+            "supported": true,
+            "contradiction": false,
+            "issues": [],
+            "reason": "The answer correctly states Tokyo as Japan's capital, matching known facts.",
+            "model": "groq:openai/gpt-oss-120b",
+            "independent": true
+          },
+          "error": null,
+          "failure_category": null
+        },
+        {
+          "id": "compose",
+          "component": "composer",
+          "operation": "compose",
+          "dependencies": [
+            "verification"
+          ],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {},
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0.102,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": {
+            "answer": "The capital of Japan is Tokyo.",
+            "steps": [],
+            "verification_status": "model_verified",
+            "checks": [
+              "Verifier groq:openai/gpt-oss-120b: supported, no contradiction"
+            ]
+          },
+          "error": null,
+          "failure_category": null
+        }
+      ],
+      "score": 0.31342,
+      "predicted_latency_ms": 1376.0,
+      "expected_quality": 0.9,
+      "expected_cost": 0.00023671,
+      "cost_status": "estimated list price",
+      "reliability": 1.0,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "rationale": "verify-existing: expected quality 0.90 (prior), predicted 1.38s, 1 model / 0 tool calls, cost estimated list price. Utility 0.313 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: Independent available verifier selected using functional status and measured latency.",
+      "rejections": [],
+      "not_selected_reason": null,
+      "independent_verifier": true,
+      "learned_performance": {}
+    }
+  ],
+  "alternatives": [],
+  "events": [
+    {
+      "event": "analysis",
+      "request_id": "44d8e9afe1a242d5b5cf747ff49ab622",
+      "elapsed_ms": 6.6,
+      "analysis": {
+        "complexity_prediction": {
+          "label": "simple",
+          "confidence": 0.6018,
+          "top": [
+            [
+              "simple",
+              0.6018
+            ],
+            [
+              "moderate",
+              0.3952
+            ],
+            [
+              "complex",
+              0.003
+            ]
+          ]
+        },
+        "intent": "factual",
+        "operation": "factual",
+        "secondary_intents": [],
+        "group": "simple_text",
+        "category": "simple",
+        "complexity": "simple",
+        "score": 0.13,
+        "risk": "normal",
+        "capabilities": [
+          "generation"
+        ],
+        "tools": [],
+        "modalities": [
+          "text"
+        ],
+        "retrieval": false,
+        "verification": "proportionate",
+        "parameters": {},
+        "confidence": 0.9994,
+        "source": "classifier",
+        "classifier": {
+          "label": "factual",
+          "confidence": 0.9994,
+          "top": [
+            [
+              "factual",
+              0.9994
+            ],
+            [
+              "translation",
+              0.0
+            ],
+            [
+              "unsupported_current",
+              0.0
+            ],
+            [
+              "document_qa",
+              0.0
+            ],
+            [
+              "statistics",
+              0.0
+            ],
+            [
+              "chart_interpretation",
+              0.0
+            ]
+          ]
+        },
+        "needs_llm_classification": false,
+        "current_evidence_missing": false,
+        "rationale": "Trained classifier: factual (p=1.00)"
+      }
+    },
+    {
+      "event": "plan",
+      "request_id": "44d8e9afe1a242d5b5cf747ff49ab622",
+      "elapsed_ms": 59.06,
+      "plan": {
+        "id": "llm:light",
+        "family": "llm:light",
+        "nodes": [
+          {
+            "id": "synthesis",
+            "component": "light",
+            "operation": "synthesize",
+            "dependencies": [],
+            "kind": "model",
+            "provider": "groq",
+            "model": "groq:openai/gpt-oss-20b",
+            "params": {
+              "purpose": "factual"
+            },
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "synthesis"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.43754,
+        "predicted_latency_ms": 583.5,
+        "expected_quality": 0.8744,
+        "expected_cost": 7.919e-05,
+        "cost_status": "estimated list price",
+        "reliability": 0.9643,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "rationale": "llm:light: expected quality 0.87 (learned policy (6 obs)), predicted 0.58s, 1 model / 0 tool calls, cost estimated list price. Utility 0.438 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+        "rejections": [],
+        "not_selected_reason": null,
+        "independent_verifier": null,
+        "learned_performance": {
+          "estimated_from": "validated historical live execution models",
+          "predictions": {
+            "latency_ms": 2388.5145963935674,
+            "tokens": 372.6392994038987,
+            "route_success": 0.9536216484366468
+          },
+          "note": "Small historical sample; these are predictions, not measured request outcomes."
+        }
+      },
+      "alternatives": [
+        {
+          "id": "llm:advanced",
+          "family": "llm:advanced",
+          "nodes": [
+            {
+              "id": "synthesis",
+              "component": "advanced",
+              "operation": "synthesize",
+              "dependencies": [],
+              "kind": "model",
+              "provider": "groq",
+              "model": "groq:openai/gpt-oss-120b",
+              "params": {
+                "purpose": "factual"
+              },
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compose",
+              "component": "composer",
+              "operation": "compose",
+              "dependencies": [
+                "synthesis"
+              ],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {},
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            }
+          ],
+          "score": 0.43275,
+          "predicted_latency_ms": 1372.0,
+          "expected_quality": 0.92,
+          "expected_cost": 0.00015551,
+          "cost_status": "estimated list price",
+          "reliability": 1.0,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "rationale": "llm:advanced: expected quality 0.92 (prior), predicted 1.37s, 1 model / 0 tool calls, cost estimated list price. Utility 0.433 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+          "rejections": [],
+          "not_selected_reason": "lower utility: slower, more expensive",
+          "independent_verifier": null,
+          "learned_performance": {}
+        },
+        {
+          "id": "llm:advanced+verify",
+          "family": "llm:advanced+v",
+          "nodes": [
+            {
+              "id": "synthesis",
+              "component": "advanced",
+              "operation": "synthesize",
+              "dependencies": [],
+              "kind": "model",
+              "provider": "groq",
+              "model": "groq:openai/gpt-oss-120b",
+              "params": {
+                "purpose": "factual"
+              },
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "verification",
+              "component": "verifier",
+              "operation": "verify_model",
+              "dependencies": [
+                "synthesis"
+              ],
+              "kind": "model",
+              "provider": "groq",
+              "model": "groq:openai/gpt-oss-20b",
+              "params": {},
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compose",
+              "component": "composer",
+              "operation": "compose",
+              "dependencies": [
+                "verification"
+              ],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {},
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            }
+          ],
+          "score": 0.41435,
+          "predicted_latency_ms": 1951.5,
+          "expected_quality": 0.96,
+          "expected_cost": 0.0002763,
+          "cost_status": "estimated list price",
+          "reliability": 1.0,
+          "model_calls": 2,
+          "tool_calls": 0,
+          "rationale": "llm:advanced+verify: expected quality 0.96 (prior), predicted 1.95s, 2 model / 0 tool calls, cost estimated list price. Utility 0.414 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: Independent available verifier selected using functional status and measured latency.",
+          "rejections": [],
+          "not_selected_reason": "lower utility: slower, more expensive",
+          "independent_verifier": true,
+          "learned_performance": {}
+        },
+        {
+          "id": "llm:light+verify",
+          "family": "llm:light+v",
+          "nodes": [
+            {
+              "id": "synthesis",
+              "component": "light",
+              "operation": "synthesize",
+              "dependencies": [],
+              "kind": "model",
+              "provider": "groq",
+              "model": "groq:openai/gpt-oss-20b",
+              "params": {
+                "purpose": "factual"
+              },
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "verification",
+              "component": "verifier",
+              "operation": "verify_model",
+              "dependencies": [
+                "synthesis"
+              ],
+              "kind": "model",
+              "provider": "groq",
+              "model": "groq:openai/gpt-oss-120b",
+              "params": {},
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compose",
+              "component": "composer",
+              "operation": "compose",
+              "dependencies": [
+                "verification"
+              ],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {},
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            }
+          ],
+          "score": 0.37072,
+          "predicted_latency_ms": 1951.5,
+          "expected_quality": 0.9,
+          "expected_cost": 0.0003159,
+          "cost_status": "estimated list price",
+          "reliability": 1.0,
+          "model_calls": 2,
+          "tool_calls": 0,
+          "rationale": "llm:light+verify: expected quality 0.90 (prior), predicted 1.95s, 2 model / 0 tool calls, cost estimated list price. Utility 0.371 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: Independent available verifier selected using functional status and measured latency.",
+          "rejections": [],
+          "not_selected_reason": "lower utility: slower, more expensive",
+          "independent_verifier": true,
+          "learned_performance": {
+            "estimated_from": "validated historical live execution models",
+            "predictions": {
+              "latency_ms": 5464.549413755121,
+              "tokens": 513.4636484584636,
+              "route_success": 0.9536216484366468
+            },
+            "note": "Small historical sample; these are predictions, not measured request outcomes."
+          }
+        },
+        {
+          "id": "llm:medium",
+          "family": "llm:medium",
+          "nodes": [
+            {
+              "id": "synthesis",
+              "component": "medium",
+              "operation": "synthesize",
+              "dependencies": [],
+              "kind": "model",
+              "provider": "gemini",
+              "model": "gemini-3.5-flash-lite",
+              "params": {
+                "purpose": "factual"
+              },
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compose",
+              "component": "composer",
+              "operation": "compose",
+              "dependencies": [
+                "synthesis"
+              ],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {},
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            }
+          ],
+          "score": 0.35285,
+          "predicted_latency_ms": 686.6,
+          "expected_quality": 0.89,
+          "expected_cost": 0.0004381,
+          "cost_status": "estimated list price",
+          "reliability": 1.0,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "rationale": "llm:medium: expected quality 0.89 (prior), predicted 0.69s, 1 model / 0 tool calls, cost estimated list price. Utility 0.353 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+          "rejections": [],
+          "not_selected_reason": "lower utility: slower, more expensive",
+          "independent_verifier": null,
+          "learned_performance": {
+            "estimated_from": "validated historical live execution models",
+            "predictions": {
+              "latency_ms": 4431.94193581908,
+              "tokens": 364.6739589990939,
+              "route_success": 0.9560102012120719
+            },
+            "note": "Small historical sample; these are predictions, not measured request outcomes."
+          }
+        },
+        {
+          "id": "llm:medium+verify",
+          "family": "llm:medium+v",
+          "nodes": [
+            {
+              "id": "synthesis",
+              "component": "medium",
+              "operation": "synthesize",
+              "dependencies": [],
+              "kind": "model",
+              "provider": "gemini",
+              "model": "gemini-3.5-flash-lite",
+              "params": {
+                "purpose": "factual"
+              },
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "verification",
+              "component": "verifier",
+              "operation": "verify_model",
+              "dependencies": [
+                "synthesis"
+              ],
+              "kind": "model",
+              "provider": "groq",
+              "model": "groq:openai/gpt-oss-20b",
+              "params": {},
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compose",
+              "component": "composer",
+              "operation": "compose",
+              "dependencies": [
+                "verification"
+              ],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {},
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            }
+          ],
+          "score": 0.33165,
+          "predicted_latency_ms": 1266.1,
+          "expected_quality": 0.93,
+          "expected_cost": 0.00055889,
+          "cost_status": "estimated list price",
+          "reliability": 1.0,
+          "model_calls": 2,
+          "tool_calls": 0,
+          "rationale": "llm:medium+verify: expected quality 0.93 (prior), predicted 1.27s, 2 model / 0 tool calls, cost estimated list price. Utility 0.332 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: Independent available verifier selected using functional status and measured latency.",
+          "rejections": [],
+          "not_selected_reason": "lower utility: slower, more expensive",
+          "independent_verifier": true,
+          "learned_performance": {
+            "estimated_from": "validated historical live execution models",
+            "predictions": {
+              "latency_ms": 5414.222961849179,
+              "tokens": 489.80359262582806,
+              "route_success": 0.9560102012120719
+            },
+            "note": "Small historical sample; these are predictions, not measured request outcomes."
+          }
+        }
+      ],
+      "attempt": 0
+    },
+    {
+      "event": "node_started",
+      "request_id": "44d8e9afe1a242d5b5cf747ff49ab622",
+      "elapsed_ms": 59.93,
+      "node": {
+        "id": "synthesis",
+        "component": "light",
+        "operation": "synthesize",
+        "dependencies": [],
+        "kind": "model",
+        "provider": "groq",
+        "model": "groq:openai/gpt-oss-20b",
+        "params": {
+          "purpose": "factual"
+        },
+        "status": "running",
+        "timeout": 45.0,
+        "retries": 0,
+        "attempts": 0,
+        "max_tokens": 1536,
+        "expected_cost": null,
+        "duration_ms": 0,
+        "usage": {},
+        "cost": null,
+        "input": null,
+        "error": null,
+        "failure_category": null
+      }
+    },
+    {
+      "event": "node_finished",
+      "request_id": "44d8e9afe1a242d5b5cf747ff49ab622",
+      "elapsed_ms": 400.14,
+      "node": {
+        "id": "synthesis",
+        "component": "light",
+        "operation": "synthesize",
+        "dependencies": [],
+        "kind": "model",
+        "provider": "groq",
+        "model": "groq:openai/gpt-oss-20b",
+        "params": {
+          "purpose": "factual"
+        },
+        "status": "completed",
+        "timeout": 45.0,
+        "retries": 0,
+        "attempts": 1,
+        "max_tokens": 1536,
+        "expected_cost": null,
+        "duration_ms": 340.183,
+        "usage": {
+          "promptTokenCount": 106,
+          "candidatesTokenCount": 34,
+          "totalTokenCount": 140
+        },
+        "cost": 3.0259999999999998e-05,
+        "input": null,
+        "output": {
+          "text": "The capital of Japan is Tokyo.",
+          "model": "groq:openai/gpt-oss-20b",
+          "finish_reason": null
+        },
+        "error": null,
+        "failure_category": null
+      }
+    },
+    {
+      "event": "node_started",
+      "request_id": "44d8e9afe1a242d5b5cf747ff49ab622",
+      "elapsed_ms": 400.34,
+      "node": {
+        "id": "compose",
+        "component": "composer",
+        "operation": "compose",
+        "dependencies": [
+          "synthesis"
+        ],
+        "kind": "internal",
+        "provider": "internal",
+        "model": null,
+        "params": {},
+        "status": "running",
+        "timeout": 45.0,
+        "retries": 0,
+        "attempts": 0,
+        "max_tokens": 1536,
+        "expected_cost": null,
+        "duration_ms": 0,
+        "usage": {},
+        "cost": null,
+        "input": null,
+        "error": null,
+        "failure_category": null
+      }
+    },
+    {
+      "event": "node_finished",
+      "request_id": "44d8e9afe1a242d5b5cf747ff49ab622",
+      "elapsed_ms": 400.43,
+      "node": {
+        "id": "compose",
+        "component": "composer",
+        "operation": "compose",
+        "dependencies": [
+          "synthesis"
+        ],
+        "kind": "internal",
+        "provider": "internal",
+        "model": null,
+        "params": {},
+        "status": "completed",
+        "timeout": 45.0,
+        "retries": 0,
+        "attempts": 0,
+        "max_tokens": 1536,
+        "expected_cost": null,
+        "duration_ms": 0.082,
+        "usage": {},
+        "cost": null,
+        "input": null,
+        "output": {
+          "answer": "The capital of Japan is Tokyo.",
+          "steps": [],
+          "verification_status": "heuristic",
+          "checks": []
+        },
+        "error": null,
+        "failure_category": null
+      }
+    },
+    {
+      "event": "escalation",
+      "request_id": "44d8e9afe1a242d5b5cf747ff49ab622",
+      "elapsed_ms": 410.21,
+      "reason": "Confidence target 0.85 not met: uncalibrated; probability unavailable (heuristic)",
+      "category": "low_confidence",
+      "decision": "Check the completed response with an independent verifier without regenerating it",
+      "attempt": 1
+    },
+    {
+      "event": "plan",
+      "request_id": "44d8e9afe1a242d5b5cf747ff49ab622",
+      "elapsed_ms": 418.83,
+      "plan": {
+        "id": "verify-existing",
+        "family": "llm:verify-existing",
+        "nodes": [
+          {
+            "id": "synthesis",
+            "component": "composer",
+            "operation": "reuse_response",
+            "dependencies": [],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {
+              "text": "The capital of Japan is Tokyo.",
+              "source_model": "groq:openai/gpt-oss-20b"
+            },
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "verification",
+            "component": "verifier",
+            "operation": "verify_model",
+            "dependencies": [
+              "synthesis"
+            ],
+            "kind": "model",
+            "provider": "groq",
+            "model": "groq:openai/gpt-oss-120b",
+            "params": {},
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "verification"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.31342,
+        "predicted_latency_ms": 1376.0,
+        "expected_quality": 0.9,
+        "expected_cost": 0.00023671,
+        "cost_status": "estimated list price",
+        "reliability": 1.0,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "rationale": "verify-existing: expected quality 0.90 (prior), predicted 1.38s, 1 model / 0 tool calls, cost estimated list price. Utility 0.313 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: Independent available verifier selected using functional status and measured latency.",
+        "rejections": [],
+        "not_selected_reason": null,
+        "independent_verifier": true,
+        "learned_performance": {}
+      },
+      "alternatives": [],
+      "attempt": 1
+    },
+    {
+      "event": "node_started",
+      "request_id": "44d8e9afe1a242d5b5cf747ff49ab622",
+      "elapsed_ms": 420.17,
+      "node": {
+        "id": "synthesis",
+        "component": "composer",
+        "operation": "reuse_response",
+        "dependencies": [],
+        "kind": "internal",
+        "provider": "internal",
+        "model": null,
+        "params": {
+          "text": "The capital of Japan is Tokyo.",
+          "source_model": "groq:openai/gpt-oss-20b"
+        },
+        "status": "running",
+        "timeout": 45.0,
+        "retries": 0,
+        "attempts": 0,
+        "max_tokens": 1536,
+        "expected_cost": null,
+        "duration_ms": 0,
+        "usage": {},
+        "cost": null,
+        "input": null,
+        "error": null,
+        "failure_category": null
+      }
+    },
+    {
+      "event": "node_finished",
+      "request_id": "44d8e9afe1a242d5b5cf747ff49ab622",
+      "elapsed_ms": 420.19,
+      "node": {
+        "id": "synthesis",
+        "component": "composer",
+        "operation": "reuse_response",
+        "dependencies": [],
+        "kind": "internal",
+        "provider": "internal",
+        "model": null,
+        "params": {
+          "text": "The capital of Japan is Tokyo.",
+          "source_model": "groq:openai/gpt-oss-20b"
+        },
+        "status": "completed",
+        "timeout": 45.0,
+        "retries": 0,
+        "attempts": 0,
+        "max_tokens": 1536,
+        "expected_cost": null,
+        "duration_ms": 0.016,
+        "usage": {},
+        "cost": null,
+        "input": {
+          "source": "Completed response from the preceding attempt",
+          "source_model": "groq:openai/gpt-oss-20b"
+        },
+        "output": {
+          "text": "The capital of Japan is Tokyo.",
+          "model": "groq:openai/gpt-oss-20b",
+          "finish_reason": "STOP"
+        },
+        "error": null,
+        "failure_category": null
+      }
+    },
+    {
+      "event": "node_started",
+      "request_id": "44d8e9afe1a242d5b5cf747ff49ab622",
+      "elapsed_ms": 420.27,
+      "node": {
+        "id": "verification",
+        "component": "verifier",
+        "operation": "verify_model",
+        "dependencies": [
+          "synthesis"
+        ],
+        "kind": "model",
+        "provider": "groq",
+        "model": "groq:openai/gpt-oss-120b",
+        "params": {},
+        "status": "running",
+        "timeout": 45.0,
+        "retries": 0,
+        "attempts": 0,
+        "max_tokens": 1536,
+        "expected_cost": null,
+        "duration_ms": 0,
+        "usage": {},
+        "cost": null,
+        "input": null,
+        "error": null,
+        "failure_category": null
+      }
+    },
+    {
+      "event": "node_finished",
+      "request_id": "44d8e9afe1a242d5b5cf747ff49ab622",
+      "elapsed_ms": 1322.34,
+      "node": {
+        "id": "verification",
+        "component": "verifier",
+        "operation": "verify_model",
+        "dependencies": [
+          "synthesis"
+        ],
+        "kind": "model",
+        "provider": "groq",
+        "model": "groq:openai/gpt-oss-120b",
+        "params": {},
+        "status": "completed",
+        "timeout": 45.0,
+        "retries": 0,
+        "attempts": 1,
+        "max_tokens": 1536,
+        "expected_cost": null,
+        "duration_ms": 901.992,
+        "usage": {
+          "promptTokenCount": 190,
+          "candidatesTokenCount": 238,
+          "totalTokenCount": 428
+        },
+        "cost": 0.00023168,
+        "input": null,
+        "output": {
+          "supported": true,
+          "contradiction": false,
+          "issues": [],
+          "reason": "The answer correctly states Tokyo as Japan's capital, matching known facts.",
+          "model": "groq:openai/gpt-oss-120b",
+          "independent": true
+        },
+        "error": null,
+        "failure_category": null
+      }
+    },
+    {
+      "event": "node_started",
+      "request_id": "44d8e9afe1a242d5b5cf747ff49ab622",
+      "elapsed_ms": 1322.54,
+      "node": {
+        "id": "compose",
+        "component": "composer",
+        "operation": "compose",
+        "dependencies": [
+          "verification"
+        ],
+        "kind": "internal",
+        "provider": "internal",
+        "model": null,
+        "params": {},
+        "status": "running",
+        "timeout": 45.0,
+        "retries": 0,
+        "attempts": 0,
+        "max_tokens": 1536,
+        "expected_cost": null,
+        "duration_ms": 0,
+        "usage": {},
+        "cost": null,
+        "input": null,
+        "error": null,
+        "failure_category": null
+      }
+    },
+    {
+      "event": "node_finished",
+      "request_id": "44d8e9afe1a242d5b5cf747ff49ab622",
+      "elapsed_ms": 1322.64,
+      "node": {
+        "id": "compose",
+        "component": "composer",
+        "operation": "compose",
+        "dependencies": [
+          "verification"
+        ],
+        "kind": "internal",
+        "provider": "internal",
+        "model": null,
+        "params": {},
+        "status": "completed",
+        "timeout": 45.0,
+        "retries": 0,
+        "attempts": 0,
+        "max_tokens": 1536,
+        "expected_cost": null,
+        "duration_ms": 0.102,
+        "usage": {},
+        "cost": null,
+        "input": null,
+        "output": {
+          "answer": "The capital of Japan is Tokyo.",
+          "steps": [],
+          "verification_status": "model_verified",
+          "checks": [
+            "Verifier groq:openai/gpt-oss-120b: supported, no contradiction"
+          ]
+        },
+        "error": null,
+        "failure_category": null
+      }
+    },
+    {
+      "event": "done",
+      "request_id": "44d8e9afe1a242d5b5cf747ff49ab622",
+      "elapsed_ms": 1324.39,
+      "trace": {
+        "evaluation_only": false,
+        "id": "44d8e9afe1a242d5b5cf747ff49ab622",
+        "engine_version": "3.0",
+        "client_request_id": null,
+        "mode": "live",
+        "document_ids": [],
+        "attachment_ids": [],
+        "prompt": "What is the capital of Japan?",
+        "profile": "auto",
+        "baseline": false,
+        "candidate": null,
+        "budget": {
+          "memory_mb": null,
+          "model_calls": 6,
+          "tool_calls": 12,
+          "escalations": 2,
+          "seconds": 60,
+          "output_tokens": 1536,
+          "input_tokens": 60000,
+          "max_cost": null
+        },
+        "optimization_weights": {
+          "quality": 0.55,
+          "cost": 0.15,
+          "latency": 0.15,
+          "risk": 0.15
+        },
+        "threshold": 0.85,
+        "status": "uncertain",
+        "analysis": {
+          "complexity_prediction": {
+            "label": "simple",
+            "confidence": 0.6018,
+            "top": [
+              [
+                "simple",
+                0.6018
+              ],
+              [
+                "moderate",
+                0.3952
+              ],
+              [
+                "complex",
+                0.003
+              ]
+            ]
+          },
+          "intent": "factual",
+          "operation": "factual",
+          "secondary_intents": [],
+          "group": "simple_text",
+          "category": "simple",
+          "complexity": "simple",
+          "score": 0.13,
+          "risk": "normal",
+          "capabilities": [
+            "generation"
+          ],
+          "tools": [],
+          "modalities": [
+            "text"
+          ],
+          "retrieval": false,
+          "verification": "proportionate",
+          "parameters": {},
+          "confidence": 0.9994,
+          "source": "classifier",
+          "classifier": {
+            "label": "factual",
+            "confidence": 0.9994,
+            "top": [
+              [
+                "factual",
+                0.9994
+              ],
+              [
+                "translation",
+                0.0
+              ],
+              [
+                "unsupported_current",
+                0.0
+              ],
+              [
+                "document_qa",
+                0.0
+              ],
+              [
+                "statistics",
+                0.0
+              ],
+              [
+                "chart_interpretation",
+                0.0
+              ]
+            ]
+          },
+          "needs_llm_classification": false,
+          "current_evidence_missing": false,
+          "rationale": "Trained classifier: factual (p=1.00)"
+        },
+        "plans": [
+          {
+            "id": "llm:light",
+            "family": "llm:light",
+            "nodes": [
+              {
+                "id": "synthesis",
+                "component": "light",
+                "operation": "synthesize",
+                "dependencies": [],
+                "kind": "model",
+                "provider": "groq",
+                "model": "groq:openai/gpt-oss-20b",
+                "params": {
+                  "purpose": "factual"
+                },
+                "status": "completed",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 1,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 340.183,
+                "usage": {
+                  "promptTokenCount": 106,
+                  "candidatesTokenCount": 34,
+                  "totalTokenCount": 140
+                },
+                "cost": 3.0259999999999998e-05,
+                "input": null,
+                "output": {
+                  "text": "The capital of Japan is Tokyo.",
+                  "model": "groq:openai/gpt-oss-20b",
+                  "finish_reason": null
+                },
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "synthesis"
+                ],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {},
+                "status": "completed",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0.082,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": {
+                  "answer": "The capital of Japan is Tokyo.",
+                  "steps": [],
+                  "verification_status": "heuristic",
+                  "checks": []
+                },
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.43754,
+            "predicted_latency_ms": 583.5,
+            "expected_quality": 0.8744,
+            "expected_cost": 7.919e-05,
+            "cost_status": "estimated list price",
+            "reliability": 0.9643,
+            "model_calls": 1,
+            "tool_calls": 0,
+            "rationale": "llm:light: expected quality 0.87 (learned policy (6 obs)), predicted 0.58s, 1 model / 0 tool calls, cost estimated list price. Utility 0.438 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+            "rejections": [],
+            "not_selected_reason": null,
+            "independent_verifier": null,
+            "learned_performance": {
+              "estimated_from": "validated historical live execution models",
+              "predictions": {
+                "latency_ms": 2388.5145963935674,
+                "tokens": 372.6392994038987,
+                "route_success": 0.9536216484366468
+              },
+              "note": "Small historical sample; these are predictions, not measured request outcomes."
+            }
+          },
+          {
+            "id": "verify-existing",
+            "family": "llm:verify-existing",
+            "nodes": [
+              {
+                "id": "synthesis",
+                "component": "composer",
+                "operation": "reuse_response",
+                "dependencies": [],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {
+                  "text": "The capital of Japan is Tokyo.",
+                  "source_model": "groq:openai/gpt-oss-20b"
+                },
+                "status": "completed",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0.016,
+                "usage": {},
+                "cost": null,
+                "input": {
+                  "source": "Completed response from the preceding attempt",
+                  "source_model": "groq:openai/gpt-oss-20b"
+                },
+                "output": {
+                  "text": "The capital of Japan is Tokyo.",
+                  "model": "groq:openai/gpt-oss-20b",
+                  "finish_reason": "STOP"
+                },
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "verification",
+                "component": "verifier",
+                "operation": "verify_model",
+                "dependencies": [
+                  "synthesis"
+                ],
+                "kind": "model",
+                "provider": "groq",
+                "model": "groq:openai/gpt-oss-120b",
+                "params": {},
+                "status": "completed",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 1,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 901.992,
+                "usage": {
+                  "promptTokenCount": 190,
+                  "candidatesTokenCount": 238,
+                  "totalTokenCount": 428
+                },
+                "cost": 0.00023168,
+                "input": null,
+                "output": {
+                  "supported": true,
+                  "contradiction": false,
+                  "issues": [],
+                  "reason": "The answer correctly states Tokyo as Japan's capital, matching known facts.",
+                  "model": "groq:openai/gpt-oss-120b",
+                  "independent": true
+                },
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "verification"
+                ],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {},
+                "status": "completed",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0.102,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": {
+                  "answer": "The capital of Japan is Tokyo.",
+                  "steps": [],
+                  "verification_status": "model_verified",
+                  "checks": [
+                    "Verifier groq:openai/gpt-oss-120b: supported, no contradiction"
+                  ]
+                },
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.31342,
+            "predicted_latency_ms": 1376.0,
+            "expected_quality": 0.9,
+            "expected_cost": 0.00023671,
+            "cost_status": "estimated list price",
+            "reliability": 1.0,
+            "model_calls": 1,
+            "tool_calls": 0,
+            "rationale": "verify-existing: expected quality 0.90 (prior), predicted 1.38s, 1 model / 0 tool calls, cost estimated list price. Utility 0.313 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: Independent available verifier selected using functional status and measured latency.",
+            "rejections": [],
+            "not_selected_reason": null,
+            "independent_verifier": true,
+            "learned_performance": {}
+          }
+        ],
+        "alternatives": [],
+        "answer": "The capital of Japan is Tokyo.",
+        "steps": [],
+        "citations": [],
+        "verification": {
+          "status": "model_verified",
+          "checks": [
+            "Verifier groq:openai/gpt-oss-120b: supported, no contradiction"
+          ]
+        },
+        "confidence": {
+          "score": null,
+          "raw_route_quality": 0.9,
+          "features": [
+            0.13,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9
+          ],
+          "calibrated_probability": null,
+          "kind": "uncalibrated; probability unavailable",
+          "status": "model_verified",
+          "verified": true,
+          "category": "unavailable",
+          "calibrated": false,
+          "threshold": 0.85,
+          "meets_requirement": false,
+          "policy": "Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+          "checks": [
+            "Verifier groq:openai/gpt-oss-120b: supported, no contradiction"
+          ],
+          "uncertainty": [
+            "Insufficient validated calibration data; no numerical correctness probability is claimed"
+          ]
+        },
+        "model_calls": 2,
+        "provider_attempts": 2,
+        "tool_calls": 0,
+        "tokens": 568,
+        "token_breakdown": {
+          "input": 296,
+          "output": 272,
+          "thinking": 0
+        },
+        "cost": 0.00026194,
+        "cost_status": "estimated list price from provider-reported tokens (free-tier usage is not billed)",
+        "cost_by_model": {
+          "groq:openai/gpt-oss-20b": 3.0259999999999998e-05,
+          "groq:openai/gpt-oss-120b": 0.00023168
+        },
+        "models_used": [
+          "groq:openai/gpt-oss-20b",
+          "groq:openai/gpt-oss-120b"
+        ],
+        "tools_used": [],
+        "duration_ms": 1324.367,
+        "timing": {
+          "planner_ms": 63.88,
+          "model_ms": 1241.89,
+          "tool_ms": 0.2,
+          "retrieval_ms": 0,
+          "verification_ms": 0,
+          "escalation_ms": 7.71
+        },
+        "escalations": 1,
+        "escalation_log": [
+          {
+            "attempt": 1,
+            "original_route": "llm:light",
+            "failure_category": "low_confidence",
+            "failure": "Confidence target 0.85 not met: uncalibrated; probability unavailable (heuristic)",
+            "failed_node": null,
+            "decision": "Check the completed response with an independent verifier without regenerating it",
+            "revised_route": "verify-existing",
+            "additional_model_calls": 1,
+            "reverification": "failed: low_confidence"
+          }
+        ],
+        "termination": "Confidence target 0.85 not met: uncalibrated; probability unavailable (model_verified) \u2014 no recovery strategy changes the cause of failure",
+        "error": {
+          "category": "low_confidence",
+          "message": "Confidence target 0.85 not met: uncalibrated; probability unavailable (model_verified)",
+          "node": null
+        },
+        "simulated": false,
+        "provider_mode": "HYBRID_FREE",
+        "provider_executions": [
+          {
+            "model": "groq:openai/gpt-oss-20b",
+            "provider": "groq",
+            "load_duration_ms": null,
+            "latency_ms": 331.6,
+            "usage": {
+              "promptTokenCount": 106,
+              "candidatesTokenCount": 34,
+              "totalTokenCount": 140
+            },
+            "request_scoped_cache_hit": false,
+            "estimated_api_cost": 3.0259999999999998e-05,
+            "actual_external_expenditure": null
+          },
+          {
+            "model": "groq:openai/gpt-oss-120b",
+            "provider": "groq",
+            "load_duration_ms": null,
+            "latency_ms": 876.74,
+            "usage": {
+              "promptTokenCount": 190,
+              "candidatesTokenCount": 238,
+              "totalTokenCount": 428
+            },
+            "request_scoped_cache_hit": false,
+            "estimated_api_cost": 0.00023168,
+            "actual_external_expenditure": null
+          }
+        ],
+        "successful": false
+      }
+    }
+  ],
+  "answer": "The capital of Japan is Tokyo.",
+  "steps": [],
+  "citations": [],
+  "verification": {
+    "status": "model_verified",
+    "checks": [
+      "Verifier groq:openai/gpt-oss-120b: supported, no contradiction"
+    ]
+  },
+  "confidence": {
+    "score": null,
+    "raw_route_quality": 0.9,
+    "features": [
+      0.13,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.9
+    ],
+    "calibrated_probability": null,
+    "kind": "uncalibrated; probability unavailable",
+    "status": "model_verified",
+    "verified": true,
+    "category": "unavailable",
+    "calibrated": false,
+    "threshold": 0.85,
+    "meets_requirement": false,
+    "policy": "Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+    "checks": [
+      "Verifier groq:openai/gpt-oss-120b: supported, no contradiction"
+    ],
+    "uncertainty": [
+      "Insufficient validated calibration data; no numerical correctness probability is claimed"
+    ]
+  },
+  "model_calls": 2,
+  "provider_attempts": 2,
+  "tool_calls": 0,
+  "tokens": 568,
+  "token_breakdown": {
+    "input": 296,
+    "output": 272,
+    "thinking": 0
+  },
+  "cost": 0.00026194,
+  "cost_status": "estimated list price from provider-reported tokens (free-tier usage is not billed)",
+  "cost_by_model": {
+    "groq:openai/gpt-oss-20b": 3.0259999999999998e-05,
+    "groq:openai/gpt-oss-120b": 0.00023168
+  },
+  "models_used": [
+    "groq:openai/gpt-oss-20b",
+    "groq:openai/gpt-oss-120b"
+  ],
+  "tools_used": [],
+  "duration_ms": 1324.367,
+  "timing": {
+    "planner_ms": 63.88,
+    "model_ms": 1241.89,
+    "tool_ms": 0.2,
+    "retrieval_ms": 0,
+    "verification_ms": 0,
+    "escalation_ms": 7.71
+  },
+  "escalations": 1,
+  "escalation_log": [
+    {
+      "attempt": 1,
+      "original_route": "llm:light",
+      "failure_category": "low_confidence",
+      "failure": "Confidence target 0.85 not met: uncalibrated; probability unavailable (heuristic)",
+      "failed_node": null,
+      "decision": "Check the completed response with an independent verifier without regenerating it",
+      "revised_route": "verify-existing",
+      "additional_model_calls": 1,
+      "reverification": "failed: low_confidence"
+    }
+  ],
+  "termination": "Confidence target 0.85 not met: uncalibrated; probability unavailable (model_verified) \u2014 no recovery strategy changes the cause of failure",
+  "error": {
+    "category": "low_confidence",
+    "message": "Confidence target 0.85 not met: uncalibrated; probability unavailable (model_verified)",
+    "node": null
+  },
+  "simulated": false,
+  "provider_mode": "HYBRID_FREE",
+  "provider_executions": [
+    {
+      "model": "groq:openai/gpt-oss-20b",
+      "provider": "groq",
+      "load_duration_ms": null,
+      "latency_ms": 331.6,
+      "usage": {
+        "promptTokenCount": 106,
+        "candidatesTokenCount": 34,
+        "totalTokenCount": 140
+      },
+      "request_scoped_cache_hit": false,
+      "estimated_api_cost": 3.0259999999999998e-05,
+      "actual_external_expenditure": null
+    },
+    {
+      "model": "groq:openai/gpt-oss-120b",
+      "provider": "groq",
+      "load_duration_ms": null,
+      "latency_ms": 876.74,
+      "usage": {
+        "promptTokenCount": 190,
+        "candidatesTokenCount": 238,
+        "totalTokenCount": 428
+      },
+      "request_scoped_cache_hit": false,
+      "estimated_api_cost": 0.00023168,
+      "actual_external_expenditure": null
+    }
+  ],
+  "successful": false,
+  "created": "2026-12-06 12:45:15",
+  "legacy": false
+}

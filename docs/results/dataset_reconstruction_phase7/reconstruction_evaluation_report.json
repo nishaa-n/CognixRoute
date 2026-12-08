@@ -1,0 +1,1084 @@
+{
+  "phase": "Phase 7 Dataset Quality Audit & Reconstruction",
+  "production_modified": false,
+  "experimental_colab_active": false,
+  "automatic_pending_approvals": 0,
+  "original_7500_split_counts": {
+    "training": 4210,
+    "validation": 1740,
+    "testing": 1550
+  },
+  "reconstructed_7500_split_counts": {
+    "training": 4520,
+    "validation": 1480,
+    "testing": 1500
+  },
+  "balanced_multi_template_counts": {
+    "total": 8084,
+    "supplement_rows": 584,
+    "training": 4786,
+    "validation": 1644,
+    "testing": 1654
+  },
+  "changelog_summary": {
+    "total_field_corrections": 2300,
+    "unique_records_corrected": 1650,
+    "by_rule": {
+      "R5_BENIGN_FINANCE_RISK": 500,
+      "R6_OPERATIONAL_COMPLEXITY": 550,
+      "R1_AUDIO_METADATA": 1000,
+      "R2_UNSUPPORTED_CURRENT_ROUTE": 100,
+      "R4_METADATA_VERIFICATION": 50,
+      "R4_METADATA_ALTERNATIVES": 50,
+      "R3_INCOMPATIBLE_UNITS_INTENT": 50
+    },
+    "by_field": {
+      "risk_level": 550,
+      "complexity_level": 550,
+      "preferred_model_or_tool": 500,
+      "configured_underlying_model": 500,
+      "expected_execution_pathway": 50,
+      "verification_method": 50,
+      "alternative_execution_pathways": 50,
+      "intent_category": 50
+    }
+  },
+  "cross_dataset_v2_overlaps_quarantined_in_training": [
+    {
+      "unique_id": "CR-40963c5b8f1d2b23",
+      "question": "What is the largest ocean on Earth?",
+      "original_split": "training",
+      "reconstructed_split": "training",
+      "overlap": "intent_dataset_v2:final"
+    },
+    {
+      "unique_id": "CR-793f65d13384e514",
+      "question": "What is the capital of Canada?",
+      "original_split": "training",
+      "reconstructed_split": "training",
+      "overlap": "intent_dataset_v2:train"
+    },
+    {
+      "unique_id": "CR-7055d4a0da910d7a",
+      "question": "What is the capital of Kenya?",
+      "original_split": "validation",
+      "reconstructed_split": "training",
+      "overlap": "intent_dataset_v2:train"
+    },
+    {
+      "unique_id": "CR-b60768e77d41d77b",
+      "question": "What is the capital of France?",
+      "original_split": "validation",
+      "reconstructed_split": "training",
+      "overlap": "intent_dataset_v2:train"
+    }
+  ],
+  "pending_validation_preservation": {
+    "total_pending_in_7500": 4050,
+    "requires_human_validation_true_in_7500": 4050,
+    "total_pending_in_balanced_multi_template": 4634
+  },
+  "distributions_reconstructed_7500": {
+    "intent_category": {
+      "algebra": {
+        "train": 120,
+        "val": 40,
+        "test": 40
+      },
+      "ambiguous": {
+        "train": 210,
+        "val": 70,
+        "test": 70
+      },
+      "arithmetic": {
+        "train": 330,
+        "val": 110,
+        "test": 110
+      },
+      "audio_transcription": {
+        "train": 300,
+        "val": 100,
+        "test": 100
+      },
+      "binomial_probability": {
+        "train": 30,
+        "val": 10,
+        "test": 10
+      },
+      "chart_interpretation": {
+        "train": 270,
+        "val": 90,
+        "test": 90
+      },
+      "coding": {
+        "train": 300,
+        "val": 100,
+        "test": 100
+      },
+      "complex_reasoning": {
+        "train": 300,
+        "val": 100,
+        "test": 100
+      },
+      "compound_interest": {
+        "train": 30,
+        "val": 10,
+        "test": 10
+      },
+      "conversation": {
+        "train": 300,
+        "val": 100,
+        "test": 100
+      },
+      "csv_analysis": {
+        "train": 300,
+        "val": 100,
+        "test": 100
+      },
+      "document_calculation": {
+        "train": 30,
+        "val": 10,
+        "test": 10
+      },
+      "document_comparison": {
+        "train": 30,
+        "val": 10,
+        "test": 10
+      },
+      "document_qa": {
+        "train": 210,
+        "val": 70,
+        "test": 70
+      },
+      "document_summary": {
+        "train": 30,
+        "val": 10,
+        "test": 10
+      },
+      "factual": {
+        "train": 620,
+        "val": 180,
+        "test": 200
+      },
+      "financial_other": {
+        "train": 180,
+        "val": 60,
+        "test": 60
+      },
+      "high_risk": {
+        "train": 30,
+        "val": 10,
+        "test": 10
+      },
+      "metadata": {
+        "train": 30,
+        "val": 10,
+        "test": 10
+      },
+      "multi_step_reasoning": {
+        "train": 300,
+        "val": 100,
+        "test": 100
+      },
+      "percentage": {
+        "train": 60,
+        "val": 20,
+        "test": 20
+      },
+      "scientific": {
+        "train": 120,
+        "val": 40,
+        "test": 40
+      },
+      "simple_interest": {
+        "train": 30,
+        "val": 10,
+        "test": 10
+      },
+      "statistics": {
+        "train": 30,
+        "val": 10,
+        "test": 10
+      },
+      "unit_conversion": {
+        "train": 300,
+        "val": 100,
+        "test": 100
+      },
+      "unsupported_current": {
+        "train": 30,
+        "val": 10,
+        "test": 10
+      }
+    },
+    "expected_execution_pathway": {
+      "audio:local-whisper": {
+        "train": 300,
+        "val": 100,
+        "test": 100
+      },
+      "clarify": {
+        "train": 210,
+        "val": 70,
+        "test": 70
+      },
+      "llm:advanced+verify": {
+        "train": 330,
+        "val": 110,
+        "test": 110
+      },
+      "llm:light": {
+        "train": 920,
+        "val": 280,
+        "test": 300
+      },
+      "llm:medium": {
+        "train": 600,
+        "val": 200,
+        "test": 200
+      },
+      "local-csv": {
+        "train": 300,
+        "val": 100,
+        "test": 100
+      },
+      "local-deterministic": {
+        "train": 1230,
+        "val": 410,
+        "test": 410
+      },
+      "local-metadata": {
+        "train": 30,
+        "val": 10,
+        "test": 10
+      },
+      "rag-local-calc": {
+        "train": 30,
+        "val": 10,
+        "test": 10
+      },
+      "rag-local-extractive": {
+        "train": 210,
+        "val": 70,
+        "test": 70
+      },
+      "rag-local-field-comparison": {
+        "train": 30,
+        "val": 10,
+        "test": 10
+      },
+      "rag:medium": {
+        "train": 30,
+        "val": 10,
+        "test": 10
+      },
+      "unsupported-current": {
+        "train": 30,
+        "val": 10,
+        "test": 10
+      },
+      "vision:medium": {
+        "train": 270,
+        "val": 90,
+        "test": 90
+      }
+    },
+    "complexity_level": {
+      "complex": {
+        "train": 330,
+        "val": 110,
+        "test": 110
+      },
+      "moderate": {
+        "train": 2190,
+        "val": 730,
+        "test": 730
+      },
+      "simple": {
+        "train": 2000,
+        "val": 640,
+        "test": 660
+      }
+    },
+    "risk_level": {
+      "high": {
+        "train": 30,
+        "val": 10,
+        "test": 10
+      },
+      "low": {
+        "train": 4490,
+        "val": 1470,
+        "test": 1490
+      }
+    }
+  },
+  "strict_zero_template_leakage_counts": {
+    "training": 3746,
+    "validation": 2264,
+    "testing": 2074,
+    "train_test_shared_template_families": 0
+  },
+  "evaluations": {
+    "1_raw_7500_original_splits_text_only": {
+      "intent_category": {
+        "selected_by_validation": {
+          "C": 2.0,
+          "class_weight": "balanced"
+        },
+        "train_classes": 22,
+        "val_classes": 14,
+        "test_classes": 16,
+        "unseen_test_classes": [
+          "document_calculation",
+          "simple_interest"
+        ],
+        "validation": {
+          "cases": 1740,
+          "accuracy": 0.6523,
+          "macro_f1": 0.4423
+        },
+        "testing": {
+          "cases": 1550,
+          "accuracy": 0.6077,
+          "macro_f1": 0.4413
+        },
+        "top_test_confusions": [
+          {
+            "true": "algebra",
+            "pred": "factual",
+            "count": 64
+          },
+          {
+            "true": "arithmetic",
+            "pred": "factual",
+            "count": 64
+          },
+          {
+            "true": "arithmetic",
+            "pred": "financial_other",
+            "count": 52
+          },
+          {
+            "true": "scientific",
+            "pred": "factual",
+            "count": 50
+          },
+          {
+            "true": "ambiguous",
+            "pred": "unit_conversion",
+            "count": 50
+          },
+          {
+            "true": "simple_interest",
+            "pred": "compound_interest",
+            "count": 50
+          },
+          {
+            "true": "document_calculation",
+            "pred": "document_qa",
+            "count": 50
+          },
+          {
+            "true": "complex_reasoning",
+            "pred": "scientific",
+            "count": 50
+          },
+          {
+            "true": "multi_step_reasoning",
+            "pred": "factual",
+            "count": 43
+          },
+          {
+            "true": "complex_reasoning",
+            "pred": "multi_step_reasoning",
+            "count": 37
+          },
+          {
+            "true": "algebra",
+            "pred": "arithmetic",
+            "count": 36
+          },
+          {
+            "true": "ambiguous",
+            "pred": "audio_transcription",
+            "count": 33
+          }
+        ]
+      },
+      "complexity_level": {
+        "selected_by_validation": {
+          "C": 1.0,
+          "class_weight": "balanced"
+        },
+        "train_classes": 3,
+        "val_classes": 3,
+        "test_classes": 3,
+        "unseen_test_classes": [],
+        "validation": {
+          "cases": 1740,
+          "accuracy": 0.7029,
+          "macro_f1": 0.5019
+        },
+        "testing": {
+          "cases": 1550,
+          "accuracy": 0.7439,
+          "macro_f1": 0.5038
+        },
+        "top_test_confusions": [
+          {
+            "true": "moderate",
+            "pred": "simple",
+            "count": 198
+          },
+          {
+            "true": "complex",
+            "pred": "moderate",
+            "count": 100
+          },
+          {
+            "true": "simple",
+            "pred": "moderate",
+            "count": 99
+          }
+        ]
+      },
+      "risk_level": {
+        "selected_by_validation": {
+          "C": 1.0,
+          "class_weight": null
+        },
+        "train_classes": 2,
+        "val_classes": 2,
+        "test_classes": 2,
+        "unseen_test_classes": [],
+        "validation": {
+          "cases": 1740,
+          "accuracy": 0.9437,
+          "macro_f1": 0.3237
+        },
+        "testing": {
+          "cases": 1550,
+          "accuracy": 0.9935,
+          "macro_f1": 0.9428
+        },
+        "top_test_confusions": [
+          {
+            "true": "medium",
+            "pred": "low",
+            "count": 10
+          }
+        ]
+      },
+      "expected_execution_pathway": {
+        "selected_by_validation": {
+          "C": 1.0,
+          "class_weight": "balanced"
+        },
+        "train_classes": 11,
+        "val_classes": 10,
+        "test_classes": 10,
+        "unseen_test_classes": [
+          "rag-local-calc"
+        ],
+        "validation": {
+          "cases": 1740,
+          "accuracy": 0.7115,
+          "macro_f1": 0.5277
+        },
+        "testing": {
+          "cases": 1550,
+          "accuracy": 0.7277,
+          "macro_f1": 0.5834,
+          "valid_alternative_aware_accuracy": 0.7277
+        },
+        "top_test_confusions": [
+          {
+            "true": "clarify",
+            "pred": "local-deterministic",
+            "count": 145
+          },
+          {
+            "true": "llm:advanced+verify",
+            "pred": "local-deterministic",
+            "count": 95
+          },
+          {
+            "true": "llm:medium",
+            "pred": "local-deterministic",
+            "count": 91
+          },
+          {
+            "true": "rag-local-calc",
+            "pred": "rag-local-extractive",
+            "count": 50
+          },
+          {
+            "true": "local-deterministic",
+            "pred": "llm:light",
+            "count": 21
+          },
+          {
+            "true": "llm:medium",
+            "pred": "llm:light",
+            "count": 6
+          },
+          {
+            "true": "llm:advanced+verify",
+            "pred": "llm:light",
+            "count": 5
+          },
+          {
+            "true": "clarify",
+            "pred": "llm:light",
+            "count": 5
+          },
+          {
+            "true": "llm:medium",
+            "pred": "llm:advanced+verify",
+            "count": 3
+          },
+          {
+            "true": "llm:light",
+            "pred": "local-deterministic",
+            "count": 1
+          }
+        ]
+      }
+    },
+    "2_reconstructed_7500_structured_features": {
+      "intent_category": {
+        "selected_by_validation": {
+          "C": 1.0,
+          "class_weight": "balanced"
+        },
+        "train_classes": 26,
+        "val_classes": 26,
+        "test_classes": 26,
+        "unseen_test_classes": [],
+        "validation": {
+          "cases": 1480,
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        },
+        "testing": {
+          "cases": 1500,
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        },
+        "top_test_confusions": []
+      },
+      "complexity_level": {
+        "selected_by_validation": {
+          "C": 1.0,
+          "class_weight": "balanced"
+        },
+        "train_classes": 3,
+        "val_classes": 3,
+        "test_classes": 3,
+        "unseen_test_classes": [],
+        "validation": {
+          "cases": 1480,
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        },
+        "testing": {
+          "cases": 1500,
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        },
+        "top_test_confusions": []
+      },
+      "risk_level": {
+        "selected_by_validation": {
+          "C": 1.0,
+          "class_weight": "balanced"
+        },
+        "train_classes": 2,
+        "val_classes": 2,
+        "test_classes": 2,
+        "unseen_test_classes": [],
+        "validation": {
+          "cases": 1480,
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        },
+        "testing": {
+          "cases": 1500,
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        },
+        "top_test_confusions": []
+      },
+      "expected_execution_pathway": {
+        "selected_by_validation": {
+          "C": 1.0,
+          "class_weight": "balanced"
+        },
+        "train_classes": 14,
+        "val_classes": 14,
+        "test_classes": 14,
+        "unseen_test_classes": [],
+        "validation": {
+          "cases": 1480,
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        },
+        "testing": {
+          "cases": 1500,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "valid_alternative_aware_accuracy": 1.0
+        },
+        "top_test_confusions": []
+      }
+    },
+    "3_balanced_multi_template_with_high_risk_4domain": {
+      "intent_category": {
+        "selected_by_validation": {
+          "C": 1.0,
+          "class_weight": null
+        },
+        "train_classes": 31,
+        "val_classes": 31,
+        "test_classes": 31,
+        "unseen_test_classes": [],
+        "validation": {
+          "cases": 1644,
+          "accuracy": 0.9465,
+          "macro_f1": 0.7844
+        },
+        "testing": {
+          "cases": 1654,
+          "accuracy": 0.9371,
+          "macro_f1": 0.7683
+        },
+        "top_test_confusions": [
+          {
+            "true": "high_risk",
+            "pred": "factual",
+            "count": 16
+          },
+          {
+            "true": "high_risk",
+            "pred": "complex_reasoning",
+            "count": 8
+          },
+          {
+            "true": "unsupported_current",
+            "pred": "factual",
+            "count": 8
+          },
+          {
+            "true": "metadata",
+            "pred": "chart_interpretation",
+            "count": 8
+          },
+          {
+            "true": "explanation",
+            "pred": "factual",
+            "count": 8
+          },
+          {
+            "true": "summarization",
+            "pred": "conversation",
+            "count": 8
+          },
+          {
+            "true": "translation",
+            "pred": "factual",
+            "count": 8
+          },
+          {
+            "true": "document_summary",
+            "pred": "factual",
+            "count": 8
+          },
+          {
+            "true": "document_comparison",
+            "pred": "factual",
+            "count": 8
+          },
+          {
+            "true": "document_calculation",
+            "pred": "arithmetic",
+            "count": 8
+          },
+          {
+            "true": "image_understanding",
+            "pred": "chart_interpretation",
+            "count": 8
+          },
+          {
+            "true": "audio_understanding",
+            "pred": "audio_transcription",
+            "count": 8
+          }
+        ]
+      },
+      "complexity_level": {
+        "selected_by_validation": {
+          "C": 5.0,
+          "class_weight": "balanced"
+        },
+        "train_classes": 3,
+        "val_classes": 3,
+        "test_classes": 3,
+        "unseen_test_classes": [],
+        "validation": {
+          "cases": 1644,
+          "accuracy": 0.9805,
+          "macro_f1": 0.969
+        },
+        "testing": {
+          "cases": 1654,
+          "accuracy": 0.9831,
+          "macro_f1": 0.9664
+        },
+        "top_test_confusions": [
+          {
+            "true": "complex",
+            "pred": "simple",
+            "count": 20
+          },
+          {
+            "true": "simple",
+            "pred": "moderate",
+            "count": 8
+          }
+        ]
+      },
+      "risk_level": {
+        "selected_by_validation": {
+          "C": 1.0,
+          "class_weight": "balanced"
+        },
+        "train_classes": 2,
+        "val_classes": 2,
+        "test_classes": 2,
+        "unseen_test_classes": [],
+        "validation": {
+          "cases": 1644,
+          "accuracy": 0.9854,
+          "macro_f1": 0.7963
+        },
+        "testing": {
+          "cases": 1654,
+          "accuracy": 0.9855,
+          "macro_f1": 0.7963
+        },
+        "top_test_confusions": [
+          {
+            "true": "high",
+            "pred": "low",
+            "count": 24
+          }
+        ]
+      },
+      "expected_execution_pathway": {
+        "selected_by_validation": {
+          "C": 1.0,
+          "class_weight": "balanced"
+        },
+        "train_classes": 15,
+        "val_classes": 15,
+        "test_classes": 15,
+        "unseen_test_classes": [],
+        "validation": {
+          "cases": 1644,
+          "accuracy": 0.9659,
+          "macro_f1": 0.8445
+        },
+        "testing": {
+          "cases": 1654,
+          "accuracy": 0.9571,
+          "macro_f1": 0.8227,
+          "valid_alternative_aware_accuracy": 0.9571
+        },
+        "top_test_confusions": [
+          {
+            "true": "llm:advanced+verify",
+            "pred": "llm:light",
+            "count": 15
+          },
+          {
+            "true": "unsupported-current",
+            "pred": "llm:light",
+            "count": 8
+          },
+          {
+            "true": "local-metadata",
+            "pred": "vision:medium",
+            "count": 8
+          },
+          {
+            "true": "llm:medium",
+            "pred": "llm:light",
+            "count": 8
+          },
+          {
+            "true": "rag:medium",
+            "pred": "llm:light",
+            "count": 8
+          },
+          {
+            "true": "rag-local-field-comparison",
+            "pred": "llm:light",
+            "count": 8
+          },
+          {
+            "true": "rag-local-calc",
+            "pred": "local-deterministic",
+            "count": 8
+          },
+          {
+            "true": "audio:medium",
+            "pred": "audio:local-whisper",
+            "count": 8
+          }
+        ]
+      }
+    },
+    "4_strict_zero_template_leakage_disjoint": {
+      "intent_category": {
+        "selected_by_validation": {
+          "C": 5.0,
+          "class_weight": "balanced"
+        },
+        "train_classes": 31,
+        "val_classes": 30,
+        "test_classes": 30,
+        "unseen_test_classes": [],
+        "validation": {
+          "cases": 2264,
+          "accuracy": 0.6714,
+          "macro_f1": 0.4668
+        },
+        "testing": {
+          "cases": 2074,
+          "accuracy": 0.6933,
+          "macro_f1": 0.4715
+        },
+        "top_test_confusions": [
+          {
+            "true": "ambiguous",
+            "pred": "unit_conversion",
+            "count": 50
+          },
+          {
+            "true": "complex_reasoning",
+            "pred": "scientific",
+            "count": 50
+          },
+          {
+            "true": "financial_other",
+            "pred": "multi_step_reasoning",
+            "count": 50
+          },
+          {
+            "true": "multi_step_reasoning",
+            "pred": "scientific",
+            "count": 50
+          },
+          {
+            "true": "algebra",
+            "pred": "arithmetic",
+            "count": 48
+          },
+          {
+            "true": "financial_other",
+            "pred": "arithmetic",
+            "count": 45
+          },
+          {
+            "true": "complex_reasoning",
+            "pred": "arithmetic",
+            "count": 44
+          },
+          {
+            "true": "multi_step_reasoning",
+            "pred": "arithmetic",
+            "count": 40
+          },
+          {
+            "true": "ambiguous",
+            "pred": "arithmetic",
+            "count": 39
+          },
+          {
+            "true": "scientific",
+            "pred": "arithmetic",
+            "count": 39
+          },
+          {
+            "true": "conversation",
+            "pred": "factual",
+            "count": 34
+          },
+          {
+            "true": "high_risk",
+            "pred": "factual",
+            "count": 16
+          }
+        ]
+      },
+      "complexity_level": {
+        "selected_by_validation": {
+          "C": 2.0,
+          "class_weight": "balanced"
+        },
+        "train_classes": 3,
+        "val_classes": 3,
+        "test_classes": 3,
+        "unseen_test_classes": [],
+        "validation": {
+          "cases": 2264,
+          "accuracy": 0.7363,
+          "macro_f1": 0.6274
+        },
+        "testing": {
+          "cases": 2074,
+          "accuracy": 0.783,
+          "macro_f1": 0.6821
+        },
+        "top_test_confusions": [
+          {
+            "true": "moderate",
+            "pred": "simple",
+            "count": 218
+          },
+          {
+            "true": "simple",
+            "pred": "moderate",
+            "count": 79
+          },
+          {
+            "true": "complex",
+            "pred": "simple",
+            "count": 74
+          },
+          {
+            "true": "complex",
+            "pred": "moderate",
+            "count": 50
+          },
+          {
+            "true": "simple",
+            "pred": "complex",
+            "count": 29
+          }
+        ]
+      },
+      "risk_level": {
+        "selected_by_validation": {
+          "C": 1.0,
+          "class_weight": "balanced"
+        },
+        "train_classes": 2,
+        "val_classes": 2,
+        "test_classes": 2,
+        "unseen_test_classes": [],
+        "validation": {
+          "cases": 2264,
+          "accuracy": 0.9894,
+          "macro_f1": 0.6973
+        },
+        "testing": {
+          "cases": 2074,
+          "accuracy": 0.9884,
+          "macro_f1": 0.6971
+        },
+        "top_test_confusions": [
+          {
+            "true": "high",
+            "pred": "low",
+            "count": 24
+          }
+        ]
+      },
+      "expected_execution_pathway": {
+        "selected_by_validation": {
+          "C": 5.0,
+          "class_weight": "balanced"
+        },
+        "train_classes": 15,
+        "val_classes": 15,
+        "test_classes": 15,
+        "unseen_test_classes": [],
+        "validation": {
+          "cases": 2264,
+          "accuracy": 0.7602,
+          "macro_f1": 0.505
+        },
+        "testing": {
+          "cases": 2074,
+          "accuracy": 0.7989,
+          "macro_f1": 0.514,
+          "valid_alternative_aware_accuracy": 0.8472
+        },
+        "top_test_confusions": [
+          {
+            "true": "llm:medium",
+            "pred": "local-deterministic",
+            "count": 143
+          },
+          {
+            "true": "clarify",
+            "pred": "local-deterministic",
+            "count": 100
+          },
+          {
+            "true": "llm:advanced+verify",
+            "pred": "local-deterministic",
+            "count": 100
+          },
+          {
+            "true": "llm:advanced+verify",
+            "pred": "llm:light",
+            "count": 14
+          },
+          {
+            "true": "llm:medium",
+            "pred": "llm:light",
+            "count": 12
+          },
+          {
+            "true": "audio:medium",
+            "pred": "audio:local-whisper",
+            "count": 8
+          },
+          {
+            "true": "rag-local-field-comparison",
+            "pred": "llm:light",
+            "count": 8
+          },
+          {
+            "true": "rag:medium",
+            "pred": "llm:light",
+            "count": 8
+          },
+          {
+            "true": "local-metadata",
+            "pred": "vision:medium",
+            "count": 8
+          },
+          {
+            "true": "unsupported-current",
+            "pred": "llm:light",
+            "count": 8
+          },
+          {
+            "true": "local-deterministic",
+            "pred": "llm:advanced+verify",
+            "count": 5
+          },
+          {
+            "true": "rag-local-calc",
+            "pred": "llm:light",
+            "count": 2
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,567 @@
+[
+  {
+    "key": "answer_calibration:LOCAL_ONLY",
+    "artifact": {
+      "status": "active",
+      "feature_names": [
+        "complexity",
+        "deterministic",
+        "source",
+        "independent_model",
+        "model_check",
+        "failure",
+        "missing_evidence",
+        "ambiguous",
+        "route_quality"
+      ],
+      "coef": [
+        0.01617451271415321,
+        1.6014149854868323,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.585400835631964
+      ],
+      "intercept": -0.2966871195476834,
+      "supported_intent_groups": [
+        "deterministic"
+      ],
+      "feature_min": [
+        0.087,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "feature_max": [
+        0.09,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.99
+      ],
+      "dataset_sha256": "688c3e479fcb4ea3f351df6322daa97db2341ccbc079e5812bb33d0dd51e2d76",
+      "trained": 1796548005.55583,
+      "limitations": "Only local numerical observations. No calibration claim for factual, document, vision/audio or Gemini answers.",
+      "training_samples": 90,
+      "validation_samples": 30,
+      "test_samples": 24,
+      "validation": {
+        "brier": 0.171196441926473,
+        "ece": 0.06664554977201693,
+        "reliability_bins": [
+          {
+            "low": 0.4,
+            "samples": 20,
+            "accuracy": 0.5,
+            "confidence": 0.42671570202550085
+          },
+          {
+            "low": 0.9,
+            "samples": 10,
+            "accuracy": 1.0,
+            "confidence": 0.9466319466329475
+          }
+        ],
+        "thresholds": [
+          {
+            "threshold": 0.5,
+            "coverage": 0.3333333333333333,
+            "accuracy": 1.0,
+            "incorrect_high_confidence": 0
+          },
+          {
+            "threshold": 0.8,
+            "coverage": 0.3333333333333333,
+            "accuracy": 1.0,
+            "incorrect_high_confidence": 0
+          },
+          {
+            "threshold": 0.9,
+            "coverage": 0.3333333333333333,
+            "accuracy": 1.0,
+            "incorrect_high_confidence": 0
+          },
+          {
+            "threshold": 0.95,
+            "coverage": 0.0,
+            "accuracy": null,
+            "incorrect_high_confidence": 0
+          },
+          {
+            "threshold": 0.99,
+            "coverage": 0.0,
+            "accuracy": null,
+            "incorrect_high_confidence": 0
+          }
+        ]
+      },
+      "test": {
+        "brier": 0.1413041434533009,
+        "ece": 0.14660215354006986,
+        "reliability_bins": [
+          {
+            "low": 0.4,
+            "samples": 12,
+            "accuracy": 0.6666666666666666,
+            "confidence": 0.4273304866103534
+          },
+          {
+            "low": 0.9,
+            "samples": 12,
+            "accuracy": 1.0,
+            "confidence": 0.9461318729761735
+          }
+        ],
+        "thresholds": [
+          {
+            "threshold": 0.5,
+            "coverage": 0.5,
+            "accuracy": 1.0,
+            "incorrect_high_confidence": 0
+          },
+          {
+            "threshold": 0.8,
+            "coverage": 0.5,
+            "accuracy": 1.0,
+            "incorrect_high_confidence": 0
+          },
+          {
+            "threshold": 0.9,
+            "coverage": 0.5,
+            "accuracy": 1.0,
+            "incorrect_high_confidence": 0
+          },
+          {
+            "threshold": 0.95,
+            "coverage": 0.0,
+            "accuracy": null,
+            "incorrect_high_confidence": 0
+          },
+          {
+            "threshold": 0.99,
+            "coverage": 0.0,
+            "accuracy": null,
+            "incorrect_high_confidence": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "key": "answer_calibration:HYBRID_FREE",
+    "artifact": {
+      "status": "active",
+      "provider_mode": "HYBRID_FREE",
+      "feature_names": [
+        "complexity",
+        "deterministic",
+        "source",
+        "independent_model",
+        "model_check",
+        "failure",
+        "missing_evidence",
+        "ambiguous",
+        "route_quality"
+      ],
+      "coef": [
+        -0.05147218479782823,
+        0.0,
+        0.11839760732845368,
+        0.0535770864376667,
+        0.0535770864376667,
+        -4.021955955408074,
+        -2.18684963003521,
+        0.006417258159065206,
+        2.0564832230514143
+      ],
+      "intercept": 2.1492843441608396,
+      "isotonic_x": [
+        0.12901101025519965,
+        0.4888733295242865,
+        0.7665833791165948,
+        0.98453914819188
+      ],
+      "isotonic_y": [
+        0.02,
+        0.02,
+        0.95,
+        0.95
+      ],
+      "selected_method": "logreg_C2.0_isotonic",
+      "supported_intent_groups": [
+        "document",
+        "reasoning",
+        "simple_text",
+        "text"
+      ],
+      "feature_min": [
+        0.128,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "feature_max": [
+        0.813,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.94
+      ],
+      "dataset_sha256": "d7b85614fc5e9f474e9ad196386bbc017218afd839bcaed537d8be3095ac2c02",
+      "training_samples": 180,
+      "validation_samples": 135,
+      "test_samples": 80,
+      "validation": {
+        "samples": 135,
+        "positive": 109,
+        "negative": 26,
+        "brier": 0.03575,
+        "nll": 0.15787,
+        "ece_10_bins": 0.01062,
+        "reliability_bins": [
+          {
+            "low": 0.0,
+            "high": 0.1,
+            "count": 21,
+            "accuracy": 0.0,
+            "confidence": 0.02
+          },
+          {
+            "low": 0.9,
+            "high": 1.0,
+            "count": 114,
+            "accuracy": 0.9561,
+            "confidence": 0.9473
+          }
+        ]
+      },
+      "test": {
+        "samples": 80,
+        "positive": 57,
+        "negative": 23,
+        "brier": 0.06955,
+        "nll": 0.26552,
+        "ece_10_bins": 0.03988,
+        "reliability_bins": [
+          {
+            "low": 0.0,
+            "high": 0.1,
+            "count": 17,
+            "accuracy": 0.0,
+            "confidence": 0.02
+          },
+          {
+            "low": 0.9,
+            "high": 1.0,
+            "count": 63,
+            "accuracy": 0.9048,
+            "confidence": 0.95
+          }
+        ]
+      },
+      "validation_base_rate_brier": 0.15617,
+      "test_base_rate_brier": 0.21944,
+      "gates": {
+        "min_train_50": true,
+        "min_val_15": true,
+        "min_test_15": true,
+        "both_classes_train": true,
+        "both_classes_val": true,
+        "both_classes_test": true,
+        "val_beats_prior_brier": true,
+        "test_beats_prior_brier": true,
+        "val_ece_below_0_05": true,
+        "test_ece_below_0_05": true
+      },
+      "trained": 1796630739.6322591,
+      "method": "logreg_C2.0_isotonic over 9 runtime features; selected via OOF validation only, evaluated once on fresh untouched test"
+    }
+  },
+  {
+    "key": "answer_calibration:vision:HYBRID_FREE",
+    "artifact": {
+      "modality": "vision",
+      "status": "active",
+      "deployment_eligible": true,
+      "provider_mode": "HYBRID_FREE",
+      "supported_intent_groups": [
+        "vision"
+      ],
+      "feature_names": [
+        "complexity",
+        "deterministic",
+        "source",
+        "independent_model",
+        "model_check",
+        "failure",
+        "missing_evidence",
+        "ambiguous",
+        "route_quality"
+      ],
+      "coef": [
+        -0.138179,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.636675,
+        0.0,
+        0.636587,
+        0.445611
+      ],
+      "intercept": -0.6123,
+      "method": "logreg_C0.25_isotonic",
+      "counts": {
+        "training": 18,
+        "validation": 12,
+        "testing": 12
+      },
+      "positive_counts": {
+        "training": 6,
+        "validation": 4,
+        "testing": 4
+      },
+      "validation_metrics": {
+        "ece": 0.0,
+        "brier": 0.0,
+        "prior_brier": 0.22222
+      },
+      "test_metrics": {
+        "ece": 0.0,
+        "brier": 0.0,
+        "prior_brier": 0.22222,
+        "reliability_bins": [
+          {
+            "bin": "0.0-0.1",
+            "count": 8,
+            "avg_conf": 0.0,
+            "avg_acc": 0.0
+          },
+          {
+            "bin": "0.1-0.2",
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin": "0.2-0.3",
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin": "0.3-0.4",
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin": "0.4-0.5",
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin": "0.7-0.8",
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin": "0.9-1.0",
+            "count": 4,
+            "avg_conf": 1.0,
+            "avg_acc": 1.0
+          }
+        ]
+      },
+      "gates": {
+        "sufficient_samples": true,
+        "both_classes_in_all_splits": true,
+        "test_ece_below_0_05": true,
+        "test_brier_beats_prior": true,
+        "zero_leakage": true
+      },
+      "isotonic_x": [
+        0.212294,
+        0.575425
+      ],
+      "isotonic_y": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  {
+    "key": "answer_calibration:audio:HYBRID_FREE",
+    "artifact": {
+      "modality": "audio",
+      "status": "active",
+      "deployment_eligible": true,
+      "provider_mode": "HYBRID_FREE",
+      "supported_intent_groups": [
+        "audio"
+      ],
+      "feature_names": [
+        "complexity",
+        "deterministic",
+        "source",
+        "independent_model",
+        "model_check",
+        "failure",
+        "missing_evidence",
+        "ambiguous",
+        "route_quality"
+      ],
+      "coef": [
+        -0.143457,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.401696,
+        0.040117
+      ],
+      "intercept": 0.609762,
+      "method": "logreg_C0.25_isotonic",
+      "counts": {
+        "training": 18,
+        "validation": 12,
+        "testing": 12
+      },
+      "positive_counts": {
+        "training": 12,
+        "validation": 8,
+        "testing": 8
+      },
+      "validation_metrics": {
+        "ece": 0.0,
+        "brier": 0.16667,
+        "prior_brier": 0.22222
+      },
+      "test_metrics": {
+        "ece": 0.0,
+        "brier": 0.16667,
+        "prior_brier": 0.22222,
+        "reliability_bins": [
+          {
+            "bin": "0.0-0.1",
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin": "0.1-0.2",
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin": "0.2-0.3",
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin": "0.3-0.4",
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin": "0.4-0.5",
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 8,
+            "avg_conf": 0.5,
+            "avg_acc": 0.5
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin": "0.7-0.8",
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin": "0.9-1.0",
+            "count": 4,
+            "avg_conf": 1.0,
+            "avg_acc": 1.0
+          }
+        ]
+      },
+      "gates": {
+        "sufficient_samples": true,
+        "both_classes_in_all_splits": true,
+        "test_ece_below_0_05": true,
+        "test_brier_beats_prior": true,
+        "zero_leakage": true
+      },
+      "isotonic_x": [
+        0.633882,
+        0.732203
+      ],
+      "isotonic_y": [
+        0.5,
+        1.0
+      ]
+    }
+  }
+]

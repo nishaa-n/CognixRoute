@@ -1,0 +1,2346 @@
+[
+  {
+    "evaluation_only": false,
+    "id": "909ac841a5be40538f30d81e60abbe4e",
+    "engine_version": "3.0",
+    "client_request_id": null,
+    "mode": "live",
+    "document_ids": [],
+    "attachment_ids": [
+      "acd6f05673794138ada65b8ef1fe61d9"
+    ],
+    "prompt": "Transcribe the attached audio verbatim.",
+    "profile": "auto",
+    "baseline": false,
+    "candidate": null,
+    "budget": {
+      "model_calls": 3,
+      "tool_calls": 12,
+      "escalations": 2,
+      "seconds": 65.0,
+      "output_tokens": 1536,
+      "input_tokens": 60000,
+      "max_cost": 0.02
+    },
+    "optimization_weights": {
+      "quality": 0.55,
+      "cost": 0.15,
+      "latency": 0.15,
+      "risk": 0.15
+    },
+    "threshold": 0.85,
+    "status": "completed",
+    "analysis": {
+      "complexity_prediction": null,
+      "intent": "audio_transcription",
+      "operation": "audio_transcription",
+      "secondary_intents": [],
+      "group": "audio",
+      "category": "moderate",
+      "complexity": "moderate",
+      "score": 0.588,
+      "risk": "normal",
+      "capabilities": [
+        "audio",
+        "generation"
+      ],
+      "tools": [],
+      "modalities": [
+        "text",
+        "audio"
+      ],
+      "retrieval": false,
+      "verification": "proportionate",
+      "parameters": {},
+      "confidence": 0.95,
+      "source": "rules",
+      "classifier": {
+        "label": "audio_transcription",
+        "confidence": 0.9884,
+        "top": [
+          [
+            "audio_transcription",
+            0.9884
+          ],
+          [
+            "audio_understanding",
+            0.0013
+          ],
+          [
+            "image_understanding",
+            0.0011
+          ],
+          [
+            "document_qa",
+            0.0009
+          ],
+          [
+            "chart_interpretation",
+            0.0006
+          ],
+          [
+            "explanation",
+            0.0006
+          ]
+        ]
+      },
+      "needs_llm_classification": false,
+      "current_evidence_missing": false,
+      "rationale": "Audio attachment \u2192 audio-capable model required"
+    },
+    "plans": [
+      {
+        "id": "audio:light",
+        "family": "audio:light",
+        "nodes": [
+          {
+            "id": "audio",
+            "component": "light",
+            "operation": "audio",
+            "dependencies": [],
+            "kind": "model",
+            "model": "gemini-3.1-flash-lite",
+            "params": {},
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 1,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 1939.059,
+            "usage": {
+              "promptTokenCount": 588,
+              "candidatesTokenCount": 25,
+              "totalTokenCount": 613,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 313
+                },
+                {
+                  "modality": "AUDIO",
+                  "tokenCount": 275
+                }
+              ],
+              "serviceTier": "standard"
+            },
+            "cost": 0.00025325,
+            "input": {
+              "media_estimates": [
+                {
+                  "input_tokens": 504,
+                  "audio_tokens": 504,
+                  "basis": "duration \u00d7 32 audio tokens/s with 25% headroom + overhead"
+                }
+              ],
+              "estimated_input_tokens": 1113
+            },
+            "output": {
+              "text": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+              "model": "gemini-3.1-flash-lite",
+              "finish_reason": "STOP"
+            },
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "audio"
+            ],
+            "kind": "internal",
+            "model": null,
+            "params": {},
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.865,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": {
+              "answer": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+              "steps": [],
+              "verification_status": "heuristic",
+              "checks": []
+            },
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.271,
+        "predicted_latency_ms": 1517.8,
+        "expected_quality": 0.72,
+        "expected_cost": 0.00063225,
+        "cost_status": "estimated list price",
+        "reliability": 1.0,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "rationale": "audio:light: expected quality 0.72 (prior), predicted 1.52s, 1 model / 0 tool calls, cost estimated list price. Utility 0.271 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+        "rejections": [],
+        "not_selected_reason": null,
+        "independent_verifier": null
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "audio:medium",
+        "family": "audio:medium",
+        "nodes": [
+          {
+            "id": "audio",
+            "component": "medium",
+            "operation": "audio",
+            "dependencies": [],
+            "kind": "model",
+            "model": "gemini-3.5-flash-lite",
+            "params": {},
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "audio"
+            ],
+            "kind": "internal",
+            "model": null,
+            "params": {},
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.23452,
+        "predicted_latency_ms": 3573.9,
+        "expected_quality": 0.8,
+        "expected_cost": 0.0010387,
+        "cost_status": "estimated list price",
+        "reliability": 1.0,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "rationale": "audio:medium: expected quality 0.80 (prior), predicted 3.57s, 1 model / 0 tool calls, cost estimated list price. Utility 0.235 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+        "rejections": [],
+        "not_selected_reason": "lower utility: slower, more expensive",
+        "independent_verifier": null
+      },
+      {
+        "id": "audio:advanced",
+        "family": "audio:advanced",
+        "nodes": [
+          {
+            "id": "audio",
+            "component": "advanced",
+            "operation": "audio",
+            "dependencies": [],
+            "kind": "model",
+            "model": null,
+            "params": {},
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "audio"
+            ],
+            "kind": "internal",
+            "model": null,
+            "params": {},
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.3326,
+        "predicted_latency_ms": 5004.0,
+        "expected_quality": 0.86,
+        "expected_cost": null,
+        "cost_status": "unavailable: no sourced price for a model in this route",
+        "reliability": 1.0,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "rationale": "audio:advanced: expected quality 0.86 (prior), predicted 5.00s, 1 model / 0 tool calls, cost unavailable: no sourced price for a model in this route. Utility 0.333 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+        "rejections": [
+          "advanced unavailable (cooling down for 41945s (quota_daily))",
+          "advanced model does not declare audio support",
+          "monetary cap set but route cost cannot be estimated from sourced pricing"
+        ],
+        "not_selected_reason": "rejected: advanced unavailable (cooling down for 41945s (quota_daily)); advanced model does not declare audio support; monetary cap set but route cost cannot be estimated from sourced pricing",
+        "independent_verifier": null
+      }
+    ],
+    "events": [
+      {
+        "event": "analysis",
+        "request_id": "909ac841a5be40538f30d81e60abbe4e",
+        "elapsed_ms": 52.04,
+        "analysis": {
+          "complexity_prediction": null,
+          "intent": "audio_transcription",
+          "operation": "audio_transcription",
+          "secondary_intents": [],
+          "group": "audio",
+          "category": "moderate",
+          "complexity": "moderate",
+          "score": 0.588,
+          "risk": "normal",
+          "capabilities": [
+            "audio",
+            "generation"
+          ],
+          "tools": [],
+          "modalities": [
+            "text",
+            "audio"
+          ],
+          "retrieval": false,
+          "verification": "proportionate",
+          "parameters": {},
+          "confidence": 0.95,
+          "source": "rules",
+          "classifier": {
+            "label": "audio_transcription",
+            "confidence": 0.9884,
+            "top": [
+              [
+                "audio_transcription",
+                0.9884
+              ],
+              [
+                "audio_understanding",
+                0.0013
+              ],
+              [
+                "image_understanding",
+                0.0011
+              ],
+              [
+                "document_qa",
+                0.0009
+              ],
+              [
+                "chart_interpretation",
+                0.0006
+              ],
+              [
+                "explanation",
+                0.0006
+              ]
+            ]
+          },
+          "needs_llm_classification": false,
+          "current_evidence_missing": false,
+          "rationale": "Audio attachment \u2192 audio-capable model required"
+        }
+      },
+      {
+        "event": "plan",
+        "request_id": "909ac841a5be40538f30d81e60abbe4e",
+        "elapsed_ms": 57.1,
+        "plan": {
+          "id": "audio:light",
+          "family": "audio:light",
+          "nodes": [
+            {
+              "id": "audio",
+              "component": "light",
+              "operation": "audio",
+              "dependencies": [],
+              "kind": "model",
+              "model": "gemini-3.1-flash-lite",
+              "params": {},
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compose",
+              "component": "composer",
+              "operation": "compose",
+              "dependencies": [
+                "audio"
+              ],
+              "kind": "internal",
+              "model": null,
+              "params": {},
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            }
+          ],
+          "score": 0.271,
+          "predicted_latency_ms": 1517.8,
+          "expected_quality": 0.72,
+          "expected_cost": 0.00063225,
+          "cost_status": "estimated list price",
+          "reliability": 1.0,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "rationale": "audio:light: expected quality 0.72 (prior), predicted 1.52s, 1 model / 0 tool calls, cost estimated list price. Utility 0.271 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+          "rejections": [],
+          "not_selected_reason": null,
+          "independent_verifier": null
+        },
+        "alternatives": [
+          {
+            "id": "audio:medium",
+            "family": "audio:medium",
+            "nodes": [
+              {
+                "id": "audio",
+                "component": "medium",
+                "operation": "audio",
+                "dependencies": [],
+                "kind": "model",
+                "model": "gemini-3.5-flash-lite",
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "audio"
+                ],
+                "kind": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.23452,
+            "predicted_latency_ms": 3573.9,
+            "expected_quality": 0.8,
+            "expected_cost": 0.0010387,
+            "cost_status": "estimated list price",
+            "reliability": 1.0,
+            "model_calls": 1,
+            "tool_calls": 0,
+            "rationale": "audio:medium: expected quality 0.80 (prior), predicted 3.57s, 1 model / 0 tool calls, cost estimated list price. Utility 0.235 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+            "rejections": [],
+            "not_selected_reason": "lower utility: slower, more expensive",
+            "independent_verifier": null
+          },
+          {
+            "id": "audio:advanced",
+            "family": "audio:advanced",
+            "nodes": [
+              {
+                "id": "audio",
+                "component": "advanced",
+                "operation": "audio",
+                "dependencies": [],
+                "kind": "model",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "audio"
+                ],
+                "kind": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.3326,
+            "predicted_latency_ms": 5004.0,
+            "expected_quality": 0.86,
+            "expected_cost": null,
+            "cost_status": "unavailable: no sourced price for a model in this route",
+            "reliability": 1.0,
+            "model_calls": 1,
+            "tool_calls": 0,
+            "rationale": "audio:advanced: expected quality 0.86 (prior), predicted 5.00s, 1 model / 0 tool calls, cost unavailable: no sourced price for a model in this route. Utility 0.333 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+            "rejections": [
+              "advanced unavailable (cooling down for 41945s (quota_daily))",
+              "advanced model does not declare audio support",
+              "monetary cap set but route cost cannot be estimated from sourced pricing"
+            ],
+            "not_selected_reason": "rejected: advanced unavailable (cooling down for 41945s (quota_daily)); advanced model does not declare audio support; monetary cap set but route cost cannot be estimated from sourced pricing",
+            "independent_verifier": null
+          }
+        ],
+        "attempt": 0
+      },
+      {
+        "event": "node_started",
+        "request_id": "909ac841a5be40538f30d81e60abbe4e",
+        "elapsed_ms": 58.0,
+        "node": {
+          "id": "audio",
+          "component": "light",
+          "operation": "audio",
+          "dependencies": [],
+          "kind": "model",
+          "model": "gemini-3.1-flash-lite",
+          "params": {},
+          "status": "running",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_finished",
+        "request_id": "909ac841a5be40538f30d81e60abbe4e",
+        "elapsed_ms": 1997.17,
+        "node": {
+          "id": "audio",
+          "component": "light",
+          "operation": "audio",
+          "dependencies": [],
+          "kind": "model",
+          "model": "gemini-3.1-flash-lite",
+          "params": {},
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 1,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 1939.059,
+          "usage": {
+            "promptTokenCount": 588,
+            "candidatesTokenCount": 25,
+            "totalTokenCount": 613,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 313
+              },
+              {
+                "modality": "AUDIO",
+                "tokenCount": 275
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "cost": 0.00025325,
+          "input": {
+            "media_estimates": [
+              {
+                "input_tokens": 504,
+                "audio_tokens": 504,
+                "basis": "duration \u00d7 32 audio tokens/s with 25% headroom + overhead"
+              }
+            ],
+            "estimated_input_tokens": 1113
+          },
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_started",
+        "request_id": "909ac841a5be40538f30d81e60abbe4e",
+        "elapsed_ms": 1997.43,
+        "node": {
+          "id": "compose",
+          "component": "composer",
+          "operation": "compose",
+          "dependencies": [
+            "audio"
+          ],
+          "kind": "internal",
+          "model": null,
+          "params": {},
+          "status": "running",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_finished",
+        "request_id": "909ac841a5be40538f30d81e60abbe4e",
+        "elapsed_ms": 1998.3,
+        "node": {
+          "id": "compose",
+          "component": "composer",
+          "operation": "compose",
+          "dependencies": [
+            "audio"
+          ],
+          "kind": "internal",
+          "model": null,
+          "params": {},
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0.865,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": {
+            "answer": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+            "steps": [],
+            "verification_status": "heuristic",
+            "checks": []
+          },
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "done",
+        "request_id": "909ac841a5be40538f30d81e60abbe4e",
+        "elapsed_ms": 2000.38,
+        "trace": {
+          "evaluation_only": false,
+          "id": "909ac841a5be40538f30d81e60abbe4e",
+          "engine_version": "3.0",
+          "client_request_id": null,
+          "mode": "live",
+          "document_ids": [],
+          "attachment_ids": [
+            "acd6f05673794138ada65b8ef1fe61d9"
+          ],
+          "prompt": "Transcribe the attached audio verbatim.",
+          "profile": "auto",
+          "baseline": false,
+          "candidate": null,
+          "budget": {
+            "model_calls": 3,
+            "tool_calls": 12,
+            "escalations": 2,
+            "seconds": 65.0,
+            "output_tokens": 1536,
+            "input_tokens": 60000,
+            "max_cost": 0.02
+          },
+          "optimization_weights": {
+            "quality": 0.55,
+            "cost": 0.15,
+            "latency": 0.15,
+            "risk": 0.15
+          },
+          "threshold": 0.85,
+          "status": "completed",
+          "analysis": {
+            "complexity_prediction": null,
+            "intent": "audio_transcription",
+            "operation": "audio_transcription",
+            "secondary_intents": [],
+            "group": "audio",
+            "category": "moderate",
+            "complexity": "moderate",
+            "score": 0.588,
+            "risk": "normal",
+            "capabilities": [
+              "audio",
+              "generation"
+            ],
+            "tools": [],
+            "modalities": [
+              "text",
+              "audio"
+            ],
+            "retrieval": false,
+            "verification": "proportionate",
+            "parameters": {},
+            "confidence": 0.95,
+            "source": "rules",
+            "classifier": {
+              "label": "audio_transcription",
+              "confidence": 0.9884,
+              "top": [
+                [
+                  "audio_transcription",
+                  0.9884
+                ],
+                [
+                  "audio_understanding",
+                  0.0013
+                ],
+                [
+                  "image_understanding",
+                  0.0011
+                ],
+                [
+                  "document_qa",
+                  0.0009
+                ],
+                [
+                  "chart_interpretation",
+                  0.0006
+                ],
+                [
+                  "explanation",
+                  0.0006
+                ]
+              ]
+            },
+            "needs_llm_classification": false,
+            "current_evidence_missing": false,
+            "rationale": "Audio attachment \u2192 audio-capable model required"
+          },
+          "plans": [
+            {
+              "id": "audio:light",
+              "family": "audio:light",
+              "nodes": [
+                {
+                  "id": "audio",
+                  "component": "light",
+                  "operation": "audio",
+                  "dependencies": [],
+                  "kind": "model",
+                  "model": "gemini-3.1-flash-lite",
+                  "params": {},
+                  "status": "completed",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 1,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 1939.059,
+                  "usage": {
+                    "promptTokenCount": 588,
+                    "candidatesTokenCount": 25,
+                    "totalTokenCount": 613,
+                    "promptTokensDetails": [
+                      {
+                        "modality": "TEXT",
+                        "tokenCount": 313
+                      },
+                      {
+                        "modality": "AUDIO",
+                        "tokenCount": 275
+                      }
+                    ],
+                    "serviceTier": "standard"
+                  },
+                  "cost": 0.00025325,
+                  "input": {
+                    "media_estimates": [
+                      {
+                        "input_tokens": 504,
+                        "audio_tokens": 504,
+                        "basis": "duration \u00d7 32 audio tokens/s with 25% headroom + overhead"
+                      }
+                    ],
+                    "estimated_input_tokens": 1113
+                  },
+                  "output": {
+                    "text": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+                    "model": "gemini-3.1-flash-lite",
+                    "finish_reason": "STOP"
+                  },
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "audio"
+                  ],
+                  "kind": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "completed",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0.865,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": {
+                    "answer": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+                    "steps": [],
+                    "verification_status": "heuristic",
+                    "checks": []
+                  },
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.271,
+              "predicted_latency_ms": 1517.8,
+              "expected_quality": 0.72,
+              "expected_cost": 0.00063225,
+              "cost_status": "estimated list price",
+              "reliability": 1.0,
+              "model_calls": 1,
+              "tool_calls": 0,
+              "rationale": "audio:light: expected quality 0.72 (prior), predicted 1.52s, 1 model / 0 tool calls, cost estimated list price. Utility 0.271 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+              "rejections": [],
+              "not_selected_reason": null,
+              "independent_verifier": null
+            }
+          ],
+          "alternatives": [
+            {
+              "id": "audio:medium",
+              "family": "audio:medium",
+              "nodes": [
+                {
+                  "id": "audio",
+                  "component": "medium",
+                  "operation": "audio",
+                  "dependencies": [],
+                  "kind": "model",
+                  "model": "gemini-3.5-flash-lite",
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "audio"
+                  ],
+                  "kind": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.23452,
+              "predicted_latency_ms": 3573.9,
+              "expected_quality": 0.8,
+              "expected_cost": 0.0010387,
+              "cost_status": "estimated list price",
+              "reliability": 1.0,
+              "model_calls": 1,
+              "tool_calls": 0,
+              "rationale": "audio:medium: expected quality 0.80 (prior), predicted 3.57s, 1 model / 0 tool calls, cost estimated list price. Utility 0.235 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+              "rejections": [],
+              "not_selected_reason": "lower utility: slower, more expensive",
+              "independent_verifier": null
+            },
+            {
+              "id": "audio:advanced",
+              "family": "audio:advanced",
+              "nodes": [
+                {
+                  "id": "audio",
+                  "component": "advanced",
+                  "operation": "audio",
+                  "dependencies": [],
+                  "kind": "model",
+                  "model": null,
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "audio"
+                  ],
+                  "kind": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.3326,
+              "predicted_latency_ms": 5004.0,
+              "expected_quality": 0.86,
+              "expected_cost": null,
+              "cost_status": "unavailable: no sourced price for a model in this route",
+              "reliability": 1.0,
+              "model_calls": 1,
+              "tool_calls": 0,
+              "rationale": "audio:advanced: expected quality 0.86 (prior), predicted 5.00s, 1 model / 0 tool calls, cost unavailable: no sourced price for a model in this route. Utility 0.333 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+              "rejections": [
+                "advanced unavailable (cooling down for 41945s (quota_daily))",
+                "advanced model does not declare audio support",
+                "monetary cap set but route cost cannot be estimated from sourced pricing"
+              ],
+              "not_selected_reason": "rejected: advanced unavailable (cooling down for 41945s (quota_daily)); advanced model does not declare audio support; monetary cap set but route cost cannot be estimated from sourced pricing",
+              "independent_verifier": null
+            }
+          ],
+          "answer": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+          "steps": [],
+          "citations": [],
+          "verification": {
+            "status": "heuristic",
+            "checks": []
+          },
+          "confidence": {
+            "score": 0.72,
+            "calibrated_probability": null,
+            "kind": "heuristic",
+            "status": "heuristic",
+            "verified": false,
+            "category": "moderate",
+            "calibrated": false,
+            "threshold": 0.85,
+            "meets_requirement": true,
+            "policy": "proportionate: simple low-risk request, threshold not applied to an unverified heuristic",
+            "checks": [],
+            "uncertainty": [
+              "No independent verification ran; score is the route's prior expected quality, not a probability"
+            ]
+          },
+          "model_calls": 1,
+          "provider_attempts": 1,
+          "tool_calls": 0,
+          "tokens": 613,
+          "token_breakdown": {
+            "input": 588,
+            "output": 25,
+            "thinking": 0
+          },
+          "cost": 0.00025325,
+          "cost_status": "estimated list price from provider-reported tokens (free-tier usage is not billed)",
+          "cost_by_model": {
+            "gemini-3.1-flash-lite": 0.00025325
+          },
+          "models_used": [
+            "gemini-3.1-flash-lite"
+          ],
+          "tools_used": [],
+          "duration_ms": 2000.33,
+          "timing": {
+            "planner_ms": 55.54,
+            "model_ms": 1938.89,
+            "tool_ms": 0.86,
+            "retrieval_ms": 0,
+            "verification_ms": 0,
+            "escalation_ms": 0
+          },
+          "escalations": 0,
+          "escalation_log": [],
+          "termination": "heuristic; proportionate: simple low-risk request, threshold not applied to an unverified heuristic",
+          "error": null,
+          "simulated": false,
+          "successful": true
+        }
+      }
+    ],
+    "answer": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+    "steps": [],
+    "citations": [],
+    "verification": {
+      "status": "heuristic",
+      "checks": []
+    },
+    "confidence": {
+      "score": 0.72,
+      "calibrated_probability": null,
+      "kind": "heuristic",
+      "status": "heuristic",
+      "verified": false,
+      "category": "moderate",
+      "calibrated": false,
+      "threshold": 0.85,
+      "meets_requirement": true,
+      "policy": "proportionate: simple low-risk request, threshold not applied to an unverified heuristic",
+      "checks": [],
+      "uncertainty": [
+        "No independent verification ran; score is the route's prior expected quality, not a probability"
+      ]
+    },
+    "model_calls": 1,
+    "provider_attempts": 1,
+    "tool_calls": 0,
+    "tokens": 613,
+    "token_breakdown": {
+      "input": 588,
+      "output": 25,
+      "thinking": 0
+    },
+    "cost": 0.00025325,
+    "cost_status": "estimated list price from provider-reported tokens (free-tier usage is not billed)",
+    "cost_by_model": {
+      "gemini-3.1-flash-lite": 0.00025325
+    },
+    "models_used": [
+      "gemini-3.1-flash-lite"
+    ],
+    "tools_used": [],
+    "duration_ms": 2000.33,
+    "timing": {
+      "planner_ms": 55.54,
+      "model_ms": 1938.89,
+      "tool_ms": 0.86,
+      "retrieval_ms": 0,
+      "verification_ms": 0,
+      "escalation_ms": 0
+    },
+    "escalations": 0,
+    "escalation_log": [],
+    "termination": "heuristic; proportionate: simple low-risk request, threshold not applied to an unverified heuristic",
+    "error": null,
+    "simulated": false,
+    "successful": true,
+    "created": "2026-12-05 20:25:56",
+    "legacy": false
+  },
+  {
+    "evaluation_only": false,
+    "id": "cd063c1495e841338900cf5b6cfde347",
+    "engine_version": "3.0",
+    "client_request_id": null,
+    "mode": "live",
+    "document_ids": [],
+    "attachment_ids": [
+      "acd6f05673794138ada65b8ef1fe61d9"
+    ],
+    "prompt": "What does the speaker ask Americans to do for their country, according to the audio?",
+    "profile": "auto",
+    "baseline": false,
+    "candidate": null,
+    "budget": {
+      "model_calls": 3,
+      "tool_calls": 12,
+      "escalations": 2,
+      "seconds": 65.0,
+      "output_tokens": 1536,
+      "input_tokens": 60000,
+      "max_cost": 0.02
+    },
+    "optimization_weights": {
+      "quality": 0.55,
+      "cost": 0.15,
+      "latency": 0.15,
+      "risk": 0.15
+    },
+    "threshold": 0.85,
+    "status": "completed",
+    "analysis": {
+      "complexity_prediction": null,
+      "intent": "audio_understanding",
+      "operation": "audio_understanding",
+      "secondary_intents": [],
+      "group": "audio",
+      "category": "complex",
+      "complexity": "complex",
+      "score": 0.605,
+      "risk": "normal",
+      "capabilities": [
+        "audio",
+        "generation"
+      ],
+      "tools": [],
+      "modalities": [
+        "text",
+        "audio"
+      ],
+      "retrieval": false,
+      "verification": "model_recommended",
+      "parameters": {},
+      "confidence": 0.95,
+      "source": "rules",
+      "classifier": {
+        "label": "audio_understanding",
+        "confidence": 0.8923,
+        "top": [
+          [
+            "audio_understanding",
+            0.8923
+          ],
+          [
+            "document_calculation",
+            0.0145
+          ],
+          [
+            "document_qa",
+            0.0133
+          ],
+          [
+            "compound_interest",
+            0.0127
+          ],
+          [
+            "audio_transcription",
+            0.0058
+          ],
+          [
+            "translation",
+            0.0057
+          ]
+        ]
+      },
+      "needs_llm_classification": false,
+      "current_evidence_missing": false,
+      "rationale": "Audio attachment \u2192 audio-capable model required"
+    },
+    "plans": [
+      {
+        "id": "audio:light",
+        "family": "audio:light",
+        "nodes": [
+          {
+            "id": "audio",
+            "component": "light",
+            "operation": "audio",
+            "dependencies": [],
+            "kind": "model",
+            "model": "gemini-3.1-flash-lite",
+            "params": {},
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 1,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 1488.688,
+            "usage": {
+              "promptTokenCount": 598,
+              "candidatesTokenCount": 26,
+              "totalTokenCount": 624,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 323
+                },
+                {
+                  "modality": "AUDIO",
+                  "tokenCount": 275
+                }
+              ],
+              "serviceTier": "standard"
+            },
+            "cost": 0.00025725,
+            "input": {
+              "media_estimates": [
+                {
+                  "input_tokens": 504,
+                  "audio_tokens": 504,
+                  "basis": "duration \u00d7 32 audio tokens/s with 25% headroom + overhead"
+                }
+              ],
+              "estimated_input_tokens": 1125
+            },
+            "output": {
+              "text": "The speaker asks Americans to \"ask what you can do for your country\" rather than \"what your country can do for you.\"",
+              "model": "gemini-3.1-flash-lite",
+              "finish_reason": "STOP"
+            },
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "audio"
+            ],
+            "kind": "internal",
+            "model": null,
+            "params": {},
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.096,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": {
+              "answer": "The speaker asks Americans to \"ask what you can do for your country\" rather than \"what your country can do for you.\"",
+              "steps": [],
+              "verification_status": "heuristic",
+              "checks": []
+            },
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.2701,
+        "predicted_latency_ms": 1572.5,
+        "expected_quality": 0.72,
+        "expected_cost": 0.00063525,
+        "cost_status": "estimated list price",
+        "reliability": 1.0,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "rationale": "audio:light: expected quality 0.72 (prior), predicted 1.57s, 1 model / 0 tool calls, cost estimated list price. Utility 0.270 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+        "rejections": [],
+        "not_selected_reason": null,
+        "independent_verifier": null
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "audio:medium",
+        "family": "audio:medium",
+        "nodes": [
+          {
+            "id": "audio",
+            "component": "medium",
+            "operation": "audio",
+            "dependencies": [],
+            "kind": "model",
+            "model": "gemini-3.5-flash-lite",
+            "params": {},
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "audio"
+            ],
+            "kind": "internal",
+            "model": null,
+            "params": {},
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.23452,
+        "predicted_latency_ms": 3573.9,
+        "expected_quality": 0.8,
+        "expected_cost": 0.0010423,
+        "cost_status": "estimated list price",
+        "reliability": 1.0,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "rationale": "audio:medium: expected quality 0.80 (prior), predicted 3.57s, 1 model / 0 tool calls, cost estimated list price. Utility 0.235 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+        "rejections": [],
+        "not_selected_reason": "lower utility: slower, more expensive",
+        "independent_verifier": null
+      },
+      {
+        "id": "audio:advanced",
+        "family": "audio:advanced",
+        "nodes": [
+          {
+            "id": "audio",
+            "component": "advanced",
+            "operation": "audio",
+            "dependencies": [],
+            "kind": "model",
+            "model": null,
+            "params": {},
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "audio"
+            ],
+            "kind": "internal",
+            "model": null,
+            "params": {},
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.3326,
+        "predicted_latency_ms": 5004.0,
+        "expected_quality": 0.86,
+        "expected_cost": null,
+        "cost_status": "unavailable: no sourced price for a model in this route",
+        "reliability": 1.0,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "rationale": "audio:advanced: expected quality 0.86 (prior), predicted 5.00s, 1 model / 0 tool calls, cost unavailable: no sourced price for a model in this route. Utility 0.333 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+        "rejections": [
+          "advanced unavailable (cooling down for 41942s (quota_daily))",
+          "advanced model does not declare audio support",
+          "monetary cap set but route cost cannot be estimated from sourced pricing"
+        ],
+        "not_selected_reason": "rejected: advanced unavailable (cooling down for 41942s (quota_daily)); advanced model does not declare audio support; monetary cap set but route cost cannot be estimated from sourced pricing",
+        "independent_verifier": null
+      }
+    ],
+    "events": [
+      {
+        "event": "analysis",
+        "request_id": "cd063c1495e841338900cf5b6cfde347",
+        "elapsed_ms": 4.71,
+        "analysis": {
+          "complexity_prediction": null,
+          "intent": "audio_understanding",
+          "operation": "audio_understanding",
+          "secondary_intents": [],
+          "group": "audio",
+          "category": "complex",
+          "complexity": "complex",
+          "score": 0.605,
+          "risk": "normal",
+          "capabilities": [
+            "audio",
+            "generation"
+          ],
+          "tools": [],
+          "modalities": [
+            "text",
+            "audio"
+          ],
+          "retrieval": false,
+          "verification": "model_recommended",
+          "parameters": {},
+          "confidence": 0.95,
+          "source": "rules",
+          "classifier": {
+            "label": "audio_understanding",
+            "confidence": 0.8923,
+            "top": [
+              [
+                "audio_understanding",
+                0.8923
+              ],
+              [
+                "document_calculation",
+                0.0145
+              ],
+              [
+                "document_qa",
+                0.0133
+              ],
+              [
+                "compound_interest",
+                0.0127
+              ],
+              [
+                "audio_transcription",
+                0.0058
+              ],
+              [
+                "translation",
+                0.0057
+              ]
+            ]
+          },
+          "needs_llm_classification": false,
+          "current_evidence_missing": false,
+          "rationale": "Audio attachment \u2192 audio-capable model required"
+        }
+      },
+      {
+        "event": "plan",
+        "request_id": "cd063c1495e841338900cf5b6cfde347",
+        "elapsed_ms": 10.03,
+        "plan": {
+          "id": "audio:light",
+          "family": "audio:light",
+          "nodes": [
+            {
+              "id": "audio",
+              "component": "light",
+              "operation": "audio",
+              "dependencies": [],
+              "kind": "model",
+              "model": "gemini-3.1-flash-lite",
+              "params": {},
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compose",
+              "component": "composer",
+              "operation": "compose",
+              "dependencies": [
+                "audio"
+              ],
+              "kind": "internal",
+              "model": null,
+              "params": {},
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            }
+          ],
+          "score": 0.2701,
+          "predicted_latency_ms": 1572.5,
+          "expected_quality": 0.72,
+          "expected_cost": 0.00063525,
+          "cost_status": "estimated list price",
+          "reliability": 1.0,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "rationale": "audio:light: expected quality 0.72 (prior), predicted 1.57s, 1 model / 0 tool calls, cost estimated list price. Utility 0.270 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+          "rejections": [],
+          "not_selected_reason": null,
+          "independent_verifier": null
+        },
+        "alternatives": [
+          {
+            "id": "audio:medium",
+            "family": "audio:medium",
+            "nodes": [
+              {
+                "id": "audio",
+                "component": "medium",
+                "operation": "audio",
+                "dependencies": [],
+                "kind": "model",
+                "model": "gemini-3.5-flash-lite",
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "audio"
+                ],
+                "kind": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.23452,
+            "predicted_latency_ms": 3573.9,
+            "expected_quality": 0.8,
+            "expected_cost": 0.0010423,
+            "cost_status": "estimated list price",
+            "reliability": 1.0,
+            "model_calls": 1,
+            "tool_calls": 0,
+            "rationale": "audio:medium: expected quality 0.80 (prior), predicted 3.57s, 1 model / 0 tool calls, cost estimated list price. Utility 0.235 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+            "rejections": [],
+            "not_selected_reason": "lower utility: slower, more expensive",
+            "independent_verifier": null
+          },
+          {
+            "id": "audio:advanced",
+            "family": "audio:advanced",
+            "nodes": [
+              {
+                "id": "audio",
+                "component": "advanced",
+                "operation": "audio",
+                "dependencies": [],
+                "kind": "model",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "audio"
+                ],
+                "kind": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.3326,
+            "predicted_latency_ms": 5004.0,
+            "expected_quality": 0.86,
+            "expected_cost": null,
+            "cost_status": "unavailable: no sourced price for a model in this route",
+            "reliability": 1.0,
+            "model_calls": 1,
+            "tool_calls": 0,
+            "rationale": "audio:advanced: expected quality 0.86 (prior), predicted 5.00s, 1 model / 0 tool calls, cost unavailable: no sourced price for a model in this route. Utility 0.333 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+            "rejections": [
+              "advanced unavailable (cooling down for 41942s (quota_daily))",
+              "advanced model does not declare audio support",
+              "monetary cap set but route cost cannot be estimated from sourced pricing"
+            ],
+            "not_selected_reason": "rejected: advanced unavailable (cooling down for 41942s (quota_daily)); advanced model does not declare audio support; monetary cap set but route cost cannot be estimated from sourced pricing",
+            "independent_verifier": null
+          }
+        ],
+        "attempt": 0
+      },
+      {
+        "event": "node_started",
+        "request_id": "cd063c1495e841338900cf5b6cfde347",
+        "elapsed_ms": 11.46,
+        "node": {
+          "id": "audio",
+          "component": "light",
+          "operation": "audio",
+          "dependencies": [],
+          "kind": "model",
+          "model": "gemini-3.1-flash-lite",
+          "params": {},
+          "status": "running",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_finished",
+        "request_id": "cd063c1495e841338900cf5b6cfde347",
+        "elapsed_ms": 1500.18,
+        "node": {
+          "id": "audio",
+          "component": "light",
+          "operation": "audio",
+          "dependencies": [],
+          "kind": "model",
+          "model": "gemini-3.1-flash-lite",
+          "params": {},
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 1,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 1488.688,
+          "usage": {
+            "promptTokenCount": 598,
+            "candidatesTokenCount": 26,
+            "totalTokenCount": 624,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 323
+              },
+              {
+                "modality": "AUDIO",
+                "tokenCount": 275
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "cost": 0.00025725,
+          "input": {
+            "media_estimates": [
+              {
+                "input_tokens": 504,
+                "audio_tokens": 504,
+                "basis": "duration \u00d7 32 audio tokens/s with 25% headroom + overhead"
+              }
+            ],
+            "estimated_input_tokens": 1125
+          },
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_started",
+        "request_id": "cd063c1495e841338900cf5b6cfde347",
+        "elapsed_ms": 1500.36,
+        "node": {
+          "id": "compose",
+          "component": "composer",
+          "operation": "compose",
+          "dependencies": [
+            "audio"
+          ],
+          "kind": "internal",
+          "model": null,
+          "params": {},
+          "status": "running",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_finished",
+        "request_id": "cd063c1495e841338900cf5b6cfde347",
+        "elapsed_ms": 1500.46,
+        "node": {
+          "id": "compose",
+          "component": "composer",
+          "operation": "compose",
+          "dependencies": [
+            "audio"
+          ],
+          "kind": "internal",
+          "model": null,
+          "params": {},
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0.096,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": {
+            "answer": "The speaker asks Americans to \"ask what you can do for your country\" rather than \"what your country can do for you.\"",
+            "steps": [],
+            "verification_status": "heuristic",
+            "checks": []
+          },
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "done",
+        "request_id": "cd063c1495e841338900cf5b6cfde347",
+        "elapsed_ms": 1502.03,
+        "trace": {
+          "evaluation_only": false,
+          "id": "cd063c1495e841338900cf5b6cfde347",
+          "engine_version": "3.0",
+          "client_request_id": null,
+          "mode": "live",
+          "document_ids": [],
+          "attachment_ids": [
+            "acd6f05673794138ada65b8ef1fe61d9"
+          ],
+          "prompt": "What does the speaker ask Americans to do for their country, according to the audio?",
+          "profile": "auto",
+          "baseline": false,
+          "candidate": null,
+          "budget": {
+            "model_calls": 3,
+            "tool_calls": 12,
+            "escalations": 2,
+            "seconds": 65.0,
+            "output_tokens": 1536,
+            "input_tokens": 60000,
+            "max_cost": 0.02
+          },
+          "optimization_weights": {
+            "quality": 0.55,
+            "cost": 0.15,
+            "latency": 0.15,
+            "risk": 0.15
+          },
+          "threshold": 0.85,
+          "status": "completed",
+          "analysis": {
+            "complexity_prediction": null,
+            "intent": "audio_understanding",
+            "operation": "audio_understanding",
+            "secondary_intents": [],
+            "group": "audio",
+            "category": "complex",
+            "complexity": "complex",
+            "score": 0.605,
+            "risk": "normal",
+            "capabilities": [
+              "audio",
+              "generation"
+            ],
+            "tools": [],
+            "modalities": [
+              "text",
+              "audio"
+            ],
+            "retrieval": false,
+            "verification": "model_recommended",
+            "parameters": {},
+            "confidence": 0.95,
+            "source": "rules",
+            "classifier": {
+              "label": "audio_understanding",
+              "confidence": 0.8923,
+              "top": [
+                [
+                  "audio_understanding",
+                  0.8923
+                ],
+                [
+                  "document_calculation",
+                  0.0145
+                ],
+                [
+                  "document_qa",
+                  0.0133
+                ],
+                [
+                  "compound_interest",
+                  0.0127
+                ],
+                [
+                  "audio_transcription",
+                  0.0058
+                ],
+                [
+                  "translation",
+                  0.0057
+                ]
+              ]
+            },
+            "needs_llm_classification": false,
+            "current_evidence_missing": false,
+            "rationale": "Audio attachment \u2192 audio-capable model required"
+          },
+          "plans": [
+            {
+              "id": "audio:light",
+              "family": "audio:light",
+              "nodes": [
+                {
+                  "id": "audio",
+                  "component": "light",
+                  "operation": "audio",
+                  "dependencies": [],
+                  "kind": "model",
+                  "model": "gemini-3.1-flash-lite",
+                  "params": {},
+                  "status": "completed",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 1,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 1488.688,
+                  "usage": {
+                    "promptTokenCount": 598,
+                    "candidatesTokenCount": 26,
+                    "totalTokenCount": 624,
+                    "promptTokensDetails": [
+                      {
+                        "modality": "TEXT",
+                        "tokenCount": 323
+                      },
+                      {
+                        "modality": "AUDIO",
+                        "tokenCount": 275
+                      }
+                    ],
+                    "serviceTier": "standard"
+                  },
+                  "cost": 0.00025725,
+                  "input": {
+                    "media_estimates": [
+                      {
+                        "input_tokens": 504,
+                        "audio_tokens": 504,
+                        "basis": "duration \u00d7 32 audio tokens/s with 25% headroom + overhead"
+                      }
+                    ],
+                    "estimated_input_tokens": 1125
+                  },
+                  "output": {
+                    "text": "The speaker asks Americans to \"ask what you can do for your country\" rather than \"what your country can do for you.\"",
+                    "model": "gemini-3.1-flash-lite",
+                    "finish_reason": "STOP"
+                  },
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "audio"
+                  ],
+                  "kind": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "completed",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0.096,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": {
+                    "answer": "The speaker asks Americans to \"ask what you can do for your country\" rather than \"what your country can do for you.\"",
+                    "steps": [],
+                    "verification_status": "heuristic",
+                    "checks": []
+                  },
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.2701,
+              "predicted_latency_ms": 1572.5,
+              "expected_quality": 0.72,
+              "expected_cost": 0.00063525,
+              "cost_status": "estimated list price",
+              "reliability": 1.0,
+              "model_calls": 1,
+              "tool_calls": 0,
+              "rationale": "audio:light: expected quality 0.72 (prior), predicted 1.57s, 1 model / 0 tool calls, cost estimated list price. Utility 0.270 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+              "rejections": [],
+              "not_selected_reason": null,
+              "independent_verifier": null
+            }
+          ],
+          "alternatives": [
+            {
+              "id": "audio:medium",
+              "family": "audio:medium",
+              "nodes": [
+                {
+                  "id": "audio",
+                  "component": "medium",
+                  "operation": "audio",
+                  "dependencies": [],
+                  "kind": "model",
+                  "model": "gemini-3.5-flash-lite",
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "audio"
+                  ],
+                  "kind": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.23452,
+              "predicted_latency_ms": 3573.9,
+              "expected_quality": 0.8,
+              "expected_cost": 0.0010423,
+              "cost_status": "estimated list price",
+              "reliability": 1.0,
+              "model_calls": 1,
+              "tool_calls": 0,
+              "rationale": "audio:medium: expected quality 0.80 (prior), predicted 3.57s, 1 model / 0 tool calls, cost estimated list price. Utility 0.235 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+              "rejections": [],
+              "not_selected_reason": "lower utility: slower, more expensive",
+              "independent_verifier": null
+            },
+            {
+              "id": "audio:advanced",
+              "family": "audio:advanced",
+              "nodes": [
+                {
+                  "id": "audio",
+                  "component": "advanced",
+                  "operation": "audio",
+                  "dependencies": [],
+                  "kind": "model",
+                  "model": null,
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "audio"
+                  ],
+                  "kind": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.3326,
+              "predicted_latency_ms": 5004.0,
+              "expected_quality": 0.86,
+              "expected_cost": null,
+              "cost_status": "unavailable: no sourced price for a model in this route",
+              "reliability": 1.0,
+              "model_calls": 1,
+              "tool_calls": 0,
+              "rationale": "audio:advanced: expected quality 0.86 (prior), predicted 5.00s, 1 model / 0 tool calls, cost unavailable: no sourced price for a model in this route. Utility 0.333 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+              "rejections": [
+                "advanced unavailable (cooling down for 41942s (quota_daily))",
+                "advanced model does not declare audio support",
+                "monetary cap set but route cost cannot be estimated from sourced pricing"
+              ],
+              "not_selected_reason": "rejected: advanced unavailable (cooling down for 41942s (quota_daily)); advanced model does not declare audio support; monetary cap set but route cost cannot be estimated from sourced pricing",
+              "independent_verifier": null
+            }
+          ],
+          "answer": "The speaker asks Americans to \"ask what you can do for your country\" rather than \"what your country can do for you.\"",
+          "steps": [],
+          "citations": [],
+          "verification": {
+            "status": "heuristic",
+            "checks": []
+          },
+          "confidence": {
+            "score": 0.72,
+            "calibrated_probability": null,
+            "kind": "heuristic",
+            "status": "heuristic",
+            "verified": false,
+            "category": "moderate",
+            "calibrated": false,
+            "threshold": 0.85,
+            "meets_requirement": true,
+            "policy": "verification recommended (complex); accepted unverified only when no verifier ran",
+            "checks": [],
+            "uncertainty": [
+              "No independent verification ran; score is the route's prior expected quality, not a probability"
+            ]
+          },
+          "model_calls": 1,
+          "provider_attempts": 1,
+          "tool_calls": 0,
+          "tokens": 624,
+          "token_breakdown": {
+            "input": 598,
+            "output": 26,
+            "thinking": 0
+          },
+          "cost": 0.00025725,
+          "cost_status": "estimated list price from provider-reported tokens (free-tier usage is not billed)",
+          "cost_by_model": {
+            "gemini-3.1-flash-lite": 0.00025725
+          },
+          "models_used": [
+            "gemini-3.1-flash-lite"
+          ],
+          "tools_used": [],
+          "duration_ms": 1502.007,
+          "timing": {
+            "planner_ms": 8.92,
+            "model_ms": 1488.55,
+            "tool_ms": 0.1,
+            "retrieval_ms": 0,
+            "verification_ms": 0,
+            "escalation_ms": 0
+          },
+          "escalations": 0,
+          "escalation_log": [],
+          "termination": "heuristic; verification recommended (complex); accepted unverified only when no verifier ran",
+          "error": null,
+          "simulated": false,
+          "successful": true
+        }
+      }
+    ],
+    "answer": "The speaker asks Americans to \"ask what you can do for your country\" rather than \"what your country can do for you.\"",
+    "steps": [],
+    "citations": [],
+    "verification": {
+      "status": "heuristic",
+      "checks": []
+    },
+    "confidence": {
+      "score": 0.72,
+      "calibrated_probability": null,
+      "kind": "heuristic",
+      "status": "heuristic",
+      "verified": false,
+      "category": "moderate",
+      "calibrated": false,
+      "threshold": 0.85,
+      "meets_requirement": true,
+      "policy": "verification recommended (complex); accepted unverified only when no verifier ran",
+      "checks": [],
+      "uncertainty": [
+        "No independent verification ran; score is the route's prior expected quality, not a probability"
+      ]
+    },
+    "model_calls": 1,
+    "provider_attempts": 1,
+    "tool_calls": 0,
+    "tokens": 624,
+    "token_breakdown": {
+      "input": 598,
+      "output": 26,
+      "thinking": 0
+    },
+    "cost": 0.00025725,
+    "cost_status": "estimated list price from provider-reported tokens (free-tier usage is not billed)",
+    "cost_by_model": {
+      "gemini-3.1-flash-lite": 0.00025725
+    },
+    "models_used": [
+      "gemini-3.1-flash-lite"
+    ],
+    "tools_used": [],
+    "duration_ms": 1502.007,
+    "timing": {
+      "planner_ms": 8.92,
+      "model_ms": 1488.55,
+      "tool_ms": 0.1,
+      "retrieval_ms": 0,
+      "verification_ms": 0,
+      "escalation_ms": 0
+    },
+    "escalations": 0,
+    "escalation_log": [],
+    "termination": "heuristic; verification recommended (complex); accepted unverified only when no verifier ran",
+    "error": null,
+    "simulated": false,
+    "successful": true,
+    "created": "2026-12-05 20:25:58",
+    "legacy": false
+  }
+]

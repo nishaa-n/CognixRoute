@@ -1,0 +1,51 @@
+{
+  "track_a": {
+    "name": "Track_A_Eligible_Only",
+    "total_rows": 6840,
+    "dropped_train_eval_text_overlap": 0,
+    "split_counts": {
+      "training": 4639,
+      "validation": 1011,
+      "testing": 1103,
+      "final": 87
+    },
+    "shared_leakage_groups_train_test": 0,
+    "shared_leakage_groups_train_final": 0,
+    "intent_classes": 31,
+    "pathway_classes": 15,
+    "complexity_classes": {
+      "moderate": 3894,
+      "simple": 2805,
+      "complex": 141
+    },
+    "risk_classes": {
+      "low": 6753,
+      "high": 87
+    }
+  },
+  "track_b": {
+    "name": "Track_B_Expanded_Zero_Leakage",
+    "total_rows": 7194,
+    "dropped_train_eval_text_overlap": 0,
+    "split_counts": {
+      "training": 4801,
+      "validation": 1103,
+      "testing": 1203,
+      "final": 87
+    },
+    "shared_leakage_groups_train_test": 0,
+    "shared_leakage_groups_train_final": 0,
+    "intent_classes": 31,
+    "pathway_classes": 16,
+    "complexity_classes": {
+      "moderate": 3958,
+      "simple": 2981,
+      "complex": 255
+    },
+    "risk_classes": {
+      "low": 6993,
+      "high": 201
+    }
+  },
+  "expansion_rows_added": 354
+}

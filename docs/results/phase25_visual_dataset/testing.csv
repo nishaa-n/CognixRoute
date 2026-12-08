@@ -1,0 +1,241 @@
+unique_id,question,intent,complexity,expected_execution_pathway,split,leakage_group
+CR-V25-098dfe62e7e9,What objects are visible in this photo?,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/0
+CR-V25-8f2746b0e8ff,How many people are in this image? Check carefully.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/0
+CR-V25-d5a04eb2593f,Read the printed text from this receipt. Return structured details.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/0
+CR-V25-7c7407006ae9,Describe what is happening in this street scene. Check carefully.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/0
+CR-V25-bb0deb2488b9,Identify the items shown in the image.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/1
+CR-V25-36566ace81a6,Count the total number of items on the table. Please be concise.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/1
+CR-V25-b8ed1363dc25,Extract the invoice number and total amount.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/1
+CR-V25-d211a30c28aa,Explain the relationship between the objects in this photo.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/1
+CR-V25-8251d704ab56,List the main objects you can see here. Return structured details.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/2
+CR-V25-fe8d0e7bc948,How many vehicles can you see in this scene? Check carefully.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/2
+CR-V25-d2eaf270130c,What does the product label say?,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/2
+CR-V25-8e74568151b1,Why might this image be difficult to interpret?,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/2
+CR-V25-cb57d8460ffe,Can you detect the objects in this picture? Please be concise.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/3
+CR-V25-724b2810f6fb,Give me an exact count of each object category. Please be concise.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/3
+CR-V25-adcaceb0bb10,Transcribe all visible text in this document. Check carefully.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/3
+CR-V25-f77070bf209a,Summarize the visual context of this picture. Check carefully.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/3
+CR-V25-c87e55482b1e,What objects are visible in this photo? Return structured details.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/4
+CR-V25-e55ffbb8dc2d,How many people are in this image? Check carefully.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/4
+CR-V25-4891a441c44c,Read the printed text from this receipt. Please be concise.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/4
+CR-V25-5fbd79d986cb,Describe what is happening in this street scene. Check carefully.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/4
+CR-V25-af76434736db,Identify the items shown in the image.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/5
+CR-V25-98fb6bcff805,Count the total number of items on the table. Check carefully.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/5
+CR-V25-82800f5d2d87,Extract the invoice number and total amount. Check carefully.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/5
+CR-V25-5524bfabbbd0,Explain the relationship between the objects in this photo. Return structured details.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/5
+CR-V25-d66c3c1b93da,List the main objects you can see here.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/6
+CR-V25-52a98b92352c,How many vehicles can you see in this scene? Return structured details.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/6
+CR-V25-d2fa561c95f5,What does the product label say? Please be concise.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/6
+CR-V25-f294fb116053,Why might this image be difficult to interpret? Check carefully.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/6
+CR-V25-6abf3accb9a7,Can you detect the objects in this picture? Check carefully.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/7
+CR-V25-4e45e7834b5a,Give me an exact count of each object category. Please be concise.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/7
+CR-V25-d0716ac14046,Transcribe all visible text in this document. Return structured details.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/7
+CR-V25-d2b72229fb9b,Summarize the visual context of this picture.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/7
+CR-V25-ff927e273275,What objects are visible in this photo? Return structured details.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/8
+CR-V25-963654ca67ad,How many people are in this image? Return structured details.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/8
+CR-V25-b87cb937a559,Read the printed text from this receipt.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/8
+CR-V25-61005818dd47,Describe what is happening in this street scene. Check carefully.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/8
+CR-V25-888fea24e94d,Identify the items shown in the image. Return structured details.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/9
+CR-V25-942f06ea17aa,Count the total number of items on the table. Please be concise.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/9
+CR-V25-1ffb9d74fbb8,Extract the invoice number and total amount.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/9
+CR-V25-14132b1905ed,Explain the relationship between the objects in this photo. Check carefully.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/9
+CR-V25-aa37301b4b19,List the main objects you can see here.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/10
+CR-V25-3293d2636215,How many vehicles can you see in this scene? Please be concise.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/10
+CR-V25-8a6b4c77110f,What does the product label say?,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/10
+CR-V25-2acb1bfdb403,Why might this image be difficult to interpret?,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/10
+CR-V25-f5fe76fbb865,Can you detect the objects in this picture? Return structured details.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/11
+CR-V25-893d7cd340d8,Give me an exact count of each object category. Please be concise.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/11
+CR-V25-8e32ae366951,Transcribe all visible text in this document. Please be concise.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/11
+CR-V25-06a61d6c4e23,Summarize the visual context of this picture. Please be concise.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/11
+CR-V25-af3650ad7749,What objects are visible in this photo?,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/12
+CR-V25-7a67939f5114,How many people are in this image? Please be concise.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/12
+CR-V25-bd19ba18ab40,Read the printed text from this receipt. Please be concise.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/12
+CR-V25-b550b5bb991a,Describe what is happening in this street scene. Please be concise.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/12
+CR-V25-e2a8c326ca58,Identify the items shown in the image. Return structured details.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/13
+CR-V25-63f1447d0c28,Count the total number of items on the table. Please be concise.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/13
+CR-V25-79e9569eddd6,Extract the invoice number and total amount.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/13
+CR-V25-2261b35c4c96,Explain the relationship between the objects in this photo. Return structured details.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/13
+CR-V25-54d7283ea9c5,List the main objects you can see here. Please be concise.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/14
+CR-V25-7f3f9b788217,How many vehicles can you see in this scene? Please be concise.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/14
+CR-V25-052b9d42e60e,What does the product label say? Return structured details.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/14
+CR-V25-1328d6a5b779,Why might this image be difficult to interpret? Please be concise.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/14
+CR-V25-c840db28cb0a,Can you detect the objects in this picture?,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/15
+CR-V25-a4573a7d5c69,Give me an exact count of each object category.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/15
+CR-V25-e146e5f5fc2a,Transcribe all visible text in this document. Please be concise.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/15
+CR-V25-c5349d8f96ad,Summarize the visual context of this picture.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/15
+CR-V25-5123e3bc74b5,What objects are visible in this photo? Return structured details.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/16
+CR-V25-e114e670d7a6,How many people are in this image? Please be concise.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/16
+CR-V25-c6b69b7a625c,Read the printed text from this receipt. Return structured details.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/16
+CR-V25-cae114ecbfe2,Describe what is happening in this street scene.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/16
+CR-V25-428cc5e7fcea,Identify the items shown in the image. Please be concise.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/17
+CR-V25-1c07044270cb,Count the total number of items on the table. Return structured details.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/17
+CR-V25-269e327da4a6,Extract the invoice number and total amount.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/17
+CR-V25-ee08bde1537b,Explain the relationship between the objects in this photo. Please be concise.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/17
+CR-V25-ed45103ce8ab,List the main objects you can see here. Check carefully.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/18
+CR-V25-7e1b677c9f52,How many vehicles can you see in this scene?,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/18
+CR-V25-32ded54585e0,What does the product label say?,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/18
+CR-V25-5e9c1a24d24f,Why might this image be difficult to interpret? Check carefully.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/18
+CR-V25-2fd20adaecc3,Can you detect the objects in this picture? Check carefully.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/19
+CR-V25-abea6fc7b59a,Give me an exact count of each object category. Return structured details.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/19
+CR-V25-e229c8a2c145,Transcribe all visible text in this document.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/19
+CR-V25-e24ba847662e,Summarize the visual context of this picture. Check carefully.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/19
+CR-V25-bcab62814cd7,What objects are visible in this photo? Please be concise.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/20
+CR-V25-addfc8fc79fd,How many people are in this image?,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/20
+CR-V25-0d17f5bec9c3,Read the printed text from this receipt. Return structured details.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/20
+CR-V25-0f0104371f3f,Describe what is happening in this street scene. Check carefully.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/20
+CR-V25-20281832782b,Identify the items shown in the image.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/21
+CR-V25-0dc8f43e9069,Count the total number of items on the table.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/21
+CR-V25-d81e2a511836,Extract the invoice number and total amount. Check carefully.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/21
+CR-V25-e66f777bd805,Explain the relationship between the objects in this photo. Check carefully.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/21
+CR-V25-3c5e1bb34b47,List the main objects you can see here. Check carefully.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/22
+CR-V25-acc7b107db96,How many vehicles can you see in this scene?,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/22
+CR-V25-e6590f971902,What does the product label say? Check carefully.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/22
+CR-V25-de34ca19ebed,Why might this image be difficult to interpret? Check carefully.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/22
+CR-V25-698e56d356d2,Can you detect the objects in this picture?,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/23
+CR-V25-af9c650fe894,Give me an exact count of each object category.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/23
+CR-V25-9250c34afbf1,Transcribe all visible text in this document. Return structured details.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/23
+CR-V25-d9885dd46cb0,Summarize the visual context of this picture. Please be concise.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/23
+CR-V25-8262b9becfb0,What objects are visible in this photo?,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/24
+CR-V25-97fc6df289f1,How many people are in this image? Please be concise.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/24
+CR-V25-fa8504c850c8,Read the printed text from this receipt. Return structured details.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/24
+CR-V25-927a9983e26e,Describe what is happening in this street scene. Return structured details.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/24
+CR-V25-803a18215b07,Identify the items shown in the image. Check carefully.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/25
+CR-V25-eaa1a49d1b42,Count the total number of items on the table. Return structured details.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/25
+CR-V25-261764bcbc7f,Extract the invoice number and total amount. Check carefully.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/25
+CR-V25-f4927161f84c,Explain the relationship between the objects in this photo. Check carefully.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/25
+CR-V25-b71f8c15627a,List the main objects you can see here.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/26
+CR-V25-e534f37984cf,How many vehicles can you see in this scene?,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/26
+CR-V25-23b4e136f1bf,What does the product label say? Please be concise.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/26
+CR-V25-7e00fc835cd9,Why might this image be difficult to interpret? Check carefully.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/26
+CR-V25-698bedc3d510,Can you detect the objects in this picture? Check carefully.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/27
+CR-V25-b799a7abec74,Give me an exact count of each object category. Please be concise.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/27
+CR-V25-e532ca4a18f6,Transcribe all visible text in this document. Check carefully.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/27
+CR-V25-d2eb44802c33,Summarize the visual context of this picture. Return structured details.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/27
+CR-V25-17f50d1cec9a,What objects are visible in this photo? Check carefully.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/28
+CR-V25-cbafcaedd063,How many people are in this image? Check carefully.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/28
+CR-V25-c4eed1bddb42,Read the printed text from this receipt. Check carefully.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/28
+CR-V25-714c807b318f,Describe what is happening in this street scene.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/28
+CR-V25-83716667894e,Identify the items shown in the image. Return structured details.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/29
+CR-V25-f0403a7d8d02,Count the total number of items on the table. Check carefully.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/29
+CR-V25-fbf1f9446a5e,Extract the invoice number and total amount. Return structured details.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/29
+CR-V25-2bad1b4f35e9,Explain the relationship between the objects in this photo. Return structured details.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/29
+CR-V25-9124115c4b9c,List the main objects you can see here. Return structured details.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/30
+CR-V25-30601806c2e6,How many vehicles can you see in this scene? Please be concise.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/30
+CR-V25-e87754b2f22f,What does the product label say? Check carefully.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/30
+CR-V25-3b2a943c6a75,Why might this image be difficult to interpret?,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/30
+CR-V25-0c6f686c6c09,Can you detect the objects in this picture?,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/31
+CR-V25-0676dab75b95,Give me an exact count of each object category.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/31
+CR-V25-99745607bcbe,Transcribe all visible text in this document.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/31
+CR-V25-c0a814d7d6da,Summarize the visual context of this picture. Check carefully.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/31
+CR-V25-1ab73a922a87,What objects are visible in this photo?,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/32
+CR-V25-63f995b40f76,How many people are in this image? Return structured details.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/32
+CR-V25-67849a31d480,Read the printed text from this receipt. Please be concise.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/32
+CR-V25-56ee71980ce8,Describe what is happening in this street scene.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/32
+CR-V25-11b91f67e59c,Identify the items shown in the image. Return structured details.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/33
+CR-V25-418eb33ea373,Count the total number of items on the table.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/33
+CR-V25-1fe5b26f1efb,Extract the invoice number and total amount. Check carefully.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/33
+CR-V25-cd22de1b13de,Explain the relationship between the objects in this photo. Return structured details.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/33
+CR-V25-8109932df13c,List the main objects you can see here. Check carefully.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/34
+CR-V25-f5ed525f9e33,How many vehicles can you see in this scene?,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/34
+CR-V25-17ede18932ee,What does the product label say? Return structured details.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/34
+CR-V25-6c0148c217ce,Why might this image be difficult to interpret? Return structured details.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/34
+CR-V25-63ad4abf29a1,Can you detect the objects in this picture? Return structured details.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/35
+CR-V25-4eaeb98ba84c,Give me an exact count of each object category.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/35
+CR-V25-bedd56a015d9,Transcribe all visible text in this document. Please be concise.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/35
+CR-V25-866c53678b5e,Summarize the visual context of this picture. Please be concise.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/35
+CR-V25-340217c6bca8,What objects are visible in this photo? Check carefully.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/36
+CR-V25-c9e5a321d3ed,How many people are in this image? Please be concise.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/36
+CR-V25-a73b1450e164,Read the printed text from this receipt.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/36
+CR-V25-fc3fcb166228,Describe what is happening in this street scene. Return structured details.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/36
+CR-V25-29a0af250c86,Identify the items shown in the image. Return structured details.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/37
+CR-V25-0ec3342350f8,Count the total number of items on the table.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/37
+CR-V25-fa41fa927bf1,Extract the invoice number and total amount. Return structured details.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/37
+CR-V25-605ee92d6d36,Explain the relationship between the objects in this photo. Please be concise.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/37
+CR-V25-cebe76a09042,List the main objects you can see here. Check carefully.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/38
+CR-V25-3f7b61764000,How many vehicles can you see in this scene?,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/38
+CR-V25-89afdaac8fad,What does the product label say? Return structured details.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/38
+CR-V25-5b5d696143f9,Why might this image be difficult to interpret?,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/38
+CR-V25-aae4d99b495f,Can you detect the objects in this picture? Please be concise.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/39
+CR-V25-f1b86b1890ec,Give me an exact count of each object category. Return structured details.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/39
+CR-V25-b25388f20084,Transcribe all visible text in this document. Return structured details.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/39
+CR-V25-692c36607525,Summarize the visual context of this picture. Return structured details.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/39
+CR-V25-09872c70d425,What objects are visible in this photo? Return structured details.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/40
+CR-V25-0ca1cf9e937e,How many people are in this image?,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/40
+CR-V25-86e147b01d2e,Read the printed text from this receipt. Please be concise.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/40
+CR-V25-2041eb864c62,Describe what is happening in this street scene. Please be concise.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/40
+CR-V25-28c6521cdab6,Identify the items shown in the image. Check carefully.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/41
+CR-V25-0ab0be97a648,Count the total number of items on the table.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/41
+CR-V25-f5b98c66858d,Extract the invoice number and total amount. Please be concise.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/41
+CR-V25-ec8ceae23423,Explain the relationship between the objects in this photo.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/41
+CR-V25-48ebe19df196,List the main objects you can see here.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/42
+CR-V25-6074b38c94a5,How many vehicles can you see in this scene? Please be concise.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/42
+CR-V25-63cb97e43365,What does the product label say? Check carefully.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/42
+CR-V25-7e2e0ff1f8be,Why might this image be difficult to interpret? Check carefully.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/42
+CR-V25-0d134af8187e,Can you detect the objects in this picture? Check carefully.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/43
+CR-V25-19f3e83754b0,Give me an exact count of each object category. Return structured details.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/43
+CR-V25-5096319ca6c4,Transcribe all visible text in this document. Please be concise.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/43
+CR-V25-40f061f1cf93,Summarize the visual context of this picture. Return structured details.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/43
+CR-V25-73e6154e3f97,What objects are visible in this photo? Return structured details.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/44
+CR-V25-1c050c11934c,How many people are in this image? Return structured details.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/44
+CR-V25-f94f91e33ec0,Read the printed text from this receipt.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/44
+CR-V25-672a3f9865b0,Describe what is happening in this street scene.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/44
+CR-V25-5f077c7355cf,Identify the items shown in the image. Please be concise.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/45
+CR-V25-022b9916bb65,Count the total number of items on the table. Please be concise.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/45
+CR-V25-8e963e76a89f,Extract the invoice number and total amount.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/45
+CR-V25-9059cc46d81e,Explain the relationship between the objects in this photo.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/45
+CR-V25-53c8dd1d16fe,List the main objects you can see here. Return structured details.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/46
+CR-V25-aa7ac9d415cf,How many vehicles can you see in this scene? Check carefully.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/46
+CR-V25-f36ba58659dc,What does the product label say? Check carefully.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/46
+CR-V25-1bd594815526,Why might this image be difficult to interpret? Check carefully.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/46
+CR-V25-598342bb1364,Can you detect the objects in this picture? Check carefully.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/47
+CR-V25-f9fb4c961246,Give me an exact count of each object category. Check carefully.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/47
+CR-V25-db0535ed3eb6,Transcribe all visible text in this document. Return structured details.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/47
+CR-V25-3d65e587b963,Summarize the visual context of this picture. Please be concise.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/47
+CR-V25-603682c538a7,What objects are visible in this photo?,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/48
+CR-V25-3f47e7346f93,How many people are in this image? Return structured details.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/48
+CR-V25-ffe4eac8d75e,Read the printed text from this receipt. Check carefully.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/48
+CR-V25-679ed65169f3,Describe what is happening in this street scene.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/48
+CR-V25-cd12ac4fcc2e,Identify the items shown in the image. Return structured details.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/49
+CR-V25-01ef7c531a6a,Count the total number of items on the table. Check carefully.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/49
+CR-V25-5eee1dfb2437,Extract the invoice number and total amount. Return structured details.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/49
+CR-V25-5ed724fe6dee,Explain the relationship between the objects in this photo.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/49
+CR-V25-24056067f374,List the main objects you can see here. Please be concise.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/50
+CR-V25-02175a731fb2,How many vehicles can you see in this scene? Check carefully.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/50
+CR-V25-4fc49dc14515,What does the product label say?,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/50
+CR-V25-081c4283b816,Why might this image be difficult to interpret?,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/50
+CR-V25-7021dd82b443,Can you detect the objects in this picture? Please be concise.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/51
+CR-V25-56ff36d3658c,Give me an exact count of each object category. Return structured details.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/51
+CR-V25-85ad7767d5e9,Transcribe all visible text in this document. Please be concise.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/51
+CR-V25-8dc7c1679481,Summarize the visual context of this picture. Please be concise.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/51
+CR-V25-0ccc64b842d2,What objects are visible in this photo? Return structured details.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/52
+CR-V25-d894bc8e400d,How many people are in this image? Return structured details.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/52
+CR-V25-6eeff069db28,Read the printed text from this receipt. Return structured details.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/52
+CR-V25-bbc7218e312e,Describe what is happening in this street scene.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/52
+CR-V25-20b635f067fa,Identify the items shown in the image.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/53
+CR-V25-a08bb376d797,Count the total number of items on the table. Check carefully.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/53
+CR-V25-046de1a8bf16,Extract the invoice number and total amount. Check carefully.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/53
+CR-V25-0e827b490c6d,Explain the relationship between the objects in this photo. Please be concise.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/53
+CR-V25-224e4758536c,List the main objects you can see here. Please be concise.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/54
+CR-V25-4a966cc6b96b,How many vehicles can you see in this scene? Check carefully.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/54
+CR-V25-b58ebde0449a,What does the product label say? Please be concise.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/54
+CR-V25-e40b4bddcaf6,Why might this image be difficult to interpret? Return structured details.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/54
+CR-V25-9721bd066745,Can you detect the objects in this picture?,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/55
+CR-V25-5419b6a382e9,Give me an exact count of each object category. Check carefully.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/55
+CR-V25-55e51c2bc21d,Transcribe all visible text in this document.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/55
+CR-V25-d9b144b2c4dd,Summarize the visual context of this picture. Check carefully.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/55
+CR-V25-372d74150ae4,What objects are visible in this photo?,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/56
+CR-V25-822635e4a98a,How many people are in this image? Check carefully.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/56
+CR-V25-a9893044db85,Read the printed text from this receipt.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/56
+CR-V25-582e2f91ce92,Describe what is happening in this street scene. Return structured details.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/56
+CR-V25-4db8d3ba6ba8,Identify the items shown in the image. Check carefully.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/57
+CR-V25-adbc3adcb48a,Count the total number of items on the table. Check carefully.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/57
+CR-V25-f2a1ac0586e1,Extract the invoice number and total amount. Check carefully.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/57
+CR-V25-8a6043f1350c,Explain the relationship between the objects in this photo. Return structured details.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/57
+CR-V25-bf8d02ae7a60,List the main objects you can see here.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/58
+CR-V25-fa971b0de46a,How many vehicles can you see in this scene? Check carefully.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/58
+CR-V25-9ad9db2a8d09,What does the product label say?,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/58
+CR-V25-e3c70c67f521,Why might this image be difficult to interpret? Return structured details.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/58
+CR-V25-597e8f497faa,Can you detect the objects in this picture? Please be concise.,object_detection,simple,vision:local-yolo,testing,v25/testing/object_detection/59
+CR-V25-3be272d2bfe2,Give me an exact count of each object category. Check carefully.,object_counting,moderate,vision:local-yolo,testing,v25/testing/object_counting/59
+CR-V25-467b406db06f,Transcribe all visible text in this document. Return structured details.,image_ocr,simple,vision:local-ocr,testing,v25/testing/image_ocr/59
+CR-V25-ce9e097f2821,Summarize the visual context of this picture.,visual_reasoning,complex,vision:vlm,testing,v25/testing/visual_reasoning/59

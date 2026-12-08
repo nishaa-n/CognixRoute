@@ -1,0 +1,630 @@
+{
+  "note": "Post-benchmark clarification-node regression fix; separate targeted execution, not substituted into the paired run",
+  "grade": {
+    "correct": true,
+    "method": "explicit clarification/disclosure rubric"
+  },
+  "trace": {
+    "evaluation_only": false,
+    "id": "eee44e8b601b48e09a1c1b5b61275327",
+    "engine_version": "3.0",
+    "client_request_id": null,
+    "mode": "live",
+    "document_ids": [],
+    "attachment_ids": [],
+    "prompt": "Calculate the interest for my investment.",
+    "profile": "auto",
+    "baseline": false,
+    "candidate": null,
+    "budget": {
+      "memory_mb": null,
+      "model_calls": 6,
+      "tool_calls": 12,
+      "escalations": 2,
+      "seconds": 60,
+      "output_tokens": 1536,
+      "input_tokens": 60000,
+      "max_cost": null
+    },
+    "optimization_weights": {
+      "quality": 0.55,
+      "cost": 0.15,
+      "latency": 0.15,
+      "risk": 0.15
+    },
+    "threshold": 0.95,
+    "status": "needs_clarification",
+    "analysis": {
+      "complexity_prediction": null,
+      "intent": "ambiguous",
+      "operation": "ambiguous",
+      "secondary_intents": [],
+      "group": "simple_text",
+      "category": "simple",
+      "complexity": "simple",
+      "score": 0.23,
+      "risk": "normal",
+      "capabilities": [
+        "generation"
+      ],
+      "tools": [],
+      "modalities": [
+        "text"
+      ],
+      "retrieval": false,
+      "verification": "proportionate",
+      "parameters": {
+        "missing_parameters": [
+          "principal",
+          "annual interest rate",
+          "duration"
+        ]
+      },
+      "confidence": 0.99,
+      "source": "rules",
+      "classifier": {
+        "label": "simple_interest",
+        "confidence": 0.6843,
+        "top": [
+          [
+            "simple_interest",
+            0.6843
+          ],
+          [
+            "high_risk",
+            0.0627
+          ],
+          [
+            "document_calculation",
+            0.0279
+          ],
+          [
+            "statistics",
+            0.0252
+          ],
+          [
+            "csv_analysis",
+            0.0216
+          ],
+          [
+            "arithmetic",
+            0.0189
+          ]
+        ]
+      },
+      "needs_llm_classification": false,
+      "current_evidence_missing": false,
+      "rationale": "Interest calculation has no essential numeric parameters; ask for values instead of generating them"
+    },
+    "plans": [
+      {
+        "id": "clarify",
+        "family": "local",
+        "nodes": [
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "clarify",
+            "dependencies": [],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.025,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": {
+              "answer": "Please provide the principal, annual interest rate, duration before I calculate the interest.",
+              "steps": [],
+              "verification_status": "unverified",
+              "checks": []
+            },
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.38485,
+        "predicted_latency_ms": 4.0,
+        "expected_quality": 0.7,
+        "expected_cost": 0.0,
+        "cost_status": "zero external charge (local tools)",
+        "reliability": 1.0,
+        "model_calls": 0,
+        "tool_calls": 0,
+        "rationale": "clarify: expected quality 0.70 (prior), predicted 0.00s, 0 model / 0 tool calls, cost zero external charge (local tools). Utility 0.385 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+        "rejections": [],
+        "not_selected_reason": null,
+        "independent_verifier": null,
+        "learned_performance": {
+          "estimated_from": "validated historical live execution models",
+          "predictions": {
+            "latency_ms": 4.63880573955288,
+            "tokens": 0.11344633122645026,
+            "route_success": 0.934371471170572
+          },
+          "note": "Small historical sample; these are predictions, not measured request outcomes."
+        }
+      }
+    ],
+    "alternatives": [],
+    "events": [
+      {
+        "event": "analysis",
+        "request_id": "eee44e8b601b48e09a1c1b5b61275327",
+        "elapsed_ms": 74.09,
+        "analysis": {
+          "complexity_prediction": null,
+          "intent": "ambiguous",
+          "operation": "ambiguous",
+          "secondary_intents": [],
+          "group": "simple_text",
+          "category": "simple",
+          "complexity": "simple",
+          "score": 0.23,
+          "risk": "normal",
+          "capabilities": [
+            "generation"
+          ],
+          "tools": [],
+          "modalities": [
+            "text"
+          ],
+          "retrieval": false,
+          "verification": "proportionate",
+          "parameters": {
+            "missing_parameters": [
+              "principal",
+              "annual interest rate",
+              "duration"
+            ]
+          },
+          "confidence": 0.99,
+          "source": "rules",
+          "classifier": {
+            "label": "simple_interest",
+            "confidence": 0.6843,
+            "top": [
+              [
+                "simple_interest",
+                0.6843
+              ],
+              [
+                "high_risk",
+                0.0627
+              ],
+              [
+                "document_calculation",
+                0.0279
+              ],
+              [
+                "statistics",
+                0.0252
+              ],
+              [
+                "csv_analysis",
+                0.0216
+              ],
+              [
+                "arithmetic",
+                0.0189
+              ]
+            ]
+          },
+          "needs_llm_classification": false,
+          "current_evidence_missing": false,
+          "rationale": "Interest calculation has no essential numeric parameters; ask for values instead of generating them"
+        }
+      },
+      {
+        "event": "plan",
+        "request_id": "eee44e8b601b48e09a1c1b5b61275327",
+        "elapsed_ms": 78.0,
+        "plan": {
+          "id": "clarify",
+          "family": "local",
+          "nodes": [
+            {
+              "id": "compose",
+              "component": "composer",
+              "operation": "clarify",
+              "dependencies": [],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {},
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            }
+          ],
+          "score": 0.38485,
+          "predicted_latency_ms": 4.0,
+          "expected_quality": 0.7,
+          "expected_cost": 0.0,
+          "cost_status": "zero external charge (local tools)",
+          "reliability": 1.0,
+          "model_calls": 0,
+          "tool_calls": 0,
+          "rationale": "clarify: expected quality 0.70 (prior), predicted 0.00s, 0 model / 0 tool calls, cost zero external charge (local tools). Utility 0.385 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+          "rejections": [],
+          "not_selected_reason": null,
+          "independent_verifier": null,
+          "learned_performance": {
+            "estimated_from": "validated historical live execution models",
+            "predictions": {
+              "latency_ms": 4.63880573955288,
+              "tokens": 0.11344633122645026,
+              "route_success": 0.934371471170572
+            },
+            "note": "Small historical sample; these are predictions, not measured request outcomes."
+          }
+        },
+        "alternatives": [],
+        "attempt": 0
+      },
+      {
+        "event": "node_started",
+        "request_id": "eee44e8b601b48e09a1c1b5b61275327",
+        "elapsed_ms": 78.57,
+        "node": {
+          "id": "compose",
+          "component": "composer",
+          "operation": "clarify",
+          "dependencies": [],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {},
+          "status": "running",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_finished",
+        "request_id": "eee44e8b601b48e09a1c1b5b61275327",
+        "elapsed_ms": 78.6,
+        "node": {
+          "id": "compose",
+          "component": "composer",
+          "operation": "clarify",
+          "dependencies": [],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {},
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0.025,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": {
+            "answer": "Please provide the principal, annual interest rate, duration before I calculate the interest.",
+            "steps": [],
+            "verification_status": "unverified",
+            "checks": []
+          },
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "done",
+        "request_id": "eee44e8b601b48e09a1c1b5b61275327",
+        "elapsed_ms": 80.2,
+        "trace": {
+          "evaluation_only": false,
+          "id": "eee44e8b601b48e09a1c1b5b61275327",
+          "engine_version": "3.0",
+          "client_request_id": null,
+          "mode": "live",
+          "document_ids": [],
+          "attachment_ids": [],
+          "prompt": "Calculate the interest for my investment.",
+          "profile": "auto",
+          "baseline": false,
+          "candidate": null,
+          "budget": {
+            "memory_mb": null,
+            "model_calls": 6,
+            "tool_calls": 12,
+            "escalations": 2,
+            "seconds": 60,
+            "output_tokens": 1536,
+            "input_tokens": 60000,
+            "max_cost": null
+          },
+          "optimization_weights": {
+            "quality": 0.55,
+            "cost": 0.15,
+            "latency": 0.15,
+            "risk": 0.15
+          },
+          "threshold": 0.95,
+          "status": "needs_clarification",
+          "analysis": {
+            "complexity_prediction": null,
+            "intent": "ambiguous",
+            "operation": "ambiguous",
+            "secondary_intents": [],
+            "group": "simple_text",
+            "category": "simple",
+            "complexity": "simple",
+            "score": 0.23,
+            "risk": "normal",
+            "capabilities": [
+              "generation"
+            ],
+            "tools": [],
+            "modalities": [
+              "text"
+            ],
+            "retrieval": false,
+            "verification": "proportionate",
+            "parameters": {
+              "missing_parameters": [
+                "principal",
+                "annual interest rate",
+                "duration"
+              ]
+            },
+            "confidence": 0.99,
+            "source": "rules",
+            "classifier": {
+              "label": "simple_interest",
+              "confidence": 0.6843,
+              "top": [
+                [
+                  "simple_interest",
+                  0.6843
+                ],
+                [
+                  "high_risk",
+                  0.0627
+                ],
+                [
+                  "document_calculation",
+                  0.0279
+                ],
+                [
+                  "statistics",
+                  0.0252
+                ],
+                [
+                  "csv_analysis",
+                  0.0216
+                ],
+                [
+                  "arithmetic",
+                  0.0189
+                ]
+              ]
+            },
+            "needs_llm_classification": false,
+            "current_evidence_missing": false,
+            "rationale": "Interest calculation has no essential numeric parameters; ask for values instead of generating them"
+          },
+          "plans": [
+            {
+              "id": "clarify",
+              "family": "local",
+              "nodes": [
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "clarify",
+                  "dependencies": [],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "completed",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0.025,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": {
+                    "answer": "Please provide the principal, annual interest rate, duration before I calculate the interest.",
+                    "steps": [],
+                    "verification_status": "unverified",
+                    "checks": []
+                  },
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.38485,
+              "predicted_latency_ms": 4.0,
+              "expected_quality": 0.7,
+              "expected_cost": 0.0,
+              "cost_status": "zero external charge (local tools)",
+              "reliability": 1.0,
+              "model_calls": 0,
+              "tool_calls": 0,
+              "rationale": "clarify: expected quality 0.70 (prior), predicted 0.00s, 0 model / 0 tool calls, cost zero external charge (local tools). Utility 0.385 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+              "rejections": [],
+              "not_selected_reason": null,
+              "independent_verifier": null,
+              "learned_performance": {
+                "estimated_from": "validated historical live execution models",
+                "predictions": {
+                  "latency_ms": 4.63880573955288,
+                  "tokens": 0.11344633122645026,
+                  "route_success": 0.934371471170572
+                },
+                "note": "Small historical sample; these are predictions, not measured request outcomes."
+              }
+            }
+          ],
+          "alternatives": [],
+          "answer": "Please provide the principal, annual interest rate, duration before I calculate the interest.",
+          "steps": [],
+          "citations": [],
+          "verification": {
+            "status": "unverified",
+            "checks": []
+          },
+          "confidence": {
+            "score": null,
+            "raw_route_quality": 0.7,
+            "features": [
+              0.23,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.7
+            ],
+            "calibrated_probability": null,
+            "kind": "uncalibrated; probability unavailable",
+            "status": "unverified",
+            "verified": false,
+            "category": "unavailable",
+            "calibrated": false,
+            "threshold": 0.95,
+            "meets_requirement": false,
+            "policy": "Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+            "checks": [],
+            "uncertainty": [
+              "Insufficient validated calibration data; no numerical correctness probability is claimed"
+            ]
+          },
+          "model_calls": 0,
+          "provider_attempts": 0,
+          "tool_calls": 0,
+          "tokens": 0,
+          "token_breakdown": {
+            "input": 0,
+            "output": 0,
+            "thinking": 0
+          },
+          "cost": 0.0,
+          "cost_status": "zero external API charge (local tools only)",
+          "cost_by_model": {},
+          "models_used": [],
+          "tools_used": [],
+          "duration_ms": 80.194,
+          "timing": {
+            "planner_ms": 76.36,
+            "model_ms": 0,
+            "tool_ms": 0.03,
+            "retrieval_ms": 0,
+            "verification_ms": 0,
+            "escalation_ms": 0
+          },
+          "escalations": 0,
+          "escalation_log": [],
+          "termination": "Essential input parameters are missing",
+          "error": null,
+          "simulated": false,
+          "provider_mode": "LOCAL_ONLY",
+          "successful": false
+        }
+      }
+    ],
+    "answer": "Please provide the principal, annual interest rate, duration before I calculate the interest.",
+    "steps": [],
+    "citations": [],
+    "verification": {
+      "status": "unverified",
+      "checks": []
+    },
+    "confidence": {
+      "score": null,
+      "raw_route_quality": 0.7,
+      "features": [
+        0.23,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.7
+      ],
+      "calibrated_probability": null,
+      "kind": "uncalibrated; probability unavailable",
+      "status": "unverified",
+      "verified": false,
+      "category": "unavailable",
+      "calibrated": false,
+      "threshold": 0.95,
+      "meets_requirement": false,
+      "policy": "Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+      "checks": [],
+      "uncertainty": [
+        "Insufficient validated calibration data; no numerical correctness probability is claimed"
+      ]
+    },
+    "model_calls": 0,
+    "provider_attempts": 0,
+    "tool_calls": 0,
+    "tokens": 0,
+    "token_breakdown": {
+      "input": 0,
+      "output": 0,
+      "thinking": 0
+    },
+    "cost": 0.0,
+    "cost_status": "zero external API charge (local tools only)",
+    "cost_by_model": {},
+    "models_used": [],
+    "tools_used": [],
+    "duration_ms": 80.194,
+    "timing": {
+      "planner_ms": 76.36,
+      "model_ms": 0,
+      "tool_ms": 0.03,
+      "retrieval_ms": 0,
+      "verification_ms": 0,
+      "escalation_ms": 0
+    },
+    "escalations": 0,
+    "escalation_log": [],
+    "termination": "Essential input parameters are missing",
+    "error": null,
+    "simulated": false,
+    "provider_mode": "LOCAL_ONLY",
+    "successful": false
+  }
+}

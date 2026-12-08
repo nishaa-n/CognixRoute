@@ -1,0 +1,9 @@
+NeuroRoute original demonstration knowledge base — fictional pilot, not benchmark evidence
+Version: 1.0. This is original synthetic business content for retrieval demonstrations.
+The Aurora education pilot supports 1,200 inference requests per day.
+The pilot has a monthly external API budget of USD 35.
+The pilot policy permits at most two escalation attempts per request.
+The retention target is 30 days. The current application requires manual deletion.
+The pilot operations lead reviews any request needing current information because web search is not connected.
+In the fictional pilot, Week 1 served 400 requests and Week 2 served 600 requests.
+These figures describe a synthetic document. They do not measure this application's performance.

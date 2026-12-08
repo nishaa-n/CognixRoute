@@ -1,0 +1,1232 @@
+{
+  "health": {
+    "status": 200
+  },
+  "registry": {
+    "status": 200
+  },
+  "available": 9,
+  "knowledge": {
+    "status": 200
+  },
+  "learning": {
+    "status": 200
+  },
+  "policy": {
+    "status": "active",
+    "provider_mode": "HYBRID_FREE",
+    "training_samples": 18,
+    "validation_samples": 9,
+    "dataset_version": "phase5-independent-v2-reference-correction",
+    "validated": true
+  },
+  "datasets": {
+    "status": 200
+  },
+  "history": {
+    "status": 200
+  },
+  "settings": {
+    "status": 200
+  },
+  "trained_runtime_trace": {
+    "evaluation_only": false,
+    "id": "4d2708a86ac24642be41a3d0a9ecc092",
+    "engine_version": "3.0",
+    "client_request_id": null,
+    "mode": "live",
+    "document_ids": [],
+    "attachment_ids": [],
+    "prompt": "Calculate 47 * 23.",
+    "profile": "auto",
+    "baseline": false,
+    "candidate": null,
+    "budget": {
+      "memory_mb": null,
+      "model_calls": 0,
+      "tool_calls": 12,
+      "escalations": 2,
+      "seconds": 60,
+      "output_tokens": 1536,
+      "input_tokens": 60000,
+      "max_cost": null
+    },
+    "optimization_weights": {
+      "quality": 0.55,
+      "cost": 0.15,
+      "latency": 0.15,
+      "risk": 0.15
+    },
+    "threshold": 0.95,
+    "status": "completed",
+    "analysis": {
+      "complexity_prediction": null,
+      "intent": "arithmetic",
+      "operation": "arithmetic",
+      "secondary_intents": [],
+      "group": "deterministic",
+      "category": "simple",
+      "complexity": "simple",
+      "score": 0.087,
+      "risk": "normal",
+      "capabilities": [
+        "math"
+      ],
+      "tools": [
+        "calculator"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "retrieval": false,
+      "verification": "deterministic",
+      "parameters": {
+        "expression": "47 * 23"
+      },
+      "confidence": 0.99,
+      "source": "rules",
+      "classifier": {
+        "label": "arithmetic",
+        "confidence": 0.9614,
+        "top": [
+          [
+            "arithmetic",
+            0.9614
+          ],
+          [
+            "statistics",
+            0.0074
+          ],
+          [
+            "scientific",
+            0.0026
+          ],
+          [
+            "document_calculation",
+            0.0018
+          ],
+          [
+            "csv_analysis",
+            0.0017
+          ],
+          [
+            "simple_interest",
+            0.0017
+          ]
+        ]
+      },
+      "needs_llm_classification": false,
+      "current_evidence_missing": false,
+      "rationale": "Deterministic parser matched 'arithmetic'"
+    },
+    "plans": [
+      {
+        "id": "local-deterministic",
+        "family": "local",
+        "nodes": [
+          {
+            "id": "parse",
+            "component": "calculator",
+            "operation": "parse",
+            "dependencies": [],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {
+              "operation_name": "arithmetic"
+            },
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.062,
+            "usage": {},
+            "cost": null,
+            "input": {
+              "text": "Calculate 47 * 23.",
+              "operation": "arithmetic"
+            },
+            "output": {
+              "expression": "47 * 23"
+            },
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compute",
+            "component": "calculator",
+            "operation": "compute",
+            "dependencies": [
+              "parse"
+            ],
+            "kind": "tool",
+            "provider": "local",
+            "model": null,
+            "params": {
+              "operation_name": "arithmetic"
+            },
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.11,
+            "usage": {},
+            "cost": null,
+            "input": {
+              "operation": "arithmetic",
+              "parameters": {
+                "expression": "47 * 23"
+              }
+            },
+            "output": {
+              "operation": "arithmetic",
+              "expression": "47 * 23",
+              "degrees": false,
+              "value": 1081,
+              "formatted": "1,081",
+              "steps": [
+                "Interpreted expression: 47 * 23",
+                "Result: 1,081"
+              ],
+              "formula": "47 * 23"
+            },
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "verify",
+            "component": "deterministic-verifier",
+            "operation": "verify_numeric",
+            "dependencies": [
+              "compute"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {
+              "operation_name": "arithmetic"
+            },
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.034,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": {
+              "result": {
+                "operation": "arithmetic",
+                "expression": "47 * 23",
+                "degrees": false,
+                "value": 1081,
+                "formatted": "1,081",
+                "steps": [
+                  "Interpreted expression: 47 * 23",
+                  "Result: 1,081"
+                ],
+                "formula": "47 * 23"
+              },
+              "verification": {
+                "passed": true,
+                "method": "exact rational re-evaluation"
+              }
+            },
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "verify"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.023,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": {
+              "answer": "\\[47  \\times  23 = 1081\\]\n\n**Final answer:** 1,081",
+              "steps": [
+                "Interpreted expression: 47 * 23",
+                "Result: 1,081"
+              ],
+              "verification_status": "deterministically_verified",
+              "checks": [
+                "exact rational re-evaluation"
+              ]
+            },
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.51093,
+        "predicted_latency_ms": 12.0,
+        "expected_quality": 0.9395,
+        "expected_cost": 0.0,
+        "cost_status": "zero external charge (local tools)",
+        "reliability": 0.9643,
+        "model_calls": 0,
+        "tool_calls": 1,
+        "rationale": "local-deterministic: expected quality 0.94 (learned policy (6 obs)), predicted 0.01s, 0 model / 1 tool calls, cost zero external charge (local tools). Utility 0.511 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+        "rejections": [],
+        "not_selected_reason": null,
+        "independent_verifier": null,
+        "learned_performance": {
+          "estimated_from": "validated historical live execution models",
+          "predictions": {
+            "latency_ms": 5.8828161245533055,
+            "tokens": 0.1617710874609398,
+            "route_success": 0.9038811037131927
+          },
+          "note": "Small historical sample; these are predictions, not measured request outcomes."
+        }
+      }
+    ],
+    "alternatives": [],
+    "events": [
+      {
+        "event": "analysis",
+        "request_id": "4d2708a86ac24642be41a3d0a9ecc092",
+        "elapsed_ms": 12.61,
+        "analysis": {
+          "complexity_prediction": null,
+          "intent": "arithmetic",
+          "operation": "arithmetic",
+          "secondary_intents": [],
+          "group": "deterministic",
+          "category": "simple",
+          "complexity": "simple",
+          "score": 0.087,
+          "risk": "normal",
+          "capabilities": [
+            "math"
+          ],
+          "tools": [
+            "calculator"
+          ],
+          "modalities": [
+            "text"
+          ],
+          "retrieval": false,
+          "verification": "deterministic",
+          "parameters": {
+            "expression": "47 * 23"
+          },
+          "confidence": 0.99,
+          "source": "rules",
+          "classifier": {
+            "label": "arithmetic",
+            "confidence": 0.9614,
+            "top": [
+              [
+                "arithmetic",
+                0.9614
+              ],
+              [
+                "statistics",
+                0.0074
+              ],
+              [
+                "scientific",
+                0.0026
+              ],
+              [
+                "document_calculation",
+                0.0018
+              ],
+              [
+                "csv_analysis",
+                0.0017
+              ],
+              [
+                "simple_interest",
+                0.0017
+              ]
+            ]
+          },
+          "needs_llm_classification": false,
+          "current_evidence_missing": false,
+          "rationale": "Deterministic parser matched 'arithmetic'"
+        }
+      },
+      {
+        "event": "plan",
+        "request_id": "4d2708a86ac24642be41a3d0a9ecc092",
+        "elapsed_ms": 15.29,
+        "plan": {
+          "id": "local-deterministic",
+          "family": "local",
+          "nodes": [
+            {
+              "id": "parse",
+              "component": "calculator",
+              "operation": "parse",
+              "dependencies": [],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {
+                "operation_name": "arithmetic"
+              },
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compute",
+              "component": "calculator",
+              "operation": "compute",
+              "dependencies": [
+                "parse"
+              ],
+              "kind": "tool",
+              "provider": "local",
+              "model": null,
+              "params": {
+                "operation_name": "arithmetic"
+              },
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "verify",
+              "component": "deterministic-verifier",
+              "operation": "verify_numeric",
+              "dependencies": [
+                "compute"
+              ],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {
+                "operation_name": "arithmetic"
+              },
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compose",
+              "component": "composer",
+              "operation": "compose",
+              "dependencies": [
+                "verify"
+              ],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {},
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            }
+          ],
+          "score": 0.51093,
+          "predicted_latency_ms": 12.0,
+          "expected_quality": 0.9395,
+          "expected_cost": 0.0,
+          "cost_status": "zero external charge (local tools)",
+          "reliability": 0.9643,
+          "model_calls": 0,
+          "tool_calls": 1,
+          "rationale": "local-deterministic: expected quality 0.94 (learned policy (6 obs)), predicted 0.01s, 0 model / 1 tool calls, cost zero external charge (local tools). Utility 0.511 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+          "rejections": [],
+          "not_selected_reason": null,
+          "independent_verifier": null,
+          "learned_performance": {
+            "estimated_from": "validated historical live execution models",
+            "predictions": {
+              "latency_ms": 5.8828161245533055,
+              "tokens": 0.1617710874609398,
+              "route_success": 0.9038811037131927
+            },
+            "note": "Small historical sample; these are predictions, not measured request outcomes."
+          }
+        },
+        "alternatives": [],
+        "attempt": 0
+      },
+      {
+        "event": "node_started",
+        "request_id": "4d2708a86ac24642be41a3d0a9ecc092",
+        "elapsed_ms": 15.85,
+        "node": {
+          "id": "parse",
+          "component": "calculator",
+          "operation": "parse",
+          "dependencies": [],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {
+            "operation_name": "arithmetic"
+          },
+          "status": "running",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_finished",
+        "request_id": "4d2708a86ac24642be41a3d0a9ecc092",
+        "elapsed_ms": 15.92,
+        "node": {
+          "id": "parse",
+          "component": "calculator",
+          "operation": "parse",
+          "dependencies": [],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {
+            "operation_name": "arithmetic"
+          },
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0.062,
+          "usage": {},
+          "cost": null,
+          "input": {
+            "text": "Calculate 47 * 23.",
+            "operation": "arithmetic"
+          },
+          "output": {
+            "expression": "47 * 23"
+          },
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_started",
+        "request_id": "4d2708a86ac24642be41a3d0a9ecc092",
+        "elapsed_ms": 16.13,
+        "node": {
+          "id": "compute",
+          "component": "calculator",
+          "operation": "compute",
+          "dependencies": [
+            "parse"
+          ],
+          "kind": "tool",
+          "provider": "local",
+          "model": null,
+          "params": {
+            "operation_name": "arithmetic"
+          },
+          "status": "running",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_finished",
+        "request_id": "4d2708a86ac24642be41a3d0a9ecc092",
+        "elapsed_ms": 16.24,
+        "node": {
+          "id": "compute",
+          "component": "calculator",
+          "operation": "compute",
+          "dependencies": [
+            "parse"
+          ],
+          "kind": "tool",
+          "provider": "local",
+          "model": null,
+          "params": {
+            "operation_name": "arithmetic"
+          },
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0.11,
+          "usage": {},
+          "cost": null,
+          "input": {
+            "operation": "arithmetic",
+            "parameters": {
+              "expression": "47 * 23"
+            }
+          },
+          "output": {
+            "operation": "arithmetic",
+            "expression": "47 * 23",
+            "degrees": false,
+            "value": 1081,
+            "formatted": "1,081",
+            "steps": [
+              "Interpreted expression: 47 * 23",
+              "Result: 1,081"
+            ],
+            "formula": "47 * 23"
+          },
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_started",
+        "request_id": "4d2708a86ac24642be41a3d0a9ecc092",
+        "elapsed_ms": 16.33,
+        "node": {
+          "id": "verify",
+          "component": "deterministic-verifier",
+          "operation": "verify_numeric",
+          "dependencies": [
+            "compute"
+          ],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {
+            "operation_name": "arithmetic"
+          },
+          "status": "running",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_finished",
+        "request_id": "4d2708a86ac24642be41a3d0a9ecc092",
+        "elapsed_ms": 16.36,
+        "node": {
+          "id": "verify",
+          "component": "deterministic-verifier",
+          "operation": "verify_numeric",
+          "dependencies": [
+            "compute"
+          ],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {
+            "operation_name": "arithmetic"
+          },
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0.034,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": {
+            "result": {
+              "operation": "arithmetic",
+              "expression": "47 * 23",
+              "degrees": false,
+              "value": 1081,
+              "formatted": "1,081",
+              "steps": [
+                "Interpreted expression: 47 * 23",
+                "Result: 1,081"
+              ],
+              "formula": "47 * 23"
+            },
+            "verification": {
+              "passed": true,
+              "method": "exact rational re-evaluation"
+            }
+          },
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_started",
+        "request_id": "4d2708a86ac24642be41a3d0a9ecc092",
+        "elapsed_ms": 16.43,
+        "node": {
+          "id": "compose",
+          "component": "composer",
+          "operation": "compose",
+          "dependencies": [
+            "verify"
+          ],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {},
+          "status": "running",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_finished",
+        "request_id": "4d2708a86ac24642be41a3d0a9ecc092",
+        "elapsed_ms": 16.45,
+        "node": {
+          "id": "compose",
+          "component": "composer",
+          "operation": "compose",
+          "dependencies": [
+            "verify"
+          ],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {},
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0.023,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": {
+            "answer": "\\[47  \\times  23 = 1081\\]\n\n**Final answer:** 1,081",
+            "steps": [
+              "Interpreted expression: 47 * 23",
+              "Result: 1,081"
+            ],
+            "verification_status": "deterministically_verified",
+            "checks": [
+              "exact rational re-evaluation"
+            ]
+          },
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "done",
+        "request_id": "4d2708a86ac24642be41a3d0a9ecc092",
+        "elapsed_ms": 17.43,
+        "trace": {
+          "evaluation_only": false,
+          "id": "4d2708a86ac24642be41a3d0a9ecc092",
+          "engine_version": "3.0",
+          "client_request_id": null,
+          "mode": "live",
+          "document_ids": [],
+          "attachment_ids": [],
+          "prompt": "Calculate 47 * 23.",
+          "profile": "auto",
+          "baseline": false,
+          "candidate": null,
+          "budget": {
+            "memory_mb": null,
+            "model_calls": 0,
+            "tool_calls": 12,
+            "escalations": 2,
+            "seconds": 60,
+            "output_tokens": 1536,
+            "input_tokens": 60000,
+            "max_cost": null
+          },
+          "optimization_weights": {
+            "quality": 0.55,
+            "cost": 0.15,
+            "latency": 0.15,
+            "risk": 0.15
+          },
+          "threshold": 0.95,
+          "status": "completed",
+          "analysis": {
+            "complexity_prediction": null,
+            "intent": "arithmetic",
+            "operation": "arithmetic",
+            "secondary_intents": [],
+            "group": "deterministic",
+            "category": "simple",
+            "complexity": "simple",
+            "score": 0.087,
+            "risk": "normal",
+            "capabilities": [
+              "math"
+            ],
+            "tools": [
+              "calculator"
+            ],
+            "modalities": [
+              "text"
+            ],
+            "retrieval": false,
+            "verification": "deterministic",
+            "parameters": {
+              "expression": "47 * 23"
+            },
+            "confidence": 0.99,
+            "source": "rules",
+            "classifier": {
+              "label": "arithmetic",
+              "confidence": 0.9614,
+              "top": [
+                [
+                  "arithmetic",
+                  0.9614
+                ],
+                [
+                  "statistics",
+                  0.0074
+                ],
+                [
+                  "scientific",
+                  0.0026
+                ],
+                [
+                  "document_calculation",
+                  0.0018
+                ],
+                [
+                  "csv_analysis",
+                  0.0017
+                ],
+                [
+                  "simple_interest",
+                  0.0017
+                ]
+              ]
+            },
+            "needs_llm_classification": false,
+            "current_evidence_missing": false,
+            "rationale": "Deterministic parser matched 'arithmetic'"
+          },
+          "plans": [
+            {
+              "id": "local-deterministic",
+              "family": "local",
+              "nodes": [
+                {
+                  "id": "parse",
+                  "component": "calculator",
+                  "operation": "parse",
+                  "dependencies": [],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {
+                    "operation_name": "arithmetic"
+                  },
+                  "status": "completed",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0.062,
+                  "usage": {},
+                  "cost": null,
+                  "input": {
+                    "text": "Calculate 47 * 23.",
+                    "operation": "arithmetic"
+                  },
+                  "output": {
+                    "expression": "47 * 23"
+                  },
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compute",
+                  "component": "calculator",
+                  "operation": "compute",
+                  "dependencies": [
+                    "parse"
+                  ],
+                  "kind": "tool",
+                  "provider": "local",
+                  "model": null,
+                  "params": {
+                    "operation_name": "arithmetic"
+                  },
+                  "status": "completed",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0.11,
+                  "usage": {},
+                  "cost": null,
+                  "input": {
+                    "operation": "arithmetic",
+                    "parameters": {
+                      "expression": "47 * 23"
+                    }
+                  },
+                  "output": {
+                    "operation": "arithmetic",
+                    "expression": "47 * 23",
+                    "degrees": false,
+                    "value": 1081,
+                    "formatted": "1,081",
+                    "steps": [
+                      "Interpreted expression: 47 * 23",
+                      "Result: 1,081"
+                    ],
+                    "formula": "47 * 23"
+                  },
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "verify",
+                  "component": "deterministic-verifier",
+                  "operation": "verify_numeric",
+                  "dependencies": [
+                    "compute"
+                  ],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {
+                    "operation_name": "arithmetic"
+                  },
+                  "status": "completed",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0.034,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": {
+                    "result": {
+                      "operation": "arithmetic",
+                      "expression": "47 * 23",
+                      "degrees": false,
+                      "value": 1081,
+                      "formatted": "1,081",
+                      "steps": [
+                        "Interpreted expression: 47 * 23",
+                        "Result: 1,081"
+                      ],
+                      "formula": "47 * 23"
+                    },
+                    "verification": {
+                      "passed": true,
+                      "method": "exact rational re-evaluation"
+                    }
+                  },
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "verify"
+                  ],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "completed",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0.023,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": {
+                    "answer": "\\[47  \\times  23 = 1081\\]\n\n**Final answer:** 1,081",
+                    "steps": [
+                      "Interpreted expression: 47 * 23",
+                      "Result: 1,081"
+                    ],
+                    "verification_status": "deterministically_verified",
+                    "checks": [
+                      "exact rational re-evaluation"
+                    ]
+                  },
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.51093,
+              "predicted_latency_ms": 12.0,
+              "expected_quality": 0.9395,
+              "expected_cost": 0.0,
+              "cost_status": "zero external charge (local tools)",
+              "reliability": 0.9643,
+              "model_calls": 0,
+              "tool_calls": 1,
+              "rationale": "local-deterministic: expected quality 0.94 (learned policy (6 obs)), predicted 0.01s, 0 model / 1 tool calls, cost zero external charge (local tools). Utility 0.511 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+              "rejections": [],
+              "not_selected_reason": null,
+              "independent_verifier": null,
+              "learned_performance": {
+                "estimated_from": "validated historical live execution models",
+                "predictions": {
+                  "latency_ms": 5.8828161245533055,
+                  "tokens": 0.1617710874609398,
+                  "route_success": 0.9038811037131927
+                },
+                "note": "Small historical sample; these are predictions, not measured request outcomes."
+              }
+            }
+          ],
+          "alternatives": [],
+          "answer": "\\[47  \\times  23 = 1081\\]\n\n**Final answer:** 1,081",
+          "steps": [
+            "Interpreted expression: 47 * 23",
+            "Result: 1,081"
+          ],
+          "citations": [],
+          "verification": {
+            "status": "deterministically_verified",
+            "checks": [
+              "exact rational re-evaluation"
+            ]
+          },
+          "confidence": {
+            "score": 1.0,
+            "raw_route_quality": 0.9395,
+            "features": [
+              0.087,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.9395
+            ],
+            "calibrated_probability": null,
+            "kind": "deterministic proof (not a statistical probability)",
+            "status": "deterministically_verified",
+            "verified": true,
+            "category": "high",
+            "calibrated": false,
+            "threshold": 0.95,
+            "meets_requirement": true,
+            "policy": "Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+            "checks": [
+              "exact rational re-evaluation"
+            ],
+            "uncertainty": []
+          },
+          "model_calls": 0,
+          "provider_attempts": 0,
+          "tool_calls": 1,
+          "tokens": 0,
+          "token_breakdown": {
+            "input": 0,
+            "output": 0,
+            "thinking": 0
+          },
+          "cost": 0.0,
+          "cost_status": "zero external API charge (local tools only)",
+          "cost_by_model": {},
+          "models_used": [],
+          "tools_used": [
+            "calculator"
+          ],
+          "duration_ms": 17.42,
+          "timing": {
+            "planner_ms": 14.57,
+            "model_ms": 0,
+            "tool_ms": 0.19,
+            "retrieval_ms": 0,
+            "verification_ms": 0.03,
+            "escalation_ms": 0
+          },
+          "escalations": 0,
+          "escalation_log": [],
+          "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+          "error": null,
+          "simulated": false,
+          "provider_mode": "HYBRID_FREE",
+          "successful": true
+        }
+      }
+    ],
+    "answer": "\\[47  \\times  23 = 1081\\]\n\n**Final answer:** 1,081",
+    "steps": [
+      "Interpreted expression: 47 * 23",
+      "Result: 1,081"
+    ],
+    "citations": [],
+    "verification": {
+      "status": "deterministically_verified",
+      "checks": [
+        "exact rational re-evaluation"
+      ]
+    },
+    "confidence": {
+      "score": 1.0,
+      "raw_route_quality": 0.9395,
+      "features": [
+        0.087,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.9395
+      ],
+      "calibrated_probability": null,
+      "kind": "deterministic proof (not a statistical probability)",
+      "status": "deterministically_verified",
+      "verified": true,
+      "category": "high",
+      "calibrated": false,
+      "threshold": 0.95,
+      "meets_requirement": true,
+      "policy": "Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+      "checks": [
+        "exact rational re-evaluation"
+      ],
+      "uncertainty": []
+    },
+    "model_calls": 0,
+    "provider_attempts": 0,
+    "tool_calls": 1,
+    "tokens": 0,
+    "token_breakdown": {
+      "input": 0,
+      "output": 0,
+      "thinking": 0
+    },
+    "cost": 0.0,
+    "cost_status": "zero external API charge (local tools only)",
+    "cost_by_model": {},
+    "models_used": [],
+    "tools_used": [
+      "calculator"
+    ],
+    "duration_ms": 17.42,
+    "timing": {
+      "planner_ms": 14.57,
+      "model_ms": 0,
+      "tool_ms": 0.19,
+      "retrieval_ms": 0,
+      "verification_ms": 0.03,
+      "escalation_ms": 0
+    },
+    "escalations": 0,
+    "escalation_log": [],
+    "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+    "error": null,
+    "simulated": false,
+    "provider_mode": "HYBRID_FREE",
+    "successful": true,
+    "created": "2026-12-06 12:24:38",
+    "legacy": false
+  },
+  "browser": {
+    "benchmark": "Displayed100.0% adaptive /96.7% fixed,0%/0% timeout,0%/3.3% failure,26/31 calls,9906/14867 tokens",
+    "learning": "Active HYBRID_FREE policy;18 training/9 validation; calibration limitations explicit",
+    "dataset_selector": "Existing demo/upload/reuse/knowledge/custom options preserved; only one new30-case dataset shown",
+    "requires_restart": false
+  }
+}

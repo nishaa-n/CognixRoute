@@ -1,0 +1,22 @@
+{
+  "intent_category": {
+    "accuracy": 0.975,
+    "macro_f1": 0.98,
+    "passes_95_90": true
+  },
+  "complexity_level": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "passes_95_90": true
+  },
+  "risk_level": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "passes_95_90": true
+  },
+  "expected_execution_pathway": {
+    "accuracy": 0.975,
+    "macro_f1": 0.9815,
+    "passes_95_90": true
+  }
+}

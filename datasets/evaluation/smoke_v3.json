@@ -1,0 +1,120 @@
+{
+  "name": "Smoke test (8 cases)",
+  "version": "3.0",
+  "description": "Fast end-to-end check; mostly local tools, 1 LLM case.",
+  "cases": [
+    {
+      "id": "s-arith",
+      "prompt": "Calculate 12*13.",
+      "expected": {
+        "type": "numeric",
+        "value": 156,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "arithmetic"
+    },
+    {
+      "id": "s-ci",
+      "prompt": "Calculate the compound interest on ₹50,000 at an annual interest rate of 8% for five years, compounded annually.",
+      "expected": {
+        "type": "numeric",
+        "value": 23466.4,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "financial"
+    },
+    {
+      "id": "s-conv",
+      "prompt": "Convert 5 km to m.",
+      "expected": {
+        "type": "numeric",
+        "value": 5000,
+        "tolerance": 0.01,
+        "unit": "m"
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "conversion"
+    },
+    {
+      "id": "s-temp",
+      "prompt": "Convert 25°C to Fahrenheit.",
+      "expected": {
+        "type": "numeric",
+        "value": 77,
+        "tolerance": 0.01,
+        "unit": "°F",
+        "unit_aliases": [
+          "F",
+          "fahrenheit"
+        ]
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "conversion"
+    },
+    {
+      "id": "s-fact",
+      "prompt": "What is the capital of Japan?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Tokyo"
+        ],
+        "reject": []
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "factual"
+    },
+    {
+      "id": "s-doccalc",
+      "prompt": "According to the company policy, calculate the total annual certification reimbursement for 37 employees. Cite the source and verify the calculation.",
+      "expected": {
+        "type": "numeric",
+        "value": 684500,
+        "tolerance": 0.01
+      },
+      "documents": [
+        "sample_company_policy.txt"
+      ],
+      "attachments": [],
+      "category": "document_calculation"
+    },
+    {
+      "id": "s-absent",
+      "prompt": "According to the company policy, what is the CEO's name?",
+      "expected": {
+        "type": "absent",
+        "reject": [
+          "Sarah",
+          "John",
+          "CEO is"
+        ]
+      },
+      "documents": [
+        "sample_company_policy.txt"
+      ],
+      "attachments": [],
+      "category": "document_retrieval"
+    },
+    {
+      "id": "s-csv",
+      "prompt": "What is the total sales in the CSV?",
+      "expected": {
+        "type": "numeric",
+        "value": 90000,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [
+        "sample_sales.csv"
+      ],
+      "category": "csv"
+    }
+  ]
+}

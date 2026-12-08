@@ -1,0 +1,114 @@
+{
+  "name": "Initial hybrid submission validation \u00b7 9 cases",
+  "version": "hybrid-submission-v1",
+  "description": "Small transparent mixed workload; not representative universal AI accuracy. Identical inputs for both arms.",
+  "cases": [
+    {
+      "id": "hybrid-fact",
+      "category": "factual",
+      "prompt": "What is the capital of Japan?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Tokyo"
+        ]
+      }
+    },
+    {
+      "id": "hybrid-arithmetic",
+      "category": "arithmetic",
+      "prompt": "Calculate 37 multiplied by 19.",
+      "expected": {
+        "type": "numeric",
+        "value": 703
+      }
+    },
+    {
+      "id": "hybrid-conversion",
+      "category": "unit_conversion",
+      "prompt": "Convert 3.6 km to metres.",
+      "expected": {
+        "type": "numeric",
+        "value": 3600
+      }
+    },
+    {
+      "id": "hybrid-finance",
+      "category": "finance",
+      "prompt": "Calculate simple interest on 12000 at 5% for two years.",
+      "expected": {
+        "type": "numeric",
+        "value": 1200
+      }
+    },
+    {
+      "id": "hybrid-statistics",
+      "category": "statistics",
+      "prompt": "Calculate the mean of 4, 8, 12 and 16.",
+      "expected": {
+        "type": "numeric",
+        "value": 10
+      }
+    },
+    {
+      "id": "hybrid-code",
+      "category": "coding",
+      "prompt": "Write a Python function square(x) that returns the square of x.",
+      "expected": {
+        "type": "rubric",
+        "groups": [
+          [
+            "def square"
+          ],
+          [
+            "return x*x",
+            "return x * x",
+            "return x ** 2",
+            "return x**2"
+          ]
+        ],
+        "min_groups": 2
+      }
+    },
+    {
+      "id": "hybrid-document",
+      "category": "document_qa",
+      "prompt": "According to the company policy, what is the probation period?",
+      "documents": [
+        "sample_company_policy.txt"
+      ],
+      "expected": {
+        "type": "text",
+        "accept": [
+          "90 days"
+        ]
+      }
+    },
+    {
+      "id": "hybrid-vision",
+      "category": "vision",
+      "prompt": "What is the value for Product D in the attached chart? Answer directly.",
+      "attachments": [
+        "sample_chart.png"
+      ],
+      "expected": {
+        "type": "numeric",
+        "value": 210
+      }
+    },
+    {
+      "id": "hybrid-speech",
+      "category": "audio_transcription",
+      "prompt": "Transcribe the spoken words in this recording.",
+      "attachments": [
+        "public_jfk.wav"
+      ],
+      "expected": {
+        "type": "text",
+        "accept": [
+          "ask not what your country can do for you"
+        ]
+      }
+    }
+  ]
+}

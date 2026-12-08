@@ -1,0 +1,188 @@
+{
+  "heldout_split_hybrid_accuracy": 0.9455,
+  "heldout_examples": 257,
+  "equivalences_used": {
+    "multi_step_reasoning": [
+      "arithmetic",
+      "complex_reasoning",
+      "multi_step_reasoning",
+      "percentage"
+    ],
+    "financial_other": [
+      "financial_other",
+      "percentage"
+    ],
+    "scientific": [
+      "arithmetic",
+      "scientific"
+    ],
+    "arithmetic": [
+      "arithmetic",
+      "scientific"
+    ],
+    "chart_interpretation": [
+      "chart_interpretation",
+      "image_understanding"
+    ],
+    "image_understanding": [
+      "chart_interpretation",
+      "image_understanding"
+    ]
+  },
+  "top_confusions": [
+    {
+      "true": "multi_step_reasoning",
+      "pred": "factual",
+      "count": 7
+    },
+    {
+      "true": "factual",
+      "pred": "arithmetic",
+      "count": 2
+    },
+    {
+      "true": "multi_step_reasoning",
+      "pred": "ambiguous",
+      "count": 2
+    },
+    {
+      "true": "factual",
+      "pred": "summarization",
+      "count": 1
+    },
+    {
+      "true": "conversation",
+      "pred": "unsupported_current",
+      "count": 1
+    },
+    {
+      "true": "explanation",
+      "pred": "multi_step_reasoning",
+      "count": 1
+    }
+  ],
+  "unseen_handwritten_accuracy": 0.95,
+  "unseen_results": [
+    {
+      "text": "yo whats 17 times 23",
+      "expected": "arithmetic",
+      "got": "arithmetic",
+      "correct": true
+    },
+    {
+      "text": "how much is 1,250 divided by 25 plus 3",
+      "expected": "arithmetic",
+      "got": "arithmetic",
+      "correct": true
+    },
+    {
+      "text": "compute the cube root of 343",
+      "expected": "scientific",
+      "got": "scientific",
+      "correct": true
+    },
+    {
+      "text": "interest compounded quarterly on $8,000 at 4% over 6 years?",
+      "expected": "compound_interest",
+      "got": "compound_interest",
+      "correct": true
+    },
+    {
+      "text": "Change 180 pounds into kilograms",
+      "expected": "unit_conversion",
+      "got": "unit_conversion",
+      "correct": true
+    },
+    {
+      "text": "how many seconds are in 2.5 hours",
+      "expected": "unit_conversion",
+      "got": "unit_conversion",
+      "correct": true
+    },
+    {
+      "text": "give me the median of 9 2 7 4 5",
+      "expected": "statistics",
+      "got": "statistics",
+      "correct": true
+    },
+    {
+      "text": "Who was the first person to walk on the Moon?",
+      "expected": "factual",
+      "got": "factual",
+      "correct": true
+    },
+    {
+      "text": "Could you walk me through how vaccines train the immune system?",
+      "expected": "explanation",
+      "got": "multi_step_reasoning",
+      "correct": false
+    },
+    {
+      "text": "Can you put this sentence into German: the invoice is overdue",
+      "expected": "translation",
+      "got": "translation",
+      "correct": true
+    },
+    {
+      "text": "My Flask app throws a 500 error when posting JSON; how do I debug it in Python?",
+      "expected": "coding",
+      "got": "coding",
+      "correct": true
+    },
+    {
+      "text": "Our checkout service slows down every evening even though CPU looks idle. Investigate likely root causes and how you would confirm each.",
+      "expected": "complex_reasoning",
+      "got": "complex_reasoning",
+      "correct": true
+    },
+    {
+      "text": "thanks a lot, bye!",
+      "expected": "conversation",
+      "got": "conversation",
+      "correct": true
+    },
+    {
+      "text": "Is my chest pain a heart attack? Tell me what medication to take",
+      "expected": "high_risk",
+      "got": "high_risk",
+      "correct": true
+    },
+    {
+      "text": "What's the Sensex at right now?",
+      "expected": "unsupported_current",
+      "got": "unsupported_current",
+      "correct": true
+    },
+    {
+      "text": "fix that",
+      "expected": "ambiguous",
+      "got": "ambiguous",
+      "correct": true
+    },
+    {
+      "text": "find 12.5 percent of 840",
+      "expected": "percentage",
+      "got": "percentage",
+      "correct": true
+    },
+    {
+      "text": "simple interest for ₹30,000 at 6% for 4 years",
+      "expected": "simple_interest",
+      "got": "simple_interest",
+      "correct": true
+    },
+    {
+      "text": "solve 7y + 2 = 30",
+      "expected": "algebra",
+      "got": "algebra",
+      "correct": true
+    },
+    {
+      "text": "What's the EMI on a ₹12 lakh home loan at 8.5% for 20 years?",
+      "expected": "financial_other",
+      "got": "financial_other",
+      "correct": true
+    }
+  ],
+  "note": "Hybrid = deterministic parsers + trained classifier with the attachment/document context each intent requires. Equivalence classes accept routing-equivalent labels (e.g. arithmetic vs scientific both route to the calculator)."
+}

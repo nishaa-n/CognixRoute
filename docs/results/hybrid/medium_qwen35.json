@@ -1,0 +1,40 @@
+{
+  "model": "ollama:qwen3.5:4b",
+  "component": "medium",
+  "at": 1796550846.190248,
+  "test": "role-specific functional input/output check",
+  "ok": true,
+  "output": {
+    "evaporation_is_liquid_to_gas": true,
+    "condensation_is_gas_to_liquid": true
+  },
+  "expected": {
+    "evaporation_is_liquid_to_gas": true,
+    "condensation_is_gas_to_liquid": true
+  },
+  "usage": {
+    "promptTokenCount": 145,
+    "candidatesTokenCount": 23,
+    "totalTokenCount": 168,
+    "provider": "ollama",
+    "load_duration_ms": 9217.674584,
+    "generation_duration_ms": 1120.033166,
+    "speech": [],
+    "external_api_expenditure": 0,
+    "model_resident_bytes": 4065424912,
+    "accelerator_allocated_bytes": 4065424912,
+    "hardware": {
+      "at": 1796550846.1985059,
+      "architecture": "arm64",
+      "platform": "Darwin",
+      "free_memory_percent": 58
+    },
+    "context_tokens": 4096,
+    "local_compute_note": "Local compute, energy and memory are consumed; only external API expenditure is zero"
+  },
+  "estimated_api_cost_usd": 0.0,
+  "attempts": 1,
+  "latency_ms": 14529.94,
+  "fallback_active": true,
+  "primary_failures": []
+}

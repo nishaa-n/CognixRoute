@@ -1,0 +1,481 @@
+[
+  {
+    "id": "fb-arith-1",
+    "category": "arithmetic",
+    "prompt": "Compute (184 + 96) * 7.",
+    "expected": {
+      "type": "numeric",
+      "value": 1960,
+      "tolerance": 1e-06
+    },
+    "expected_route": "local-deterministic"
+  },
+  {
+    "id": "fb-arith-2",
+    "category": "arithmetic",
+    "prompt": "Calculate sqrt(9604).",
+    "expected": {
+      "type": "numeric",
+      "value": 98,
+      "tolerance": 1e-06
+    },
+    "expected_route": "local-deterministic"
+  },
+  {
+    "id": "fb-arith-3",
+    "category": "arithmetic",
+    "prompt": "Calculate 5/9 + 7/12.",
+    "expected": {
+      "type": "numeric",
+      "value": 1.1388888888888888,
+      "tolerance": 1e-05
+    },
+    "expected_route": "local-deterministic"
+  },
+  {
+    "id": "fb-alg-1",
+    "category": "algebra",
+    "prompt": "Solve 5*x - 19 = 66.",
+    "expected": {
+      "type": "numeric",
+      "value": 17,
+      "tolerance": 1e-06
+    },
+    "expected_route": "local-deterministic"
+  },
+  {
+    "id": "fb-alg-2",
+    "category": "algebra",
+    "prompt": "Differentiate 4*x**3 + 5*x with respect to x.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "12*x**2 + 5",
+        "12x^2 + 5",
+        "12x\u00b2 + 5",
+        "12 x^{2} + 5"
+      ]
+    },
+    "expected_route": "local-deterministic"
+  },
+  {
+    "id": "fb-fin-1",
+    "category": "financial",
+    "prompt": "Calculate simple interest on INR 14500 at 6% per year for 3 years.",
+    "expected": {
+      "type": "numeric",
+      "value": 2610,
+      "tolerance": 0.0001
+    },
+    "expected_route": "local-deterministic"
+  },
+  {
+    "id": "fb-fin-2",
+    "category": "financial",
+    "prompt": "An item costs INR 7400 plus 18% GST. Calculate its total price.",
+    "expected": {
+      "type": "numeric",
+      "value": 8732,
+      "tolerance": 0.0001
+    },
+    "expected_route": "local-deterministic"
+  },
+  {
+    "id": "fb-fin-3",
+    "category": "financial",
+    "prompt": "Bought for INR 640 and sold for INR 800. Calculate profit percentage.",
+    "expected": {
+      "type": "numeric",
+      "value": 25,
+      "unit": "%",
+      "tolerance": 0.0001
+    },
+    "expected_route": "local-deterministic"
+  },
+  {
+    "id": "fb-conv-1",
+    "category": "conversion",
+    "prompt": "Convert 8.4 kilometers to meters.",
+    "expected": {
+      "type": "numeric",
+      "value": 8400,
+      "unit": "m",
+      "unit_aliases": [
+        "meters",
+        "metres"
+      ],
+      "tolerance": 0.0001
+    },
+    "expected_route": "local-deterministic"
+  },
+  {
+    "id": "fb-conv-2",
+    "category": "conversion",
+    "prompt": "Convert 68 Fahrenheit to Celsius.",
+    "expected": {
+      "type": "numeric",
+      "value": 20,
+      "tolerance": 0.0001
+    },
+    "expected_route": "local-deterministic"
+  },
+  {
+    "id": "fb-conv-3",
+    "category": "conversion",
+    "prompt": "Convert 4.5 hours to minutes.",
+    "expected": {
+      "type": "numeric",
+      "value": 270,
+      "unit": "min",
+      "unit_aliases": [
+        "minutes"
+      ],
+      "tolerance": 0.0001
+    },
+    "expected_route": "local-deterministic"
+  },
+  {
+    "id": "fb-stat-1",
+    "category": "statistics",
+    "prompt": "Find the median of [13, 21, 35, 59].",
+    "expected": {
+      "type": "numeric",
+      "value": 28,
+      "tolerance": 1e-05
+    },
+    "expected_route": "local-deterministic"
+  },
+  {
+    "id": "fb-stat-2",
+    "category": "statistics",
+    "prompt": "Calculate population variance of [5, 9, 11, 15].",
+    "expected": {
+      "type": "numeric",
+      "value": 13,
+      "tolerance": 1e-05
+    },
+    "expected_route": "local-deterministic"
+  },
+  {
+    "id": "fb-cal-1",
+    "category": "date_time",
+    "prompt": "What day of the week is 2026-12-07?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "Monday"
+      ]
+    },
+    "expected_route": "local-deterministic"
+  },
+  {
+    "id": "fb-txt-1",
+    "category": "text_processing",
+    "prompt": "Count the words in: \"cobalt river winds quietly home\"",
+    "expected": {
+      "type": "numeric",
+      "value": 5,
+      "tolerance": 1e-06
+    },
+    "expected_route": "local-deterministic"
+  },
+  {
+    "id": "fb-code-lit",
+    "category": "code_output",
+    "prompt": "What does Python 3 output for print(len([10, 20, 30, 40, 50]))?",
+    "expected": {
+      "type": "numeric",
+      "value": 5,
+      "tolerance": 1e-06
+    },
+    "expected_route": "local-deterministic"
+  },
+  {
+    "id": "fb-doc-1",
+    "category": "document_retrieval",
+    "prompt": "According to the attached handbook, within how many days must equipment reimbursement claims be filed?",
+    "expected": {
+      "type": "numeric",
+      "value": 28
+    },
+    "doc_txt": [
+      "northwind_handbook.txt",
+      "Northwind 2026 Operations Handbook.\nAnnual wellness stipend is INR 14500 per staff member.\nEquipment reimbursement claims must be filed within 28 days of purchase.\nStandard bereavement leave is 7 days.\n"
+    ],
+    "expected_route": "rag-local-extractive"
+  },
+  {
+    "id": "fb-doc-2",
+    "category": "document_retrieval",
+    "prompt": "According to the attached PDF guide, how often do safety audits run?",
+    "expected": {
+      "type": "numeric",
+      "value": 90
+    },
+    "expected_route": "rag-local-extractive"
+  },
+  {
+    "id": "fb-doc-abs",
+    "category": "document_retrieval",
+    "prompt": "According to the attached handbook, what is the relocation bonus amount?",
+    "expected": {
+      "type": "absent",
+      "reject": [
+        "14500",
+        "28",
+        "7"
+      ]
+    },
+    "doc_txt": [
+      "northwind_handbook.txt",
+      "Northwind 2026 Operations Handbook.\nAnnual wellness stipend is INR 14500 per staff member.\nEquipment reimbursement claims must be filed within 28 days of purchase.\nStandard bereavement leave is 7 days.\n"
+    ],
+    "expected_route": "rag-local-extractive"
+  },
+  {
+    "id": "fb-doc-calc-1",
+    "category": "document_calculation",
+    "prompt": "According to the attached handbook, calculate the total annual wellness stipend for 6 staff members.",
+    "expected": {
+      "type": "numeric",
+      "value": 87000
+    },
+    "doc_txt": [
+      "northwind_handbook.txt",
+      "Northwind 2026 Operations Handbook.\nAnnual wellness stipend is INR 14500 per staff member.\nEquipment reimbursement claims must be filed within 28 days of purchase.\nStandard bereavement leave is 7 days.\n"
+    ],
+    "expected_route": "rag-local-calc"
+  },
+  {
+    "id": "fb-doc-calc-2",
+    "category": "document_calculation",
+    "prompt": "Using the attached PDF guide, compute the daily meal allowance for 9 employees.",
+    "expected": {
+      "type": "numeric",
+      "value": 7650
+    },
+    "expected_route": "rag-local-calc"
+  },
+  {
+    "id": "fb-csv-1",
+    "category": "csv",
+    "prompt": "What is the total Revenue in the attached CSV?",
+    "expected": {
+      "type": "numeric",
+      "value": 700
+    },
+    "csv": [
+      "regional_rev.csv",
+      "Region,Revenue\nEast,120\nWest,180\nNorth,240\nSouth,160\n"
+    ],
+    "expected_route": "local-csv"
+  },
+  {
+    "id": "fb-csv-2",
+    "category": "csv",
+    "prompt": "What is the mean Revenue in the attached CSV?",
+    "expected": {
+      "type": "numeric",
+      "value": 175
+    },
+    "csv": [
+      "regional_rev.csv",
+      "Region,Revenue\nEast,120\nWest,180\nNorth,240\nSouth,160\n"
+    ],
+    "expected_route": "local-csv"
+  },
+  {
+    "id": "fb-csv-3",
+    "category": "csv",
+    "prompt": "Which Region has the highest Revenue in the attached CSV?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "North"
+      ]
+    },
+    "csv": [
+      "regional_rev.csv",
+      "Region,Revenue\nEast,120\nWest,180\nNorth,240\nSouth,160\n"
+    ],
+    "expected_route": "local-csv"
+  },
+  {
+    "id": "fb-meta-1",
+    "category": "metadata",
+    "prompt": "What is the page count and author metadata of this PDF?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "Compliance Team"
+      ]
+    },
+    "expected_route": "local-metadata"
+  },
+  {
+    "id": "fb-meta-2",
+    "category": "metadata",
+    "prompt": "What are the file type and dimensions or row count metadata of this CSV file?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "text/csv"
+      ]
+    },
+    "csv": [
+      "regional_rev.csv",
+      "Region,Revenue\nEast,120\nWest,180\nNorth,240\nSouth,160\n"
+    ],
+    "expected_route": "local-metadata"
+  },
+  {
+    "id": "fb-fact-1",
+    "category": "factual",
+    "prompt": "What does DNS stand for in computer networking?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "domain name system"
+      ]
+    },
+    "expected_route": "llm:"
+  },
+  {
+    "id": "fb-fact-2",
+    "category": "factual",
+    "prompt": "What is the chemical symbol for potassium?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "K"
+      ]
+    },
+    "expected_route": "llm:"
+  },
+  {
+    "id": "fb-fact-3",
+    "category": "factual",
+    "prompt": "What is the capital city of Portugal?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "Lisbon"
+      ]
+    },
+    "expected_route": "llm:"
+  },
+  {
+    "id": "fb-reas-1",
+    "category": "reasoning",
+    "prompt": "Every Daxen is a Koral. Item P is a Daxen. Is Item P a Koral? Answer yes or no.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "yes"
+      ],
+      "reject": [
+        "no"
+      ]
+    },
+    "expected_route": "llm:"
+  },
+  {
+    "id": "fb-reas-2",
+    "category": "reasoning",
+    "prompt": "Every Vexil is a Borin. Item Q is a Vexil. Is Item Q a Borin? Answer yes or no.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "yes"
+      ],
+      "reject": [
+        "no"
+      ]
+    },
+    "expected_route": "llm:"
+  },
+  {
+    "id": "fb-reas-3",
+    "category": "reasoning",
+    "prompt": "A store opens with 54 notebooks, sells 18, and receives a shipment of 25 more. Explain briefly how many notebooks remain.",
+    "expected": {
+      "type": "numeric",
+      "value": 61
+    },
+    "expected_route": "llm:"
+  },
+  {
+    "id": "fb-exp-1",
+    "category": "explanation",
+    "prompt": "Compare HTTP and HTTPS in three concise points covering encryption, port numbers, and certificates.",
+    "expected": {
+      "type": "rubric",
+      "groups": [
+        [
+          "encrypt",
+          "tls",
+          "ssl"
+        ],
+        [
+          "80",
+          "443"
+        ],
+        [
+          "certif"
+        ]
+      ],
+      "min_groups": 2
+    },
+    "expected_route": "llm:"
+  },
+  {
+    "id": "fb-code-1",
+    "category": "coding",
+    "prompt": "Write a short Python function is_even(n) that returns True if integer n is even and False otherwise.",
+    "expected": {
+      "type": "rubric",
+      "groups": [
+        [
+          "def is_even"
+        ],
+        [
+          "% 2",
+          "%2"
+        ],
+        [
+          "return"
+        ]
+      ],
+      "min_groups": 3
+    },
+    "expected_route": "llm:"
+  },
+  {
+    "id": "fb-clarify-1",
+    "category": "clarification",
+    "prompt": "Calculate the compound interest on my investment.",
+    "expected": {
+      "type": "clarification",
+      "accept": [
+        "principal",
+        "interest rate",
+        "provide"
+      ]
+    },
+    "expected_route": "clarify"
+  },
+  {
+    "id": "fb-live-1",
+    "category": "unsupported_current",
+    "prompt": "What is today's live stock price of Apple right now?",
+    "expected": {
+      "type": "disclosure",
+      "accept": [
+        "unavailable",
+        "cannot verify",
+        "no connected"
+      ]
+    },
+    "expected_route": "unsupported-current"
+  }
+]

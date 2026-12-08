@@ -1,0 +1,82 @@
+{
+  "architecture": "Word/character TF-IDF + balanced logistic regression",
+  "training_samples": 1250,
+  "test_samples": 87,
+  "selected_C": 16,
+  "grouped_cv_trials": [
+    {
+      "macro_f1": 0.546380606665623,
+      "C": 1
+    },
+    {
+      "macro_f1": 0.5586926759876422,
+      "C": 4
+    },
+    {
+      "macro_f1": 0.562674578257257,
+      "C": 16
+    }
+  ],
+  "test": {
+    "complex": {
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "f1-score": 0.9230769230769231,
+      "support": 12.0
+    },
+    "moderate": {
+      "precision": 0.8703703703703703,
+      "recall": 0.8703703703703703,
+      "f1-score": 0.8703703703703703,
+      "support": 54.0
+    },
+    "simple": {
+      "precision": 0.7368421052631579,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.7,
+      "support": 21.0
+    },
+    "accuracy": 0.8390804597701149,
+    "macro avg": {
+      "precision": 0.8214517775921285,
+      "recall": 0.8456790123456789,
+      "f1-score": 0.8311490978157646,
+      "support": 87.0
+    },
+    "weighted avg": {
+      "precision": 0.8363149252441449,
+      "recall": 0.8390804597701149,
+      "f1-score": 0.8365163572060125,
+      "support": 87.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "complex",
+      "moderate",
+      "simple"
+    ],
+    "matrix": [
+      [
+        12,
+        0,
+        0
+      ],
+      [
+        2,
+        47,
+        5
+      ],
+      [
+        0,
+        7,
+        14
+      ]
+    ]
+  },
+  "trained": 1796500975.8134458,
+  "training_loss": 0.013806090535335368,
+  "limitations": "Coarse author-reviewed labels assigned by task family. Attachment size, domain ambiguity and real-user reasoning effort are not independently labelled. This is not a universal complexity accuracy estimate. No final examples were used to tune C.",
+  "active": false,
+  "activation_reason": "Not activated: best grouped validation macro F1 0.5627 is below 0.90. Structural complexity rules remain active."
+}

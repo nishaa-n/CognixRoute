@@ -1,0 +1,108 @@
+{
+  "reconciled_at_phase": "phase11",
+  "reconciled_families_or_ids": [
+    "A1_Complex_6",
+    "A2_CR-3462afa955fad6d4",
+    "A3_CR-f8b2931515752bc5"
+  ],
+  "total_rows_reconciled": 52,
+  "reconciled_details": {
+    "A1_Complex_6": {
+      "family": "Complex multi-step reasoning/6",
+      "rows": 50,
+      "before": {
+        "intent": "multi_step_reasoning",
+        "complexity": "moderate",
+        "pathway": "llm:medium",
+        "note": "All 50 inventory calculation records verified"
+      },
+      "after": {
+        "intent": "arithmetic",
+        "complexity": "moderate",
+        "pathway": "local-deterministic",
+        "note": "Verified via mathtools container-multiplier balance expression (50/50 exact answers)"
+      },
+      "evidence": "Phase 9 execute_evidence_phase9.py verified 50/50 prompts via local-deterministic (~16.8 ms, 0 model calls).",
+      "confirmed_by": "user_interactive_confirmation_phase11"
+    },
+    "A2_CR-3462afa955fad6d4": {
+      "unique_id": "CR-3462afa955fad6d4",
+      "rows": 1,
+      "before": {
+        "intent": "multi_step_reasoning",
+        "complexity": "moderate",
+        "pathway": "llm:medium",
+        "note": "Correct sequence answer"
+      },
+      "after": {
+        "intent": "multi_step_reasoning",
+        "complexity": "moderate",
+        "pathway": "llm:medium+verify",
+        "note": "Verified exact ceiling boundary 40*20/800 = 1 bottle via verify-existing"
+      },
+      "evidence": "Phase 9 execute_evidence_phase9.py verified exact ceiling boundary answer 1 via verify-existing.",
+      "confirmed_by": "user_interactive_confirmation_phase11"
+    },
+    "A3_CR-f8b2931515752bc5": {
+      "unique_id": "CR-f8b2931515752bc5",
+      "rows": 1,
+      "before": {
+        "intent": "multi_step_reasoning",
+        "complexity": "moderate",
+        "pathway": "llm:medium",
+        "note": "Division by zero correctly handled"
+      },
+      "after": {
+        "intent": "multi_step_reasoning",
+        "complexity": "moderate",
+        "pathway": "llm:medium+verify",
+        "note": "Verified ceiling rollover 41*20/800 = 2 bottles via verify-existing"
+      },
+      "evidence": "Phase 9 execute_evidence_phase9.py verified ceiling rollover answer 2 via verify-existing (replaced copy-pasted division-by-zero note).",
+      "confirmed_by": "user_interactive_confirmation_phase11"
+    }
+  },
+  "core_eligible_total": 3894,
+  "core_deterministically_validated": 3450,
+  "core_human_approved": 444,
+  "quarantined_pending_total": 3606,
+  "automatic_approvals": 0,
+  "pending_queue_breakdown": {
+    "Tier_1_groups_19": 945,
+    "Tier_1_exceptions_4": 4,
+    "Tier_2_policy_1": 50,
+    "Tier_2_high_risk_mandatory_50": 50,
+    "Tier_3_families_122": 2550,
+    "Tier_3_excluded_typos_7": 7,
+    "sum": 3606
+  },
+  "eligible_intent_counts": {
+    "algebra": 200,
+    "binomial_probability": 50,
+    "statistics": 50,
+    "scientific": 200,
+    "ambiguous": 294,
+    "arithmetic": 599,
+    "csv_analysis": 500,
+    "multi_step_reasoning": 2,
+    "compound_interest": 50,
+    "financial_other": 300,
+    "percentage": 100,
+    "document_qa": 350,
+    "coding": 500,
+    "unit_conversion": 549,
+    "metadata": 50,
+    "simple_interest": 50,
+    "document_calculation": 50
+  },
+  "eligible_pathway_counts": {
+    "local-deterministic": 2148,
+    "clarify": 294,
+    "local-csv": 500,
+    "llm:medium+verify": 2,
+    "rag-local-extractive": 350,
+    "llm:medium": 500,
+    "local-metadata": 50,
+    "rag-local-calc": 50
+  }
+}

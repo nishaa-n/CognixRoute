@@ -1,0 +1,44 @@
+[
+  {
+    "unique_id": "CR-ac24adc940176a11",
+    "question": "Differentiate 2*x**3 with respect to x.",
+    "expected_execution_pathway": "local-deterministic",
+    "preferred_model_or_tool": "calculator"
+  },
+  {
+    "unique_id": "CR-6ea15b5877fe122d",
+    "question": "Multiply 13 by 2.",
+    "expected_execution_pathway": "local-deterministic",
+    "preferred_model_or_tool": "calculator"
+  },
+  {
+    "unique_id": "CR-9d2b2dfc917148bb",
+    "question": "Using attached orders_2_0.csv, Find the maximum Sales_INR.",
+    "expected_execution_pathway": "local-csv",
+    "preferred_model_or_tool": "csv"
+  },
+  {
+    "unique_id": "CR-b4e8497a5a9d7dfc",
+    "question": "Find compound interest on INR 1000 at 1% per year for 1 years, compounded annually.",
+    "expected_execution_pathway": "local-deterministic",
+    "preferred_model_or_tool": "calculator"
+  },
+  {
+    "unique_id": "CR-49377cabcbcb29d3",
+    "question": "According to the attached Cedar 0-0 handbook, How many annual paid leave days are stated?",
+    "expected_execution_pathway": "rag-local-extractive",
+    "preferred_model_or_tool": "retriever"
+  },
+  {
+    "unique_id": "CR-02afc5fca471422c",
+    "question": "In Python 3, what exactly does this code print?\n```python\nprint(sum([3, 5, 2]))\n```",
+    "expected_execution_pathway": "llm:medium",
+    "preferred_model_or_tool": "medium"
+  },
+  {
+    "unique_id": "CR-d810631c5296dbfa",
+    "question": "Convert 1/4 kilometers to meters.",
+    "expected_execution_pathway": "local-deterministic",
+    "preferred_model_or_tool": "conversion"
+  }
+]

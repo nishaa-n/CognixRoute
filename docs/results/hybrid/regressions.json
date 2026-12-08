@@ -1,0 +1,20 @@
+{
+  "backend_full_before_credential_guard": {
+    "passed": 217,
+    "failed": 0
+  },
+  "focused_after_credential_guard": {
+    "passed": 17,
+    "failed": 0
+  },
+  "frontend": {
+    "passed": 24,
+    "lint": "passed",
+    "build": "passed"
+  },
+  "known_warning": "Starlette TestClient httpx deprecation; frontend bundle size advisory",
+  "final_backend_full": {
+    "passed": 218,
+    "failed": 0
+  }
+}

@@ -1,0 +1,2327 @@
+{
+  "fault": "Simulated cloud unavailability in isolated database; no real credential was changed",
+  "local_generation": "actual Ollama execution",
+  "passed": true,
+  "trace": {
+    "evaluation_only": true,
+    "id": "4ab89889206f41daa975d3856bd5e4f9",
+    "engine_version": "3.0",
+    "client_request_id": null,
+    "mode": "live",
+    "document_ids": [],
+    "attachment_ids": [],
+    "prompt": "What is the capital of Japan? Answer briefly.",
+    "profile": "auto",
+    "baseline": false,
+    "candidate": null,
+    "budget": {
+      "memory_mb": null,
+      "model_calls": 1,
+      "tool_calls": 12,
+      "escalations": 0,
+      "seconds": 30.0,
+      "output_tokens": 128,
+      "input_tokens": 60000,
+      "max_cost": null
+    },
+    "optimization_weights": {
+      "quality": 0.55,
+      "cost": 0.15,
+      "latency": 0.15,
+      "risk": 0.15
+    },
+    "threshold": 0.95,
+    "status": "uncertain",
+    "analysis": {
+      "complexity_prediction": {
+        "label": "moderate",
+        "confidence": 0.7725,
+        "top": [
+          [
+            "moderate",
+            0.7725
+          ],
+          [
+            "simple",
+            0.2246
+          ],
+          [
+            "complex",
+            0.0029
+          ]
+        ]
+      },
+      "intent": "factual",
+      "operation": "factual",
+      "secondary_intents": [],
+      "group": "simple_text",
+      "category": "simple",
+      "complexity": "simple",
+      "score": 0.133,
+      "risk": "normal",
+      "capabilities": [
+        "generation"
+      ],
+      "tools": [],
+      "modalities": [
+        "text"
+      ],
+      "retrieval": false,
+      "verification": "proportionate",
+      "parameters": {},
+      "confidence": 0.996,
+      "source": "classifier",
+      "classifier": {
+        "label": "factual",
+        "confidence": 0.996,
+        "top": [
+          [
+            "factual",
+            0.996
+          ],
+          [
+            "audio_understanding",
+            0.0007
+          ],
+          [
+            "document_qa",
+            0.0005
+          ],
+          [
+            "translation",
+            0.0002
+          ],
+          [
+            "unsupported_current",
+            0.0001
+          ],
+          [
+            "statistics",
+            0.0001
+          ]
+        ]
+      },
+      "needs_llm_classification": false,
+      "current_evidence_missing": false,
+      "rationale": "Trained classifier: factual (p=1.00)"
+    },
+    "plans": [
+      {
+        "id": "llm:light",
+        "family": "llm:light",
+        "nodes": [
+          {
+            "id": "synthesis",
+            "component": "light",
+            "operation": "synthesize",
+            "dependencies": [],
+            "kind": "model",
+            "provider": "ollama",
+            "model": "ollama:gemma3:1b",
+            "params": {
+              "purpose": "factual"
+            },
+            "status": "completed",
+            "timeout": 30.0,
+            "retries": 0,
+            "attempts": 1,
+            "max_tokens": 128,
+            "expected_cost": null,
+            "duration_ms": 1769.779,
+            "usage": {
+              "promptTokenCount": 49,
+              "candidatesTokenCount": 8,
+              "totalTokenCount": 57,
+              "provider": "ollama",
+              "load_duration_ms": 1559.379209,
+              "generation_duration_ms": 103.598,
+              "speech": [],
+              "external_api_expenditure": 0,
+              "model_resident_bytes": 879765749,
+              "accelerator_allocated_bytes": 879765749,
+              "hardware": {
+                "at": 1796559434.2731478,
+                "architecture": "arm64",
+                "platform": "Darwin",
+                "free_memory_percent": 38,
+                "physical_memory_bytes": null,
+                "processor": "arm",
+                "detection_status": "partial; host details unavailable, conservative configured model limit retained"
+              },
+              "context_tokens": 4096,
+              "local_compute_note": "Local compute, energy and memory are consumed; only external API expenditure is zero"
+            },
+            "cost": 0.0,
+            "input": null,
+            "output": {
+              "text": "The capital of Japan is Tokyo.",
+              "model": "ollama:gemma3:1b",
+              "finish_reason": "STOP"
+            },
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "synthesis"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "completed",
+            "timeout": 30.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 128,
+            "expected_cost": null,
+            "duration_ms": 0.037,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": {
+              "answer": "The capital of Japan is Tokyo.",
+              "steps": [],
+              "verification_status": "heuristic",
+              "checks": []
+            },
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.41458,
+        "predicted_latency_ms": 1838.0,
+        "expected_quality": 0.8744,
+        "expected_cost": 0.0,
+        "cost_status": "estimated list price",
+        "reliability": 0.9365,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "rationale": "llm:light: expected quality 0.87 (learned policy (6 obs)), predicted 1.84s, 1 model / 0 tool calls, cost estimated list price. Utility 0.415 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+        "rejections": [],
+        "not_selected_reason": null,
+        "independent_verifier": null,
+        "learned_performance": {
+          "estimated_from": "validated historical live execution models",
+          "predictions": {
+            "latency_ms": 2390.2616751865794,
+            "tokens": 372.9010646597177,
+            "route_success": 0.9536086008896679
+          },
+          "note": "Small historical sample; these are predictions, not measured request outcomes."
+        }
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "llm:medium",
+        "family": "llm:medium",
+        "nodes": [
+          {
+            "id": "synthesis",
+            "component": "medium",
+            "operation": "synthesize",
+            "dependencies": [],
+            "kind": "model",
+            "provider": "ollama",
+            "model": "ollama:qwen3.5:4b",
+            "params": {
+              "purpose": "factual"
+            },
+            "status": "pending",
+            "timeout": 30.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 128,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "synthesis"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "pending",
+            "timeout": 30.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 128,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.34855,
+        "predicted_latency_ms": 6484.5,
+        "expected_quality": 0.89,
+        "expected_cost": 0.0,
+        "cost_status": "estimated list price",
+        "reliability": 0.8,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "rationale": "llm:medium: expected quality 0.89 (prior), predicted 6.48s, 1 model / 0 tool calls, cost estimated list price. Utility 0.349 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+        "rejections": [],
+        "not_selected_reason": "lower utility: slower, more expensive, less reliable",
+        "independent_verifier": null,
+        "learned_performance": {
+          "estimated_from": "validated historical live execution models",
+          "predictions": {
+            "latency_ms": 4435.183053851341,
+            "tokens": 364.93014387465826,
+            "route_success": 0.9559977946267285
+          },
+          "note": "Small historical sample; these are predictions, not measured request outcomes."
+        }
+      },
+      {
+        "id": "llm:light+verify",
+        "family": "llm:light+v",
+        "nodes": [
+          {
+            "id": "synthesis",
+            "component": "light",
+            "operation": "synthesize",
+            "dependencies": [],
+            "kind": "model",
+            "provider": "ollama",
+            "model": "ollama:gemma3:1b",
+            "params": {
+              "purpose": "factual"
+            },
+            "status": "pending",
+            "timeout": 30.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 128,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "verification",
+            "component": "verifier",
+            "operation": "verify_model",
+            "dependencies": [
+              "synthesis"
+            ],
+            "kind": "model",
+            "provider": "ollama",
+            "model": "ollama:gemma3:4b",
+            "params": {},
+            "status": "pending",
+            "timeout": 30.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 128,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "verification"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "pending",
+            "timeout": 30.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 128,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.34039,
+        "predicted_latency_ms": 8248.7,
+        "expected_quality": 0.9,
+        "expected_cost": 0.0,
+        "cost_status": "estimated list price",
+        "reliability": 0.8854,
+        "model_calls": 2,
+        "tool_calls": 0,
+        "rationale": "llm:light+verify: expected quality 0.90 (prior), predicted 8.25s, 2 model / 0 tool calls, cost estimated list price. Utility 0.340 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: Independent available verifier selected using functional status and measured latency.",
+        "rejections": [
+          "needs 2 model calls > budget 1"
+        ],
+        "not_selected_reason": "rejected: needs 2 model calls > budget 1",
+        "independent_verifier": true,
+        "learned_performance": {
+          "estimated_from": "validated historical live execution models",
+          "predictions": {
+            "latency_ms": 5468.545516347398,
+            "tokens": 513.8240728270007,
+            "route_success": 0.9536086008896679
+          },
+          "note": "Small historical sample; these are predictions, not measured request outcomes."
+        }
+      },
+      {
+        "id": "llm:medium+verify",
+        "family": "llm:medium+v",
+        "nodes": [
+          {
+            "id": "synthesis",
+            "component": "medium",
+            "operation": "synthesize",
+            "dependencies": [],
+            "kind": "model",
+            "provider": "ollama",
+            "model": "ollama:qwen3.5:4b",
+            "params": {
+              "purpose": "factual"
+            },
+            "status": "pending",
+            "timeout": 30.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 128,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "verification",
+            "component": "verifier",
+            "operation": "verify_model",
+            "dependencies": [
+              "synthesis"
+            ],
+            "kind": "model",
+            "provider": "ollama",
+            "model": "ollama:gemma3:4b",
+            "params": {},
+            "status": "pending",
+            "timeout": 30.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 128,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "verification"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "pending",
+            "timeout": 30.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 128,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.30298,
+        "predicted_latency_ms": 12895.2,
+        "expected_quality": 0.93,
+        "expected_cost": 0.0,
+        "cost_status": "estimated list price",
+        "reliability": 0.75,
+        "model_calls": 2,
+        "tool_calls": 0,
+        "rationale": "llm:medium+verify: expected quality 0.93 (prior), predicted 12.90s, 2 model / 0 tool calls, cost estimated list price. Utility 0.303 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: Independent available verifier selected using functional status and measured latency.",
+        "rejections": [
+          "needs 2 model calls > budget 1"
+        ],
+        "not_selected_reason": "rejected: needs 2 model calls > budget 1",
+        "independent_verifier": true,
+        "learned_performance": {
+          "estimated_from": "validated historical live execution models",
+          "predictions": {
+            "latency_ms": 5418.18226856794,
+            "tokens": 490.14744116688234,
+            "route_success": 0.9559977946267285
+          },
+          "note": "Small historical sample; these are predictions, not measured request outcomes."
+        }
+      },
+      {
+        "id": "llm:advanced",
+        "family": "llm:advanced",
+        "nodes": [
+          {
+            "id": "synthesis",
+            "component": "advanced",
+            "operation": "synthesize",
+            "dependencies": [],
+            "kind": "model",
+            "provider": "internal",
+            "model": null,
+            "params": {
+              "purpose": "factual"
+            },
+            "status": "pending",
+            "timeout": 30.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 128,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "synthesis"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "pending",
+            "timeout": 30.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 128,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.3656,
+        "predicted_latency_ms": 5004.0,
+        "expected_quality": 0.92,
+        "expected_cost": null,
+        "cost_status": "unavailable: no sourced price for a model in this route",
+        "reliability": 1.0,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "rationale": "llm:advanced: expected quality 0.92 (prior), predicted 5.00s, 1 model / 0 tool calls, cost unavailable: no sourced price for a model in this route. Utility 0.366 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+        "rejections": [
+          "advanced unavailable (gemini-3.6-flash: [SIMULATED] Cloud outage for isolated fallback validation; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: [SIMULATED] Cloud outage for isolated fallback validation)"
+        ],
+        "not_selected_reason": "rejected: advanced unavailable (gemini-3.6-flash: [SIMULATED] Cloud outage for isolated fallback validation; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: [SIMULATED] Cloud outage for isolated fallback validation)",
+        "independent_verifier": null,
+        "learned_performance": {}
+      },
+      {
+        "id": "llm:advanced+verify",
+        "family": "llm:advanced+v",
+        "nodes": [
+          {
+            "id": "synthesis",
+            "component": "advanced",
+            "operation": "synthesize",
+            "dependencies": [],
+            "kind": "model",
+            "provider": "internal",
+            "model": null,
+            "params": {
+              "purpose": "factual"
+            },
+            "status": "pending",
+            "timeout": 30.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 128,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "verification",
+            "component": "verifier",
+            "operation": "verify_model",
+            "dependencies": [
+              "synthesis"
+            ],
+            "kind": "model",
+            "provider": "ollama",
+            "model": "ollama:gemma3:4b",
+            "params": {},
+            "status": "pending",
+            "timeout": 30.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 128,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "verification"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "pending",
+            "timeout": 30.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 128,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.31421,
+        "predicted_latency_ms": 11414.7,
+        "expected_quality": 0.96,
+        "expected_cost": null,
+        "cost_status": "unavailable: no sourced price for a model in this route",
+        "reliability": 0.9375,
+        "model_calls": 2,
+        "tool_calls": 0,
+        "rationale": "llm:advanced+verify: expected quality 0.96 (prior), predicted 11.41s, 2 model / 0 tool calls, cost unavailable: no sourced price for a model in this route. Utility 0.314 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: Independent available verifier selected using functional status and measured latency.",
+        "rejections": [
+          "advanced unavailable (gemini-3.6-flash: [SIMULATED] Cloud outage for isolated fallback validation; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: [SIMULATED] Cloud outage for isolated fallback validation)",
+          "needs 2 model calls > budget 1"
+        ],
+        "not_selected_reason": "rejected: advanced unavailable (gemini-3.6-flash: [SIMULATED] Cloud outage for isolated fallback validation; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: [SIMULATED] Cloud outage for isolated fallback validation); needs 2 model calls > budget 1",
+        "independent_verifier": true,
+        "learned_performance": {}
+      }
+    ],
+    "events": [
+      {
+        "event": "analysis",
+        "request_id": "4ab89889206f41daa975d3856bd5e4f9",
+        "elapsed_ms": 87.61,
+        "analysis": {
+          "complexity_prediction": {
+            "label": "moderate",
+            "confidence": 0.7725,
+            "top": [
+              [
+                "moderate",
+                0.7725
+              ],
+              [
+                "simple",
+                0.2246
+              ],
+              [
+                "complex",
+                0.0029
+              ]
+            ]
+          },
+          "intent": "factual",
+          "operation": "factual",
+          "secondary_intents": [],
+          "group": "simple_text",
+          "category": "simple",
+          "complexity": "simple",
+          "score": 0.133,
+          "risk": "normal",
+          "capabilities": [
+            "generation"
+          ],
+          "tools": [],
+          "modalities": [
+            "text"
+          ],
+          "retrieval": false,
+          "verification": "proportionate",
+          "parameters": {},
+          "confidence": 0.996,
+          "source": "classifier",
+          "classifier": {
+            "label": "factual",
+            "confidence": 0.996,
+            "top": [
+              [
+                "factual",
+                0.996
+              ],
+              [
+                "audio_understanding",
+                0.0007
+              ],
+              [
+                "document_qa",
+                0.0005
+              ],
+              [
+                "translation",
+                0.0002
+              ],
+              [
+                "unsupported_current",
+                0.0001
+              ],
+              [
+                "statistics",
+                0.0001
+              ]
+            ]
+          },
+          "needs_llm_classification": false,
+          "current_evidence_missing": false,
+          "rationale": "Trained classifier: factual (p=1.00)"
+        }
+      },
+      {
+        "event": "plan",
+        "request_id": "4ab89889206f41daa975d3856bd5e4f9",
+        "elapsed_ms": 118.81,
+        "plan": {
+          "id": "llm:light",
+          "family": "llm:light",
+          "nodes": [
+            {
+              "id": "synthesis",
+              "component": "light",
+              "operation": "synthesize",
+              "dependencies": [],
+              "kind": "model",
+              "provider": "ollama",
+              "model": "ollama:gemma3:1b",
+              "params": {
+                "purpose": "factual"
+              },
+              "status": "pending",
+              "timeout": 30.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 128,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compose",
+              "component": "composer",
+              "operation": "compose",
+              "dependencies": [
+                "synthesis"
+              ],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {},
+              "status": "pending",
+              "timeout": 30.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 128,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            }
+          ],
+          "score": 0.41458,
+          "predicted_latency_ms": 1838.0,
+          "expected_quality": 0.8744,
+          "expected_cost": 0.0,
+          "cost_status": "estimated list price",
+          "reliability": 0.9365,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "rationale": "llm:light: expected quality 0.87 (learned policy (6 obs)), predicted 1.84s, 1 model / 0 tool calls, cost estimated list price. Utility 0.415 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+          "rejections": [],
+          "not_selected_reason": null,
+          "independent_verifier": null,
+          "learned_performance": {
+            "estimated_from": "validated historical live execution models",
+            "predictions": {
+              "latency_ms": 2390.2616751865794,
+              "tokens": 372.9010646597177,
+              "route_success": 0.9536086008896679
+            },
+            "note": "Small historical sample; these are predictions, not measured request outcomes."
+          }
+        },
+        "alternatives": [
+          {
+            "id": "llm:medium",
+            "family": "llm:medium",
+            "nodes": [
+              {
+                "id": "synthesis",
+                "component": "medium",
+                "operation": "synthesize",
+                "dependencies": [],
+                "kind": "model",
+                "provider": "ollama",
+                "model": "ollama:qwen3.5:4b",
+                "params": {
+                  "purpose": "factual"
+                },
+                "status": "pending",
+                "timeout": 30.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 128,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "synthesis"
+                ],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 30.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 128,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.34855,
+            "predicted_latency_ms": 6484.5,
+            "expected_quality": 0.89,
+            "expected_cost": 0.0,
+            "cost_status": "estimated list price",
+            "reliability": 0.8,
+            "model_calls": 1,
+            "tool_calls": 0,
+            "rationale": "llm:medium: expected quality 0.89 (prior), predicted 6.48s, 1 model / 0 tool calls, cost estimated list price. Utility 0.349 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+            "rejections": [],
+            "not_selected_reason": "lower utility: slower, more expensive, less reliable",
+            "independent_verifier": null,
+            "learned_performance": {
+              "estimated_from": "validated historical live execution models",
+              "predictions": {
+                "latency_ms": 4435.183053851341,
+                "tokens": 364.93014387465826,
+                "route_success": 0.9559977946267285
+              },
+              "note": "Small historical sample; these are predictions, not measured request outcomes."
+            }
+          },
+          {
+            "id": "llm:light+verify",
+            "family": "llm:light+v",
+            "nodes": [
+              {
+                "id": "synthesis",
+                "component": "light",
+                "operation": "synthesize",
+                "dependencies": [],
+                "kind": "model",
+                "provider": "ollama",
+                "model": "ollama:gemma3:1b",
+                "params": {
+                  "purpose": "factual"
+                },
+                "status": "pending",
+                "timeout": 30.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 128,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "verification",
+                "component": "verifier",
+                "operation": "verify_model",
+                "dependencies": [
+                  "synthesis"
+                ],
+                "kind": "model",
+                "provider": "ollama",
+                "model": "ollama:gemma3:4b",
+                "params": {},
+                "status": "pending",
+                "timeout": 30.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 128,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "verification"
+                ],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 30.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 128,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.34039,
+            "predicted_latency_ms": 8248.7,
+            "expected_quality": 0.9,
+            "expected_cost": 0.0,
+            "cost_status": "estimated list price",
+            "reliability": 0.8854,
+            "model_calls": 2,
+            "tool_calls": 0,
+            "rationale": "llm:light+verify: expected quality 0.90 (prior), predicted 8.25s, 2 model / 0 tool calls, cost estimated list price. Utility 0.340 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: Independent available verifier selected using functional status and measured latency.",
+            "rejections": [
+              "needs 2 model calls > budget 1"
+            ],
+            "not_selected_reason": "rejected: needs 2 model calls > budget 1",
+            "independent_verifier": true,
+            "learned_performance": {
+              "estimated_from": "validated historical live execution models",
+              "predictions": {
+                "latency_ms": 5468.545516347398,
+                "tokens": 513.8240728270007,
+                "route_success": 0.9536086008896679
+              },
+              "note": "Small historical sample; these are predictions, not measured request outcomes."
+            }
+          },
+          {
+            "id": "llm:medium+verify",
+            "family": "llm:medium+v",
+            "nodes": [
+              {
+                "id": "synthesis",
+                "component": "medium",
+                "operation": "synthesize",
+                "dependencies": [],
+                "kind": "model",
+                "provider": "ollama",
+                "model": "ollama:qwen3.5:4b",
+                "params": {
+                  "purpose": "factual"
+                },
+                "status": "pending",
+                "timeout": 30.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 128,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "verification",
+                "component": "verifier",
+                "operation": "verify_model",
+                "dependencies": [
+                  "synthesis"
+                ],
+                "kind": "model",
+                "provider": "ollama",
+                "model": "ollama:gemma3:4b",
+                "params": {},
+                "status": "pending",
+                "timeout": 30.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 128,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "verification"
+                ],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 30.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 128,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.30298,
+            "predicted_latency_ms": 12895.2,
+            "expected_quality": 0.93,
+            "expected_cost": 0.0,
+            "cost_status": "estimated list price",
+            "reliability": 0.75,
+            "model_calls": 2,
+            "tool_calls": 0,
+            "rationale": "llm:medium+verify: expected quality 0.93 (prior), predicted 12.90s, 2 model / 0 tool calls, cost estimated list price. Utility 0.303 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: Independent available verifier selected using functional status and measured latency.",
+            "rejections": [
+              "needs 2 model calls > budget 1"
+            ],
+            "not_selected_reason": "rejected: needs 2 model calls > budget 1",
+            "independent_verifier": true,
+            "learned_performance": {
+              "estimated_from": "validated historical live execution models",
+              "predictions": {
+                "latency_ms": 5418.18226856794,
+                "tokens": 490.14744116688234,
+                "route_success": 0.9559977946267285
+              },
+              "note": "Small historical sample; these are predictions, not measured request outcomes."
+            }
+          },
+          {
+            "id": "llm:advanced",
+            "family": "llm:advanced",
+            "nodes": [
+              {
+                "id": "synthesis",
+                "component": "advanced",
+                "operation": "synthesize",
+                "dependencies": [],
+                "kind": "model",
+                "provider": "internal",
+                "model": null,
+                "params": {
+                  "purpose": "factual"
+                },
+                "status": "pending",
+                "timeout": 30.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 128,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "synthesis"
+                ],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 30.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 128,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.3656,
+            "predicted_latency_ms": 5004.0,
+            "expected_quality": 0.92,
+            "expected_cost": null,
+            "cost_status": "unavailable: no sourced price for a model in this route",
+            "reliability": 1.0,
+            "model_calls": 1,
+            "tool_calls": 0,
+            "rationale": "llm:advanced: expected quality 0.92 (prior), predicted 5.00s, 1 model / 0 tool calls, cost unavailable: no sourced price for a model in this route. Utility 0.366 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+            "rejections": [
+              "advanced unavailable (gemini-3.6-flash: [SIMULATED] Cloud outage for isolated fallback validation; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: [SIMULATED] Cloud outage for isolated fallback validation)"
+            ],
+            "not_selected_reason": "rejected: advanced unavailable (gemini-3.6-flash: [SIMULATED] Cloud outage for isolated fallback validation; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: [SIMULATED] Cloud outage for isolated fallback validation)",
+            "independent_verifier": null,
+            "learned_performance": {}
+          },
+          {
+            "id": "llm:advanced+verify",
+            "family": "llm:advanced+v",
+            "nodes": [
+              {
+                "id": "synthesis",
+                "component": "advanced",
+                "operation": "synthesize",
+                "dependencies": [],
+                "kind": "model",
+                "provider": "internal",
+                "model": null,
+                "params": {
+                  "purpose": "factual"
+                },
+                "status": "pending",
+                "timeout": 30.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 128,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "verification",
+                "component": "verifier",
+                "operation": "verify_model",
+                "dependencies": [
+                  "synthesis"
+                ],
+                "kind": "model",
+                "provider": "ollama",
+                "model": "ollama:gemma3:4b",
+                "params": {},
+                "status": "pending",
+                "timeout": 30.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 128,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "verification"
+                ],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 30.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 128,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.31421,
+            "predicted_latency_ms": 11414.7,
+            "expected_quality": 0.96,
+            "expected_cost": null,
+            "cost_status": "unavailable: no sourced price for a model in this route",
+            "reliability": 0.9375,
+            "model_calls": 2,
+            "tool_calls": 0,
+            "rationale": "llm:advanced+verify: expected quality 0.96 (prior), predicted 11.41s, 2 model / 0 tool calls, cost unavailable: no sourced price for a model in this route. Utility 0.314 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: Independent available verifier selected using functional status and measured latency.",
+            "rejections": [
+              "advanced unavailable (gemini-3.6-flash: [SIMULATED] Cloud outage for isolated fallback validation; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: [SIMULATED] Cloud outage for isolated fallback validation)",
+              "needs 2 model calls > budget 1"
+            ],
+            "not_selected_reason": "rejected: advanced unavailable (gemini-3.6-flash: [SIMULATED] Cloud outage for isolated fallback validation; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: [SIMULATED] Cloud outage for isolated fallback validation); needs 2 model calls > budget 1",
+            "independent_verifier": true,
+            "learned_performance": {}
+          }
+        ],
+        "attempt": 0
+      },
+      {
+        "event": "node_started",
+        "request_id": "4ab89889206f41daa975d3856bd5e4f9",
+        "elapsed_ms": 119.95,
+        "node": {
+          "id": "synthesis",
+          "component": "light",
+          "operation": "synthesize",
+          "dependencies": [],
+          "kind": "model",
+          "provider": "ollama",
+          "model": "ollama:gemma3:1b",
+          "params": {
+            "purpose": "factual"
+          },
+          "status": "running",
+          "timeout": 30.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 128,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_finished",
+        "request_id": "4ab89889206f41daa975d3856bd5e4f9",
+        "elapsed_ms": 1889.77,
+        "node": {
+          "id": "synthesis",
+          "component": "light",
+          "operation": "synthesize",
+          "dependencies": [],
+          "kind": "model",
+          "provider": "ollama",
+          "model": "ollama:gemma3:1b",
+          "params": {
+            "purpose": "factual"
+          },
+          "status": "completed",
+          "timeout": 30.0,
+          "retries": 0,
+          "attempts": 1,
+          "max_tokens": 128,
+          "expected_cost": null,
+          "duration_ms": 1769.779,
+          "usage": {
+            "promptTokenCount": 49,
+            "candidatesTokenCount": 8,
+            "totalTokenCount": 57,
+            "provider": "ollama",
+            "load_duration_ms": 1559.379209,
+            "generation_duration_ms": 103.598,
+            "speech": [],
+            "external_api_expenditure": 0,
+            "model_resident_bytes": 879765749,
+            "accelerator_allocated_bytes": 879765749,
+            "hardware": {
+              "at": 1796559434.2731478,
+              "architecture": "arm64",
+              "platform": "Darwin",
+              "free_memory_percent": 38,
+              "physical_memory_bytes": null,
+              "processor": "arm",
+              "detection_status": "partial; host details unavailable, conservative configured model limit retained"
+            },
+            "context_tokens": 4096,
+            "local_compute_note": "Local compute, energy and memory are consumed; only external API expenditure is zero"
+          },
+          "cost": 0.0,
+          "input": null,
+          "output": {
+            "text": "The capital of Japan is Tokyo.",
+            "model": "ollama:gemma3:1b",
+            "finish_reason": "STOP"
+          },
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_started",
+        "request_id": "4ab89889206f41daa975d3856bd5e4f9",
+        "elapsed_ms": 1889.87,
+        "node": {
+          "id": "compose",
+          "component": "composer",
+          "operation": "compose",
+          "dependencies": [
+            "synthesis"
+          ],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {},
+          "status": "running",
+          "timeout": 30.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 128,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_finished",
+        "request_id": "4ab89889206f41daa975d3856bd5e4f9",
+        "elapsed_ms": 1889.91,
+        "node": {
+          "id": "compose",
+          "component": "composer",
+          "operation": "compose",
+          "dependencies": [
+            "synthesis"
+          ],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {},
+          "status": "completed",
+          "timeout": 30.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 128,
+          "expected_cost": null,
+          "duration_ms": 0.037,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": {
+            "answer": "The capital of Japan is Tokyo.",
+            "steps": [],
+            "verification_status": "heuristic",
+            "checks": []
+          },
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "done",
+        "request_id": "4ab89889206f41daa975d3856bd5e4f9",
+        "elapsed_ms": 1890.97,
+        "trace": {
+          "evaluation_only": true,
+          "id": "4ab89889206f41daa975d3856bd5e4f9",
+          "engine_version": "3.0",
+          "client_request_id": null,
+          "mode": "live",
+          "document_ids": [],
+          "attachment_ids": [],
+          "prompt": "What is the capital of Japan? Answer briefly.",
+          "profile": "auto",
+          "baseline": false,
+          "candidate": null,
+          "budget": {
+            "memory_mb": null,
+            "model_calls": 1,
+            "tool_calls": 12,
+            "escalations": 0,
+            "seconds": 30.0,
+            "output_tokens": 128,
+            "input_tokens": 60000,
+            "max_cost": null
+          },
+          "optimization_weights": {
+            "quality": 0.55,
+            "cost": 0.15,
+            "latency": 0.15,
+            "risk": 0.15
+          },
+          "threshold": 0.95,
+          "status": "uncertain",
+          "analysis": {
+            "complexity_prediction": {
+              "label": "moderate",
+              "confidence": 0.7725,
+              "top": [
+                [
+                  "moderate",
+                  0.7725
+                ],
+                [
+                  "simple",
+                  0.2246
+                ],
+                [
+                  "complex",
+                  0.0029
+                ]
+              ]
+            },
+            "intent": "factual",
+            "operation": "factual",
+            "secondary_intents": [],
+            "group": "simple_text",
+            "category": "simple",
+            "complexity": "simple",
+            "score": 0.133,
+            "risk": "normal",
+            "capabilities": [
+              "generation"
+            ],
+            "tools": [],
+            "modalities": [
+              "text"
+            ],
+            "retrieval": false,
+            "verification": "proportionate",
+            "parameters": {},
+            "confidence": 0.996,
+            "source": "classifier",
+            "classifier": {
+              "label": "factual",
+              "confidence": 0.996,
+              "top": [
+                [
+                  "factual",
+                  0.996
+                ],
+                [
+                  "audio_understanding",
+                  0.0007
+                ],
+                [
+                  "document_qa",
+                  0.0005
+                ],
+                [
+                  "translation",
+                  0.0002
+                ],
+                [
+                  "unsupported_current",
+                  0.0001
+                ],
+                [
+                  "statistics",
+                  0.0001
+                ]
+              ]
+            },
+            "needs_llm_classification": false,
+            "current_evidence_missing": false,
+            "rationale": "Trained classifier: factual (p=1.00)"
+          },
+          "plans": [
+            {
+              "id": "llm:light",
+              "family": "llm:light",
+              "nodes": [
+                {
+                  "id": "synthesis",
+                  "component": "light",
+                  "operation": "synthesize",
+                  "dependencies": [],
+                  "kind": "model",
+                  "provider": "ollama",
+                  "model": "ollama:gemma3:1b",
+                  "params": {
+                    "purpose": "factual"
+                  },
+                  "status": "completed",
+                  "timeout": 30.0,
+                  "retries": 0,
+                  "attempts": 1,
+                  "max_tokens": 128,
+                  "expected_cost": null,
+                  "duration_ms": 1769.779,
+                  "usage": {
+                    "promptTokenCount": 49,
+                    "candidatesTokenCount": 8,
+                    "totalTokenCount": 57,
+                    "provider": "ollama",
+                    "load_duration_ms": 1559.379209,
+                    "generation_duration_ms": 103.598,
+                    "speech": [],
+                    "external_api_expenditure": 0,
+                    "model_resident_bytes": 879765749,
+                    "accelerator_allocated_bytes": 879765749,
+                    "hardware": {
+                      "at": 1796559434.2731478,
+                      "architecture": "arm64",
+                      "platform": "Darwin",
+                      "free_memory_percent": 38,
+                      "physical_memory_bytes": null,
+                      "processor": "arm",
+                      "detection_status": "partial; host details unavailable, conservative configured model limit retained"
+                    },
+                    "context_tokens": 4096,
+                    "local_compute_note": "Local compute, energy and memory are consumed; only external API expenditure is zero"
+                  },
+                  "cost": 0.0,
+                  "input": null,
+                  "output": {
+                    "text": "The capital of Japan is Tokyo.",
+                    "model": "ollama:gemma3:1b",
+                    "finish_reason": "STOP"
+                  },
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "synthesis"
+                  ],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "completed",
+                  "timeout": 30.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 128,
+                  "expected_cost": null,
+                  "duration_ms": 0.037,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": {
+                    "answer": "The capital of Japan is Tokyo.",
+                    "steps": [],
+                    "verification_status": "heuristic",
+                    "checks": []
+                  },
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.41458,
+              "predicted_latency_ms": 1838.0,
+              "expected_quality": 0.8744,
+              "expected_cost": 0.0,
+              "cost_status": "estimated list price",
+              "reliability": 0.9365,
+              "model_calls": 1,
+              "tool_calls": 0,
+              "rationale": "llm:light: expected quality 0.87 (learned policy (6 obs)), predicted 1.84s, 1 model / 0 tool calls, cost estimated list price. Utility 0.415 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+              "rejections": [],
+              "not_selected_reason": null,
+              "independent_verifier": null,
+              "learned_performance": {
+                "estimated_from": "validated historical live execution models",
+                "predictions": {
+                  "latency_ms": 2390.2616751865794,
+                  "tokens": 372.9010646597177,
+                  "route_success": 0.9536086008896679
+                },
+                "note": "Small historical sample; these are predictions, not measured request outcomes."
+              }
+            }
+          ],
+          "alternatives": [
+            {
+              "id": "llm:medium",
+              "family": "llm:medium",
+              "nodes": [
+                {
+                  "id": "synthesis",
+                  "component": "medium",
+                  "operation": "synthesize",
+                  "dependencies": [],
+                  "kind": "model",
+                  "provider": "ollama",
+                  "model": "ollama:qwen3.5:4b",
+                  "params": {
+                    "purpose": "factual"
+                  },
+                  "status": "pending",
+                  "timeout": 30.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 128,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "synthesis"
+                  ],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 30.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 128,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.34855,
+              "predicted_latency_ms": 6484.5,
+              "expected_quality": 0.89,
+              "expected_cost": 0.0,
+              "cost_status": "estimated list price",
+              "reliability": 0.8,
+              "model_calls": 1,
+              "tool_calls": 0,
+              "rationale": "llm:medium: expected quality 0.89 (prior), predicted 6.48s, 1 model / 0 tool calls, cost estimated list price. Utility 0.349 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+              "rejections": [],
+              "not_selected_reason": "lower utility: slower, more expensive, less reliable",
+              "independent_verifier": null,
+              "learned_performance": {
+                "estimated_from": "validated historical live execution models",
+                "predictions": {
+                  "latency_ms": 4435.183053851341,
+                  "tokens": 364.93014387465826,
+                  "route_success": 0.9559977946267285
+                },
+                "note": "Small historical sample; these are predictions, not measured request outcomes."
+              }
+            },
+            {
+              "id": "llm:light+verify",
+              "family": "llm:light+v",
+              "nodes": [
+                {
+                  "id": "synthesis",
+                  "component": "light",
+                  "operation": "synthesize",
+                  "dependencies": [],
+                  "kind": "model",
+                  "provider": "ollama",
+                  "model": "ollama:gemma3:1b",
+                  "params": {
+                    "purpose": "factual"
+                  },
+                  "status": "pending",
+                  "timeout": 30.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 128,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "verification",
+                  "component": "verifier",
+                  "operation": "verify_model",
+                  "dependencies": [
+                    "synthesis"
+                  ],
+                  "kind": "model",
+                  "provider": "ollama",
+                  "model": "ollama:gemma3:4b",
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 30.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 128,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "verification"
+                  ],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 30.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 128,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.34039,
+              "predicted_latency_ms": 8248.7,
+              "expected_quality": 0.9,
+              "expected_cost": 0.0,
+              "cost_status": "estimated list price",
+              "reliability": 0.8854,
+              "model_calls": 2,
+              "tool_calls": 0,
+              "rationale": "llm:light+verify: expected quality 0.90 (prior), predicted 8.25s, 2 model / 0 tool calls, cost estimated list price. Utility 0.340 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: Independent available verifier selected using functional status and measured latency.",
+              "rejections": [
+                "needs 2 model calls > budget 1"
+              ],
+              "not_selected_reason": "rejected: needs 2 model calls > budget 1",
+              "independent_verifier": true,
+              "learned_performance": {
+                "estimated_from": "validated historical live execution models",
+                "predictions": {
+                  "latency_ms": 5468.545516347398,
+                  "tokens": 513.8240728270007,
+                  "route_success": 0.9536086008896679
+                },
+                "note": "Small historical sample; these are predictions, not measured request outcomes."
+              }
+            },
+            {
+              "id": "llm:medium+verify",
+              "family": "llm:medium+v",
+              "nodes": [
+                {
+                  "id": "synthesis",
+                  "component": "medium",
+                  "operation": "synthesize",
+                  "dependencies": [],
+                  "kind": "model",
+                  "provider": "ollama",
+                  "model": "ollama:qwen3.5:4b",
+                  "params": {
+                    "purpose": "factual"
+                  },
+                  "status": "pending",
+                  "timeout": 30.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 128,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "verification",
+                  "component": "verifier",
+                  "operation": "verify_model",
+                  "dependencies": [
+                    "synthesis"
+                  ],
+                  "kind": "model",
+                  "provider": "ollama",
+                  "model": "ollama:gemma3:4b",
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 30.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 128,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "verification"
+                  ],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 30.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 128,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.30298,
+              "predicted_latency_ms": 12895.2,
+              "expected_quality": 0.93,
+              "expected_cost": 0.0,
+              "cost_status": "estimated list price",
+              "reliability": 0.75,
+              "model_calls": 2,
+              "tool_calls": 0,
+              "rationale": "llm:medium+verify: expected quality 0.93 (prior), predicted 12.90s, 2 model / 0 tool calls, cost estimated list price. Utility 0.303 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: Independent available verifier selected using functional status and measured latency.",
+              "rejections": [
+                "needs 2 model calls > budget 1"
+              ],
+              "not_selected_reason": "rejected: needs 2 model calls > budget 1",
+              "independent_verifier": true,
+              "learned_performance": {
+                "estimated_from": "validated historical live execution models",
+                "predictions": {
+                  "latency_ms": 5418.18226856794,
+                  "tokens": 490.14744116688234,
+                  "route_success": 0.9559977946267285
+                },
+                "note": "Small historical sample; these are predictions, not measured request outcomes."
+              }
+            },
+            {
+              "id": "llm:advanced",
+              "family": "llm:advanced",
+              "nodes": [
+                {
+                  "id": "synthesis",
+                  "component": "advanced",
+                  "operation": "synthesize",
+                  "dependencies": [],
+                  "kind": "model",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {
+                    "purpose": "factual"
+                  },
+                  "status": "pending",
+                  "timeout": 30.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 128,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "synthesis"
+                  ],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 30.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 128,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.3656,
+              "predicted_latency_ms": 5004.0,
+              "expected_quality": 0.92,
+              "expected_cost": null,
+              "cost_status": "unavailable: no sourced price for a model in this route",
+              "reliability": 1.0,
+              "model_calls": 1,
+              "tool_calls": 0,
+              "rationale": "llm:advanced: expected quality 0.92 (prior), predicted 5.00s, 1 model / 0 tool calls, cost unavailable: no sourced price for a model in this route. Utility 0.366 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+              "rejections": [
+                "advanced unavailable (gemini-3.6-flash: [SIMULATED] Cloud outage for isolated fallback validation; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: [SIMULATED] Cloud outage for isolated fallback validation)"
+              ],
+              "not_selected_reason": "rejected: advanced unavailable (gemini-3.6-flash: [SIMULATED] Cloud outage for isolated fallback validation; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: [SIMULATED] Cloud outage for isolated fallback validation)",
+              "independent_verifier": null,
+              "learned_performance": {}
+            },
+            {
+              "id": "llm:advanced+verify",
+              "family": "llm:advanced+v",
+              "nodes": [
+                {
+                  "id": "synthesis",
+                  "component": "advanced",
+                  "operation": "synthesize",
+                  "dependencies": [],
+                  "kind": "model",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {
+                    "purpose": "factual"
+                  },
+                  "status": "pending",
+                  "timeout": 30.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 128,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "verification",
+                  "component": "verifier",
+                  "operation": "verify_model",
+                  "dependencies": [
+                    "synthesis"
+                  ],
+                  "kind": "model",
+                  "provider": "ollama",
+                  "model": "ollama:gemma3:4b",
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 30.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 128,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "verification"
+                  ],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 30.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 128,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.31421,
+              "predicted_latency_ms": 11414.7,
+              "expected_quality": 0.96,
+              "expected_cost": null,
+              "cost_status": "unavailable: no sourced price for a model in this route",
+              "reliability": 0.9375,
+              "model_calls": 2,
+              "tool_calls": 0,
+              "rationale": "llm:advanced+verify: expected quality 0.96 (prior), predicted 11.41s, 2 model / 0 tool calls, cost unavailable: no sourced price for a model in this route. Utility 0.314 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: Independent available verifier selected using functional status and measured latency.",
+              "rejections": [
+                "advanced unavailable (gemini-3.6-flash: [SIMULATED] Cloud outage for isolated fallback validation; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: [SIMULATED] Cloud outage for isolated fallback validation)",
+                "needs 2 model calls > budget 1"
+              ],
+              "not_selected_reason": "rejected: advanced unavailable (gemini-3.6-flash: [SIMULATED] Cloud outage for isolated fallback validation; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: [SIMULATED] Cloud outage for isolated fallback validation); needs 2 model calls > budget 1",
+              "independent_verifier": true,
+              "learned_performance": {}
+            }
+          ],
+          "answer": "The capital of Japan is Tokyo.",
+          "steps": [],
+          "citations": [],
+          "verification": {
+            "status": "heuristic",
+            "checks": []
+          },
+          "confidence": {
+            "score": null,
+            "raw_route_quality": 0.8744,
+            "features": [
+              0.133,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.8744
+            ],
+            "calibrated_probability": null,
+            "kind": "uncalibrated; probability unavailable",
+            "status": "heuristic",
+            "verified": false,
+            "category": "unavailable",
+            "calibrated": false,
+            "threshold": 0.95,
+            "meets_requirement": false,
+            "policy": "Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+            "checks": [],
+            "uncertainty": [
+              "Insufficient validated calibration data; no numerical correctness probability is claimed"
+            ]
+          },
+          "model_calls": 1,
+          "provider_attempts": 1,
+          "tool_calls": 0,
+          "tokens": 57,
+          "token_breakdown": {
+            "input": 49,
+            "output": 8,
+            "thinking": 0
+          },
+          "cost": 0.0,
+          "cost_status": "estimated list price from provider-reported tokens (free-tier usage is not billed)",
+          "cost_by_model": {
+            "ollama:gemma3:1b": 0.0
+          },
+          "models_used": [
+            "ollama:gemma3:1b"
+          ],
+          "tools_used": [],
+          "duration_ms": 1890.956,
+          "timing": {
+            "planner_ms": 117.66,
+            "model_ms": 1769.38,
+            "tool_ms": 0.04,
+            "retrieval_ms": 0,
+            "verification_ms": 0,
+            "escalation_ms": 0
+          },
+          "escalations": 0,
+          "escalation_log": [],
+          "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached",
+          "error": {
+            "category": "low_confidence",
+            "message": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+            "node": null
+          },
+          "simulated": false,
+          "provider_mode": "HYBRID_FREE",
+          "provider_executions": [
+            {
+              "model": "ollama:gemma3:1b",
+              "provider": "ollama",
+              "load_duration_ms": 1559.379209,
+              "latency_ms": 1767.01,
+              "usage": {
+                "promptTokenCount": 49,
+                "candidatesTokenCount": 8,
+                "totalTokenCount": 57,
+                "provider": "ollama",
+                "load_duration_ms": 1559.379209,
+                "generation_duration_ms": 103.598,
+                "speech": [],
+                "external_api_expenditure": 0,
+                "model_resident_bytes": 879765749,
+                "accelerator_allocated_bytes": 879765749,
+                "hardware": {
+                  "at": 1796559434.2731478,
+                  "architecture": "arm64",
+                  "platform": "Darwin",
+                  "free_memory_percent": 38,
+                  "physical_memory_bytes": null,
+                  "processor": "arm",
+                  "detection_status": "partial; host details unavailable, conservative configured model limit retained"
+                },
+                "context_tokens": 4096,
+                "local_compute_note": "Local compute, energy and memory are consumed; only external API expenditure is zero"
+              },
+              "estimated_api_cost": 0.0,
+              "actual_external_expenditure": 0
+            }
+          ],
+          "successful": false
+        }
+      }
+    ],
+    "answer": "The capital of Japan is Tokyo.",
+    "steps": [],
+    "citations": [],
+    "verification": {
+      "status": "heuristic",
+      "checks": []
+    },
+    "confidence": {
+      "score": null,
+      "raw_route_quality": 0.8744,
+      "features": [
+        0.133,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.8744
+      ],
+      "calibrated_probability": null,
+      "kind": "uncalibrated; probability unavailable",
+      "status": "heuristic",
+      "verified": false,
+      "category": "unavailable",
+      "calibrated": false,
+      "threshold": 0.95,
+      "meets_requirement": false,
+      "policy": "Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+      "checks": [],
+      "uncertainty": [
+        "Insufficient validated calibration data; no numerical correctness probability is claimed"
+      ]
+    },
+    "model_calls": 1,
+    "provider_attempts": 1,
+    "tool_calls": 0,
+    "tokens": 57,
+    "token_breakdown": {
+      "input": 49,
+      "output": 8,
+      "thinking": 0
+    },
+    "cost": 0.0,
+    "cost_status": "estimated list price from provider-reported tokens (free-tier usage is not billed)",
+    "cost_by_model": {
+      "ollama:gemma3:1b": 0.0
+    },
+    "models_used": [
+      "ollama:gemma3:1b"
+    ],
+    "tools_used": [],
+    "duration_ms": 1890.956,
+    "timing": {
+      "planner_ms": 117.66,
+      "model_ms": 1769.38,
+      "tool_ms": 0.04,
+      "retrieval_ms": 0,
+      "verification_ms": 0,
+      "escalation_ms": 0
+    },
+    "escalations": 0,
+    "escalation_log": [],
+    "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached",
+    "error": {
+      "category": "low_confidence",
+      "message": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "node": null
+    },
+    "simulated": false,
+    "provider_mode": "HYBRID_FREE",
+    "provider_executions": [
+      {
+        "model": "ollama:gemma3:1b",
+        "provider": "ollama",
+        "load_duration_ms": 1559.379209,
+        "latency_ms": 1767.01,
+        "usage": {
+          "promptTokenCount": 49,
+          "candidatesTokenCount": 8,
+          "totalTokenCount": 57,
+          "provider": "ollama",
+          "load_duration_ms": 1559.379209,
+          "generation_duration_ms": 103.598,
+          "speech": [],
+          "external_api_expenditure": 0,
+          "model_resident_bytes": 879765749,
+          "accelerator_allocated_bytes": 879765749,
+          "hardware": {
+            "at": 1796559434.2731478,
+            "architecture": "arm64",
+            "platform": "Darwin",
+            "free_memory_percent": 38,
+            "physical_memory_bytes": null,
+            "processor": "arm",
+            "detection_status": "partial; host details unavailable, conservative configured model limit retained"
+          },
+          "context_tokens": 4096,
+          "local_compute_note": "Local compute, energy and memory are consumed; only external API expenditure is zero"
+        },
+        "estimated_api_cost": 0.0,
+        "actual_external_expenditure": 0
+      }
+    ],
+    "successful": false
+  }
+}

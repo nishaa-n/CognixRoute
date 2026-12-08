@@ -1,0 +1,40 @@
+{
+  "whisper_installed": true,
+  "local_whisper_transcribe": {
+    "status": "uncertain",
+    "route": "audio:local-whisper",
+    "duration_ms": 3538.342,
+    "answer": "And so my fellow Americans ask not what your country can do for you ask what you can do for your country."
+  },
+  "local_audio_qa": {
+    "status": "uncertain",
+    "route": "audio:medium",
+    "duration_ms": 39794.535,
+    "models_used": [
+      "ollama:qwen3.5:4b"
+    ],
+    "answer": "### Transcription\n> \"And so my fellow Americans, ask not what your country can do for you; ask what you can do for your country.\"\n\n### Word Count Analysis\nThe word **country** appe"
+  },
+  "local_vision_60s": {
+    "cold": {
+      "status": "uncertain",
+      "route": "vision:medium",
+      "duration_ms": 31702.045,
+      "models_used": [
+        "ollama:qwen2.5vl:3b"
+      ],
+      "answer": "Title: Units sold by product (fictional sample)\n\n- Product A: 120 units\n- Product B: 180 units\n- Product C: 90 units\n- Product D: 210 units",
+      "error": null
+    },
+    "warm": {
+      "status": "uncertain",
+      "route": "vision:medium",
+      "duration_ms": 1941.677,
+      "models_used": [
+        "ollama:qwen2.5vl:3b"
+      ],
+      "answer": "Title: Units sold by product (fictional sample)\n\n- Product A: 120 units\n- Product B: 180 units\n- Product C: 90 units\n- Product D: 210 units",
+      "error": null
+    }
+  }
+}

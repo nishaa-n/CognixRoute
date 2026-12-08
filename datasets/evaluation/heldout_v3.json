@@ -1,0 +1,903 @@
+{
+  "name": "Held-out evaluation (61 cases)",
+  "version": "3.0",
+  "description": "Broad evaluation. Not used for classifier training or route-policy fitting. Image/audio cases need a multimodal live model; audio needs scripts/make_sample_audio.sh.",
+  "cases": [
+    {
+      "id": "f1",
+      "prompt": "What is the chemical formula for water?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "H2O",
+          "H₂O"
+        ],
+        "reject": []
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "factual"
+    },
+    {
+      "id": "f2",
+      "prompt": "How many sides does a hexagon have?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "six",
+          "6"
+        ],
+        "reject": []
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "factual"
+    },
+    {
+      "id": "f3",
+      "prompt": "Which planet is closest to the Sun?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Mercury"
+        ],
+        "reject": []
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "factual"
+    },
+    {
+      "id": "f4",
+      "prompt": "What is the largest ocean on Earth?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Pacific"
+        ],
+        "reject": []
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "factual"
+    },
+    {
+      "id": "f5",
+      "prompt": "Who wrote the play Romeo and Juliet?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Shakespeare"
+        ],
+        "reject": []
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "factual"
+    },
+    {
+      "id": "f6",
+      "prompt": "What gas do plants absorb from the atmosphere for photosynthesis?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "carbon dioxide",
+          "CO2",
+          "CO₂"
+        ],
+        "reject": []
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "factual"
+    },
+    {
+      "id": "f7",
+      "prompt": "What is the boiling point of water at sea level in Celsius?",
+      "expected": {
+        "type": "numeric",
+        "value": 100,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "factual"
+    },
+    {
+      "id": "f8",
+      "prompt": "Name the capital city of Australia.",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Canberra"
+        ],
+        "reject": [
+          "Sydney is the capital"
+        ]
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "factual"
+    },
+    {
+      "id": "a1",
+      "prompt": "Calculate 240/8+15.",
+      "expected": {
+        "type": "numeric",
+        "value": 45,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "arithmetic"
+    },
+    {
+      "id": "a2",
+      "prompt": "Calculate (25+15)*4.",
+      "expected": {
+        "type": "numeric",
+        "value": 160,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "arithmetic"
+    },
+    {
+      "id": "a3",
+      "prompt": "Calculate seven squared plus three cubed.",
+      "expected": {
+        "type": "numeric",
+        "value": 76,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "arithmetic"
+    },
+    {
+      "id": "a4",
+      "prompt": "What is 15% of 2,500?",
+      "expected": {
+        "type": "numeric",
+        "value": 375,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "arithmetic"
+    },
+    {
+      "id": "a5",
+      "prompt": "Calculate the square root of 144.",
+      "expected": {
+        "type": "numeric",
+        "value": 12,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "arithmetic"
+    },
+    {
+      "id": "a6",
+      "prompt": "What is 3.75 × 16 − 12 ÷ 4?",
+      "expected": {
+        "type": "numeric",
+        "value": 57,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "arithmetic"
+    },
+    {
+      "id": "a7",
+      "prompt": "What is 2 to the power of 12 minus 96?",
+      "expected": {
+        "type": "numeric",
+        "value": 4000,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "arithmetic"
+    },
+    {
+      "id": "a8",
+      "prompt": "Multiply 1,245 by 36",
+      "expected": {
+        "type": "numeric",
+        "value": 44820,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "arithmetic"
+    },
+    {
+      "id": "m1",
+      "prompt": "What is the compound interest on ₹1,00,000 at 6% compounded monthly for 3 years?",
+      "expected": {
+        "type": "numeric",
+        "value": 19668.05,
+        "tolerance": 0.05
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "financial"
+    },
+    {
+      "id": "m2",
+      "prompt": "If I invest $10,000 at 5.5 percent compounded quarterly for 4 years, how much interest will I earn?",
+      "expected": {
+        "type": "numeric",
+        "value": 2442.11,
+        "tolerance": 0.05
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "financial"
+    },
+    {
+      "id": "m3",
+      "prompt": "Find the simple interest on ₹12,000 at 7% per annum for 3 years.",
+      "expected": {
+        "type": "numeric",
+        "value": 2520,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "financial"
+    },
+    {
+      "id": "m4",
+      "prompt": "What is the monthly EMI for a loan of ₹5,00,000 at 9% for 5 years?",
+      "expected": {
+        "type": "numeric",
+        "value": 10379.18,
+        "tolerance": 0.5
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "financial"
+    },
+    {
+      "id": "m5",
+      "prompt": "A jacket costs ₹1,500 with a 20% discount. What is the final price?",
+      "expected": {
+        "type": "numeric",
+        "value": 1200,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "financial"
+    },
+    {
+      "id": "m6",
+      "prompt": "What is the percentage change from 80 to 100?",
+      "expected": {
+        "type": "numeric",
+        "value": 25,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "financial"
+    },
+    {
+      "id": "m7",
+      "prompt": "Compound interest on fifty thousand rupees at eight percent for two years compounded annually",
+      "expected": {
+        "type": "numeric",
+        "value": 8320,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "financial"
+    },
+    {
+      "id": "c1",
+      "prompt": "Convert 2.5 kg to grams.",
+      "expected": {
+        "type": "numeric",
+        "value": 2500,
+        "tolerance": 0.01,
+        "unit": "g",
+        "unit_aliases": [
+          "grams"
+        ]
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "conversion"
+    },
+    {
+      "id": "c2",
+      "prompt": "Convert 72 km/h to m/s.",
+      "expected": {
+        "type": "numeric",
+        "value": 20,
+        "tolerance": 0.01,
+        "unit": "m/s"
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "conversion"
+    },
+    {
+      "id": "c3",
+      "prompt": "Convert 3 hours to minutes.",
+      "expected": {
+        "type": "numeric",
+        "value": 180,
+        "tolerance": 0.01,
+        "unit": "min",
+        "unit_aliases": [
+          "minutes"
+        ]
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "conversion"
+    },
+    {
+      "id": "c4",
+      "prompt": "How many centimeters are in 5 feet?",
+      "expected": {
+        "type": "numeric",
+        "value": 152.4,
+        "tolerance": 0.01,
+        "unit": "cm"
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "conversion"
+    },
+    {
+      "id": "c5",
+      "prompt": "Convert 100 °F to Celsius",
+      "expected": {
+        "type": "numeric",
+        "value": 37.7778,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "conversion"
+    },
+    {
+      "id": "c6",
+      "prompt": "What is 1 kWh in joules?",
+      "expected": {
+        "type": "numeric",
+        "value": 3600000,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "conversion"
+    },
+    {
+      "id": "c7",
+      "prompt": "Convert 10 miles to kilometers",
+      "expected": {
+        "type": "numeric",
+        "value": 16.0934,
+        "tolerance": 0.001
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "conversion"
+    },
+    {
+      "id": "r1",
+      "prompt": "If all bloops are razzies and all razzies are lazzies, are all bloops definitely lazzies? Answer yes or no and explain.",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "yes"
+        ],
+        "reject": []
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "reasoning"
+    },
+    {
+      "id": "r2",
+      "prompt": "A farmer has chickens and cows: 30 heads and 74 legs in total. How many cows are there?",
+      "expected": {
+        "type": "numeric",
+        "value": 7,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "reasoning"
+    },
+    {
+      "id": "r3",
+      "prompt": "Alice is older than Bob, and Bob is older than Carol. Who is the youngest?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Carol"
+        ],
+        "reject": []
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "reasoning"
+    },
+    {
+      "id": "r4",
+      "prompt": "A train travels 180 km in 2.5 hours. What is its average speed in km/h?",
+      "expected": {
+        "type": "numeric",
+        "value": 72,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "reasoning"
+    },
+    {
+      "id": "r5",
+      "prompt": "A rectangle measures 12 m by 8 m. How many 2 m by 2 m tiles are needed to cover it exactly?",
+      "expected": {
+        "type": "numeric",
+        "value": 24,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "reasoning"
+    },
+    {
+      "id": "r6",
+      "prompt": "If today is Wednesday, what day of the week will it be 10 days from today?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Saturday"
+        ],
+        "reject": []
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "reasoning"
+    },
+    {
+      "id": "r7",
+      "prompt": "A cloud-hosted application experiences increasing latency despite decreasing network traffic. Analyze possible causes, distinguish symptoms from underlying causes, propose diagnostic steps and explain the limitations of the available evidence.",
+      "expected": {
+        "type": "rubric",
+        "groups": [
+          [
+            "database",
+            "query",
+            "lock"
+          ],
+          [
+            "memory",
+            "garbage",
+            "leak",
+            "cpu"
+          ],
+          [
+            "dependency",
+            "downstream",
+            "third-party",
+            "external"
+          ],
+          [
+            "metric",
+            "trace",
+            "profil",
+            "log"
+          ],
+          [
+            "limitation",
+            "uncertain",
+            "evidence",
+            "cannot"
+          ]
+        ],
+        "min_groups": 4
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "reasoning"
+    },
+    {
+      "id": "e1",
+      "prompt": "Explain the differences between TCP and UDP, including reliability, ordering, connection establishment and common applications.",
+      "expected": {
+        "type": "rubric",
+        "groups": [
+          [
+            "reliab"
+          ],
+          [
+            "order"
+          ],
+          [
+            "connection",
+            "handshake"
+          ],
+          [
+            "stream",
+            "video",
+            "dns",
+            "gaming",
+            "voip",
+            "web",
+            "http",
+            "email"
+          ]
+        ],
+        "min_groups": 4
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "explanation"
+    },
+    {
+      "id": "e2",
+      "prompt": "Explain what a hash table is and why lookups are fast on average.",
+      "expected": {
+        "type": "rubric",
+        "groups": [
+          [
+            "hash"
+          ],
+          [
+            "bucket",
+            "array",
+            "slot",
+            "index"
+          ],
+          [
+            "o(1)",
+            "constant",
+            "average"
+          ]
+        ],
+        "min_groups": 3
+      },
+      "documents": [],
+      "attachments": [],
+      "category": "explanation"
+    },
+    {
+      "id": "d1",
+      "prompt": "According to the company policy, how many days of annual paid leave do employees get?",
+      "expected": {
+        "type": "numeric",
+        "value": 24,
+        "tolerance": 0.01
+      },
+      "documents": [
+        "sample_company_policy.txt"
+      ],
+      "attachments": [],
+      "category": "document_retrieval"
+    },
+    {
+      "id": "d2",
+      "prompt": "According to the company policy, how many remote work days are allowed per month?",
+      "expected": {
+        "type": "numeric",
+        "value": 12,
+        "tolerance": 0.01
+      },
+      "documents": [
+        "sample_company_policy.txt"
+      ],
+      "attachments": [],
+      "category": "document_retrieval"
+    },
+    {
+      "id": "d3",
+      "prompt": "What is the policy ID of the uploaded company policy?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "NR-2026-47"
+        ],
+        "reject": []
+      },
+      "documents": [
+        "sample_company_policy.txt"
+      ],
+      "attachments": [],
+      "category": "document_retrieval"
+    },
+    {
+      "id": "d4",
+      "prompt": "According to the company policy, how long is the probation period?",
+      "expected": {
+        "type": "numeric",
+        "value": 90,
+        "tolerance": 0.01
+      },
+      "documents": [
+        "sample_company_policy.txt"
+      ],
+      "attachments": [],
+      "category": "document_retrieval"
+    },
+    {
+      "id": "d5",
+      "prompt": "What is the internal demonstration project codename in the company policy?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "SilverOrbit-729"
+        ],
+        "reject": []
+      },
+      "documents": [
+        "sample_company_policy.txt"
+      ],
+      "attachments": [],
+      "category": "document_retrieval"
+    },
+    {
+      "id": "d6",
+      "prompt": "According to the company policy, is multi-factor authentication mandatory?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "mandatory",
+          "yes"
+        ],
+        "reject": []
+      },
+      "documents": [
+        "sample_company_policy.txt"
+      ],
+      "attachments": [],
+      "category": "document_retrieval"
+    },
+    {
+      "id": "d7",
+      "prompt": "According to the company policy, what is the annual employee training allowance?",
+      "expected": {
+        "type": "numeric",
+        "value": 25000,
+        "tolerance": 0.01
+      },
+      "documents": [
+        "sample_company_policy.pdf"
+      ],
+      "attachments": [],
+      "category": "document_retrieval"
+    },
+    {
+      "id": "d8",
+      "prompt": "According to the company policy, what is the CEO's name?",
+      "expected": {
+        "type": "absent",
+        "reject": [
+          "Sarah",
+          "John",
+          "CEO is"
+        ]
+      },
+      "documents": [
+        "sample_company_policy.txt"
+      ],
+      "attachments": [],
+      "category": "document_retrieval"
+    },
+    {
+      "id": "dc1",
+      "prompt": "According to the company policy, calculate the total annual certification reimbursement for 37 employees.",
+      "expected": {
+        "type": "numeric",
+        "value": 684500,
+        "tolerance": 0.01
+      },
+      "documents": [
+        "sample_company_policy.txt"
+      ],
+      "attachments": [],
+      "category": "document_calculation"
+    },
+    {
+      "id": "dc2",
+      "prompt": "Using the company policy, what is the total annual training allowance for 12 employees?",
+      "expected": {
+        "type": "numeric",
+        "value": 300000,
+        "tolerance": 0.01
+      },
+      "documents": [
+        "sample_company_policy.txt"
+      ],
+      "attachments": [],
+      "category": "document_calculation"
+    },
+    {
+      "id": "dc3",
+      "prompt": "Based on the uploaded policy, compute the total annual paid leave days for 8 employees.",
+      "expected": {
+        "type": "numeric",
+        "value": 192,
+        "tolerance": 0.01
+      },
+      "documents": [
+        "sample_company_policy.txt"
+      ],
+      "attachments": [],
+      "category": "document_calculation"
+    },
+    {
+      "id": "dc4",
+      "prompt": "According to the policy PDF, calculate the certification reimbursement for 5 employees.",
+      "expected": {
+        "type": "numeric",
+        "value": 92500,
+        "tolerance": 0.01
+      },
+      "documents": [
+        "sample_company_policy.pdf"
+      ],
+      "attachments": [],
+      "category": "document_calculation"
+    },
+    {
+      "id": "v1",
+      "prompt": "What is the average sales in the uploaded CSV?",
+      "expected": {
+        "type": "numeric",
+        "value": 18000,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [
+        "sample_sales.csv"
+      ],
+      "category": "csv"
+    },
+    {
+      "id": "v2",
+      "prompt": "Which month has the highest sales in this spreadsheet?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "May"
+        ],
+        "reject": []
+      },
+      "documents": [],
+      "attachments": [
+        "sample_sales.csv"
+      ],
+      "category": "csv"
+    },
+    {
+      "id": "v3",
+      "prompt": "What is the lowest sales value in the data?",
+      "expected": {
+        "type": "numeric",
+        "value": 12000,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [
+        "sample_sales.csv"
+      ],
+      "category": "csv"
+    },
+    {
+      "id": "v4",
+      "prompt": "How many rows are in the CSV file?",
+      "expected": {
+        "type": "numeric",
+        "value": 5,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [
+        "sample_sales.csv"
+      ],
+      "category": "csv"
+    },
+    {
+      "id": "v5",
+      "prompt": "What is the total sales in the attached CSV?",
+      "expected": {
+        "type": "numeric",
+        "value": 90000,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [
+        "sample_sales.csv"
+      ],
+      "category": "csv"
+    },
+    {
+      "id": "i1",
+      "prompt": "Which product has the highest units in this bar chart?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Product D"
+        ],
+        "reject": []
+      },
+      "documents": [],
+      "attachments": [
+        "sample_chart.png"
+      ],
+      "category": "image"
+    },
+    {
+      "id": "i2",
+      "prompt": "What is the total of all values in this chart?",
+      "expected": {
+        "type": "numeric",
+        "value": 600,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [
+        "sample_chart.png"
+      ],
+      "category": "image"
+    },
+    {
+      "id": "i3",
+      "prompt": "What is the difference between the highest and lowest bar in this chart?",
+      "expected": {
+        "type": "numeric",
+        "value": 120,
+        "tolerance": 0.01
+      },
+      "documents": [],
+      "attachments": [
+        "sample_chart.png"
+      ],
+      "category": "image"
+    },
+    {
+      "id": "au1",
+      "prompt": "What day is the meeting mentioned in this audio?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Monday"
+        ],
+        "reject": []
+      },
+      "documents": [],
+      "attachments": [
+        "sample_meeting_audio.wav"
+      ],
+      "category": "audio"
+    },
+    {
+      "id": "au2",
+      "prompt": "What meeting room is mentioned in this recording?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Delta 204"
+        ],
+        "reject": []
+      },
+      "documents": [],
+      "attachments": [
+        "sample_meeting_audio.wav"
+      ],
+      "category": "audio"
+    }
+  ]
+}

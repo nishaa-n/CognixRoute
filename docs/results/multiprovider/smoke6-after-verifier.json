@@ -1,0 +1,817 @@
+{
+  "id": "138b375fdc594ce5b7467f47e55516e7",
+  "mode": "live",
+  "status": "completed",
+  "completed": 12,
+  "total": 12,
+  "rows": [
+    {
+      "local_execution": false,
+      "availability_failovers": 0,
+      "quota_failures": 0,
+      "simulated": false,
+      "provider_executions": [
+        {
+          "model": "groq:openai/gpt-oss-20b",
+          "provider": "groq",
+          "load_duration_ms": null,
+          "latency_ms": 320.19,
+          "usage": {
+            "promptTokenCount": 106,
+            "candidatesTokenCount": 52,
+            "totalTokenCount": 158
+          },
+          "request_scoped_cache_hit": false,
+          "estimated_api_cost": 3.674e-05,
+          "actual_external_expenditure": null
+        },
+        {
+          "model": "groq:openai/gpt-oss-120b",
+          "provider": "groq",
+          "load_duration_ms": null,
+          "latency_ms": 663.68,
+          "usage": {
+            "promptTokenCount": 206,
+            "candidatesTokenCount": 199,
+            "totalTokenCount": 405
+          },
+          "request_scoped_cache_hit": false,
+          "estimated_api_cost": 0.00020926999999999998,
+          "actual_external_expenditure": null
+        }
+      ],
+      "quota_wait_ms": 8.393544703722e-05,
+      "models_used": [
+        "groq:openai/gpt-oss-20b",
+        "groq:openai/gpt-oss-120b"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": true,
+      "case_id": "hybrid-fact",
+      "category": "factual",
+      "arm": "adaptive",
+      "prompt": "What is the capital of Japan?",
+      "trace_id": "d06e0298dd7e424080b21214273aaa6d",
+      "status": "uncertain",
+      "answer": "The capital of Japan is Tokyo. It has been the nation's political, economic, and cultural center for many decades.",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "Tokyo"
+        ]
+      },
+      "route": "verify-existing",
+      "duration_ms": 1087.619,
+      "tokens": 563,
+      "cost": 0.00024600999999999996,
+      "model_calls": 2,
+      "tool_calls": 0,
+      "escalations": 1,
+      "verification": "model_verified",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.85 not met: uncalibrated; probability unavailable (model_verified)",
+      "termination": "Confidence target 0.85 not met: uncalibrated; probability unavailable (model_verified) \u2014 no recovery strategy changes the cause of failure"
+    },
+    {
+      "local_execution": false,
+      "availability_failovers": 0,
+      "quota_failures": 0,
+      "simulated": false,
+      "provider_executions": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "provider": "gemini",
+          "load_duration_ms": null,
+          "latency_ms": 421.07,
+          "usage": {
+            "promptTokenCount": 337,
+            "candidatesTokenCount": 1,
+            "totalTokenCount": 338,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 337
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "request_scoped_cache_hit": false,
+          "estimated_api_cost": 0.0001036,
+          "actual_external_expenditure": null
+        }
+      ],
+      "quota_wait_ms": 0.00012491364032030106,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-fact",
+      "category": "factual",
+      "arm": "fixed",
+      "prompt": "What is the capital of Japan?",
+      "trace_id": "1ad010c49412494fb0244c2b7b1d464f",
+      "status": "uncertain",
+      "answer": "Tokyo",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "Tokyo"
+        ]
+      },
+      "route": "fixed_medium",
+      "duration_ms": 428.949,
+      "tokens": 338,
+      "cost": 0.0001036,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.85 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.85 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "local_execution": false,
+      "availability_failovers": 0,
+      "quota_failures": 0,
+      "simulated": false,
+      "provider_executions": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "provider": "gemini",
+          "load_duration_ms": null,
+          "latency_ms": 487.18,
+          "usage": {
+            "promptTokenCount": 340,
+            "candidatesTokenCount": 15,
+            "totalTokenCount": 355,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 340
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "request_scoped_cache_hit": false,
+          "estimated_api_cost": 0.0001395,
+          "actual_external_expenditure": null
+        }
+      ],
+      "quota_wait_ms": 8.300412446260452e-05,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-arithmetic",
+      "category": "arithmetic",
+      "arm": "fixed",
+      "prompt": "Calculate 37 multiplied by 19.",
+      "trace_id": "aa4fc3d88c0c4e2ba871d516efc7a18f",
+      "status": "uncertain",
+      "answer": "\\( 37 \\times 19 = 703 \\)",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 703
+      },
+      "route": "fixed_medium",
+      "duration_ms": 494.87,
+      "tokens": 355,
+      "cost": 0.0001395,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": "Confidence target 0.85 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.85 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "local_execution": true,
+      "availability_failovers": 0,
+      "quota_failures": 0,
+      "simulated": false,
+      "provider_executions": [],
+      "quota_wait_ms": 0.000125030055642128,
+      "models_used": [],
+      "tools_used": [
+        "calculator"
+      ],
+      "failure_category": null,
+      "routing_correct": true,
+      "case_id": "hybrid-arithmetic",
+      "category": "arithmetic",
+      "arm": "adaptive",
+      "prompt": "Calculate 37 multiplied by 19.",
+      "trace_id": "fd41542d7f2f4ea5aaaac4c63ebd361f",
+      "status": "completed",
+      "answer": "\\[37  \\times  19 = 703\\]\n\n**Final answer:** 703",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 703
+      },
+      "route": "local-deterministic",
+      "duration_ms": 3.797,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "local_execution": true,
+      "availability_failovers": 0,
+      "quota_failures": 0,
+      "simulated": false,
+      "provider_executions": [],
+      "quota_wait_ms": 0.000125030055642128,
+      "models_used": [],
+      "tools_used": [
+        "conversion"
+      ],
+      "failure_category": null,
+      "routing_correct": true,
+      "case_id": "hybrid-conversion",
+      "category": "unit_conversion",
+      "arm": "adaptive",
+      "prompt": "Convert 3.6 km to metres.",
+      "trace_id": "81bd8daae02d4d5e923a4d21dc19df2f",
+      "status": "completed",
+      "answer": "3.6 km = 3,600 m\n\nFormula: 1 km = 1,000 m",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 3600
+      },
+      "route": "local-deterministic",
+      "duration_ms": 4.05,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "local_execution": false,
+      "availability_failovers": 0,
+      "quota_failures": 0,
+      "simulated": false,
+      "provider_executions": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "provider": "gemini",
+          "load_duration_ms": null,
+          "latency_ms": 495.33,
+          "usage": {
+            "promptTokenCount": 339,
+            "candidatesTokenCount": 42,
+            "totalTokenCount": 381,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 339
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "request_scoped_cache_hit": false,
+          "estimated_api_cost": 0.00020669999999999998,
+          "actual_external_expenditure": null
+        }
+      ],
+      "quota_wait_ms": 0.00012491364032030106,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-conversion",
+      "category": "unit_conversion",
+      "arm": "fixed",
+      "prompt": "Convert 3.6 km to metres.",
+      "trace_id": "ba59937be88a4e5db79a86a5d6690703",
+      "status": "uncertain",
+      "answer": "\\[ 3.6 \\text{ km} \\times 1000 \\text{ m/km} = 3600 \\text{ m} \\]\n\n3600 metres",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 3600
+      },
+      "route": "fixed_medium",
+      "duration_ms": 501.782,
+      "tokens": 381,
+      "cost": 0.00020669999999999998,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": "Confidence target 0.85 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.85 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "local_execution": false,
+      "availability_failovers": 0,
+      "quota_failures": 0,
+      "simulated": false,
+      "provider_executions": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "provider": "gemini",
+          "load_duration_ms": null,
+          "latency_ms": 743.68,
+          "usage": {
+            "promptTokenCount": 348,
+            "candidatesTokenCount": 97,
+            "totalTokenCount": 445,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 348
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "request_scoped_cache_hit": false,
+          "estimated_api_cost": 0.0003469,
+          "actual_external_expenditure": null
+        }
+      ],
+      "quota_wait_ms": 8.300412446260452e-05,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-finance",
+      "category": "finance",
+      "arm": "fixed",
+      "prompt": "Calculate simple interest on 12000 at 5% for two years.",
+      "trace_id": "452656ec4e7044599c609b97775413a2",
+      "status": "uncertain",
+      "answer": "Calculation:\n\\[ \\text{Simple Interest} = \\frac{P \\times R \\times T}{100} \\]\n\\[ \\text{Simple Interest} = \\frac{12000 \\times 5 \\times 2}{100} \\]\n\\[ \\text{Simple Interest} = \\frac{120000}{100} = 1200 \\]\n\nFinal Answer:\n1200",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 1200
+      },
+      "route": "fixed_medium",
+      "duration_ms": 751.06,
+      "tokens": 445,
+      "cost": 0.0003469,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": "Confidence target 0.85 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.85 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "local_execution": true,
+      "availability_failovers": 0,
+      "quota_failures": 0,
+      "simulated": false,
+      "provider_executions": [],
+      "quota_wait_ms": 8.300412446260452e-05,
+      "models_used": [],
+      "tools_used": [
+        "calculator"
+      ],
+      "failure_category": null,
+      "routing_correct": true,
+      "case_id": "hybrid-finance",
+      "category": "finance",
+      "arm": "adaptive",
+      "prompt": "Calculate simple interest on 12000 at 5% for two years.",
+      "trace_id": "b56a7d10130e4fe9a5d2412764e7d20e",
+      "status": "completed",
+      "answer": "Simple interest: 1,200\n\nTotal amount: 13,200\n\nFormula: SI = P \u00d7 r \u00d7 t",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 1200
+      },
+      "route": "local-deterministic",
+      "duration_ms": 3.592,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "local_execution": true,
+      "availability_failovers": 0,
+      "quota_failures": 0,
+      "simulated": false,
+      "provider_executions": [],
+      "quota_wait_ms": 8.393544703722e-05,
+      "models_used": [],
+      "tools_used": [
+        "calculator"
+      ],
+      "failure_category": null,
+      "routing_correct": true,
+      "case_id": "hybrid-statistics",
+      "category": "statistics",
+      "arm": "adaptive",
+      "prompt": "Calculate the mean of 4, 8, 12 and 16.",
+      "trace_id": "0dedc047fb3d4a37bf231f50dcf5f772",
+      "status": "completed",
+      "answer": "mean = 10\n\nFormula: standard library statistics (fsum, fmean, median, stdev/pstdev)",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 10
+      },
+      "route": "local-deterministic",
+      "duration_ms": 4.504,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "local_execution": false,
+      "availability_failovers": 0,
+      "quota_failures": 0,
+      "simulated": false,
+      "provider_executions": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "provider": "gemini",
+          "load_duration_ms": null,
+          "latency_ms": 567.99,
+          "usage": {
+            "promptTokenCount": 348,
+            "candidatesTokenCount": 46,
+            "totalTokenCount": 394,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 348
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "request_scoped_cache_hit": false,
+          "estimated_api_cost": 0.00021939999999999997,
+          "actual_external_expenditure": null
+        }
+      ],
+      "quota_wait_ms": 8.300412446260452e-05,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-statistics",
+      "category": "statistics",
+      "arm": "fixed",
+      "prompt": "Calculate the mean of 4, 8, 12 and 16.",
+      "trace_id": "d1dbf3346c694464bdd018a302d0dce5",
+      "status": "uncertain",
+      "answer": "\\[ \\text{Mean} = \\frac{4 + 8 + 12 + 16}{4} = \\frac{40}{4} = 10 \\]\n\nFinal Answer: 10",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 10
+      },
+      "route": "fixed_medium",
+      "duration_ms": 573.404,
+      "tokens": 394,
+      "cost": 0.00021939999999999997,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": "Confidence target 0.85 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.85 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "local_execution": false,
+      "availability_failovers": 0,
+      "quota_failures": 0,
+      "simulated": false,
+      "provider_executions": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "provider": "gemini",
+          "load_duration_ms": null,
+          "latency_ms": 507.44,
+          "usage": {
+            "promptTokenCount": 345,
+            "candidatesTokenCount": 17,
+            "totalTokenCount": 362,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 345
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "request_scoped_cache_hit": false,
+          "estimated_api_cost": 0.000146,
+          "actual_external_expenditure": null
+        }
+      ],
+      "quota_wait_ms": 8.300412446260452e-05,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-code",
+      "category": "coding",
+      "arm": "fixed",
+      "prompt": "Write a Python function square(x) that returns the square of x.",
+      "trace_id": "b16d0eeb87894cf2b705637a75538419",
+      "status": "uncertain",
+      "answer": "```python\ndef square(x):\n    return x ** 2\n```",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "def square"
+          ],
+          [
+            "return x*x",
+            "return x * x",
+            "return x ** 2",
+            "return x**2"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "route": "fixed_medium",
+      "duration_ms": 516.794,
+      "tokens": 362,
+      "cost": 0.000146,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "rubric keyword proxy 2/2 concept groups (need 2); not a human judgment",
+      "error": "Confidence target 0.85 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.85 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "local_execution": false,
+      "availability_failovers": 0,
+      "quota_failures": 0,
+      "simulated": false,
+      "provider_executions": [
+        {
+          "model": "groq:openai/gpt-oss-120b",
+          "provider": "groq",
+          "load_duration_ms": null,
+          "latency_ms": 1577.39,
+          "usage": {
+            "promptTokenCount": 115,
+            "candidatesTokenCount": 508,
+            "totalTokenCount": 623
+          },
+          "request_scoped_cache_hit": false,
+          "estimated_api_cost": 0.00039862999999999997,
+          "actual_external_expenditure": null
+        },
+        {
+          "model": "groq:openai/gpt-oss-20b",
+          "provider": "groq",
+          "load_duration_ms": null,
+          "latency_ms": 586.44,
+          "usage": {
+            "promptTokenCount": 673,
+            "candidatesTokenCount": 119,
+            "totalTokenCount": 792
+          },
+          "request_scoped_cache_hit": false,
+          "estimated_api_cost": 0.00015725,
+          "actual_external_expenditure": null
+        }
+      ],
+      "quota_wait_ms": 8.393544703722e-05,
+      "models_used": [
+        "groq:openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-20b"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": true,
+      "case_id": "hybrid-code",
+      "category": "coding",
+      "arm": "adaptive",
+      "prompt": "Write a Python function square(x) that returns the square of x.",
+      "trace_id": "2843e6330b0a42b9aafeb35218844389",
+      "status": "uncertain",
+      "answer": "**Explanation**\n\nThe function `square(x)` takes a single argument `x` and returns its square (`x * x`).  \nIt works for any type that supports the `*` operator with itself \u2013 e.g., `int`, `float`, `complex`, `numpy.ndarray`, or any custom class that defines `__mul__`.  \nIf `x` cannot be multiplied by itself, Python will raise a `TypeError`, which we deliberately let propagate (the caller can handle it if needed).\n\n**Code**\n\n```python\ndef square(x):\n    \"\"\"\n    Return the square of the given value.\n\n    Parameters\n    ----------\n    x : any\n        A numeric value, array, or any object that implements the\n        multiplication operator with itself (i.e., x * x).\n\n    Returns\n    -------\n    same type as x\n        The result of x multiplied by itself.\n\n    Raises\n    ------\n    TypeError\n        If `x` does not support multiplication with itself.\n    \"\"\"\n    return x * x\n\n\n# Example usage\nif __name__ == \"__main__\":\n    # Scalars\n    print(square(3))        # 9\n    print(square(2.5))      # 6.25\n    print(square(1 + 2j))   # (-3+4j)\n\n    # List of numbers (using list comprehension)\n    nums = [1, 2, 3]\n    squares = [square(n) for n in nums]\n    print(squares)          # [1, 4, 9]\n\n    # NumPy array (if NumPy is installed)\n    try:\n        import numpy as np\n        arr = np.array([1, 2, 3])\n        print(square(arr))  # [1 4 9]\n    except ImportError:\n        pass\n```\n\n**Assumptions & Limitations**\n\n- The function assumes that the `*` operator is defined for the provided argument. It does not perform explicit type checking.\n- No special handling for overflow or underflow is included; Python\u2019s built\u2011in numeric types already manage large integers and floating\u2011point limits.\n- If you need to enforce that `x` is a specific numeric type (e.g., `int` or `float`), you could add a type check or use type hints with static type checkers.",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "def square"
+          ],
+          [
+            "return x*x",
+            "return x * x",
+            "return x ** 2",
+            "return x**2"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "route": "verify-existing",
+      "duration_ms": 2264.008,
+      "tokens": 1415,
+      "cost": 0.0005558799999999999,
+      "model_calls": 2,
+      "tool_calls": 0,
+      "escalations": 1,
+      "verification": "model_verified",
+      "confidence": null,
+      "correct": true,
+      "grading": "rubric keyword proxy 2/2 concept groups (need 2); not a human judgment",
+      "error": "Confidence target 0.85 not met: uncalibrated; probability unavailable (model_verified)",
+      "termination": "Confidence target 0.85 not met: uncalibrated; probability unavailable (model_verified) \u2014 no recovery strategy changes the cause of failure"
+    }
+  ],
+  "started": 1796562713.235213,
+  "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "exchange_rate": {
+    "rate": 92.98,
+    "date": "2026-12-04",
+    "fetched_at": 1796552598.492138,
+    "refresh_error": null,
+    "base": "USD",
+    "quote": "INR",
+    "stale": false,
+    "status": "available",
+    "source": "Frankfurter / European Central Bank reference rate",
+    "source_url": "https://api.frankfurter.dev/v2/providers/ecb/rate/USD/INR"
+  },
+  "run_signature": "4e9595dce55c1b4d6034bede67e8850489e26c875447fe558f21a2521273d1d8",
+  "provider_mode": "HYBRID_FREE",
+  "max_total_cost_usd": null,
+  "max_seconds": 180.0,
+  "dataset": "phase4_smoke30",
+  "dataset_version": "phase4-frozen-v3-count-reference",
+  "baseline": "fixed_medium",
+  "profile": "auto",
+  "config": {
+    "order": "alternating arm order per case",
+    "cache": "none",
+    "concurrency": 1,
+    "retries": "provider default (\u22642 per attempt)",
+    "budget": {
+      "memory_mb": null,
+      "model_calls": 6,
+      "tool_calls": 12,
+      "escalations": 2,
+      "seconds": 15.0,
+      "output_tokens": 1536,
+      "input_tokens": 60000,
+      "max_cost": null
+    },
+    "threshold": 0.85,
+    "baseline": "fixed_medium",
+    "adaptive_profile": "auto",
+    "fixed_tier_model": "gemini-3.5-flash-lite"
+  },
+  "quota_wait_ms": 0.0011667143553495407,
+  "current": "hybrid-code (adaptive)",
+  "summary": {
+    "adaptive": {
+      "local_execution_percentage": 66.67,
+      "cloud_calls_avoided_lower_bound": 4,
+      "cloud_calls_avoided_basis": "one cloud call per successful fully local request; conservative fixed-LLM counterfactual, not observed provider billing",
+      "failover_recovery_rate": null,
+      "failover_requests": 0,
+      "quota_failures": 0,
+      "timeouts": 0,
+      "timeout_rate": 0.0,
+      "routing_evaluated": 6,
+      "routing_correctness": 1.0,
+      "attempted": 6,
+      "completed": 6,
+      "correct": 6,
+      "incorrect": 0,
+      "failed": 0,
+      "unsupported_or_clarification": 0,
+      "task_success_rate": 1.0,
+      "accuracy_among_completed": 1.0,
+      "failure_rate": 0.0,
+      "mean_latency_ms": 561.26,
+      "median_latency_ms": 4.28,
+      "p95_latency_ms": 1969.91,
+      "successful_mean_latency_ms": 561.26,
+      "successful_median_latency_ms": 4.28,
+      "tokens": 1978,
+      "estimated_cost_usd": 0.0008018899999999999,
+      "cost_status": "estimated list price",
+      "model_calls": 4,
+      "tool_calls": 4,
+      "escalations": 2,
+      "verified": 6
+    },
+    "fixed": {
+      "local_execution_percentage": 0.0,
+      "cloud_calls_avoided_lower_bound": 0,
+      "cloud_calls_avoided_basis": "one cloud call per successful fully local request; conservative fixed-LLM counterfactual, not observed provider billing",
+      "failover_recovery_rate": null,
+      "failover_requests": 0,
+      "quota_failures": 0,
+      "timeouts": 0,
+      "timeout_rate": 0.0,
+      "routing_evaluated": 0,
+      "routing_correctness": null,
+      "attempted": 6,
+      "completed": 6,
+      "correct": 6,
+      "incorrect": 0,
+      "failed": 0,
+      "unsupported_or_clarification": 0,
+      "task_success_rate": 1.0,
+      "accuracy_among_completed": 1.0,
+      "failure_rate": 0.0,
+      "mean_latency_ms": 544.48,
+      "median_latency_ms": 509.29,
+      "p95_latency_ms": 706.65,
+      "successful_mean_latency_ms": 544.48,
+      "successful_median_latency_ms": 509.29,
+      "tokens": 2275,
+      "estimated_cost_usd": 0.0011621,
+      "cost_status": "estimated list price",
+      "model_calls": 6,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verified": 0
+    },
+    "matched_successful_cases": 6,
+    "cases": 6,
+    "matched_latency_ms": {
+      "adaptive": 561.26,
+      "fixed": 544.48
+    },
+    "latency_improvement_pct_matched": -3.08,
+    "model_calls_matched": {
+      "adaptive": 4,
+      "fixed": 6
+    },
+    "tokens_matched": {
+      "adaptive": 1978,
+      "fixed": 2275
+    },
+    "accuracy_difference": 0.0,
+    "cost_improvement_pct": 31.0,
+    "token_reduction_pct": 13.05,
+    "model_call_reduction_pct": 33.33,
+    "sample_size_warning": "Only 6 cases: differences are not statistically reliable."
+  },
+  "note": "Completed means execution ended, not that cases passed.",
+  "finished": 1796562719.912103
+}

@@ -1,0 +1,2 @@
+# CognixRoute contribution guide
+Preserve separation between live and sandbox data. Never invent model responses, prices, benchmark gains or test results. Keep secrets out of source. Run pytest and frontend test/lint/build after relevant edits. Do not expose the local single-user app publicly without access protection. No unrestricted eval, shell execution, generated-code execution, or unbounded graph loops. Record incomplete requirements in docs/REQUIREMENTS_TRACEABILITY.md.

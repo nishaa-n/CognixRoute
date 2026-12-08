@@ -1,0 +1,65 @@
+{
+  "whisper_local_installed": false,
+  "checks": {
+    "image_local_vision": {
+      "status": "failed",
+      "route": "vision:light",
+      "models_used": [],
+      "duration_ms": 45048.028,
+      "answer_preview": "No final answer. Local inference timeout \u2014 maximum escalations reached",
+      "verified": null
+    },
+    "audio_local": {
+      "status": "no_feasible_route",
+      "route": null,
+      "duration_ms": 50.377,
+      "answer_preview": "No final answer. No feasible route among 3 candidate graphs. Reasons: light: no available model (: does not support audio; ollama:gemma3:1b: does not support audio); light model does not declare audio",
+      "error": null,
+      "termination": "No feasible route among 3 candidate graphs. Reasons: light: no available model (: does not support audio; ollama:gemma3:1b: does not support audio); light model does not declare audio support; monetary cap set but route cost cannot be estimated from sourced pricing; medium: no available model (: does not support audio; ollama:qwen3.5:4b: does not support audio); medium model does not declare audio support; advanced unavailable (GEMINI_ADVANCED_MODEL not configured)"
+    },
+    "early_termination_absent_doc": {
+      "status": "uncertain",
+      "route": "rag-local-extractive",
+      "model_calls": 0,
+      "duration_ms": 1326.712,
+      "answer_preview": "The uploaded document does not contain this information.",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (unverified) \u2014 no recovery strategy changes the cause of failure"
+    },
+    "budget_exhaustion_model_calls_0": {
+      "status": "no_feasible_route",
+      "model_calls": 0,
+      "error": null,
+      "termination": "No feasible route among 6 candidate graphs. Reasons: needs 1 model calls > budget 0; needs 2 model calls > budget 0; predicted 15.0s exceeds 10s deadline; predicted 22.0s exceeds 10s deadline; predicted 35.5s exceeds 10s deadline; advanced unavailable (GEMINI_ADVANCED_MODEL not configured)"
+    },
+    "image_hybrid_free_vision": {
+      "status": "uncertain",
+      "route": "vision:advanced",
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "duration_ms": 1606.988,
+      "answer_preview": "**Title:** Units sold by product (fictional sample)\n\n**Numeric Values:**\n* Product A: 120\n* Product B: 180\n* Product C: 90\n* Product D: 210",
+      "verified": "heuristic",
+      "error": {
+        "category": "provider_quota_daily",
+        "message": "gemini-3.6-flash: Daily request quota exhausted (GenerateRequestsPerDayPerProjectPerModel-FreeTier)",
+        "node": "vision"
+      }
+    },
+    "audio_hybrid_free": {
+      "status": "uncertain",
+      "route": "audio:light",
+      "models_used": [
+        "gemini-3.1-flash-lite"
+      ],
+      "duration_ms": 3624.815,
+      "answer_preview": "### Transcription\nAnd so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n\n### Word Count\nThe word \"country\" appears 2 times.",
+      "verified": "heuristic",
+      "error": {
+        "category": "low_confidence",
+        "message": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+        "node": null
+      }
+    }
+  }
+}

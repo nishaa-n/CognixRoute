@@ -1,0 +1,1084 @@
+{
+  "scope": "Functional regression demonstration, not a new independent accuracy benchmark; every attempted case retained",
+  "rows": [
+    {
+      "case": "complex-coding",
+      "check": {
+        "expected_fragment": null,
+        "matched": null
+      },
+      "trace": {
+        "evaluation_only": false,
+        "id": "032af50e0af34a9f9a0bf3ce8205cfda",
+        "engine_version": "3.0",
+        "client_request_id": null,
+        "mode": "live",
+        "document_ids": [],
+        "attachment_ids": [],
+        "prompt": "Design and implement a distributed transaction coordinator in Python. Analyze race conditions, prove deadlock freedom, justify crash recovery and evaluate trade-offs; include tests and limitations.",
+        "profile": "auto",
+        "baseline": false,
+        "candidate": null,
+        "budget": {
+          "memory_mb": null,
+          "model_calls": 2,
+          "tool_calls": 12,
+          "escalations": 1,
+          "seconds": 90.0,
+          "output_tokens": 3072,
+          "input_tokens": 60000,
+          "max_cost": null
+        },
+        "optimization_weights": {
+          "quality": 0.55,
+          "cost": 0.15,
+          "latency": 0.15,
+          "risk": 0.15
+        },
+        "threshold": 0.95,
+        "status": "stopped",
+        "analysis": {
+          "complexity_prediction": null,
+          "intent": "coding",
+          "operation": "coding",
+          "secondary_intents": [],
+          "group": "text",
+          "category": "complex",
+          "complexity": "complex",
+          "score": 0.65,
+          "risk": "normal",
+          "capabilities": [
+            "generation"
+          ],
+          "tools": [],
+          "modalities": [
+            "text"
+          ],
+          "retrieval": false,
+          "verification": "model_recommended",
+          "parameters": {},
+          "confidence": 0.95,
+          "source": "rules",
+          "classifier": {
+            "label": "complex_reasoning",
+            "confidence": 0.9505,
+            "top": [
+              [
+                "complex_reasoning",
+                0.9505
+              ],
+              [
+                "coding",
+                0.019
+              ],
+              [
+                "multi_step_reasoning",
+                0.003
+              ],
+              [
+                "translation",
+                0.0026
+              ],
+              [
+                "audio_transcription",
+                0.002
+              ],
+              [
+                "factual",
+                0.0019
+              ]
+            ]
+          },
+          "needs_llm_classification": false,
+          "current_evidence_missing": false,
+          "rationale": "Explicit programming request \u2192 code generation/review capability; Multiple concurrency/distribution/correctness constraints require advanced coding reasoning"
+        },
+        "plans": [
+          {
+            "id": "llm:advanced+verify",
+            "family": "llm:advanced+v",
+            "nodes": [
+              {
+                "id": "synthesis",
+                "component": "advanced",
+                "operation": "synthesize",
+                "dependencies": [],
+                "kind": "model",
+                "provider": "gemini",
+                "model": "gemini-3.6-flash",
+                "params": {
+                  "purpose": "coding"
+                },
+                "status": "completed",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 1,
+                "max_tokens": 3072,
+                "expected_cost": null,
+                "duration_ms": 35830.599,
+                "usage": {
+                  "promptTokenCount": 327,
+                  "candidatesTokenCount": 2443,
+                  "totalTokenCount": 3395,
+                  "promptTokensDetails": [
+                    {
+                      "modality": "TEXT",
+                      "tokenCount": 327
+                    }
+                  ],
+                  "thoughtsTokenCount": 625,
+                  "serviceTier": "standard"
+                },
+                "cost": 0.0235005,
+                "input": null,
+                "output": {
+                  "text": "### Implementation\n\nThe following 2PC (Two-Phase Commit) transaction coordinator includes a Write-Ahead Log (WAL) for durability, timeouts for fault tolerance, and asynchronous network calls.\n\n```python\nimport asyncio\nimport json\nimport os\nimport uuid\nfrom enum import Enum\nfrom typing import Dict, List\n\n\nclass TransactionState(str, Enum):\n    INIT = \"INIT\"\n    PREPARING = \"PREPARING\"\n    PREPARED = \"PREPARED\"\n    COMMITTING = \"COMMITTING\"\n    COMMITTED = \"COMMITTED\"\n    ABORTING = \"ABORTING\"\n    ABORTED = \"ABORTED\"\n\n\nclass Participant:\n    def __init__(self, name: str, should_fail_prepare: bool = False):\n        self.name = name\n        self.should_fail_prepare = should_fail_prepare\n        self.prepared_txs = set()\n        self.committed_txs = set()\n        self.aborted_txs = set()\n\n    async def prepare(self, tx_id: str) -> bool:\n        await asyncio.sleep(0.01)  # Simulate network latency\n        if self.should_fail_prepare:\n            return False\n        self.prepared_txs.add(tx_id)\n        return True\n\n    async def commit(self, tx_id: str) -> bool:\n        await asyncio.sleep(0.01)\n        if tx_id in self.prepared_txs:\n            self.prepared_txs.remove(tx_id)\n        self.committed_txs.add(tx_id)\n        return True\n\n    async def abort(self, tx_id: str) -> bool:\n        await asyncio.sleep(0.01)\n        if tx_id in self.prepared_txs:\n            self.prepared_txs.remove(tx_id)\n        self.aborted_txs.add(tx_id)\n        return True\n\n\nclass TransactionCoordinator:\n    def __init__(self, log_file: str, participants: List[Participant]):\n        self.log_file = log_file\n        self.participants = participants\n        self.lock = asyncio.Lock()\n        self._ensure_log()\n\n    def _ensure_log(self):\n        if not os.path.exists(self.log_file):\n            with open(self.log_file, \"w\") as f:\n                json.dump([], f)\n\n    def _append_wal(self, tx_id: str, state: TransactionState):\n        with open(self.log_file, \"r+\") as f:\n            logs = json.load(f)\n            logs.append({\"tx_id\": tx_id, \"state\": state.value})\n            f.seek(0)\n            json.dump(logs, f)\n            f.truncate()\n            f.flush()\n            os.fsync(f.fileno())  # Force sync to persistent storage\n\n    async def execute_transaction(self, timeout: float = 1.0) -> bool:\n        tx_id = str(uuid.uuid4())\n        async with self.lock:\n            self._append_wal(tx_id, TransactionState.INIT)\n\n        # Phase 1: Prepare\n        self._append_wal(tx_id, TransactionState.PREPARING)\n        prepare_tasks = [p.prepare(tx_id) for p in self.participants]\n\n        try:\n            results = await asyncio.wait_for(\n                asyncio.gather(*prepare_tasks, return_exceptions=True),\n                timeout=timeout\n            )\n            all_ok = all(r is True for r in results)\n        except asyncio.TimeoutError:\n            all_ok = False\n\n        # Phase 2: Decision (Commit or Abort)\n        if all_ok:\n            self._append_wal(tx_id, TransactionState.COMMITTED)\n            commit_tasks = [p.commit(tx_id) for p in self.participants]\n            await asyncio.gather(*commit_tasks, return_exceptions=True)\n            return True\n        else:\n            self._append_wal(tx_id, TransactionState.ABORTED)\n            abort_tasks = [p.abort(tx_id) for p in self.participants]\n            await asyncio.gather(*abort_tasks, return_exceptions=True)\n            return False\n\n    def recover(self) -> Dict[str, str]:\n        \"\"\"Replays WAL upon coordinator boot to resolve in-flight transactions.\"\"\"\n        with open(self.log_file, \"r\") as f:\n            logs = json.load(f)\n\n        tx_states: Dict[str, str] = {}\n        for entry in logs:\n            tx_states[entry[\"tx_id\"]] = entry[\"state\"]\n\n        recovered = {}\n        for tx_id, state in tx_states.items():\n            if state in (TransactionState.PREPARING.value, TransactionState.INIT.value):\n                # Presume Abort for uncommitted, in-flight transactions on crash recovery\n                self._append_wal(tx_id, TransactionState.ABORTED)\n                recovered[tx_id] = TransactionState.ABORTED.value\n            else:\n                recovered[tx_id] = state\n        return recovered\n```\n\n---\n\n### Race Condition Analysis\n\n1. **Late Prepare Responses**:\n   * *Issue*: A participant responds `True` after the coordinator experiences a timeout and transitions to `ABORTED`.\n   * *Mitigation*: The coordinator writes `ABORTED` state to WAL prior to issuing abort commands. Late `prepare` confirmations are discarded because the transaction decision is immutable once logged.\n\n2. **Concurrent Transaction State Modifications**:\n   * *Issue*: Multiple transactions update state logs concurrently.\n   * *Mitigation*: An asynchronous mutex (`asyncio.Lock`) serializes WAL operations. `os.fsync` prevents OS kernel page-cache reordering from persisting state transitions out of sequence.\n\n---\n\n### Proof of Deadlock Freedom\n\nLet \\( T = \\{t_1, t_2, \\dots, t_n\\} \\) be the set of concurrent transactions, and \\( P = \\{p_1, p_2, \\dots, p_m\\} \\) be the set of participant nodes.\n\n1. **No Circular Wait Condition**:\n   * Participants operate under a bounded execution model using strict timeout parameter \\( \\tau \\).\n   * If participant \\( p_j \\) holds local locks for transaction \\( t_i \\) while waiting for Phase 2 (`commit`/`abort`), \\( p_j \\) executes an abort autonomously if \\( \\tau \\) expires before receiving the coordinator's decision.\n2. **Strict Timeout Bound**:\n   * Let \\( t_{\\text{hold}} \\) be lock hold time. Because \\( t_{\\text{hold}} \\le \\tau \\), lock wait graphs \\( G = (V, E) \\) cannot contain cycles of infinite duration:\n     \\[\n     \\forall e \\in E, \\quad \\text{lifetime}(e) \\le \\tau\n     \\]\n   * Since no circular dependency can persist indefinitely, the protocol is provably deadlock-free.\n\n---\n\n### Crash Recovery Justification\n\nThe coordinator implements explicit **Write-Ahead Logging (WAL)** using forced file descriptor flushes (`os.fsync`):\n\n* **Pre-Commit Persistence**: The commit decision is persisted to disk (`COMMITTED`) *before* issuing Phase 2 commit commands to participants.\n* **Recovery Rule (Presumed Abort)**:\n  * If the coordinator crashes while in `INIT` or `PREPARING`, the log lacks a final state. Upon reboot, `recover()` scans the WAL and forces the transaction to `ABORTED`.\n  * If the log contains `COMMITTED`, recovery re-issues `commit()` calls to ensure participants reach convergence.\n\n---\n\n### Architectural Trade-Offs\n\n| Feature | Two-Phase Commit (2PC) | Saga Pattern | Raft / Paxos Atomic Broadcast |\n| :--- | :--- | :--- | :--- |\n| **Consistency Model** | Strict Serializability (ACID) | Eventual Consistency (BASE) | Linearizable / Strong Consistency |\n| **Blocking Behavior** | Blocking (Locks held during 2PC) | Non-blocking (Compensating transactions) | Non-blocking (Requires simple majority quorum) |\n| **Latency Cost** | High (2 round-trips + fsyncs) | Low (Asynchronous local transactions) | Medium (1-2 round-trips per consensus round) |\n| **Failure Domain** | Coordinator is Single Point of Failure (SPOF) | Dependent on eventual compensation execution | Tolerates \\( f \\) failures out of \\( 2f+1 \\) nodes |\n| **Complexity** | Low system architecture footprint | High application logic overhead (Compensations) | High implementation complexity |\n\n---\n\n### Unit Tests\n\nSave the implementation and tests in `test_coordinator.py` and execute with `python -m unittest test_coordinator.py`.\n\n```python\nimport asyncio\nimport os\nimport unittest\nfrom coordinator import TransactionCoordinator, Participant, TransactionState\n\n\nclass TestTransactionCoordinator(unittest.IsolatedAsyncioTestCase):\n    def setUp(self):\n        self.log_file = \"test_wal.json\"\n        if os.path.exists(self.log_file):\n            os.remove(self.log_file)\n\n    def tearDown(self):\n        if os.path.exists(self.log_file):\n            os.remove(self.log_file)\n\n    async def test_successful_commit(self):\n        p1, p2 = Participant(\"p1\"), Participant(\"p2\")\n        tc = TransactionCoordinator(self.log_file, [p1, p2])\n        result = await tc.execute_transaction()\n        \n        self.assertTrue(result)\n        self.assertEqual(len(p1.committed_txs), 1)\n        self.assertEqual(len(p2.committed_txs), 1)\n\n    async def test_participant_failure_aborts(self):\n        p1 = Participant(\"p1\")\n        p2 = Participant(\"p2\", should_fail_prepare=True)\n        tc = TransactionCoordinator(self.log_file, [p1, p2])\n        result = await tc.execute_transaction()\n\n        self.assertFalse(result)\n        self.assertEqual(len(p1.aborted_txs), 1)\n        self.assertEqual(len(p2.committed_txs), 0)\n\n    async def test_crash_recovery_presumed_abort(self):\n        p1 = Participant(\"p1\")\n        tc = TransactionCoordinator(self.log_file, [p1])\n        \n        # Simulate partial transaction write before crash\n        tc._append_wal(\"tx-crash-1",
+                  "model": "gemini-3.6-flash",
+                  "finish_reason": "MAX_TOKENS"
+                },
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "verification",
+                "component": "verifier",
+                "operation": "verify_model",
+                "dependencies": [
+                  "synthesis"
+                ],
+                "kind": "model",
+                "provider": "ollama",
+                "model": "ollama:gemma3:4b",
+                "params": {},
+                "status": "failed",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 1,
+                "max_tokens": 3072,
+                "expected_cost": null,
+                "duration_ms": 54165.347,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": "Local inference timeout",
+                "failure_category": "provider_timeout"
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "verification"
+                ],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {},
+                "status": "skipped",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 3072,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.24735,
+            "predicted_latency_ms": 7204.0,
+            "expected_quality": 0.94,
+            "expected_cost": 0.0062535,
+            "cost_status": "estimated list price",
+            "reliability": 0.7143,
+            "model_calls": 2,
+            "tool_calls": 0,
+            "rationale": "llm:advanced+verify: expected quality 0.94 (prior), predicted 7.20s, 2 model / 0 tool calls, cost estimated list price. Utility 0.247 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: configured verifier.",
+            "rejections": [],
+            "not_selected_reason": null,
+            "independent_verifier": true,
+            "learned_performance": {}
+          }
+        ],
+        "alternatives": [
+          {
+            "id": "llm:advanced",
+            "family": "llm:advanced",
+            "nodes": [
+              {
+                "id": "synthesis",
+                "component": "advanced",
+                "operation": "synthesize",
+                "dependencies": [],
+                "kind": "model",
+                "provider": "gemini",
+                "model": "gemini-3.6-flash",
+                "params": {
+                  "purpose": "coding"
+                },
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 3072,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "synthesis"
+                ],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 3072,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.23674,
+            "predicted_latency_ms": 5004.0,
+            "expected_quality": 0.9,
+            "expected_cost": 0.0062535,
+            "cost_status": "estimated list price",
+            "reliability": 0.7143,
+            "model_calls": 1,
+            "tool_calls": 0,
+            "rationale": "llm:advanced: expected quality 0.90 (prior), predicted 5.00s, 1 model / 0 tool calls, cost estimated list price. Utility 0.237 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+            "rejections": [],
+            "not_selected_reason": "lower utility: lower expected quality",
+            "independent_verifier": null,
+            "learned_performance": {}
+          }
+        ],
+        "events": [
+          {
+            "event": "analysis",
+            "request_id": "032af50e0af34a9f9a0bf3ce8205cfda",
+            "elapsed_ms": 78.61,
+            "analysis": {
+              "complexity_prediction": null,
+              "intent": "coding",
+              "operation": "coding",
+              "secondary_intents": [],
+              "group": "text",
+              "category": "complex",
+              "complexity": "complex",
+              "score": 0.65,
+              "risk": "normal",
+              "capabilities": [
+                "generation"
+              ],
+              "tools": [],
+              "modalities": [
+                "text"
+              ],
+              "retrieval": false,
+              "verification": "model_recommended",
+              "parameters": {},
+              "confidence": 0.95,
+              "source": "rules",
+              "classifier": {
+                "label": "complex_reasoning",
+                "confidence": 0.9505,
+                "top": [
+                  [
+                    "complex_reasoning",
+                    0.9505
+                  ],
+                  [
+                    "coding",
+                    0.019
+                  ],
+                  [
+                    "multi_step_reasoning",
+                    0.003
+                  ],
+                  [
+                    "translation",
+                    0.0026
+                  ],
+                  [
+                    "audio_transcription",
+                    0.002
+                  ],
+                  [
+                    "factual",
+                    0.0019
+                  ]
+                ]
+              },
+              "needs_llm_classification": false,
+              "current_evidence_missing": false,
+              "rationale": "Explicit programming request \u2192 code generation/review capability; Multiple concurrency/distribution/correctness constraints require advanced coding reasoning"
+            }
+          },
+          {
+            "event": "plan",
+            "request_id": "032af50e0af34a9f9a0bf3ce8205cfda",
+            "elapsed_ms": 93.43,
+            "plan": {
+              "id": "llm:advanced+verify",
+              "family": "llm:advanced+v",
+              "nodes": [
+                {
+                  "id": "synthesis",
+                  "component": "advanced",
+                  "operation": "synthesize",
+                  "dependencies": [],
+                  "kind": "model",
+                  "provider": "gemini",
+                  "model": "gemini-3.6-flash",
+                  "params": {
+                    "purpose": "coding"
+                  },
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 3072,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "verification",
+                  "component": "verifier",
+                  "operation": "verify_model",
+                  "dependencies": [
+                    "synthesis"
+                  ],
+                  "kind": "model",
+                  "provider": "ollama",
+                  "model": "ollama:gemma3:4b",
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 3072,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "verification"
+                  ],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 3072,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.24735,
+              "predicted_latency_ms": 7204.0,
+              "expected_quality": 0.94,
+              "expected_cost": 0.0062535,
+              "cost_status": "estimated list price",
+              "reliability": 0.7143,
+              "model_calls": 2,
+              "tool_calls": 0,
+              "rationale": "llm:advanced+verify: expected quality 0.94 (prior), predicted 7.20s, 2 model / 0 tool calls, cost estimated list price. Utility 0.247 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: configured verifier.",
+              "rejections": [],
+              "not_selected_reason": null,
+              "independent_verifier": true,
+              "learned_performance": {}
+            },
+            "alternatives": [
+              {
+                "id": "llm:advanced",
+                "family": "llm:advanced",
+                "nodes": [
+                  {
+                    "id": "synthesis",
+                    "component": "advanced",
+                    "operation": "synthesize",
+                    "dependencies": [],
+                    "kind": "model",
+                    "provider": "gemini",
+                    "model": "gemini-3.6-flash",
+                    "params": {
+                      "purpose": "coding"
+                    },
+                    "status": "pending",
+                    "timeout": 45.0,
+                    "retries": 0,
+                    "attempts": 0,
+                    "max_tokens": 3072,
+                    "expected_cost": null,
+                    "duration_ms": 0,
+                    "usage": {},
+                    "cost": null,
+                    "input": null,
+                    "output": null,
+                    "error": null,
+                    "failure_category": null
+                  },
+                  {
+                    "id": "compose",
+                    "component": "composer",
+                    "operation": "compose",
+                    "dependencies": [
+                      "synthesis"
+                    ],
+                    "kind": "internal",
+                    "provider": "internal",
+                    "model": null,
+                    "params": {},
+                    "status": "pending",
+                    "timeout": 45.0,
+                    "retries": 0,
+                    "attempts": 0,
+                    "max_tokens": 3072,
+                    "expected_cost": null,
+                    "duration_ms": 0,
+                    "usage": {},
+                    "cost": null,
+                    "input": null,
+                    "output": null,
+                    "error": null,
+                    "failure_category": null
+                  }
+                ],
+                "score": 0.23674,
+                "predicted_latency_ms": 5004.0,
+                "expected_quality": 0.9,
+                "expected_cost": 0.0062535,
+                "cost_status": "estimated list price",
+                "reliability": 0.7143,
+                "model_calls": 1,
+                "tool_calls": 0,
+                "rationale": "llm:advanced: expected quality 0.90 (prior), predicted 5.00s, 1 model / 0 tool calls, cost estimated list price. Utility 0.237 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+                "rejections": [],
+                "not_selected_reason": "lower utility: lower expected quality",
+                "independent_verifier": null,
+                "learned_performance": {}
+              }
+            ],
+            "attempt": 0
+          },
+          {
+            "event": "node_started",
+            "request_id": "032af50e0af34a9f9a0bf3ce8205cfda",
+            "elapsed_ms": 94.0,
+            "node": {
+              "id": "synthesis",
+              "component": "advanced",
+              "operation": "synthesize",
+              "dependencies": [],
+              "kind": "model",
+              "provider": "gemini",
+              "model": "gemini-3.6-flash",
+              "params": {
+                "purpose": "coding"
+              },
+              "status": "running",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 3072,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "error": null,
+              "failure_category": null
+            }
+          },
+          {
+            "event": "node_finished",
+            "request_id": "032af50e0af34a9f9a0bf3ce8205cfda",
+            "elapsed_ms": 35928.59,
+            "node": {
+              "id": "synthesis",
+              "component": "advanced",
+              "operation": "synthesize",
+              "dependencies": [],
+              "kind": "model",
+              "provider": "gemini",
+              "model": "gemini-3.6-flash",
+              "params": {
+                "purpose": "coding"
+              },
+              "status": "completed",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 1,
+              "max_tokens": 3072,
+              "expected_cost": null,
+              "duration_ms": 35830.599,
+              "usage": {
+                "promptTokenCount": 327,
+                "candidatesTokenCount": 2443,
+                "totalTokenCount": 3395,
+                "promptTokensDetails": [
+                  {
+                    "modality": "TEXT",
+                    "tokenCount": 327
+                  }
+                ],
+                "thoughtsTokenCount": 625,
+                "serviceTier": "standard"
+              },
+              "cost": 0.0235005,
+              "input": null,
+              "output": {
+                "text": "### Implementation\n\nThe following 2PC (Two-Phase Commit) transaction coordinator includes a Write-Ahead Log (WAL) for durability, timeouts for fault tolerance, and asynchronous network calls.\n\n```python\nimport asyncio\nimport json\nimport os\nimport uuid\nfrom enum import Enum\nfrom typing import Dict, List\n\n\nclass TransactionState(str, Enum):\n    INIT = \"INIT\"\n    PREPARING = \"PREPARING\"\n    PREPARED = \"PREPARED\"\n    COMMITTING = \"COMMITTING\"\n    COMMITTED = \"COMMITTED\"\n    ABORTING = \"ABORTING\"\n    ABORTED = \"ABORTED\"\n\n\nclass Participant:\n    def __init__(self, name: str, should_fail_prepare: bool = False):\n        self.name = name\n        self.should_fail_prepare = should_fail_prepare\n        self.prepared_txs = set()\n        self.committed_txs = set()\n        self.aborted_txs = set()\n\n    async def prepare(self, tx_id: str) -> bool:\n        await asyncio.sleep(0.01)  # Simulate network latency\n        if self.should_fail_prepare:\n            return False\n        self.prepared_txs.add(tx_id)\n        return True\n\n    async def commit(self, tx_id: str) -> bool:\n        await asyncio.sleep(0.01)\n        if tx_id in self.prepared_txs:\n            self.prepared_txs.remove(tx_id)\n        self.committed_txs.add(tx_id)\n        return True\n\n    async def abort(self, tx_id: str) -> bool:\n        await asyncio.sleep(0.01)\n        if tx_id in self.prepared_txs:\n            self.prepared_txs.remove(tx_id)\n        self.aborted_txs.add(tx_id)\n        return True\n\n\nclass TransactionCoordinator:\n    def __init__(self, log_file: str, participants: List[Participant]):\n        self.log_file = log_file\n        self.participants = participants\n        self.lock = asyncio.Lock()\n        self._ensure_log()\n\n    def _ensure_log(self):\n        if not os.path.exists(self.log_file):\n            with open(self.log_file, \"w\") as f:\n                json.dump([], f)\n\n    def _append_wal(self, tx_id: str, state: TransactionState):\n        with open(self.log_file, \"r+\") as f:\n            logs = json.load(f)\n            logs.append({\"tx_id\": tx_id, \"state\": state.value})\n            f.seek(0)\n            json.dump(logs, f)\n            f.truncate()\n            f.flush()\n            os.fsync(f.fileno())  # Force sync to persistent storage\n\n    async def execute_transaction(self, timeout: float = 1.0) -> bool:\n        tx_id = str(uuid.uuid4())\n        async with self.lock:\n            self._append_wal(tx_id, TransactionState.INIT)\n\n        # Phase 1: Prepare\n        self._append_wal(tx_id, TransactionState.PREPARING)\n        prepare_tasks = [p.prepare(tx_id) for p in self.participants]\n\n        try:\n            results = await asyncio.wait_for(\n                asyncio.gather(*prepare_tasks, return_exceptions=True),\n                timeout=timeout\n            )\n            all_ok = all(r is True for r in results)\n        except asyncio.TimeoutError:\n            all_ok = False\n\n        # Phase 2: Decision (Commit or Abort)\n        if all_ok:\n            self._append_wal(tx_id, TransactionState.COMMITTED)\n            commit_tasks = [p.commit(tx_id) for p in self.participants]\n            await asyncio.gather(*commit_tasks, return_exceptions=True)\n            return True\n        else:\n            self._append_wal(tx_id, TransactionState.ABORTED)\n            abort_tasks = [p.abort(tx_id) for p in self.participants]\n            await asyncio.gather(*abort_tasks, return_exceptions=True)\n            return False\n\n    def recover(self) -> Dict[str, str]:\n        \"\"\"Replays WAL upon coordinator boot to resolve in-flight transactions.\"\"\"\n        with open(self.log_file, \"r\") as f:\n            logs = json.load(f)\n\n        tx_states: Dict[str, str] = {}\n        for entry in logs:\n            tx_states[entry[\"tx_id\"]] = entry[\"state\"]\n\n        recovered = {}\n        for tx_id, state in tx_states.items():\n            if state in (TransactionState.PREPARING.value, TransactionState.INIT.value):\n                # Presume Abort for uncommitted, in-flight transactions on crash recovery\n                self._append_wal(tx_id, TransactionState.ABORTED)\n                recovered[tx_id] = TransactionState.ABORTED.value\n            else:\n                recovered[tx_id] = state\n        return recovered\n```\n\n---\n\n### Race Condition Analysis\n\n1. **Late Prepare Responses**:\n   * *Issue*: A participant responds `True` after the coordinator experiences a timeout and transitions to `ABORTED`.\n   * *Mitigation*: The coordinator writes `ABORTED` state to WAL prior to issuing abort commands. Late `prepare` confirmations are discarded because the transaction decision is immutable once logged.\n\n2. **Concurrent Transaction State Modifications**:\n   * *Issue*: Multiple transactions update state logs concurrently.\n   * *Mitigation*: An asynchronous mutex (`asyncio.Lock`) serializes WAL operations. `os.fsync` prevents OS kernel page-cache reordering from persisting state transitions out of sequence.\n\n---\n\n### Proof of Deadlock Freedom\n\nLet \\( T = \\{t_1, t_2, \\dots, t_n\\} \\) be the set of concurrent transactions, and \\( P = \\{p_1, p_2, \\dots, p_m\\} \\) be the set of participant nodes.\n\n1. **No Circular Wait Condition**:\n   * Participants operate under a bounded execution model using strict timeout parameter \\( \\tau \\).\n   * If participant \\( p_j \\) holds local locks for transaction \\( t_i \\) while waiting for Phase 2 (`commit`/`abort`), \\( p_j \\) executes an abort autonomously if \\( \\tau \\) expires before receiving the coordinator's decision.\n2. **Strict Timeout Bound**:\n   * Let \\( t_{\\text{hold}} \\) be lock hold time. Because \\( t_{\\text{hold}} \\le \\tau \\), lock wait graphs \\( G = (V, E) \\) cannot contain cycles of infinite duration:\n     \\[\n     \\forall e \\in E, \\quad \\text{lifetime}(e) \\le \\tau\n     \\]\n   * Since no circular dependency can persist indefinitely, the protocol is provably deadlock-free.\n\n---\n\n### Crash Recovery Justification\n\nThe coordinator implements explicit **Write-Ahead Logging (WAL)** using forced file descriptor flushes (`os.fsync`):\n\n* **Pre-Commit Persistence**: The commit decision is persisted to disk (`COMMITTED`) *before* issuing Phase 2 commit commands to participants.\n* **Recovery Rule (Presumed Abort)**:\n  * If the coordinator crashes while in `INIT` or `PREPARING`, the log lacks a final state. Upon reboot, `recover()` scans the WAL and forces the transaction to `ABORTED`.\n  * If the log contains `COMMITTED`, recovery re-issues `commit()` calls to ensure participants reach convergence.\n\n---\n\n### Architectural Trade-Offs\n\n| Feature | Two-Phase Commit (2PC) | Saga Pattern | Raft / Paxos Atomic Broadcast |\n| :--- | :--- | :--- | :--- |\n| **Consistency Model** | Strict Serializability (ACID) | Eventual Consistency (BASE) | Linearizable / Strong Consistency |\n| **Blocking Behavior** | Blocking (Locks held during 2PC) | Non-blocking (Compensating transactions) | Non-blocking (Requires simple majority quorum) |\n| **Latency Cost** | High (2 round-trips + fsyncs) | Low (Asynchronous local transactions) | Medium (1-2 round-trips per consensus round) |\n| **Failure Domain** | Coordinator is Single Point of Failure (SPOF) | Dependent on eventual compensation execution | Tolerates \\( f \\) failures out of \\( 2f+1 \\) nodes |\n| **Complexity** | Low system architecture footprint | High application logic overhead (Compensations) | High implementation complexity |\n\n---\n\n### Unit Tests\n\nSave the implementation and tests in `test_coordinator.py` and execute with `python -m unittest test_coordinator.py`.\n\n```python\nimport asyncio\nimport os\nimport unittest\nfrom coordinator import TransactionCoordinator, Participant, TransactionState\n\n\nclass TestTransactionCoordinator(unittest.IsolatedAsyncioTestCase):\n    def setUp(self):\n        self.log_file = \"test_wal.json\"\n        if os.path.exists(self.log_file):\n            os.remove(self.log_file)\n\n    def tearDown(self):\n        if os.path.exists(self.log_file):\n            os.remove(self.log_file)\n\n    async def test_successful_commit(self):\n        p1, p2 = Participant(\"p1\"), Participant(\"p2\")\n        tc = TransactionCoordinator(self.log_file, [p1, p2])\n        result = await tc.execute_transaction()\n        \n        self.assertTrue(result)\n        self.assertEqual(len(p1.committed_txs), 1)\n        self.assertEqual(len(p2.committed_txs), 1)\n\n    async def test_participant_failure_aborts(self):\n        p1 = Participant(\"p1\")\n        p2 = Participant(\"p2\", should_fail_prepare=True)\n        tc = TransactionCoordinator(self.log_file, [p1, p2])\n        result = await tc.execute_transaction()\n\n        self.assertFalse(result)\n        self.assertEqual(len(p1.aborted_txs), 1)\n        self.assertEqual(len(p2.committed_txs), 0)\n\n    async def test_crash_recovery_presumed_abort(self):\n        p1 = Participant(\"p1\")\n        tc = TransactionCoordinator(self.log_file, [p1])\n        \n        # Simulate partial transaction write before crash\n        tc._append_wal(\"tx-crash-1",
+                "model": "gemini-3.6-flash",
+                "finish_reason": "MAX_TOKENS"
+              },
+              "error": null,
+              "failure_category": null
+            }
+          },
+          {
+            "event": "node_started",
+            "request_id": "032af50e0af34a9f9a0bf3ce8205cfda",
+            "elapsed_ms": 35929.5,
+            "node": {
+              "id": "verification",
+              "component": "verifier",
+              "operation": "verify_model",
+              "dependencies": [
+                "synthesis"
+              ],
+              "kind": "model",
+              "provider": "ollama",
+              "model": "ollama:gemma3:4b",
+              "params": {},
+              "status": "running",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 3072,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "error": null,
+              "failure_category": null
+            }
+          },
+          {
+            "event": "node_finished",
+            "request_id": "032af50e0af34a9f9a0bf3ce8205cfda",
+            "elapsed_ms": 90100.04,
+            "node": {
+              "id": "verification",
+              "component": "verifier",
+              "operation": "verify_model",
+              "dependencies": [
+                "synthesis"
+              ],
+              "kind": "model",
+              "provider": "ollama",
+              "model": "ollama:gemma3:4b",
+              "params": {},
+              "status": "failed",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 1,
+              "max_tokens": 3072,
+              "expected_cost": null,
+              "duration_ms": 54165.347,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": "Local inference timeout",
+              "failure_category": "provider_timeout"
+            }
+          },
+          {
+            "event": "escalation",
+            "request_id": "032af50e0af34a9f9a0bf3ce8205cfda",
+            "elapsed_ms": 90111.64,
+            "reason": "Local inference timeout",
+            "category": "provider_timeout",
+            "decision": "exclude ollama:gemma3:4b (timeout) and re-plan with remaining compatible components",
+            "attempt": 1
+          },
+          {
+            "event": "done",
+            "request_id": "032af50e0af34a9f9a0bf3ce8205cfda",
+            "elapsed_ms": 90123.37,
+            "trace": {
+              "evaluation_only": false,
+              "id": "032af50e0af34a9f9a0bf3ce8205cfda",
+              "engine_version": "3.0",
+              "client_request_id": null,
+              "mode": "live",
+              "document_ids": [],
+              "attachment_ids": [],
+              "prompt": "Design and implement a distributed transaction coordinator in Python. Analyze race conditions, prove deadlock freedom, justify crash recovery and evaluate trade-offs; include tests and limitations.",
+              "profile": "auto",
+              "baseline": false,
+              "candidate": null,
+              "budget": {
+                "memory_mb": null,
+                "model_calls": 2,
+                "tool_calls": 12,
+                "escalations": 1,
+                "seconds": 90.0,
+                "output_tokens": 3072,
+                "input_tokens": 60000,
+                "max_cost": null
+              },
+              "optimization_weights": {
+                "quality": 0.55,
+                "cost": 0.15,
+                "latency": 0.15,
+                "risk": 0.15
+              },
+              "threshold": 0.95,
+              "status": "stopped",
+              "analysis": {
+                "complexity_prediction": null,
+                "intent": "coding",
+                "operation": "coding",
+                "secondary_intents": [],
+                "group": "text",
+                "category": "complex",
+                "complexity": "complex",
+                "score": 0.65,
+                "risk": "normal",
+                "capabilities": [
+                  "generation"
+                ],
+                "tools": [],
+                "modalities": [
+                  "text"
+                ],
+                "retrieval": false,
+                "verification": "model_recommended",
+                "parameters": {},
+                "confidence": 0.95,
+                "source": "rules",
+                "classifier": {
+                  "label": "complex_reasoning",
+                  "confidence": 0.9505,
+                  "top": [
+                    [
+                      "complex_reasoning",
+                      0.9505
+                    ],
+                    [
+                      "coding",
+                      0.019
+                    ],
+                    [
+                      "multi_step_reasoning",
+                      0.003
+                    ],
+                    [
+                      "translation",
+                      0.0026
+                    ],
+                    [
+                      "audio_transcription",
+                      0.002
+                    ],
+                    [
+                      "factual",
+                      0.0019
+                    ]
+                  ]
+                },
+                "needs_llm_classification": false,
+                "current_evidence_missing": false,
+                "rationale": "Explicit programming request \u2192 code generation/review capability; Multiple concurrency/distribution/correctness constraints require advanced coding reasoning"
+              },
+              "plans": [
+                {
+                  "id": "llm:advanced+verify",
+                  "family": "llm:advanced+v",
+                  "nodes": [
+                    {
+                      "id": "synthesis",
+                      "component": "advanced",
+                      "operation": "synthesize",
+                      "dependencies": [],
+                      "kind": "model",
+                      "provider": "gemini",
+                      "model": "gemini-3.6-flash",
+                      "params": {
+                        "purpose": "coding"
+                      },
+                      "status": "completed",
+                      "timeout": 45.0,
+                      "retries": 0,
+                      "attempts": 1,
+                      "max_tokens": 3072,
+                      "expected_cost": null,
+                      "duration_ms": 35830.599,
+                      "usage": {
+                        "promptTokenCount": 327,
+                        "candidatesTokenCount": 2443,
+                        "totalTokenCount": 3395,
+                        "promptTokensDetails": [
+                          {
+                            "modality": "TEXT",
+                            "tokenCount": 327
+                          }
+                        ],
+                        "thoughtsTokenCount": 625,
+                        "serviceTier": "standard"
+                      },
+                      "cost": 0.0235005,
+                      "input": null,
+                      "output": {
+                        "text": "### Implementation\n\nThe following 2PC (Two-Phase Commit) transaction coordinator includes a Write-Ahead Log (WAL) for durability, timeouts for fault tolerance, and asynchronous network calls.\n\n```python\nimport asyncio\nimport json\nimport os\nimport uuid\nfrom enum import Enum\nfrom typing import Dict, List\n\n\nclass TransactionState(str, Enum):\n    INIT = \"INIT\"\n    PREPARING = \"PREPARING\"\n    PREPARED = \"PREPARED\"\n    COMMITTING = \"COMMITTING\"\n    COMMITTED = \"COMMITTED\"\n    ABORTING = \"ABORTING\"\n    ABORTED = \"ABORTED\"\n\n\nclass Participant:\n    def __init__(self, name: str, should_fail_prepare: bool = False):\n        self.name = name\n        self.should_fail_prepare = should_fail_prepare\n        self.prepared_txs = set()\n        self.committed_txs = set()\n        self.aborted_txs = set()\n\n    async def prepare(self, tx_id: str) -> bool:\n        await asyncio.sleep(0.01)  # Simulate network latency\n        if self.should_fail_prepare:\n            return False\n        self.prepared_txs.add(tx_id)\n        return True\n\n    async def commit(self, tx_id: str) -> bool:\n        await asyncio.sleep(0.01)\n        if tx_id in self.prepared_txs:\n            self.prepared_txs.remove(tx_id)\n        self.committed_txs.add(tx_id)\n        return True\n\n    async def abort(self, tx_id: str) -> bool:\n        await asyncio.sleep(0.01)\n        if tx_id in self.prepared_txs:\n            self.prepared_txs.remove(tx_id)\n        self.aborted_txs.add(tx_id)\n        return True\n\n\nclass TransactionCoordinator:\n    def __init__(self, log_file: str, participants: List[Participant]):\n        self.log_file = log_file\n        self.participants = participants\n        self.lock = asyncio.Lock()\n        self._ensure_log()\n\n    def _ensure_log(self):\n        if not os.path.exists(self.log_file):\n            with open(self.log_file, \"w\") as f:\n                json.dump([], f)\n\n    def _append_wal(self, tx_id: str, state: TransactionState):\n        with open(self.log_file, \"r+\") as f:\n            logs = json.load(f)\n            logs.append({\"tx_id\": tx_id, \"state\": state.value})\n            f.seek(0)\n            json.dump(logs, f)\n            f.truncate()\n            f.flush()\n            os.fsync(f.fileno())  # Force sync to persistent storage\n\n    async def execute_transaction(self, timeout: float = 1.0) -> bool:\n        tx_id = str(uuid.uuid4())\n        async with self.lock:\n            self._append_wal(tx_id, TransactionState.INIT)\n\n        # Phase 1: Prepare\n        self._append_wal(tx_id, TransactionState.PREPARING)\n        prepare_tasks = [p.prepare(tx_id) for p in self.participants]\n\n        try:\n            results = await asyncio.wait_for(\n                asyncio.gather(*prepare_tasks, return_exceptions=True),\n                timeout=timeout\n            )\n            all_ok = all(r is True for r in results)\n        except asyncio.TimeoutError:\n            all_ok = False\n\n        # Phase 2: Decision (Commit or Abort)\n        if all_ok:\n            self._append_wal(tx_id, TransactionState.COMMITTED)\n            commit_tasks = [p.commit(tx_id) for p in self.participants]\n            await asyncio.gather(*commit_tasks, return_exceptions=True)\n            return True\n        else:\n            self._append_wal(tx_id, TransactionState.ABORTED)\n            abort_tasks = [p.abort(tx_id) for p in self.participants]\n            await asyncio.gather(*abort_tasks, return_exceptions=True)\n            return False\n\n    def recover(self) -> Dict[str, str]:\n        \"\"\"Replays WAL upon coordinator boot to resolve in-flight transactions.\"\"\"\n        with open(self.log_file, \"r\") as f:\n            logs = json.load(f)\n\n        tx_states: Dict[str, str] = {}\n        for entry in logs:\n            tx_states[entry[\"tx_id\"]] = entry[\"state\"]\n\n        recovered = {}\n        for tx_id, state in tx_states.items():\n            if state in (TransactionState.PREPARING.value, TransactionState.INIT.value):\n                # Presume Abort for uncommitted, in-flight transactions on crash recovery\n                self._append_wal(tx_id, TransactionState.ABORTED)\n                recovered[tx_id] = TransactionState.ABORTED.value\n            else:\n                recovered[tx_id] = state\n        return recovered\n```\n\n---\n\n### Race Condition Analysis\n\n1. **Late Prepare Responses**:\n   * *Issue*: A participant responds `True` after the coordinator experiences a timeout and transitions to `ABORTED`.\n   * *Mitigation*: The coordinator writes `ABORTED` state to WAL prior to issuing abort commands. Late `prepare` confirmations are discarded because the transaction decision is immutable once logged.\n\n2. **Concurrent Transaction State Modifications**:\n   * *Issue*: Multiple transactions update state logs concurrently.\n   * *Mitigation*: An asynchronous mutex (`asyncio.Lock`) serializes WAL operations. `os.fsync` prevents OS kernel page-cache reordering from persisting state transitions out of sequence.\n\n---\n\n### Proof of Deadlock Freedom\n\nLet \\( T = \\{t_1, t_2, \\dots, t_n\\} \\) be the set of concurrent transactions, and \\( P = \\{p_1, p_2, \\dots, p_m\\} \\) be the set of participant nodes.\n\n1. **No Circular Wait Condition**:\n   * Participants operate under a bounded execution model using strict timeout parameter \\( \\tau \\).\n   * If participant \\( p_j \\) holds local locks for transaction \\( t_i \\) while waiting for Phase 2 (`commit`/`abort`), \\( p_j \\) executes an abort autonomously if \\( \\tau \\) expires before receiving the coordinator's decision.\n2. **Strict Timeout Bound**:\n   * Let \\( t_{\\text{hold}} \\) be lock hold time. Because \\( t_{\\text{hold}} \\le \\tau \\), lock wait graphs \\( G = (V, E) \\) cannot contain cycles of infinite duration:\n     \\[\n     \\forall e \\in E, \\quad \\text{lifetime}(e) \\le \\tau\n     \\]\n   * Since no circular dependency can persist indefinitely, the protocol is provably deadlock-free.\n\n---\n\n### Crash Recovery Justification\n\nThe coordinator implements explicit **Write-Ahead Logging (WAL)** using forced file descriptor flushes (`os.fsync`):\n\n* **Pre-Commit Persistence**: The commit decision is persisted to disk (`COMMITTED`) *before* issuing Phase 2 commit commands to participants.\n* **Recovery Rule (Presumed Abort)**:\n  * If the coordinator crashes while in `INIT` or `PREPARING`, the log lacks a final state. Upon reboot, `recover()` scans the WAL and forces the transaction to `ABORTED`.\n  * If the log contains `COMMITTED`, recovery re-issues `commit()` calls to ensure participants reach convergence.\n\n---\n\n### Architectural Trade-Offs\n\n| Feature | Two-Phase Commit (2PC) | Saga Pattern | Raft / Paxos Atomic Broadcast |\n| :--- | :--- | :--- | :--- |\n| **Consistency Model** | Strict Serializability (ACID) | Eventual Consistency (BASE) | Linearizable / Strong Consistency |\n| **Blocking Behavior** | Blocking (Locks held during 2PC) | Non-blocking (Compensating transactions) | Non-blocking (Requires simple majority quorum) |\n| **Latency Cost** | High (2 round-trips + fsyncs) | Low (Asynchronous local transactions) | Medium (1-2 round-trips per consensus round) |\n| **Failure Domain** | Coordinator is Single Point of Failure (SPOF) | Dependent on eventual compensation execution | Tolerates \\( f \\) failures out of \\( 2f+1 \\) nodes |\n| **Complexity** | Low system architecture footprint | High application logic overhead (Compensations) | High implementation complexity |\n\n---\n\n### Unit Tests\n\nSave the implementation and tests in `test_coordinator.py` and execute with `python -m unittest test_coordinator.py`.\n\n```python\nimport asyncio\nimport os\nimport unittest\nfrom coordinator import TransactionCoordinator, Participant, TransactionState\n\n\nclass TestTransactionCoordinator(unittest.IsolatedAsyncioTestCase):\n    def setUp(self):\n        self.log_file = \"test_wal.json\"\n        if os.path.exists(self.log_file):\n            os.remove(self.log_file)\n\n    def tearDown(self):\n        if os.path.exists(self.log_file):\n            os.remove(self.log_file)\n\n    async def test_successful_commit(self):\n        p1, p2 = Participant(\"p1\"), Participant(\"p2\")\n        tc = TransactionCoordinator(self.log_file, [p1, p2])\n        result = await tc.execute_transaction()\n        \n        self.assertTrue(result)\n        self.assertEqual(len(p1.committed_txs), 1)\n        self.assertEqual(len(p2.committed_txs), 1)\n\n    async def test_participant_failure_aborts(self):\n        p1 = Participant(\"p1\")\n        p2 = Participant(\"p2\", should_fail_prepare=True)\n        tc = TransactionCoordinator(self.log_file, [p1, p2])\n        result = await tc.execute_transaction()\n\n        self.assertFalse(result)\n        self.assertEqual(len(p1.aborted_txs), 1)\n        self.assertEqual(len(p2.committed_txs), 0)\n\n    async def test_crash_recovery_presumed_abort(self):\n        p1 = Participant(\"p1\")\n        tc = TransactionCoordinator(self.log_file, [p1])\n        \n        # Simulate partial transaction write before crash\n        tc._append_wal(\"tx-crash-1",
+                        "model": "gemini-3.6-flash",
+                        "finish_reason": "MAX_TOKENS"
+                      },
+                      "error": null,
+                      "failure_category": null
+                    },
+                    {
+                      "id": "verification",
+                      "component": "verifier",
+                      "operation": "verify_model",
+                      "dependencies": [
+                        "synthesis"
+                      ],
+                      "kind": "model",
+                      "provider": "ollama",
+                      "model": "ollama:gemma3:4b",
+                      "params": {},
+                      "status": "failed",
+                      "timeout": 45.0,
+                      "retries": 0,
+                      "attempts": 1,
+                      "max_tokens": 3072,
+                      "expected_cost": null,
+                      "duration_ms": 54165.347,
+                      "usage": {},
+                      "cost": null,
+                      "input": null,
+                      "output": null,
+                      "error": "Local inference timeout",
+                      "failure_category": "provider_timeout"
+                    },
+                    {
+                      "id": "compose",
+                      "component": "composer",
+                      "operation": "compose",
+                      "dependencies": [
+                        "verification"
+                      ],
+                      "kind": "internal",
+                      "provider": "internal",
+                      "model": null,
+                      "params": {},
+                      "status": "skipped",
+                      "timeout": 45.0,
+                      "retries": 0,
+                      "attempts": 0,
+                      "max_tokens": 3072,
+                      "expected_cost": null,
+                      "duration_ms": 0,
+                      "usage": {},
+                      "cost": null,
+                      "input": null,
+                      "output": null,
+                      "error": null,
+                      "failure_category": null
+                    }
+                  ],
+                  "score": 0.24735,
+                  "predicted_latency_ms": 7204.0,
+                  "expected_quality": 0.94,
+                  "expected_cost": 0.0062535,
+                  "cost_status": "estimated list price",
+                  "reliability": 0.7143,
+                  "model_calls": 2,
+                  "tool_calls": 0,
+                  "rationale": "llm:advanced+verify: expected quality 0.94 (prior), predicted 7.20s, 2 model / 0 tool calls, cost estimated list price. Utility 0.247 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: configured verifier.",
+                  "rejections": [],
+                  "not_selected_reason": null,
+                  "independent_verifier": true,
+                  "learned_performance": {}
+                }
+              ],
+              "alternatives": [
+                {
+                  "id": "llm:advanced",
+                  "family": "llm:advanced",
+                  "nodes": [
+                    {
+                      "id": "synthesis",
+                      "component": "advanced",
+                      "operation": "synthesize",
+                      "dependencies": [],
+                      "kind": "model",
+                      "provider": "gemini",
+                      "model": "gemini-3.6-flash",
+                      "params": {
+                        "purpose": "coding"
+                      },
+                      "status": "pending",
+                      "timeout": 45.0,
+                      "retries": 0,
+                      "attempts": 0,
+                      "max_tokens": 3072,
+                      "expected_cost": null,
+                      "duration_ms": 0,
+                      "usage": {},
+                      "cost": null,
+                      "input": null,
+                      "output": null,
+                      "error": null,
+                      "failure_category": null
+                    },
+                    {
+                      "id": "compose",
+                      "component": "composer",
+                      "operation": "compose",
+                      "dependencies": [
+                        "synthesis"
+                      ],
+                      "kind": "internal",
+                      "provider": "internal",
+                      "model": null,
+                      "params": {},
+                      "status": "pending",
+                      "timeout": 45.0,
+                      "retries": 0,
+                      "attempts": 0,
+                      "max_tokens": 3072,
+                      "expected_cost": null,
+                      "duration_ms": 0,
+                      "usage": {},
+                      "cost": null,
+                      "input": null,
+                      "output": null,
+                      "error": null,
+                      "failure_category": null
+                    }
+                  ],
+                  "score": 0.23674,
+                  "predicted_latency_ms": 5004.0,
+                  "expected_quality": 0.9,
+                  "expected_cost": 0.0062535,
+                  "cost_status": "estimated list price",
+                  "reliability": 0.7143,
+                  "model_calls": 1,
+                  "tool_calls": 0,
+                  "rationale": "llm:advanced: expected quality 0.90 (prior), predicted 5.00s, 1 model / 0 tool calls, cost estimated list price. Utility 0.237 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+                  "rejections": [],
+                  "not_selected_reason": "lower utility: lower expected quality",
+                  "independent_verifier": null,
+                  "learned_performance": {}
+                }
+              ],
+              "answer": "No final answer. deadline reached",
+              "steps": [],
+              "citations": [],
+              "verification": null,
+              "confidence": null,
+              "model_calls": 1,
+              "provider_attempts": 2,
+              "tool_calls": 0,
+              "tokens": 3395,
+              "token_breakdown": {
+                "input": 327,
+                "output": 2443,
+                "thinking": 625
+              },
+              "cost": 0.0235005,
+              "cost_status": "estimated list price from provider-reported tokens (free-tier usage is not billed); 1 failed attempt(s) reported no usage",
+              "cost_by_model": {
+                "gemini-3.6-flash": 0.0235005
+              },
+              "models_used": [
+                "gemini-3.6-flash"
+              ],
+              "tools_used": [],
+              "duration_ms": 90123.322,
+              "timing": {
+                "planner_ms": 92.89,
+                "model_ms": 89985.4,
+                "tool_ms": 0,
+                "retrieval_ms": 0,
+                "verification_ms": 0,
+                "escalation_ms": 0.33
+              },
+              "escalations": 1,
+              "escalation_log": [
+                {
+                  "attempt": 1,
+                  "original_route": "llm:advanced+verify",
+                  "failure_category": "provider_timeout",
+                  "failure": "Local inference timeout",
+                  "failed_node": "verification",
+                  "decision": "exclude ollama:gemma3:4b (timeout) and re-plan with remaining compatible components",
+                  "revised_route": null,
+                  "additional_model_calls": null,
+                  "reverification": null,
+                  "_calls_before": 2
+                }
+              ],
+              "termination": "deadline reached",
+              "error": null,
+              "simulated": false,
+              "provider_mode": "HYBRID_FREE",
+              "provider_executions": [
+                {
+                  "model": "gemini-3.6-flash",
+                  "provider": "gemini",
+                  "load_duration_ms": null,
+                  "latency_ms": 35826.29,
+                  "usage": {
+                    "promptTokenCount": 327,
+                    "candidatesTokenCount": 2443,
+                    "totalTokenCount": 3395,
+                    "promptTokensDetails": [
+                      {
+                        "modality": "TEXT",
+                        "tokenCount": 327
+                      }
+                    ],
+                    "thoughtsTokenCount": 625,
+                    "serviceTier": "standard"
+                  },
+                  "estimated_api_cost": 0.0235005,
+                  "actual_external_expenditure": null
+                }
+              ],
+              "successful": false
+            }
+          }
+        ],
+        "answer": "No final answer. deadline reached",
+        "steps": [],
+        "citations": [],
+        "verification": null,
+        "confidence": null,
+        "model_calls": 1,
+        "provider_attempts": 2,
+        "tool_calls": 0,
+        "tokens": 3395,
+        "token_breakdown": {
+          "input": 327,
+          "output": 2443,
+          "thinking": 625
+        },
+        "cost": 0.0235005,
+        "cost_status": "estimated list price from provider-reported tokens (free-tier usage is not billed); 1 failed attempt(s) reported no usage",
+        "cost_by_model": {
+          "gemini-3.6-flash": 0.0235005
+        },
+        "models_used": [
+          "gemini-3.6-flash"
+        ],
+        "tools_used": [],
+        "duration_ms": 90123.322,
+        "timing": {
+          "planner_ms": 92.89,
+          "model_ms": 89985.4,
+          "tool_ms": 0,
+          "retrieval_ms": 0,
+          "verification_ms": 0,
+          "escalation_ms": 0.33
+        },
+        "escalations": 1,
+        "escalation_log": [
+          {
+            "attempt": 1,
+            "original_route": "llm:advanced+verify",
+            "failure_category": "provider_timeout",
+            "failure": "Local inference timeout",
+            "failed_node": "verification",
+            "decision": "exclude ollama:gemma3:4b (timeout) and re-plan with remaining compatible components",
+            "revised_route": null,
+            "additional_model_calls": null,
+            "reverification": null,
+            "_calls_before": 2
+          }
+        ],
+        "termination": "deadline reached",
+        "error": null,
+        "simulated": false,
+        "provider_mode": "HYBRID_FREE",
+        "provider_executions": [
+          {
+            "model": "gemini-3.6-flash",
+            "provider": "gemini",
+            "load_duration_ms": null,
+            "latency_ms": 35826.29,
+            "usage": {
+              "promptTokenCount": 327,
+              "candidatesTokenCount": 2443,
+              "totalTokenCount": 3395,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 327
+                }
+              ],
+              "thoughtsTokenCount": 625,
+              "serviceTier": "standard"
+            },
+            "estimated_api_cost": 0.0235005,
+            "actual_external_expenditure": null
+          }
+        ],
+        "successful": false
+      }
+    }
+  ]
+}

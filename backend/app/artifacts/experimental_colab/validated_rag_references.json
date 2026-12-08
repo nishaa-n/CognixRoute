@@ -1,0 +1,212 @@
+[
+  {
+    "id": "fixtures/policy_0_0.pdf",
+    "text": "Cedar 0-0 employee handbook (synthetic fixture)\nAnnual paid leave: 12 days.\nMonthly travel reimbursement cap: INR 1000.\nReceipts must be submitted within 15 days.\nContact: help00@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_0_0.pdf",
+    "split": "training",
+    "source_sha256": "adf67f63786d299e8df0f398807485cae6a008312555cd76efd52100e4a3a7e7"
+  },
+  {
+    "id": "fixtures/policy_0_1.pdf",
+    "text": "Cedar 0-1 employee handbook (synthetic fixture)\nAnnual paid leave: 13 days.\nMonthly travel reimbursement cap: INR 1023.\nReceipts must be submitted within 15 days.\nContact: help01@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_0_1.pdf",
+    "split": "training",
+    "source_sha256": "a02033132cd12402849bbd805f0eb0c217fda2037938d1fe1a1c660b267bdffd"
+  },
+  {
+    "id": "fixtures/policy_0_2.pdf",
+    "text": "Cedar 0-2 employee handbook (synthetic fixture)\nAnnual paid leave: 14 days.\nMonthly travel reimbursement cap: INR 1046.\nReceipts must be submitted within 15 days.\nContact: help02@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_0_2.pdf",
+    "split": "training",
+    "source_sha256": "535cfb3a9deefa28d08c30df96a05196e81a16169ff4d8167c0b207842c03248"
+  },
+  {
+    "id": "fixtures/policy_0_3.pdf",
+    "text": "Cedar 0-3 employee handbook (synthetic fixture)\nAnnual paid leave: 15 days.\nMonthly travel reimbursement cap: INR 1069.\nReceipts must be submitted within 15 days.\nContact: help03@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_0_3.pdf",
+    "split": "training",
+    "source_sha256": "ff40665091bb60ee5ab8a5884c417edaa8f7f9ad0fe760400cae3f3663540fd2"
+  },
+  {
+    "id": "fixtures/policy_0_4.pdf",
+    "text": "Cedar 0-4 employee handbook (synthetic fixture)\nAnnual paid leave: 16 days.\nMonthly travel reimbursement cap: INR 1092.\nReceipts must be submitted within 15 days.\nContact: help04@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_0_4.pdf",
+    "split": "training",
+    "source_sha256": "177b4756e4fb72171315158d364045cca84c1b3fa0fd1ba74523096ef10ad610"
+  },
+  {
+    "id": "fixtures/policy_1_0.pdf",
+    "text": "Cedar 1-0 employee handbook (synthetic fixture)\nAnnual paid leave: 13 days.\nMonthly travel reimbursement cap: INR 1071.\nReceipts must be submitted within 16 days.\nContact: help10@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_1_0.pdf",
+    "split": "training",
+    "source_sha256": "75ae0307b0bbd7d7a7c0b7750cd7f5b336480cef51cbe08fdc58304c8facc451"
+  },
+  {
+    "id": "fixtures/policy_1_1.pdf",
+    "text": "Cedar 1-1 employee handbook (synthetic fixture)\nAnnual paid leave: 14 days.\nMonthly travel reimbursement cap: INR 1094.\nReceipts must be submitted within 16 days.\nContact: help11@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_1_1.pdf",
+    "split": "training",
+    "source_sha256": "54daeeb128b6ac745aad344d11a5137b58f2e7e0beabe74dd51747aa8f7dbdd3"
+  },
+  {
+    "id": "fixtures/policy_1_2.pdf",
+    "text": "Cedar 1-2 employee handbook (synthetic fixture)\nAnnual paid leave: 15 days.\nMonthly travel reimbursement cap: INR 1117.\nReceipts must be submitted within 16 days.\nContact: help12@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_1_2.pdf",
+    "split": "training",
+    "source_sha256": "135a36619e1060420fa9b1266d947d84766cf9450db90c11e0eecdc52c97a55b"
+  },
+  {
+    "id": "fixtures/policy_1_3.pdf",
+    "text": "Cedar 1-3 employee handbook (synthetic fixture)\nAnnual paid leave: 16 days.\nMonthly travel reimbursement cap: INR 1140.\nReceipts must be submitted within 16 days.\nContact: help13@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_1_3.pdf",
+    "split": "training",
+    "source_sha256": "51c6d861356c3b829691d554a58791255392ea89a96a1ad482b0659ebf119215"
+  },
+  {
+    "id": "fixtures/policy_1_4.pdf",
+    "text": "Cedar 1-4 employee handbook (synthetic fixture)\nAnnual paid leave: 17 days.\nMonthly travel reimbursement cap: INR 1163.\nReceipts must be submitted within 16 days.\nContact: help14@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_1_4.pdf",
+    "split": "training",
+    "source_sha256": "f28bfe675d20924115f19c34a5e854b0d2fa215fa7bdd3f274c80d1915643f51"
+  },
+  {
+    "id": "fixtures/policy_2_0.pdf",
+    "text": "Cedar 2-0 employee handbook (synthetic fixture)\nAnnual paid leave: 14 days.\nMonthly travel reimbursement cap: INR 1142.\nReceipts must be submitted within 17 days.\nContact: help20@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_2_0.pdf",
+    "split": "training",
+    "source_sha256": "e2037510aab4714226c034958228d07e5f5c765106b308dbf35dec0e495815da"
+  },
+  {
+    "id": "fixtures/policy_2_1.pdf",
+    "text": "Cedar 2-1 employee handbook (synthetic fixture)\nAnnual paid leave: 15 days.\nMonthly travel reimbursement cap: INR 1165.\nReceipts must be submitted within 17 days.\nContact: help21@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_2_1.pdf",
+    "split": "training",
+    "source_sha256": "61e5f5b9b669c2511e498f5c145b36b4ae7bd6676d93b386695fcd8885a6a21b"
+  },
+  {
+    "id": "fixtures/policy_2_2.pdf",
+    "text": "Cedar 2-2 employee handbook (synthetic fixture)\nAnnual paid leave: 16 days.\nMonthly travel reimbursement cap: INR 1188.\nReceipts must be submitted within 17 days.\nContact: help22@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_2_2.pdf",
+    "split": "training",
+    "source_sha256": "1c201b81287ed9a29b3666af12ce2a2b84c012645ccccd2e4a3b0f204a126a07"
+  },
+  {
+    "id": "fixtures/policy_2_3.pdf",
+    "text": "Cedar 2-3 employee handbook (synthetic fixture)\nAnnual paid leave: 17 days.\nMonthly travel reimbursement cap: INR 1211.\nReceipts must be submitted within 17 days.\nContact: help23@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_2_3.pdf",
+    "split": "training",
+    "source_sha256": "384d536ad5cf2dd3879fd72fc44a9d2a9027286a9e1bae8450728f5237610f4f"
+  },
+  {
+    "id": "fixtures/policy_2_4.pdf",
+    "text": "Cedar 2-4 employee handbook (synthetic fixture)\nAnnual paid leave: 18 days.\nMonthly travel reimbursement cap: INR 1234.\nReceipts must be submitted within 17 days.\nContact: help24@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_2_4.pdf",
+    "split": "training",
+    "source_sha256": "9c73fecb5173e7a8e22e4b2e8ec8c11c66f426facf6f4e3179a6e3d4a2bd8daf"
+  },
+  {
+    "id": "fixtures/policy_3_0.pdf",
+    "text": "Cedar 3-0 employee handbook (synthetic fixture)\nAnnual paid leave: 15 days.\nMonthly travel reimbursement cap: INR 1213.\nReceipts must be submitted within 18 days.\nContact: help30@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_3_0.pdf",
+    "split": "training",
+    "source_sha256": "03e0b67bd0de5960078af88d70e57e28d3b7016bb06ad0a103e051b03d611165"
+  },
+  {
+    "id": "fixtures/policy_3_1.pdf",
+    "text": "Cedar 3-1 employee handbook (synthetic fixture)\nAnnual paid leave: 16 days.\nMonthly travel reimbursement cap: INR 1236.\nReceipts must be submitted within 18 days.\nContact: help31@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_3_1.pdf",
+    "split": "training",
+    "source_sha256": "1b549100ac27526d614a2f76ba8068c4e179eb2660e5fb4bbab01df2464e6afb"
+  },
+  {
+    "id": "fixtures/policy_3_2.pdf",
+    "text": "Cedar 3-2 employee handbook (synthetic fixture)\nAnnual paid leave: 17 days.\nMonthly travel reimbursement cap: INR 1259.\nReceipts must be submitted within 18 days.\nContact: help32@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_3_2.pdf",
+    "split": "training",
+    "source_sha256": "76e08c8d39e27a8201c9c708a94091762609356cdff3167102e3bd32f17f58f3"
+  },
+  {
+    "id": "fixtures/policy_3_3.pdf",
+    "text": "Cedar 3-3 employee handbook (synthetic fixture)\nAnnual paid leave: 18 days.\nMonthly travel reimbursement cap: INR 1282.\nReceipts must be submitted within 18 days.\nContact: help33@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_3_3.pdf",
+    "split": "training",
+    "source_sha256": "cc50b726cf7021c179badd566384556f48bbfb9b33a59755325e06cee4b91b87"
+  },
+  {
+    "id": "fixtures/policy_3_4.pdf",
+    "text": "Cedar 3-4 employee handbook (synthetic fixture)\nAnnual paid leave: 19 days.\nMonthly travel reimbursement cap: INR 1305.\nReceipts must be submitted within 18 days.\nContact: help34@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_3_4.pdf",
+    "split": "training",
+    "source_sha256": "e4c097d512585d5fe931f5c4441ffb1cb4122d87e4db79411ae7f0444182351e"
+  },
+  {
+    "id": "fixtures/policy_5_0.pdf",
+    "text": "Cedar 5-0 employee handbook (synthetic fixture)\nAnnual paid leave: 17 days.\nMonthly travel reimbursement cap: INR 1355.\nReceipts must be submitted within 20 days.\nContact: help50@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_5_0.pdf",
+    "split": "training",
+    "source_sha256": "7775375d89ae7183e14f6c662a76deb37e18a14ad52b6cfd79cc29e9b998bdf2"
+  },
+  {
+    "id": "fixtures/policy_5_1.pdf",
+    "text": "Cedar 5-1 employee handbook (synthetic fixture)\nAnnual paid leave: 18 days.\nMonthly travel reimbursement cap: INR 1378.\nReceipts must be submitted within 20 days.\nContact: help51@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_5_1.pdf",
+    "split": "training",
+    "source_sha256": "b52bfa7b73c33be2169ad9d0e4b1065a1097737775127bc4bc1a7b9de5e9dd6f"
+  },
+  {
+    "id": "fixtures/policy_5_2.pdf",
+    "text": "Cedar 5-2 employee handbook (synthetic fixture)\nAnnual paid leave: 19 days.\nMonthly travel reimbursement cap: INR 1401.\nReceipts must be submitted within 20 days.\nContact: help52@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_5_2.pdf",
+    "split": "training",
+    "source_sha256": "456a4da108eb49590cc2828bc8348c1e63224de09c74c02cbb713c12a8ae53a5"
+  },
+  {
+    "id": "fixtures/policy_5_3.pdf",
+    "text": "Cedar 5-3 employee handbook (synthetic fixture)\nAnnual paid leave: 20 days.\nMonthly travel reimbursement cap: INR 1424.\nReceipts must be submitted within 20 days.\nContact: help53@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_5_3.pdf",
+    "split": "training",
+    "source_sha256": "202580212c8d39922c266f38cfd3db8fa54e0ff289439c7ae03811affbc6a4a9"
+  },
+  {
+    "id": "fixtures/policy_5_4.pdf",
+    "text": "Cedar 5-4 employee handbook (synthetic fixture)\nAnnual paid leave: 21 days.\nMonthly travel reimbursement cap: INR 1447.\nReceipts must be submitted within 20 days.\nContact: help54@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_5_4.pdf",
+    "split": "training",
+    "source_sha256": "392125121ce93626f3d2d070297a9e2c70edd4d5d49f5c4ed40d2317687ecd0b"
+  },
+  {
+    "id": "fixtures/policy_9_0.pdf",
+    "text": "Cedar 9-0 employee handbook (synthetic fixture)\nAnnual paid leave: 21 days.\nMonthly travel reimbursement cap: INR 1639.\nReceipts must be submitted within 24 days.\nContact: help90@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_9_0.pdf",
+    "split": "training",
+    "source_sha256": "b3972318c68107737a2ebb8f08239e4847ca26f05ddf18bd8fee0d3061ea5993"
+  },
+  {
+    "id": "fixtures/policy_9_1.pdf",
+    "text": "Cedar 9-1 employee handbook (synthetic fixture)\nAnnual paid leave: 22 days.\nMonthly travel reimbursement cap: INR 1662.\nReceipts must be submitted within 24 days.\nContact: help91@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_9_1.pdf",
+    "split": "training",
+    "source_sha256": "3ebc703045411d6f9f8c64bc4863951f0e14ac5fda5788815f20f498ab12afd4"
+  },
+  {
+    "id": "fixtures/policy_9_2.pdf",
+    "text": "Cedar 9-2 employee handbook (synthetic fixture)\nAnnual paid leave: 23 days.\nMonthly travel reimbursement cap: INR 1685.\nReceipts must be submitted within 24 days.\nContact: help92@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_9_2.pdf",
+    "split": "training",
+    "source_sha256": "8bbea2006a5e6e4be91edcc0187e587240dfc5a97ea7a296293eecfc7f49ef75"
+  },
+  {
+    "id": "fixtures/policy_9_3.pdf",
+    "text": "Cedar 9-3 employee handbook (synthetic fixture)\nAnnual paid leave: 24 days.\nMonthly travel reimbursement cap: INR 1708.\nReceipts must be submitted within 24 days.\nContact: help93@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_9_3.pdf",
+    "split": "training",
+    "source_sha256": "c2b7154230de9eba8063d456f39d538880d1285185d71d0166bc7a3af9a166a5"
+  },
+  {
+    "id": "fixtures/policy_9_4.pdf",
+    "text": "Cedar 9-4 employee handbook (synthetic fixture)\nAnnual paid leave: 25 days.\nMonthly travel reimbursement cap: INR 1731.\nReceipts must be submitted within 24 days.\nContact: help94@example.test.\nPolicy has no CEO name and no medical reimbursement provision.",
+    "name": "policy_9_4.pdf",
+    "split": "training",
+    "source_sha256": "00400df0985a8cfce9c4cca80f41f7dc1a8bf94b009dea527697b3d68fa8671f"
+  }
+]

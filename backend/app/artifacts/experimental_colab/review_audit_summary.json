@@ -1,0 +1,17 @@
+{
+  "examples_audited": 7500,
+  "pending_review_labels": 4050,
+  "flagged_rows": 0,
+  "machine_checks_rows": 1850,
+  "previously_deterministically_validated": 3450,
+  "automatic_approvals": 0,
+  "source_dataset_modified": false,
+  "asset_hash_checks": 200,
+  "asset_failures": 0,
+  "deployment_eligible": false,
+  "limitations": [
+    "An existing parser/classifier agreeing with a label is not independent gold validation.",
+    "Stable facts, open-ended drafts, safety and speech alignment remain human review tasks.",
+    "Machine source checks do not approve model/tool selection or answer-quality rubrics."
+  ]
+}

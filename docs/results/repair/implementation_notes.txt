@@ -1,0 +1,44 @@
+# NeuroRoute repair progress — 6 December 2026
+
+## Current phase
+Implementation and regression validation. **Not complete.** All five attached specifications have been read. Latest inline benchmark simplification takes precedence over earlier detailed controls. Existing sidebar and credentials stay intact.
+
+## Completed work in working copy
+- Fresh copy of installed project; original model/report archived under `docs/results/repair`.
+- Actual local classifier training: 2,341 train, 261 calibration, unchanged 257 legacy audit, 87 independently authored final requests, 29 classes. Six LR/SVM configurations, 3-fold stratified grouped CV; vocabulary fitted inside each fold. Runtime exports checked for prediction parity. Temperature scaling learned only on calibration families.
+- Final measured classifier accuracy 87.356%, macro precision 89.713%, recall 87.356%, macro F1 .86757. Targets NOT met. Legacy accuracy 78.21% -> 89.494%. No tuning on final results. All errors retained.
+- Simplified Benchmark dataset selection and manual editor, backend inference of omitted task metadata/evaluator; explicit uploaded reference labels preserved and inferred labels marked non-ground-truth. Templates only in upload dialog; run performs resource estimate before confirmation.
+- Readable learning tables, confusion matrix, baseline comparison chart, all failed requests/root causes; routing JSON replaced with measured tables.
+- Desktop page-body scroll owner for non-Studio pages, full input border/focus clearance, no nested dataset editor/library scrollbars.
+- Metadata requests with selected documents recognised; metadata response composer returns readable actual file-property tables. Missing-evidence responses no longer source-verified. Valid citations alone do not establish semantic support of model-generated prose.
+
+## Audit discrepancy
+Installed checkpoint reports 1,386 fitted / 257 test, 56 incorrect, 78.21% raw accuracy. User-stated 1,568 / 248 and 20 errors are absent from installed reports. No invented reconstruction. Baseline errors preserved and root-cause audit required for all 56.
+
+## Pending implementation / verification
+Document formats/original persistence/metadata/retrieval, learned complexity and performance prediction evidence, reliable feedback update safeguards, multimodal end-to-end results, comprehensive history, provider diagnostics, deterministic large suite, browser regression, installed deployment and reports. No phase declared complete before tests.
+
+## Constraints
+Apple arm64 host, no NVIDIA GPU observed. External Gemini weights are not trained. Synthetic/author-labelled data are not real-user validation. 87 final examples do not establish universal 95% accuracy. Final set is now consumed and must never become future tuning data. No 100,000 paid API calls authorised or required; generated counts must be separate from executed tests. Existing app is one authenticated local workspace; no multiaccount Google login is present to preserve. Broad real-world/unsupported-category targets remain unproven.
+
+## Execution evidence added
+- 35,440/35,440 independently generated local numerical cases passed. Initial conversion harness incorrectly expected embedded verification; fixed to call units.verify, retained initial run. Scope excludes broad language/multimodal correctness claims.
+- 187 backend regression checks passed at latest checkpoint; additional final changes require rerun. Frontend 19 checks/lint/typecheck/build passed before final layout regression repairs.
+- Live paired benchmark: 8/8 both arms, adaptive 3 model calls vs 8, estimated USD .00041425 vs .0028243; mean 825.13 ms vs 608.19 ms. Adaptive mean latency is slower. Initial too-small-budget run retained; no superiority claim from eight cases.
+- Public Whisper JFK sample transcribed and answered correctly in two actual audio calls. Original local TTS was blocked and generated an empty file; the invalid-media attempts are retained, and zero-sample WAV uploads are now rejected. Audio duration-based input estimates replace raw byte/token overestimation; provider usage remains authoritative.
+- OCR executed on an image-only PDF with an actual travel allowance of 2400 rupees. Local optional RapidOCR dependencies installed in validation environment; production installation pending. OCR errors remain possible.
+- Live chart data 120/180/90/210 extracted, numerical total600/highestD independently computed. Visual extraction itself is not independently verified.
+- PDF QA, PDF metadata and cited document summary executed; summary required cross-model support checking. Recovery now adds verification before escalating document synthesis tier.
+- Complexity estimator trained on 1,250 coarse author-labelled family examples, final87 accuracy83.91%, macroF1 .8311; grouped CV macroF1 .5627. Candidate is deliberately NOT activated; structural rules remain active.
+- Feedback persistence, independent local correction validation, benchmark/final quarantine and guarded policy fitting implemented. No claim that positive opinions prove correctness or that a general online improvement has already been measured.
+- History is added inside existing Execution Traces to honor the latest instruction to preserve sidebar navigation. Real isolated-browser setup contains ten uploads and fifty actual successful local executions.
+
+## Final candidate validation
+Backend:190 tests passing. Browser proved all11documents can be reached (library scroll1437.5/max1438),112history activities can be reached (wheel scroll9285/max9285), and actual12×13=156appears below thegraph. A flex auto-width regression was discovered onHistory and fixed bysettingpagebodywidth100%/stretch andpreventingrootscroll; refreshingthevalidationserverisneededbecauseViteHMRmissedstylesheetedits. Finalfrontendtests initiallyrevealedJSDOMdoesnotimplementElement.scrollTo;navigationresetnowusesstandardscrollTop/scrollLeftpropertiesinstead. No productiondatawasusedaslayoutfixtures.
+
+Codeisbeingfrozenforfinalfrontend/browserchecks,dependencyinstallationanddeployment. Fullcompletionisnotclaimed:classifier,complexityandretrievaltargetsremainunmet;100,000crossdomainbenchmarkandmultiaccountauthenticationarenotestablished.SeeREQUIREMENTS_REPAIR_2026.md.
+
+
+## Deployment verified
+
+The tested code and dependencies are installed in `/Users/nisha/Downloads/NeuroRoute`. User restart completed. The running API serves `intent-groupcv-v2` and its matching report. Arithmetic156, probability2.8%, polynomial derivative and factualTokyo executed successfully. All original record IDs are preserved. Final checks:191backend tests,21frontend tests, lint/typecheck/build passed;35,440local numerical cases passed. Credentials are unchanged. Code/database backup: `data/backups/repair-20261206-024750`. Classifier/retrieval targets and broader research requirements remain incomplete as explicitly listed in the requirement matrix.

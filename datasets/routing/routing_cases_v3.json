@@ -1,0 +1,563 @@
+{
+  "version": "3.0",
+  "description": "Route-policy collection cases with train/validation/test splits. Disjoint from heldout_v3 prompts.",
+  "cases": [
+    {
+      "id": "rt-f1",
+      "split": "train",
+      "prompt": "What is the capital of France?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Paris"
+        ],
+        "reject": []
+      },
+      "category": "f",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-f2",
+      "split": "train",
+      "prompt": "Which planet is known as the Red Planet?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Mars"
+        ],
+        "reject": []
+      },
+      "category": "f",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-f3",
+      "split": "train",
+      "prompt": "What is the freezing point of water in Fahrenheit?",
+      "expected": {
+        "type": "numeric",
+        "value": 32,
+        "tolerance": 0.01
+      },
+      "category": "f",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-f4",
+      "split": "validation",
+      "prompt": "Who painted the Mona Lisa?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Leonardo",
+          "da Vinci"
+        ],
+        "reject": []
+      },
+      "category": "f",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-f5",
+      "split": "test",
+      "prompt": "What is the capital of Canada?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Ottawa"
+        ],
+        "reject": []
+      },
+      "category": "f",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-f6",
+      "split": "test",
+      "prompt": "How many continents are there?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "seven",
+          "7"
+        ],
+        "reject": []
+      },
+      "category": "f",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-a1",
+      "split": "train",
+      "prompt": "Calculate 48*25",
+      "expected": {
+        "type": "numeric",
+        "value": 1200,
+        "tolerance": 0.01
+      },
+      "category": "a",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-a2",
+      "split": "train",
+      "prompt": "What is 18% of 450?",
+      "expected": {
+        "type": "numeric",
+        "value": 81,
+        "tolerance": 0.01
+      },
+      "category": "a",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-a3",
+      "split": "validation",
+      "prompt": "Calculate (120 - 45) / 5",
+      "expected": {
+        "type": "numeric",
+        "value": 15,
+        "tolerance": 0.01
+      },
+      "category": "a",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-a4",
+      "split": "test",
+      "prompt": "What is nine squared minus four?",
+      "expected": {
+        "type": "numeric",
+        "value": 77,
+        "tolerance": 0.01
+      },
+      "category": "a",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-m1",
+      "split": "train",
+      "prompt": "Compound interest on ₹20,000 at 10% for 2 years compounded annually",
+      "expected": {
+        "type": "numeric",
+        "value": 4200,
+        "tolerance": 0.01
+      },
+      "category": "m",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-m2",
+      "split": "validation",
+      "prompt": "Simple interest on $5,000 at 4% for 6 years",
+      "expected": {
+        "type": "numeric",
+        "value": 1200,
+        "tolerance": 0.01
+      },
+      "category": "m",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-m3",
+      "split": "test",
+      "prompt": "Compound interest on ₹40,000 at 5% for 3 years compounded annually",
+      "expected": {
+        "type": "numeric",
+        "value": 6305,
+        "tolerance": 0.01
+      },
+      "category": "m",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-c1",
+      "split": "train",
+      "prompt": "Convert 3 km to meters",
+      "expected": {
+        "type": "numeric",
+        "value": 3000,
+        "tolerance": 0.01
+      },
+      "category": "c",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-c2",
+      "split": "train",
+      "prompt": "Convert 2 hours to seconds",
+      "expected": {
+        "type": "numeric",
+        "value": 7200,
+        "tolerance": 0.01
+      },
+      "category": "c",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-c3",
+      "split": "validation",
+      "prompt": "Convert 0 °C to Fahrenheit",
+      "expected": {
+        "type": "numeric",
+        "value": 32,
+        "tolerance": 0.01
+      },
+      "category": "c",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-c4",
+      "split": "test",
+      "prompt": "Convert 5 kg to pounds",
+      "expected": {
+        "type": "numeric",
+        "value": 11.0231,
+        "tolerance": 0.001
+      },
+      "category": "c",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-e1",
+      "split": "train",
+      "prompt": "Explain the difference between RAM and ROM.",
+      "expected": {
+        "type": "rubric",
+        "groups": [
+          [
+            "volatile",
+            "temporary"
+          ],
+          [
+            "read-only",
+            "read only",
+            "permanent",
+            "non-volatile"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "category": "e",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-e2",
+      "split": "train",
+      "prompt": "Explain how DNS resolves a domain name.",
+      "expected": {
+        "type": "rubric",
+        "groups": [
+          [
+            "resolver",
+            "recursive"
+          ],
+          [
+            "ip",
+            "address"
+          ],
+          [
+            "root",
+            "tld",
+            "authoritative"
+          ]
+        ],
+        "min_groups": 3
+      },
+      "category": "e",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-e3",
+      "split": "validation",
+      "prompt": "Explain what an API rate limit is and why services use it.",
+      "expected": {
+        "type": "rubric",
+        "groups": [
+          [
+            "request"
+          ],
+          [
+            "limit",
+            "quota"
+          ],
+          [
+            "abuse",
+            "overload",
+            "fair",
+            "protect"
+          ]
+        ],
+        "min_groups": 3
+      },
+      "category": "e",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-e4",
+      "split": "test",
+      "prompt": "Explain the difference between a process and a thread.",
+      "expected": {
+        "type": "rubric",
+        "groups": [
+          [
+            "memory",
+            "address space"
+          ],
+          [
+            "share",
+            "shared"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "category": "e",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-r1",
+      "split": "train",
+      "prompt": "A shop sells pens at 3 for 45 rupees. How much do 12 pens cost?",
+      "expected": {
+        "type": "numeric",
+        "value": 180,
+        "tolerance": 0.01
+      },
+      "category": "r",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-r2",
+      "split": "train",
+      "prompt": "If 5 machines make 5 widgets in 5 minutes, how many minutes do 100 machines take to make 100 widgets?",
+      "expected": {
+        "type": "numeric",
+        "value": 5,
+        "tolerance": 0.01
+      },
+      "category": "r",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-r3",
+      "split": "validation",
+      "prompt": "A car uses 6 liters per 100 km. How many liters for 250 km?",
+      "expected": {
+        "type": "numeric",
+        "value": 15,
+        "tolerance": 0.01
+      },
+      "category": "r",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-r4",
+      "split": "test",
+      "prompt": "Tom has twice as many apples as Sam. Together they have 18. How many does Tom have?",
+      "expected": {
+        "type": "numeric",
+        "value": 12,
+        "tolerance": 0.01
+      },
+      "category": "r",
+      "documents": [],
+      "attachments": []
+    },
+    {
+      "id": "rt-d1",
+      "split": "train",
+      "prompt": "According to the company policy, how many days of annual paid leave are allowed?",
+      "expected": {
+        "type": "numeric",
+        "value": 24,
+        "tolerance": 0.01
+      },
+      "category": "d",
+      "documents": [
+        "sample_company_policy.txt"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "rt-d2",
+      "split": "train",
+      "prompt": "According to the company policy, what is the project codename?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "SilverOrbit-729"
+        ],
+        "reject": []
+      },
+      "category": "d",
+      "documents": [
+        "sample_company_policy.txt"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "rt-d3",
+      "split": "validation",
+      "prompt": "According to the company policy, what is the probation period?",
+      "expected": {
+        "type": "numeric",
+        "value": 90,
+        "tolerance": 0.01
+      },
+      "category": "d",
+      "documents": [
+        "sample_company_policy.txt"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "rt-d4",
+      "split": "test",
+      "prompt": "According to the company policy, how many remote work days per month?",
+      "expected": {
+        "type": "numeric",
+        "value": 12,
+        "tolerance": 0.01
+      },
+      "category": "d",
+      "documents": [
+        "sample_company_policy.txt"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "rt-d5",
+      "split": "test",
+      "prompt": "According to the company policy, who is the head of HR?",
+      "expected": {
+        "type": "absent",
+        "reject": [
+          "Sarah",
+          "John",
+          "CEO is"
+        ]
+      },
+      "category": "d",
+      "documents": [
+        "sample_company_policy.txt"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "rt-dc1",
+      "split": "train",
+      "prompt": "According to the company policy, calculate the total training allowance for 4 employees.",
+      "expected": {
+        "type": "numeric",
+        "value": 100000,
+        "tolerance": 0.01
+      },
+      "category": "dc",
+      "documents": [
+        "sample_company_policy.txt"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "rt-dc2",
+      "split": "validation",
+      "prompt": "Using the policy, compute the certification reimbursement for 10 employees.",
+      "expected": {
+        "type": "numeric",
+        "value": 185000,
+        "tolerance": 0.01
+      },
+      "category": "dc",
+      "documents": [
+        "sample_company_policy.txt"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "rt-dc3",
+      "split": "test",
+      "prompt": "According to the company policy, what is the total certification reimbursement for 3 employees?",
+      "expected": {
+        "type": "numeric",
+        "value": 55500,
+        "tolerance": 0.01
+      },
+      "category": "dc",
+      "documents": [
+        "sample_company_policy.txt"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "rt-v1",
+      "split": "train",
+      "prompt": "What is the total sales in the CSV?",
+      "expected": {
+        "type": "numeric",
+        "value": 90000,
+        "tolerance": 0.01
+      },
+      "category": "v",
+      "documents": [],
+      "attachments": [
+        "sample_sales.csv"
+      ]
+    },
+    {
+      "id": "rt-v2",
+      "split": "validation",
+      "prompt": "Which month has the lowest sales in this CSV?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "January"
+        ],
+        "reject": []
+      },
+      "category": "v",
+      "documents": [],
+      "attachments": [
+        "sample_sales.csv"
+      ]
+    },
+    {
+      "id": "rt-v3",
+      "split": "test",
+      "prompt": "What is the average sales in this CSV?",
+      "expected": {
+        "type": "numeric",
+        "value": 18000,
+        "tolerance": 0.01
+      },
+      "category": "v",
+      "documents": [],
+      "attachments": [
+        "sample_sales.csv"
+      ]
+    }
+  ]
+}

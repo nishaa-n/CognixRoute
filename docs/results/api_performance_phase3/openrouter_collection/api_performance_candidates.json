@@ -1,0 +1,64 @@
+{
+  "duration_ms": {
+    "features": [
+      "complexity=moderate",
+      "complexity=simple",
+      "max_output_tokens",
+      "model=gemini-3.1-flash-lite",
+      "model=groq:openai/gpt-oss-20b",
+      "model=openrouter:google/gemma-4-26b-a4b-it:free",
+      "model=openrouter:liquid/lfm-3-1.7b:free",
+      "prompt_chars",
+      "purpose=document",
+      "purpose=factual",
+      "purpose=reasoning"
+    ],
+    "coef": [
+      -0.09061300543436486,
+      0.09061300543436458,
+      -0.003213431859932592,
+      0.12882419030699763,
+      -0.49059299301020837,
+      -0.4288278431533814,
+      0.7905966458565908,
+      0.015347240696230637,
+      0.023478567234160575,
+      0.06713443820020397,
+      -0.09061300543436439
+    ],
+    "intercept": 7.148930586709657,
+    "transform": "expm1",
+    "active": false
+  },
+  "selection_correctness": {
+    "features": [
+      "complexity=moderate",
+      "complexity=simple",
+      "max_output_tokens",
+      "model=gemini-3.1-flash-lite",
+      "model=groq:openai/gpt-oss-20b",
+      "model=openrouter:google/gemma-4-26b-a4b-it:free",
+      "model=openrouter:liquid/lfm-3-1.7b:free",
+      "prompt_chars",
+      "purpose=document",
+      "purpose=factual",
+      "purpose=reasoning"
+    ],
+    "coef": [
+      -0.2679857359291471,
+      0.26699051973640114,
+      0.003811431819493573,
+      1.1354650629525596,
+      -0.03596481911403985,
+      -1.0862715206134859,
+      -0.014223939417651503,
+      0.015627079034941444,
+      0.13504623451502973,
+      0.13194428522138424,
+      -0.2679857359291471
+    ],
+    "intercept": -0.5598609668950744,
+    "transform": "sigmoid",
+    "active": false
+  }
+}

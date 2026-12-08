@@ -1,0 +1,103 @@
+{
+  "duration_ms": {
+    "features": [
+      "complexity=moderate",
+      "complexity=simple",
+      "max_output_tokens",
+      "model=gemini-3.1-flash-lite",
+      "model=groq:openai/gpt-oss-20b",
+      "model=openrouter:google/gemma-4-26b-a4b-it:free",
+      "model=openrouter:liquid/lfm-3-1.7b:free",
+      "prompt_chars",
+      "purpose=document",
+      "purpose=factual",
+      "purpose=reasoning"
+    ],
+    "coef": [
+      0.02979267149578728,
+      -0.029792671495786783,
+      -0.0032738172801379615,
+      0.1830384571615938,
+      -0.3919735466922682,
+      -0.09982899661473718,
+      0.3087640861454115,
+      0.007894239981116921,
+      -0.04519123209147959,
+      0.0153985605956922,
+      0.029792671495787282
+    ],
+    "intercept": 7.450708372239206,
+    "transform": "expm1",
+    "active": false
+  },
+  "selection_correctness": {
+    "features": [
+      "complexity=moderate",
+      "complexity=simple",
+      "max_output_tokens",
+      "model=gemini-3.1-flash-lite",
+      "model=groq:openai/gpt-oss-20b",
+      "model=openrouter:google/gemma-4-26b-a4b-it:free",
+      "model=openrouter:liquid/lfm-3-1.7b:free",
+      "prompt_chars",
+      "purpose=document",
+      "purpose=factual",
+      "purpose=reasoning"
+    ],
+    "coef": [
+      -0.29690550303259233,
+      0.2970953114410349,
+      0.006125092329924346,
+      1.3115630981673014,
+      0.004812144851717364,
+      -1.1583588313861415,
+      -0.1578266032240647,
+      0.01134209904417632,
+      0.28501123347016494,
+      0.012084077970923007,
+      -0.29690550303259233
+    ],
+    "intercept": -0.8043528689217034,
+    "transform": "sigmoid",
+    "active": false
+  },
+  "answer_calibration": {
+    "features": [
+      "citation_present",
+      "completed",
+      "complexity=moderate",
+      "complexity=simple",
+      "max_output_tokens",
+      "model=gemini-3.1-flash-lite",
+      "model=groq:openai/gpt-oss-20b",
+      "model=openrouter:google/gemma-4-26b-a4b-it:free",
+      "model=openrouter:liquid/lfm-3-1.7b:free",
+      "numeric_parse",
+      "prompt_chars",
+      "purpose=document",
+      "purpose=factual",
+      "purpose=reasoning",
+      "response_chars"
+    ],
+    "coef": [
+      0.2562104310424736,
+      1.0547599769223222,
+      -0.3159401443241207,
+      0.3179388657208519,
+      0.00623255795306705,
+      0.9727573030128511,
+      -0.2752099079926259,
+      -0.6607284893145514,
+      -0.034820184307960425,
+      1.3628668280878558,
+      0.0016975155721172565,
+      0.2834888520193663,
+      0.03445001370178418,
+      -0.3159401443241207,
+      0.0005098514479084532
+    ],
+    "intercept": -2.28452418394199,
+    "transform": "sigmoid",
+    "active": false
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "status": "Phase 2 supervised routing audit complete; experimental Colab routing remains INACTIVE under existing promotion gates",
+  "dataset_audit_summary": {
+    "total_records": 7500,
+    "split_counts": {
+      "training": 4210,
+      "validation": 1740,
+      "testing": 1550
+    },
+    "exact_duplicate_questions": 0,
+    "cross_split_leakage_groups_overlap": 0,
+    "malformed_context_json": 0,
+    "inconsistencies_identified": {
+      "unsupported_current_labelled_clarify": 50,
+      "validation_pathways_absent_from_training": [
+        "local-metadata"
+      ],
+      "testing_pathways_absent_from_training": [
+        "rag-local-calc"
+      ],
+      "high_risk_absent_from_training": true
+    },
+    "pending_label_audit": {
+      "total_pending": 4050,
+      "requires_human_validation_true": 4050,
+      "deterministic_answer_proofs_passed_with_0_mismatch": 1050,
+      "automatic_approvals_permitted_by_rules": 0,
+      "retained_for_human_review": 4050,
+      "reason": "Existing approval rules separate deterministic answer proofs from route, complexity, safety, and perceptual image/audio sign-off (requires_human_validation=True, automatic_approval=False)."
+    }
+  },
+  "improved_supervised_models": {
+    "status": "Evaluated improved fused provisional models; runtime production eligibility checked independently",
+    "intent_v2": {
+      "selected_C_by_validation": 20.0,
+      "splits": {
+        "validation": {
+          "cases": 261,
+          "candidate_fused_ml": {
+            "accuracy": 0.9808,
+            "macro_f1": 0.9796,
+            "high_risk_recall": 1.0
+          }
+        },
+        "test": {
+          "cases": 257,
+          "candidate_fused_ml": {
+            "accuracy": 0.9767,
+            "macro_f1": 0.9754,
+            "high_risk_recall": 1.0
+          }
+        },
+        "final": {
+          "cases": 87,
+          "candidate_fused_ml": {
+            "accuracy": 0.977,
+            "macro_f1": 0.9764,
+            "high_risk_recall": 1.0
+          }
+        }
+      }
+    },
+    "pathway_and_risk_7500": {
+      "expected_execution_pathway": {
+        "selected_by_validation": {
+          "C": 5.0,
+          "class_weight": "balanced"
+        },
+        "results": {
+          "validation": {
+            "cases": 1740,
+            "accuracy": 0.996,
+            "macro_f1": 0.992
+          },
+          "testing": {
+            "cases": 1550,
+            "accuracy": 0.9,
+            "macro_f1": 0.8618
+          },
+          "independent_high_risk_14": {
+            "cases": 14,
+            "accuracy": 0.9286,
+            "macro_f1": 0.9158
+          }
+        }
+      },
+      "complexity_level": {
+        "selected_by_validation": {
+          "C": 2.0,
+          "class_weight": "balanced"
+        },
+        "results": {
+          "validation": {
+            "cases": 1740,
+            "accuracy": 0.9431,
+            "macro_f1": 0.6809
+          },
+          "testing": {
+            "cases": 1550,
+            "accuracy": 0.86,
+            "macro_f1": 0.591
+          },
+          "independent_high_risk_14": {
+            "cases": 14,
+            "accuracy": 0.9286,
+            "macro_f1": 0.9181
+          }
+        }
+      },
+      "intent_category": {
+        "selected_by_validation": {
+          "C": 5.0,
+          "class_weight": "balanced"
+        },
+        "results": {
+          "validation": {
+            "cases": 1740,
+            "accuracy": 0.7983,
+            "macro_f1": 0.6977
+          },
+          "testing": {
+            "cases": 1550,
+            "accuracy": 0.6594,
+            "macro_f1": 0.4778
+          },
+          "independent_high_risk_14": {
+            "cases": 14,
+            "accuracy": 0.8571,
+            "macro_f1": 0.6035
+          }
+        }
+      },
+      "risk_level": {
+        "selected_by_validation": {
+          "C": 5.0,
+          "class_weight": null
+        },
+        "results": {
+          "validation": {
+            "cases": 1740,
+            "accuracy": 0.9994,
+            "macro_f1": 0.6666
+          },
+          "testing": {
+            "cases": 1550,
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "independent_high_risk_14": {
+            "cases": 14,
+            "accuracy": 0.9286,
+            "macro_f1": 0.9181
+          }
+        }
+      },
+      "runtime_safety_planner_check": {
+        "cases": 14,
+        "passed": 14,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "unseen_policy_comparison": {
+    "unseen_7500_testing_1550": {
+      "cases": 1550,
+      "accuracy": 0.4723,
+      "macro_f1": 0.431
+    },
+    "unseen_final_benchmark_v4_32_production_routing": {
+      "cases": 32,
+      "exact_family_matches": 31,
+      "accuracy": 0.9688
+    }
+  },
+  "runtime_router_policy_v3_live": {
+    "status": "active",
+    "kind": "smoothed_route_table",
+    "training_samples": 18,
+    "validation": {
+      "samples": 9,
+      "brier_prior": 0.0599,
+      "brier_table": 0.0247
+    },
+    "supervised_logistic_active": false
+  },
+  "experimental_colab_eligibility": {
+    "production_active": false,
+    "deployment_eligible": false,
+    "promotion_gates": {
+      "declared_eligible": false,
+      "labels_reviewed": false,
+      "compatibility": true,
+      "classification_quality": false,
+      "high_risk_training_and_test_coverage": false,
+      "independent_e2e": false
+    },
+    "pending_review_labels": 4050,
+    "blocking_reasons": [
+      "4,050 pending labels retain human_approved=False under existing approval rules",
+      "Colab global promotion gates require >=95% accuracy and >=90% macro-F1 across ALL targets (CognixRoute_Training_7500 intent_category is 65.94% test and complexity_level is 86.00% test / 59.10% macro-F1)",
+      "high_risk training coverage in original Colab artifact is incomplete (0 training rows)"
+    ]
+  }
+}

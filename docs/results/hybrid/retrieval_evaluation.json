@@ -1,0 +1,856 @@
+{
+  "cases": 18,
+  "metrics": {
+    "recall_at_5": 1.0,
+    "precision_at_5": 0.2,
+    "reciprocal_rank": 0.9583333333333334,
+    "ndcg_at_5": 0.9683709198929663,
+    "citation_label_valid": 1.0
+  },
+  "results": [
+    {
+      "query": "How many annual paid leave days do employees receive?",
+      "reference_document": "65d32f7ec0b642e0b9aa06f4fbb07fcf",
+      "reference_key": "leave",
+      "retrieved": [
+        {
+          "id": "65d32f7ec0b642e0b9aa06f4fbb07fcf",
+          "score": 0.9436,
+          "citation": "[leave.txt, SECTION LEAVE]"
+        },
+        {
+          "id": "a3bd5dd571ed4a00b2da7641dcafcdff",
+          "score": 0.3664,
+          "citation": "[training.txt, SECTION TRAINING]"
+        },
+        {
+          "id": "b718131ad98245fcae40e9b5ef648da5",
+          "score": 0.2738,
+          "citation": "[remote.txt, SECTION REMOTE]"
+        },
+        {
+          "id": "747fa1c4cf6b432aa6a86bd478535b8b",
+          "score": 0.2592,
+          "citation": "[vendor.txt, SECTION VENDOR]"
+        },
+        {
+          "id": "7447c4ddf1e44dfb90a423010a57044f",
+          "score": 0.2549,
+          "citation": "[probation.txt, SECTION PROBATION]"
+        }
+      ],
+      "relevant_rank": 1,
+      "recall_at_5": 1,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 1.0,
+      "answer": {
+        "answer": "Annual paid leave is 24 days per employee per calendar year. [leave.txt, SECTION LEAVE]",
+        "found": true,
+        "sentence": "Annual paid leave is 24 days per employee per calendar year.",
+        "citation": "[leave.txt, SECTION LEAVE]",
+        "coverage": 1.0,
+        "chunk_id": "65d32f7e:0"
+      },
+      "citation_label_valid": true
+    },
+    {
+      "query": "What is the probation period?",
+      "reference_document": "7447c4ddf1e44dfb90a423010a57044f",
+      "reference_key": "probation",
+      "retrieved": [
+        {
+          "id": "7447c4ddf1e44dfb90a423010a57044f",
+          "score": 0.9283,
+          "citation": "[probation.txt, SECTION PROBATION]"
+        },
+        {
+          "id": "747fa1c4cf6b432aa6a86bd478535b8b",
+          "score": 0.4613,
+          "citation": "[vendor.txt, SECTION VENDOR]"
+        },
+        {
+          "id": "a72e1c426fcc44b68b88a739a88d0f1a",
+          "score": 0.1495,
+          "citation": "[incident.txt, SECTION INCIDENT]"
+        },
+        {
+          "id": "65d32f7ec0b642e0b9aa06f4fbb07fcf",
+          "score": 0.1453,
+          "citation": "[leave.txt, SECTION LEAVE]"
+        },
+        {
+          "id": "b718131ad98245fcae40e9b5ef648da5",
+          "score": 0.1363,
+          "citation": "[remote.txt, SECTION REMOTE]"
+        }
+      ],
+      "relevant_rank": 1,
+      "recall_at_5": 1,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 1.0,
+      "answer": {
+        "answer": "The probation period is 90 days from joining. [probation.txt, SECTION PROBATION]",
+        "found": true,
+        "sentence": "The probation period is 90 days from joining.",
+        "citation": "[probation.txt, SECTION PROBATION]",
+        "coverage": 1.0,
+        "chunk_id": "7447c4dd:0"
+      },
+      "citation_label_valid": true
+    },
+    {
+      "query": "How many remote work days are allowed each month?",
+      "reference_document": "b718131ad98245fcae40e9b5ef648da5",
+      "reference_key": "remote",
+      "retrieved": [
+        {
+          "id": "b718131ad98245fcae40e9b5ef648da5",
+          "score": 0.9286,
+          "citation": "[remote.txt, SECTION REMOTE]"
+        },
+        {
+          "id": "65d32f7ec0b642e0b9aa06f4fbb07fcf",
+          "score": 0.245,
+          "citation": "[leave.txt, SECTION LEAVE]"
+        },
+        {
+          "id": "4b6bcd12ac5e4bd7a9c1e7354408d03d",
+          "score": 0.2368,
+          "citation": "[claims.txt, SECTION CLAIMS]"
+        },
+        {
+          "id": "747fa1c4cf6b432aa6a86bd478535b8b",
+          "score": 0.2333,
+          "citation": "[vendor.txt, SECTION VENDOR]"
+        },
+        {
+          "id": "4a830315411e45f99d1e07468ddf822c",
+          "score": 0.2307,
+          "citation": "[retention.txt, SECTION RETENTION]"
+        }
+      ],
+      "relevant_rank": 1,
+      "recall_at_5": 1,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 1.0,
+      "answer": {
+        "answer": "The uploaded document does not contain this information.",
+        "found": false,
+        "missing_terms": [
+          "each"
+        ],
+        "reason": "no passage mentions 'each'"
+      },
+      "citation_label_valid": true
+    },
+    {
+      "query": "What is the annual training allowance?",
+      "reference_document": "a3bd5dd571ed4a00b2da7641dcafcdff",
+      "reference_key": "training",
+      "retrieved": [
+        {
+          "id": "a3bd5dd571ed4a00b2da7641dcafcdff",
+          "score": 0.9381,
+          "citation": "[training.txt, SECTION TRAINING]"
+        },
+        {
+          "id": "65d32f7ec0b642e0b9aa06f4fbb07fcf",
+          "score": 0.3433,
+          "citation": "[leave.txt, SECTION LEAVE]"
+        },
+        {
+          "id": "d26f96011d5f4902bab2206c49d226b6",
+          "score": 0.1655,
+          "citation": "[certification.txt, SECTION CERTIFICATION]"
+        },
+        {
+          "id": "950e2be2657b494d83f6748681fd13e7",
+          "score": 0.1231,
+          "citation": "[oncall.txt, SECTION ONCALL]"
+        },
+        {
+          "id": "b718131ad98245fcae40e9b5ef648da5",
+          "score": 0.1207,
+          "citation": "[remote.txt, SECTION REMOTE]"
+        }
+      ],
+      "relevant_rank": 1,
+      "recall_at_5": 1,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 1.0,
+      "answer": {
+        "answer": "The annual employee training allowance is 25000 rupees. [training.txt, SECTION TRAINING]",
+        "found": true,
+        "sentence": "The annual employee training allowance is 25000 rupees.",
+        "citation": "[training.txt, SECTION TRAINING]",
+        "coverage": 1.0,
+        "chunk_id": "a3bd5dd5:0"
+      },
+      "citation_label_valid": true
+    },
+    {
+      "query": "How much certification reimbursement does an employee receive?",
+      "reference_document": "d26f96011d5f4902bab2206c49d226b6",
+      "reference_key": "certification",
+      "retrieved": [
+        {
+          "id": "d26f96011d5f4902bab2206c49d226b6",
+          "score": 0.9405,
+          "citation": "[certification.txt, SECTION CERTIFICATION]"
+        },
+        {
+          "id": "4b6bcd12ac5e4bd7a9c1e7354408d03d",
+          "score": 0.4388,
+          "citation": "[claims.txt, SECTION CLAIMS]"
+        },
+        {
+          "id": "a3bd5dd571ed4a00b2da7641dcafcdff",
+          "score": 0.1803,
+          "citation": "[training.txt, SECTION TRAINING]"
+        },
+        {
+          "id": "65d32f7ec0b642e0b9aa06f4fbb07fcf",
+          "score": 0.1548,
+          "citation": "[leave.txt, SECTION LEAVE]"
+        },
+        {
+          "id": "747fa1c4cf6b432aa6a86bd478535b8b",
+          "score": 0.1474,
+          "citation": "[vendor.txt, SECTION VENDOR]"
+        }
+      ],
+      "relevant_rank": 1,
+      "recall_at_5": 1,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 1.0,
+      "answer": {
+        "answer": "Certification reimbursement is 18500 rupees per employee annually. [certification.txt, SECTION CERTIFICATION]",
+        "found": true,
+        "sentence": "Certification reimbursement is 18500 rupees per employee annually.",
+        "citation": "[certification.txt, SECTION CERTIFICATION]",
+        "coverage": 1.0,
+        "chunk_id": "d26f9601:0"
+      },
+      "citation_label_valid": true
+    },
+    {
+      "query": "When must course reimbursement claims be submitted?",
+      "reference_document": "4b6bcd12ac5e4bd7a9c1e7354408d03d",
+      "reference_key": "claims",
+      "retrieved": [
+        {
+          "id": "4b6bcd12ac5e4bd7a9c1e7354408d03d",
+          "score": 0.9138,
+          "citation": "[claims.txt, SECTION CLAIMS]"
+        },
+        {
+          "id": "d26f96011d5f4902bab2206c49d226b6",
+          "score": 0.3184,
+          "citation": "[certification.txt, SECTION CERTIFICATION]"
+        },
+        {
+          "id": "29f0782f2bd84845b19e58345505b059",
+          "score": 0.2593,
+          "citation": "[password.txt, SECTION PASSWORD]"
+        },
+        {
+          "id": "b718131ad98245fcae40e9b5ef648da5",
+          "score": 0.1438,
+          "citation": "[remote.txt, SECTION REMOTE]"
+        },
+        {
+          "id": "a72e1c426fcc44b68b88a739a88d0f1a",
+          "score": 0.1426,
+          "citation": "[incident.txt, SECTION INCIDENT]"
+        }
+      ],
+      "relevant_rank": 1,
+      "recall_at_5": 1,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 1.0,
+      "answer": {
+        "answer": "The uploaded document does not contain this information.",
+        "found": false,
+        "missing_terms": [
+          "when"
+        ],
+        "reason": "no passage mentions 'when'"
+      },
+      "citation_label_valid": true
+    },
+    {
+      "query": "What is the minimum password length in characters?",
+      "reference_document": "29f0782f2bd84845b19e58345505b059",
+      "reference_key": "password",
+      "retrieved": [
+        {
+          "id": "29f0782f2bd84845b19e58345505b059",
+          "score": 0.8219,
+          "citation": "[password.txt, SECTION PASSWORD]"
+        },
+        {
+          "id": "950e2be2657b494d83f6748681fd13e7",
+          "score": 0.1455,
+          "citation": "[oncall.txt, SECTION ONCALL]"
+        },
+        {
+          "id": "4a830315411e45f99d1e07468ddf822c",
+          "score": 0.1344,
+          "citation": "[retention.txt, SECTION RETENTION]"
+        },
+        {
+          "id": "a72e1c426fcc44b68b88a739a88d0f1a",
+          "score": 0.1331,
+          "citation": "[incident.txt, SECTION INCIDENT]"
+        },
+        {
+          "id": "a3bd5dd571ed4a00b2da7641dcafcdff",
+          "score": 0.133,
+          "citation": "[training.txt, SECTION TRAINING]"
+        }
+      ],
+      "relevant_rank": 1,
+      "recall_at_5": 1,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 1.0,
+      "answer": {
+        "answer": "The uploaded document does not contain this information.",
+        "found": false,
+        "missing_terms": [
+          "minimum",
+          "length"
+        ],
+        "reason": "no passage mentions 'minimum'"
+      },
+      "citation_label_valid": true
+    },
+    {
+      "query": "How long are security logs retained?",
+      "reference_document": "4a830315411e45f99d1e07468ddf822c",
+      "reference_key": "retention",
+      "retrieved": [
+        {
+          "id": "4a830315411e45f99d1e07468ddf822c",
+          "score": 0.9693,
+          "citation": "[retention.txt, SECTION RETENTION]"
+        },
+        {
+          "id": "a72e1c426fcc44b68b88a739a88d0f1a",
+          "score": 0.3776,
+          "citation": "[incident.txt, SECTION INCIDENT]"
+        },
+        {
+          "id": "56f8c2b4461945ba8e99510de83c557a",
+          "score": 0.1574,
+          "citation": "[backup.txt, SECTION BACKUP]"
+        },
+        {
+          "id": "7447c4ddf1e44dfb90a423010a57044f",
+          "score": 0.1548,
+          "citation": "[probation.txt, SECTION PROBATION]"
+        },
+        {
+          "id": "29f0782f2bd84845b19e58345505b059",
+          "score": 0.1474,
+          "citation": "[password.txt, SECTION PASSWORD]"
+        }
+      ],
+      "relevant_rank": 1,
+      "recall_at_5": 1,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 1.0,
+      "answer": {
+        "answer": "Security logs are retained for 180 days. [retention.txt, SECTION RETENTION]",
+        "found": true,
+        "sentence": "Security logs are retained for 180 days.",
+        "citation": "[retention.txt, SECTION RETENTION]",
+        "coverage": 1.0,
+        "chunk_id": "4a830315:0"
+      },
+      "citation_label_valid": true
+    },
+    {
+      "query": "What is the deadline for reporting a security incident?",
+      "reference_document": "a72e1c426fcc44b68b88a739a88d0f1a",
+      "reference_key": "incident",
+      "retrieved": [
+        {
+          "id": "a72e1c426fcc44b68b88a739a88d0f1a",
+          "score": 0.8826,
+          "citation": "[incident.txt, SECTION INCIDENT]"
+        },
+        {
+          "id": "4a830315411e45f99d1e07468ddf822c",
+          "score": 0.3702,
+          "citation": "[retention.txt, SECTION RETENTION]"
+        },
+        {
+          "id": "950e2be2657b494d83f6748681fd13e7",
+          "score": 0.1715,
+          "citation": "[oncall.txt, SECTION ONCALL]"
+        },
+        {
+          "id": "4b6bcd12ac5e4bd7a9c1e7354408d03d",
+          "score": 0.1568,
+          "citation": "[claims.txt, SECTION CLAIMS]"
+        },
+        {
+          "id": "747fa1c4cf6b432aa6a86bd478535b8b",
+          "score": 0.1542,
+          "citation": "[vendor.txt, SECTION VENDOR]"
+        }
+      ],
+      "relevant_rank": 1,
+      "recall_at_5": 1,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 1.0,
+      "answer": {
+        "answer": "The uploaded document does not contain this information.",
+        "found": false,
+        "missing_terms": [
+          "deadline"
+        ],
+        "reason": "no passage mentions 'deadline'"
+      },
+      "citation_label_valid": true
+    },
+    {
+      "query": "How often do database backups run?",
+      "reference_document": "56f8c2b4461945ba8e99510de83c557a",
+      "reference_key": "backup",
+      "retrieved": [
+        {
+          "id": "56f8c2b4461945ba8e99510de83c557a",
+          "score": 0.9626,
+          "citation": "[backup.txt, SECTION BACKUP]"
+        },
+        {
+          "id": "4a830315411e45f99d1e07468ddf822c",
+          "score": 0.1528,
+          "citation": "[retention.txt, SECTION RETENTION]"
+        },
+        {
+          "id": "4b6bcd12ac5e4bd7a9c1e7354408d03d",
+          "score": 0.1465,
+          "citation": "[claims.txt, SECTION CLAIMS]"
+        },
+        {
+          "id": "b718131ad98245fcae40e9b5ef648da5",
+          "score": 0.1434,
+          "citation": "[remote.txt, SECTION REMOTE]"
+        },
+        {
+          "id": "a72e1c426fcc44b68b88a739a88d0f1a",
+          "score": 0.1366,
+          "citation": "[incident.txt, SECTION INCIDENT]"
+        }
+      ],
+      "relevant_rank": 1,
+      "recall_at_5": 1,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 1.0,
+      "answer": {
+        "answer": "Database backups run every 6 hours. [backup.txt, SECTION BACKUP]",
+        "found": true,
+        "sentence": "Database backups run every 6 hours.",
+        "citation": "[backup.txt, SECTION BACKUP]",
+        "coverage": 1.0,
+        "chunk_id": "56f8c2b4:0"
+      },
+      "citation_label_valid": true
+    },
+    {
+      "query": "When must the on-call engineer acknowledge critical alerts?",
+      "reference_document": "950e2be2657b494d83f6748681fd13e7",
+      "reference_key": "oncall",
+      "retrieved": [
+        {
+          "id": "950e2be2657b494d83f6748681fd13e7",
+          "score": 0.8833,
+          "citation": "[oncall.txt, SECTION ONCALL]"
+        },
+        {
+          "id": "29f0782f2bd84845b19e58345505b059",
+          "score": 0.2603,
+          "citation": "[password.txt, SECTION PASSWORD]"
+        },
+        {
+          "id": "4b6bcd12ac5e4bd7a9c1e7354408d03d",
+          "score": 0.2422,
+          "citation": "[claims.txt, SECTION CLAIMS]"
+        },
+        {
+          "id": "a72e1c426fcc44b68b88a739a88d0f1a",
+          "score": 0.1541,
+          "citation": "[incident.txt, SECTION INCIDENT]"
+        },
+        {
+          "id": "747fa1c4cf6b432aa6a86bd478535b8b",
+          "score": 0.1367,
+          "citation": "[vendor.txt, SECTION VENDOR]"
+        }
+      ],
+      "relevant_rank": 1,
+      "recall_at_5": 1,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 1.0,
+      "answer": {
+        "answer": "The uploaded document does not contain this information.",
+        "found": false,
+        "missing_terms": [
+          "when",
+          "acknowledge"
+        ],
+        "reason": "no passage mentions 'when'"
+      },
+      "citation_label_valid": true
+    },
+    {
+      "query": "How many days notice does the vendor contract require?",
+      "reference_document": "747fa1c4cf6b432aa6a86bd478535b8b",
+      "reference_key": "vendor",
+      "retrieved": [
+        {
+          "id": "747fa1c4cf6b432aa6a86bd478535b8b",
+          "score": 0.9171,
+          "citation": "[vendor.txt, SECTION VENDOR]"
+        },
+        {
+          "id": "7447c4ddf1e44dfb90a423010a57044f",
+          "score": 0.2523,
+          "citation": "[probation.txt, SECTION PROBATION]"
+        },
+        {
+          "id": "b718131ad98245fcae40e9b5ef648da5",
+          "score": 0.2522,
+          "citation": "[remote.txt, SECTION REMOTE]"
+        },
+        {
+          "id": "65d32f7ec0b642e0b9aa06f4fbb07fcf",
+          "score": 0.2408,
+          "citation": "[leave.txt, SECTION LEAVE]"
+        },
+        {
+          "id": "4b6bcd12ac5e4bd7a9c1e7354408d03d",
+          "score": 0.2394,
+          "citation": "[claims.txt, SECTION CLAIMS]"
+        }
+      ],
+      "relevant_rank": 1,
+      "recall_at_5": 1,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 1.0,
+      "answer": {
+        "answer": "The uploaded document does not contain this information.",
+        "found": false,
+        "missing_terms": [
+          "require"
+        ],
+        "reason": "no passage mentions 'require'"
+      },
+      "citation_label_valid": true
+    },
+    {
+      "query": "How much vacation time is available?",
+      "reference_document": "65d32f7ec0b642e0b9aa06f4fbb07fcf",
+      "reference_key": "leave",
+      "retrieved": [
+        {
+          "id": "65d32f7ec0b642e0b9aa06f4fbb07fcf",
+          "score": 0.1717,
+          "citation": "[leave.txt, SECTION LEAVE]"
+        },
+        {
+          "id": "b718131ad98245fcae40e9b5ef648da5",
+          "score": 0.17,
+          "citation": "[remote.txt, SECTION REMOTE]"
+        },
+        {
+          "id": "7447c4ddf1e44dfb90a423010a57044f",
+          "score": 0.1475,
+          "citation": "[probation.txt, SECTION PROBATION]"
+        },
+        {
+          "id": "4b6bcd12ac5e4bd7a9c1e7354408d03d",
+          "score": 0.1465,
+          "citation": "[claims.txt, SECTION CLAIMS]"
+        },
+        {
+          "id": "56f8c2b4461945ba8e99510de83c557a",
+          "score": 0.1454,
+          "citation": "[backup.txt, SECTION BACKUP]"
+        }
+      ],
+      "relevant_rank": 1,
+      "recall_at_5": 1,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 1.0,
+      "answer": {
+        "answer": "The uploaded document does not contain this information.",
+        "found": false,
+        "missing_terms": [
+          "vacation",
+          "time",
+          "available"
+        ],
+        "reason": "no passage mentions 'vacation'"
+      },
+      "citation_label_valid": true
+    },
+    {
+      "query": "How long should my login secret be?",
+      "reference_document": "29f0782f2bd84845b19e58345505b059",
+      "reference_key": "password",
+      "retrieved": [
+        {
+          "id": "4a830315411e45f99d1e07468ddf822c",
+          "score": 0.2052,
+          "citation": "[retention.txt, SECTION RETENTION]"
+        },
+        {
+          "id": "a72e1c426fcc44b68b88a739a88d0f1a",
+          "score": 0.1782,
+          "citation": "[incident.txt, SECTION INCIDENT]"
+        },
+        {
+          "id": "7447c4ddf1e44dfb90a423010a57044f",
+          "score": 0.1646,
+          "citation": "[probation.txt, SECTION PROBATION]"
+        },
+        {
+          "id": "29f0782f2bd84845b19e58345505b059",
+          "score": 0.1626,
+          "citation": "[password.txt, SECTION PASSWORD]"
+        },
+        {
+          "id": "950e2be2657b494d83f6748681fd13e7",
+          "score": 0.1541,
+          "citation": "[oncall.txt, SECTION ONCALL]"
+        }
+      ],
+      "relevant_rank": 4,
+      "recall_at_5": 1,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 0.25,
+      "ndcg_at_5": 0.43067655807339306,
+      "answer": {
+        "answer": "The uploaded document does not contain this information.",
+        "found": false,
+        "missing_terms": [
+          "my",
+          "login",
+          "secret"
+        ],
+        "reason": "no passage mentions 'my'"
+      },
+      "citation_label_valid": true
+    },
+    {
+      "query": "What is the retention duration of audit records?",
+      "reference_document": "4a830315411e45f99d1e07468ddf822c",
+      "reference_key": "retention",
+      "retrieved": [
+        {
+          "id": "4a830315411e45f99d1e07468ddf822c",
+          "score": 0.1856,
+          "citation": "[retention.txt, SECTION RETENTION]"
+        },
+        {
+          "id": "4b6bcd12ac5e4bd7a9c1e7354408d03d",
+          "score": 0.1629,
+          "citation": "[claims.txt, SECTION CLAIMS]"
+        },
+        {
+          "id": "56f8c2b4461945ba8e99510de83c557a",
+          "score": 0.1598,
+          "citation": "[backup.txt, SECTION BACKUP]"
+        },
+        {
+          "id": "7447c4ddf1e44dfb90a423010a57044f",
+          "score": 0.1521,
+          "citation": "[probation.txt, SECTION PROBATION]"
+        },
+        {
+          "id": "747fa1c4cf6b432aa6a86bd478535b8b",
+          "score": 0.1497,
+          "citation": "[vendor.txt, SECTION VENDOR]"
+        }
+      ],
+      "relevant_rank": 1,
+      "recall_at_5": 1,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 1.0,
+      "answer": {
+        "answer": "The uploaded document does not contain this information.",
+        "found": false,
+        "missing_terms": [
+          "retention",
+          "duration",
+          "audit",
+          "record"
+        ],
+        "reason": "no passage mentions 'retention'"
+      },
+      "citation_label_valid": true
+    },
+    {
+      "query": "How soon after finishing a course do I send an expense claim?",
+      "reference_document": "4b6bcd12ac5e4bd7a9c1e7354408d03d",
+      "reference_key": "claims",
+      "retrieved": [
+        {
+          "id": "4b6bcd12ac5e4bd7a9c1e7354408d03d",
+          "score": 0.7685,
+          "citation": "[claims.txt, SECTION CLAIMS]"
+        },
+        {
+          "id": "a72e1c426fcc44b68b88a739a88d0f1a",
+          "score": 0.1548,
+          "citation": "[incident.txt, SECTION INCIDENT]"
+        },
+        {
+          "id": "747fa1c4cf6b432aa6a86bd478535b8b",
+          "score": 0.1502,
+          "citation": "[vendor.txt, SECTION VENDOR]"
+        },
+        {
+          "id": "950e2be2657b494d83f6748681fd13e7",
+          "score": 0.145,
+          "citation": "[oncall.txt, SECTION ONCALL]"
+        },
+        {
+          "id": "d26f96011d5f4902bab2206c49d226b6",
+          "score": 0.1419,
+          "citation": "[certification.txt, SECTION CERTIFICATION]"
+        }
+      ],
+      "relevant_rank": 1,
+      "recall_at_5": 1,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 1.0,
+      "answer": {
+        "answer": "The uploaded document does not contain this information.",
+        "found": false,
+        "missing_terms": [
+          "soon",
+          "after",
+          "finish",
+          "send",
+          "expense"
+        ],
+        "reason": "no passage mentions 'soon'"
+      },
+      "citation_label_valid": true
+    },
+    {
+      "query": "How long is the initial trial employment period?",
+      "reference_document": "7447c4ddf1e44dfb90a423010a57044f",
+      "reference_key": "probation",
+      "retrieved": [
+        {
+          "id": "7447c4ddf1e44dfb90a423010a57044f",
+          "score": 0.7303,
+          "citation": "[probation.txt, SECTION PROBATION]"
+        },
+        {
+          "id": "747fa1c4cf6b432aa6a86bd478535b8b",
+          "score": 0.6838,
+          "citation": "[vendor.txt, SECTION VENDOR]"
+        },
+        {
+          "id": "65d32f7ec0b642e0b9aa06f4fbb07fcf",
+          "score": 0.1538,
+          "citation": "[leave.txt, SECTION LEAVE]"
+        },
+        {
+          "id": "4b6bcd12ac5e4bd7a9c1e7354408d03d",
+          "score": 0.1495,
+          "citation": "[claims.txt, SECTION CLAIMS]"
+        },
+        {
+          "id": "b718131ad98245fcae40e9b5ef648da5",
+          "score": 0.1484,
+          "citation": "[remote.txt, SECTION REMOTE]"
+        }
+      ],
+      "relevant_rank": 1,
+      "recall_at_5": 1,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 1.0,
+      "answer": {
+        "answer": "The uploaded document does not contain this information.",
+        "found": false,
+        "missing_terms": [
+          "initial",
+          "trial",
+          "employ"
+        ],
+        "reason": "no passage mentions 'initial'"
+      },
+      "citation_label_valid": true
+    },
+    {
+      "query": "What is the database backup interval?",
+      "reference_document": "56f8c2b4461945ba8e99510de83c557a",
+      "reference_key": "backup",
+      "retrieved": [
+        {
+          "id": "56f8c2b4461945ba8e99510de83c557a",
+          "score": 0.8601,
+          "citation": "[backup.txt, SECTION BACKUP]"
+        },
+        {
+          "id": "950e2be2657b494d83f6748681fd13e7",
+          "score": 0.143,
+          "citation": "[oncall.txt, SECTION ONCALL]"
+        },
+        {
+          "id": "4a830315411e45f99d1e07468ddf822c",
+          "score": 0.1399,
+          "citation": "[retention.txt, SECTION RETENTION]"
+        },
+        {
+          "id": "a72e1c426fcc44b68b88a739a88d0f1a",
+          "score": 0.139,
+          "citation": "[incident.txt, SECTION INCIDENT]"
+        },
+        {
+          "id": "4b6bcd12ac5e4bd7a9c1e7354408d03d",
+          "score": 0.1383,
+          "citation": "[claims.txt, SECTION CLAIMS]"
+        }
+      ],
+      "relevant_rank": 1,
+      "recall_at_5": 1,
+      "precision_at_5": 0.2,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 1.0,
+      "answer": {
+        "answer": "The uploaded document does not contain this information.",
+        "found": false,
+        "missing_terms": [
+          "interval"
+        ],
+        "reason": "no passage mentions 'interval'"
+      },
+      "citation_label_valid": true
+    }
+  ],
+  "limitations": "18 author-labelled fictional-policy queries; not BEIR/DocVQA or a large independent retrieval benchmark. Citation label validity is not answer faithfulness. Synonym-only queries expose limitations of corpus-fitted lexical/latent features."
+}

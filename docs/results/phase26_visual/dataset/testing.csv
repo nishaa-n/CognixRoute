@@ -1,0 +1,81 @@
+unique_id,image_path,question,intent,expected_execution_pathway,split,leakage_group
+CR-V26-6665f0693aeb,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,What physical items are in view?,object_detection,vision:local-yolo,testing,v26/testing/object_detection
+CR-V26-95d58bce4bac,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Determine total headcount in the photo.,object_counting,vision:local-yolo,testing,v26/testing/object_counting
+CR-V26-eaf08d88f980,datasets/samples/sample_chart.png,Pull the text from this receipt.,image_ocr,vision:local-ocr,testing,v26/testing/image_ocr
+CR-V26-6a9ae723577a,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Interpret the environment and activity.,visual_reasoning,vision:vlm,testing,v26/testing/visual_reasoning
+CR-V26-0c5a41a1bcde,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Spot the main objects in this photo.,object_detection,vision:local-yolo,testing,v26/testing/object_detection
+CR-V26-99e037e1ce46,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many buses and people are shown?,object_counting,vision:local-yolo,testing,v26/testing/object_counting
+CR-V26-fab9d2aa2e7b,datasets/samples/sample_chart.png,Decode the visible text lines.,image_ocr,vision:local-ocr,testing,v26/testing/image_ocr
+CR-V26-677b6e39bc82,docs/results/phase23_visual_optimization/fixtures/bus.jpg,What is the broader situation depicted?,visual_reasoning,vision:vlm,testing,v26/testing/visual_reasoning
+CR-V26-f15d068ecfca,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,What physical items are in view?,object_detection,vision:local-yolo,testing,v26/testing/object_detection
+CR-V26-ee60392b25c4,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Determine total headcount in the photo.,object_counting,vision:local-yolo,testing,v26/testing/object_counting
+CR-V26-bc039b74d3f2,datasets/samples/sample_chart.png,Pull the text from this receipt.,image_ocr,vision:local-ocr,testing,v26/testing/image_ocr
+CR-V26-9cf3628f78e6,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Interpret the environment and activity.,visual_reasoning,vision:vlm,testing,v26/testing/visual_reasoning
+CR-V26-080bbfddc4af,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Spot the main objects in this photo.,object_detection,vision:local-yolo,testing,v26/testing/object_detection
+CR-V26-9aeb8a785819,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many buses and people are shown?,object_counting,vision:local-yolo,testing,v26/testing/object_counting
+CR-V26-1c908fbaca85,datasets/samples/sample_chart.png,Decode the visible text lines.,image_ocr,vision:local-ocr,testing,v26/testing/image_ocr
+CR-V26-cc116634b091,docs/results/phase23_visual_optimization/fixtures/bus.jpg,What is the broader situation depicted?,visual_reasoning,vision:vlm,testing,v26/testing/visual_reasoning
+CR-V26-63e3af1853e3,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,What physical items are in view?,object_detection,vision:local-yolo,testing,v26/testing/object_detection
+CR-V26-27db2d0e5756,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Determine total headcount in the photo.,object_counting,vision:local-yolo,testing,v26/testing/object_counting
+CR-V26-92439893bf4c,datasets/samples/sample_chart.png,Pull the text from this receipt.,image_ocr,vision:local-ocr,testing,v26/testing/image_ocr
+CR-V26-f1f214638053,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Interpret the environment and activity.,visual_reasoning,vision:vlm,testing,v26/testing/visual_reasoning
+CR-V26-bbcfa9ad1788,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Spot the main objects in this photo.,object_detection,vision:local-yolo,testing,v26/testing/object_detection
+CR-V26-78fa7ca37f79,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many buses and people are shown?,object_counting,vision:local-yolo,testing,v26/testing/object_counting
+CR-V26-1104016b17d7,datasets/samples/sample_chart.png,Decode the visible text lines.,image_ocr,vision:local-ocr,testing,v26/testing/image_ocr
+CR-V26-a6886786f17d,docs/results/phase23_visual_optimization/fixtures/bus.jpg,What is the broader situation depicted?,visual_reasoning,vision:vlm,testing,v26/testing/visual_reasoning
+CR-V26-1e182bc12bbc,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,What physical items are in view?,object_detection,vision:local-yolo,testing,v26/testing/object_detection
+CR-V26-85768be633bf,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Determine total headcount in the photo.,object_counting,vision:local-yolo,testing,v26/testing/object_counting
+CR-V26-4e5d3b7ba961,datasets/samples/sample_chart.png,Pull the text from this receipt.,image_ocr,vision:local-ocr,testing,v26/testing/image_ocr
+CR-V26-022f8d2cb056,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Interpret the environment and activity.,visual_reasoning,vision:vlm,testing,v26/testing/visual_reasoning
+CR-V26-66e29d5fc4c7,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Spot the main objects in this photo.,object_detection,vision:local-yolo,testing,v26/testing/object_detection
+CR-V26-b581184a1764,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many buses and people are shown?,object_counting,vision:local-yolo,testing,v26/testing/object_counting
+CR-V26-520e0a01139c,datasets/samples/sample_chart.png,Decode the visible text lines.,image_ocr,vision:local-ocr,testing,v26/testing/image_ocr
+CR-V26-d25171c8e0e6,docs/results/phase23_visual_optimization/fixtures/bus.jpg,What is the broader situation depicted?,visual_reasoning,vision:vlm,testing,v26/testing/visual_reasoning
+CR-V26-dfe1370af99c,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,What physical items are in view?,object_detection,vision:local-yolo,testing,v26/testing/object_detection
+CR-V26-b7770b59e053,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Determine total headcount in the photo.,object_counting,vision:local-yolo,testing,v26/testing/object_counting
+CR-V26-37acdf485308,datasets/samples/sample_chart.png,Pull the text from this receipt.,image_ocr,vision:local-ocr,testing,v26/testing/image_ocr
+CR-V26-9f72f4b2a8bd,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Interpret the environment and activity.,visual_reasoning,vision:vlm,testing,v26/testing/visual_reasoning
+CR-V26-c46c2662012b,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Spot the main objects in this photo.,object_detection,vision:local-yolo,testing,v26/testing/object_detection
+CR-V26-53ae760cc13f,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many buses and people are shown?,object_counting,vision:local-yolo,testing,v26/testing/object_counting
+CR-V26-9f967c4fe200,datasets/samples/sample_chart.png,Decode the visible text lines.,image_ocr,vision:local-ocr,testing,v26/testing/image_ocr
+CR-V26-b745a426e683,docs/results/phase23_visual_optimization/fixtures/bus.jpg,What is the broader situation depicted?,visual_reasoning,vision:vlm,testing,v26/testing/visual_reasoning
+CR-V26-dfd50111f1e6,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,What physical items are in view?,object_detection,vision:local-yolo,testing,v26/testing/object_detection
+CR-V26-3c9b210ea722,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Determine total headcount in the photo.,object_counting,vision:local-yolo,testing,v26/testing/object_counting
+CR-V26-d89799497859,datasets/samples/sample_chart.png,Pull the text from this receipt.,image_ocr,vision:local-ocr,testing,v26/testing/image_ocr
+CR-V26-3764e250214b,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Interpret the environment and activity.,visual_reasoning,vision:vlm,testing,v26/testing/visual_reasoning
+CR-V26-77d81c954ea5,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Spot the main objects in this photo.,object_detection,vision:local-yolo,testing,v26/testing/object_detection
+CR-V26-36f62ba4e868,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many buses and people are shown?,object_counting,vision:local-yolo,testing,v26/testing/object_counting
+CR-V26-958bf5f2611a,datasets/samples/sample_chart.png,Decode the visible text lines.,image_ocr,vision:local-ocr,testing,v26/testing/image_ocr
+CR-V26-65f51f4e7da4,docs/results/phase23_visual_optimization/fixtures/bus.jpg,What is the broader situation depicted?,visual_reasoning,vision:vlm,testing,v26/testing/visual_reasoning
+CR-V26-06250242104b,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,What physical items are in view?,object_detection,vision:local-yolo,testing,v26/testing/object_detection
+CR-V26-c29ff00bb155,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Determine total headcount in the photo.,object_counting,vision:local-yolo,testing,v26/testing/object_counting
+CR-V26-e527a975eb2f,datasets/samples/sample_chart.png,Pull the text from this receipt.,image_ocr,vision:local-ocr,testing,v26/testing/image_ocr
+CR-V26-47597e70c20e,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Interpret the environment and activity.,visual_reasoning,vision:vlm,testing,v26/testing/visual_reasoning
+CR-V26-17a1b9fa3f20,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Spot the main objects in this photo.,object_detection,vision:local-yolo,testing,v26/testing/object_detection
+CR-V26-fbde7d3ae51b,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many buses and people are shown?,object_counting,vision:local-yolo,testing,v26/testing/object_counting
+CR-V26-34f4c90ba97d,datasets/samples/sample_chart.png,Decode the visible text lines.,image_ocr,vision:local-ocr,testing,v26/testing/image_ocr
+CR-V26-c9ec3445362d,docs/results/phase23_visual_optimization/fixtures/bus.jpg,What is the broader situation depicted?,visual_reasoning,vision:vlm,testing,v26/testing/visual_reasoning
+CR-V26-88181682174b,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,What physical items are in view?,object_detection,vision:local-yolo,testing,v26/testing/object_detection
+CR-V26-aeda8822a50d,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Determine total headcount in the photo.,object_counting,vision:local-yolo,testing,v26/testing/object_counting
+CR-V26-c23deb608210,datasets/samples/sample_chart.png,Pull the text from this receipt.,image_ocr,vision:local-ocr,testing,v26/testing/image_ocr
+CR-V26-c4228a876f78,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Interpret the environment and activity.,visual_reasoning,vision:vlm,testing,v26/testing/visual_reasoning
+CR-V26-a095cdf09014,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Spot the main objects in this photo.,object_detection,vision:local-yolo,testing,v26/testing/object_detection
+CR-V26-60b8a3cf1c57,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many buses and people are shown?,object_counting,vision:local-yolo,testing,v26/testing/object_counting
+CR-V26-c6121828fe03,datasets/samples/sample_chart.png,Decode the visible text lines.,image_ocr,vision:local-ocr,testing,v26/testing/image_ocr
+CR-V26-81a687f88c18,docs/results/phase23_visual_optimization/fixtures/bus.jpg,What is the broader situation depicted?,visual_reasoning,vision:vlm,testing,v26/testing/visual_reasoning
+CR-V26-5cc04be9050b,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,What physical items are in view?,object_detection,vision:local-yolo,testing,v26/testing/object_detection
+CR-V26-1f065652ab0a,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Determine total headcount in the photo.,object_counting,vision:local-yolo,testing,v26/testing/object_counting
+CR-V26-a6faa2442955,datasets/samples/sample_chart.png,Pull the text from this receipt.,image_ocr,vision:local-ocr,testing,v26/testing/image_ocr
+CR-V26-eac442f3c117,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Interpret the environment and activity.,visual_reasoning,vision:vlm,testing,v26/testing/visual_reasoning
+CR-V26-c8e85c089ba5,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Spot the main objects in this photo.,object_detection,vision:local-yolo,testing,v26/testing/object_detection
+CR-V26-2294a2ddf1a0,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many buses and people are shown?,object_counting,vision:local-yolo,testing,v26/testing/object_counting
+CR-V26-91c37fcc9cfa,datasets/samples/sample_chart.png,Decode the visible text lines.,image_ocr,vision:local-ocr,testing,v26/testing/image_ocr
+CR-V26-5f958a732d63,docs/results/phase23_visual_optimization/fixtures/bus.jpg,What is the broader situation depicted?,visual_reasoning,vision:vlm,testing,v26/testing/visual_reasoning
+CR-V26-694e739cea5a,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,What physical items are in view?,object_detection,vision:local-yolo,testing,v26/testing/object_detection
+CR-V26-a7ade5aa0380,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Determine total headcount in the photo.,object_counting,vision:local-yolo,testing,v26/testing/object_counting
+CR-V26-00ac0915e527,datasets/samples/sample_chart.png,Pull the text from this receipt.,image_ocr,vision:local-ocr,testing,v26/testing/image_ocr
+CR-V26-0f2a793590be,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Interpret the environment and activity.,visual_reasoning,vision:vlm,testing,v26/testing/visual_reasoning
+CR-V26-ef2c1418d2a7,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Spot the main objects in this photo.,object_detection,vision:local-yolo,testing,v26/testing/object_detection
+CR-V26-dd3de7b3e5e4,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many buses and people are shown?,object_counting,vision:local-yolo,testing,v26/testing/object_counting
+CR-V26-f6bd491e595b,datasets/samples/sample_chart.png,Decode the visible text lines.,image_ocr,vision:local-ocr,testing,v26/testing/image_ocr
+CR-V26-5d4e9dbccfc9,docs/results/phase23_visual_optimization/fixtures/bus.jpg,What is the broader situation depicted?,visual_reasoning,vision:vlm,testing,v26/testing/visual_reasoning

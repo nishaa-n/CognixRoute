@@ -1,0 +1,43 @@
+{
+  "http_status": 200,
+  "unauthenticated_status": 401,
+  "isolated_runtime": true,
+  "existing_server_health_status": 200,
+  "active_classifier_version": "intent-groupcv-v2",
+  "active_classifier_heldout": {
+    "accuracy": 0.8735632183908046,
+    "macro_precision": 0.8971264367816092,
+    "macro_recall": 0.8735632183908045,
+    "macro_f1": 0.8675697865353037
+  },
+  "candidate_status": "evaluated_not_promoted",
+  "active_calibration_estimate": {
+    "probability": 0.95,
+    "status": "eligible",
+    "reason": "Fitted isotonic probability plateau; shared estimates are expected",
+    "artifact_key": "answer_calibration:HYBRID_FREE",
+    "artifact_source": "runtime configuration",
+    "artifact_sha256": "81c736c80dda8e656ad59cb2551980a1386ff5725983718eedf69ce3d551d474",
+    "method": "logreg_C2.0_isotonic",
+    "plateau": true
+  },
+  "complex_reasoning": {
+    "probability": null,
+    "status": "unavailable",
+    "reason": "Execution evidence is outside the artifact validation bounds: complexity=0.907 outside [0.128, 0.813]",
+    "artifact_key": "answer_calibration:HYBRID_FREE",
+    "plateau": false
+  },
+  "provider_calls": 0,
+  "production_artifacts_unchanged": {
+    "intent_model.json": true,
+    "complexity_model.json": true,
+    "hybrid_routing_policy.json": true,
+    "local_routing_policy.json": true,
+    "performance_models.json": true,
+    "performance_models_local.json": true,
+    "answer_calibration_hybrid_free.json": true,
+    "answer_calibration_local.json": true
+  },
+  "limitations": "Existing user server was not restarted; new candidate metadata verified through current-source isolated HTTP runtime. Production weights retained."
+}

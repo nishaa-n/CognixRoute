@@ -1,0 +1,28 @@
+{
+  "guest_cannot_read_registered_trace": 404,
+  "guest_history_initially_empty": true,
+  "anonymous_protected_api": 401,
+  "guest_live_inference": 403,
+  "guest_live_benchmark": 403,
+  "guest_training_blocked": 403,
+  "http_only_cookie": true,
+  "browser_benchmark": {
+    "id": "82e2319d7e9245c68d1c46d89092a11c",
+    "status": "completed",
+    "completed": 16,
+    "total": 16,
+    "mode": "sandbox"
+  },
+  "browser_arithmetic": {
+    "id": "87dd1ea8d55449cc8f3aeb7548035c1d",
+    "mode": "sandbox",
+    "status": "completed",
+    "answer": "\\[12 \\times 13 = 156\\]\n\n**Final answer:** 156",
+    "provider_attempts": 0,
+    "tools_used": [
+      "calculator"
+    ]
+  },
+  "browser_console_errors": [],
+  "browser_guest_restore_and_logout": "PASS"
+}

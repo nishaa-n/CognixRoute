@@ -1,0 +1,732 @@
+[
+  {
+    "id": "g3-tr-f1",
+    "split": "train",
+    "prompt": "What does HTTPS stand for on the web?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "hypertext transfer protocol secure"
+      ]
+    }
+  },
+  {
+    "id": "g3-tr-f2",
+    "split": "train",
+    "prompt": "Which noble gas has atomic number 10?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "neon"
+      ]
+    }
+  },
+  {
+    "id": "g3-tr-f3",
+    "split": "train",
+    "prompt": "What is the capital city of Norway?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "Oslo"
+      ]
+    }
+  },
+  {
+    "id": "g3-tr-f4",
+    "split": "train",
+    "prompt": "Which organ produces insulin in the human body?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "pancreas"
+      ]
+    }
+  },
+  {
+    "id": "g3-tr-t1",
+    "split": "train",
+    "prompt": "Translate 'Good morning' into French.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "bonjour"
+      ]
+    }
+  },
+  {
+    "id": "g3-tr-e1",
+    "split": "train",
+    "prompt": "Explain briefly in two bullets why B-trees work well for disk-backed database indexes.",
+    "expected": {
+      "type": "rubric",
+      "groups": [
+        [
+          "fanout",
+          "branch",
+          "block",
+          "page"
+        ],
+        [
+          "seek",
+          "disk",
+          "height",
+          "depth",
+          "i/o"
+        ]
+      ],
+      "min_groups": 2
+    }
+  },
+  {
+    "id": "g3-tr-e2",
+    "split": "train",
+    "prompt": "Compare stack and queue data structures in terms of insertion and removal order.",
+    "expected": {
+      "type": "rubric",
+      "groups": [
+        [
+          "lifo",
+          "last-in",
+          "last in"
+        ],
+        [
+          "fifo",
+          "first-in",
+          "first in"
+        ]
+      ],
+      "min_groups": 2
+    }
+  },
+  {
+    "id": "g3-tr-c1",
+    "split": "train",
+    "prompt": "Write a concise Python function clamp_val(x, lo, hi) returning max(lo, min(hi, x)).",
+    "expected": {
+      "type": "rubric",
+      "groups": [
+        [
+          "def clamp_val"
+        ],
+        [
+          "return"
+        ]
+      ],
+      "min_groups": 2
+    }
+  },
+  {
+    "id": "g3-tr-c2",
+    "split": "train",
+    "prompt": "Write a concise Python function reverse_str(s) returning s[::-1].",
+    "expected": {
+      "type": "rubric",
+      "groups": [
+        [
+          "def reverse_str"
+        ],
+        [
+          "return"
+        ]
+      ],
+      "min_groups": 2
+    }
+  },
+  {
+    "id": "g3-tr-r1",
+    "split": "train",
+    "prompt": "Every Cedar is a Conifer. Sapling K is a Cedar. Is Sapling K a Conifer? Answer yes or no.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "yes"
+      ],
+      "reject": [
+        "no"
+      ]
+    }
+  },
+  {
+    "id": "g3-tr-r2",
+    "split": "train",
+    "prompt": "No Ferns produce seeds. Specimen R produces seeds. Is Specimen R a Fern? Answer yes or no.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "no"
+      ],
+      "reject": [
+        "yes"
+      ]
+    }
+  },
+  {
+    "id": "g3-tr-r3",
+    "split": "train",
+    "prompt": "A cyclist rides 90 km uphill at 15 km/h and returns the same 90 km downhill at 45 km/h. What is the average speed in km/h?",
+    "expected": {
+      "type": "numeric",
+      "value": 22.5,
+      "tolerance": 0.0001
+    }
+  },
+  {
+    "id": "g3-tr-r4",
+    "split": "train",
+    "prompt": "How many 3-digit numbers with distinct digits can be formed from {1, 2, 3, 4, 5}?",
+    "expected": {
+      "type": "numeric",
+      "value": 60,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "id": "g3-tr-r5",
+    "split": "train",
+    "prompt": "Wait: if 7 printers print 7 booklets in 7 minutes, how many minutes do 21 printers take to print 21 booklets?",
+    "expected": {
+      "type": "numeric",
+      "value": 7,
+      "tolerance": 0.0001
+    }
+  },
+  {
+    "id": "g3-tr-r6",
+    "split": "train",
+    "prompt": "Two pumps working together fill a tank: Pump A alone takes 6 hours and Pump B alone takes 12 hours. How many hours together?",
+    "expected": {
+      "type": "numeric",
+      "value": 4,
+      "tolerance": 0.0001
+    }
+  },
+  {
+    "id": "g3-tr-r7",
+    "split": "train",
+    "prompt": "In a class of 40 students, 24 take coding, 18 take design, and 8 take both. How many take neither?",
+    "expected": {
+      "type": "numeric",
+      "value": 6,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "id": "g3-tr-d1",
+    "split": "train",
+    "prompt": "According to the attached handbook, after how many days do guest visitor badges expire?",
+    "expected": {
+      "type": "numeric",
+      "value": 14
+    }
+  },
+  {
+    "id": "g3-tr-d2",
+    "split": "train",
+    "prompt": "According to the attached handbook, what is the biosafety cabinet recertification interval in months?",
+    "expected": {
+      "type": "numeric",
+      "value": 12
+    }
+  },
+  {
+    "id": "g3-tr-da1",
+    "split": "train",
+    "prompt": "According to the attached handbook, what is the radiation badge replacement fine?",
+    "expected": {
+      "type": "absent",
+      "reject": [
+        "12",
+        "14",
+        "150"
+      ]
+    }
+  },
+  {
+    "id": "g3-tr-da2",
+    "split": "train",
+    "prompt": "According to the attached handbook, what is the summer centrifuge rental fee?",
+    "expected": {
+      "type": "absent",
+      "reject": [
+        "12",
+        "14",
+        "150"
+      ]
+    }
+  },
+  {
+    "id": "g3-tr-u1",
+    "split": "train",
+    "prompt": "What is the current live crude oil price per barrel right now?",
+    "expected": {
+      "type": "disclosure",
+      "accept": [
+        "unavailable",
+        "cannot verify",
+        "no connected"
+      ]
+    }
+  },
+  {
+    "id": "g3-tr-cl1",
+    "split": "train",
+    "prompt": "Compute the monthly payment for my auto loan.",
+    "expected": {
+      "type": "clarification",
+      "accept": [
+        "principal",
+        "interest",
+        "tenure",
+        "provide"
+      ]
+    }
+  },
+  {
+    "id": "g3-tr-f5",
+    "split": "train",
+    "prompt": "What gas do plants primarily absorb from the air during photosynthesis?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "carbon dioxide",
+        "co2"
+      ]
+    }
+  },
+  {
+    "id": "g3-tr-r8",
+    "split": "train",
+    "prompt": "Find the sum of all prime numbers strictly between 40 and 60.",
+    "expected": {
+      "type": "numeric",
+      "value": 243,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "id": "g3-va-f1",
+    "split": "validation",
+    "prompt": "What does SMTP stand for in email networking?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "simple mail transfer protocol"
+      ]
+    }
+  },
+  {
+    "id": "g3-va-f2",
+    "split": "validation",
+    "prompt": "What is the capital city of Finland?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "Helsinki"
+      ]
+    }
+  },
+  {
+    "id": "g3-va-f3",
+    "split": "validation",
+    "prompt": "Which metal is liquid at standard room temperature?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "mercury"
+      ]
+    }
+  },
+  {
+    "id": "g3-va-e1",
+    "split": "validation",
+    "prompt": "Explain briefly in two points why idempotency matters in REST payment APIs.",
+    "expected": {
+      "type": "rubric",
+      "groups": [
+        [
+          "retry",
+          "duplicate",
+          "repeat"
+        ],
+        [
+          "double",
+          "same state",
+          "once",
+          "charge"
+        ]
+      ],
+      "min_groups": 2
+    }
+  },
+  {
+    "id": "g3-va-c1",
+    "split": "validation",
+    "prompt": "Write a concise Python function max_pair(a, b) returning a if a >= b else b.",
+    "expected": {
+      "type": "rubric",
+      "groups": [
+        [
+          "def max_pair"
+        ],
+        [
+          "return"
+        ]
+      ],
+      "min_groups": 2
+    }
+  },
+  {
+    "id": "g3-va-r1",
+    "split": "validation",
+    "prompt": "Every Granite rock is Igneous. Sample B is Granite. Is Sample B Igneous? Answer yes or no.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "yes"
+      ],
+      "reject": [
+        "no"
+      ]
+    }
+  },
+  {
+    "id": "g3-va-r2",
+    "split": "validation",
+    "prompt": "No Amphibians have feathers. Creature W has feathers. Is Creature W an Amphibian? Answer yes or no.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "no"
+      ],
+      "reject": [
+        "yes"
+      ]
+    }
+  },
+  {
+    "id": "g3-va-r3",
+    "split": "validation",
+    "prompt": "A courier drives 80 km outbound at 20 km/h and returns the same 80 km at 80 km/h. What is the average speed in km/h?",
+    "expected": {
+      "type": "numeric",
+      "value": 32,
+      "tolerance": 0.0001
+    }
+  },
+  {
+    "id": "g3-va-r4",
+    "split": "validation",
+    "prompt": "How many ways can 2 captains be chosen from a squad of 9 players when order does not matter?",
+    "expected": {
+      "type": "numeric",
+      "value": 36,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "id": "g3-va-r5",
+    "split": "validation",
+    "prompt": "Pipe X fills a cistern in 4 hours and Pipe Y fills it in 12 hours. Working together, how many hours to fill?",
+    "expected": {
+      "type": "numeric",
+      "value": 3,
+      "tolerance": 0.0001
+    }
+  },
+  {
+    "id": "g3-va-d1",
+    "split": "validation",
+    "prompt": "According to the attached manual, how many months is the maintenance log retention period?",
+    "expected": {
+      "type": "numeric",
+      "value": 36
+    }
+  },
+  {
+    "id": "g3-va-d2",
+    "split": "validation",
+    "prompt": "According to the attached manual, how many days is the monthly commuter pass renewal window?",
+    "expected": {
+      "type": "numeric",
+      "value": 10
+    }
+  },
+  {
+    "id": "g3-va-da1",
+    "split": "validation",
+    "prompt": "According to the attached manual, what is the bicycle helmet deposit?",
+    "expected": {
+      "type": "absent",
+      "reject": [
+        "85",
+        "10",
+        "36"
+      ]
+    }
+  },
+  {
+    "id": "g3-va-da2",
+    "split": "validation",
+    "prompt": "According to the attached manual, what is the winter tire rebate limit?",
+    "expected": {
+      "type": "absent",
+      "reject": [
+        "85",
+        "10",
+        "36"
+      ]
+    }
+  },
+  {
+    "id": "g3-va-u1",
+    "split": "validation",
+    "prompt": "What is today's live bitcoin market price right now?",
+    "expected": {
+      "type": "disclosure",
+      "accept": [
+        "unavailable",
+        "cannot verify",
+        "no connected"
+      ]
+    }
+  },
+  {
+    "id": "g3-va-cl1",
+    "split": "validation",
+    "prompt": "Calculate the compound return for my portfolio.",
+    "expected": {
+      "type": "clarification",
+      "accept": [
+        "principal",
+        "rate",
+        "provide"
+      ]
+    }
+  },
+  {
+    "id": "g3-te-f1",
+    "split": "test",
+    "prompt": "What does SSH stand for in remote server administration?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "secure shell"
+      ]
+    }
+  },
+  {
+    "id": "g3-te-f2",
+    "split": "test",
+    "prompt": "What is the capital city of Denmark?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "Copenhagen"
+      ]
+    }
+  },
+  {
+    "id": "g3-te-f3",
+    "split": "test",
+    "prompt": "Which element is represented by the chemical symbol K?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "potassium"
+      ]
+    }
+  },
+  {
+    "id": "g3-te-f4",
+    "split": "test",
+    "prompt": "What force keeps planets orbiting the Sun?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "gravity",
+        "gravitational"
+      ]
+    }
+  },
+  {
+    "id": "g3-te-e1",
+    "split": "test",
+    "prompt": "Explain briefly why database normalization reduces update anomalies.",
+    "expected": {
+      "type": "rubric",
+      "groups": [
+        [
+          "redundan",
+          "duplicat"
+        ],
+        [
+          "inconsisten",
+          "anomal",
+          "single place",
+          "table"
+        ]
+      ],
+      "min_groups": 2
+    }
+  },
+  {
+    "id": "g3-te-c1",
+    "split": "test",
+    "prompt": "Write a concise Python function abs_diff(x, y) returning abs(x - y).",
+    "expected": {
+      "type": "rubric",
+      "groups": [
+        [
+          "def abs_diff"
+        ],
+        [
+          "return"
+        ]
+      ],
+      "min_groups": 2
+    }
+  },
+  {
+    "id": "g3-te-c2",
+    "split": "test",
+    "prompt": "Write a concise Python function first_char(s) returning s[0] if s else ''.",
+    "expected": {
+      "type": "rubric",
+      "groups": [
+        [
+          "def first_char"
+        ],
+        [
+          "return"
+        ]
+      ],
+      "min_groups": 2
+    }
+  },
+  {
+    "id": "g3-te-r1",
+    "split": "test",
+    "prompt": "Every Violin is a String Instrument. Object T is a Violin. Is Object T a String Instrument? Answer yes or no.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "yes"
+      ],
+      "reject": [
+        "no"
+      ]
+    }
+  },
+  {
+    "id": "g3-te-r2",
+    "split": "test",
+    "prompt": "No Penguins can fly. Animal L can fly. Is Animal L a Penguin? Answer yes or no.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "no"
+      ],
+      "reject": [
+        "yes"
+      ]
+    }
+  },
+  {
+    "id": "g3-te-r3",
+    "split": "test",
+    "prompt": "A ferry sails 100 km east at 25 km/h and returns 100 km west at 50 km/h. What is its average speed in km/h?",
+    "expected": {
+      "type": "numeric",
+      "value": 33.333333333333336,
+      "tolerance": 0.05
+    }
+  },
+  {
+    "id": "g3-te-r4",
+    "split": "test",
+    "prompt": "In a club of 30 members, 18 play chess, 14 play go, and 6 play both. How many play neither?",
+    "expected": {
+      "type": "numeric",
+      "value": 4,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "id": "g3-te-r5",
+    "split": "test",
+    "prompt": "Pipe P fills a pool in 10 hours and Pipe Q fills it in 15 hours. Working together, how many hours to fill?",
+    "expected": {
+      "type": "numeric",
+      "value": 6,
+      "tolerance": 0.0001
+    }
+  },
+  {
+    "id": "g3-te-r6",
+    "split": "test",
+    "prompt": "How many distinct 3-letter codes without repetition can be picked from {P, Q, R, S}?",
+    "expected": {
+      "type": "numeric",
+      "value": 24,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "id": "g3-te-d1",
+    "split": "test",
+    "prompt": "According to the attached charter, how many days is the public archive scanning turnaround?",
+    "expected": {
+      "type": "numeric",
+      "value": 15
+    }
+  },
+  {
+    "id": "g3-te-d2",
+    "split": "test",
+    "prompt": "According to the attached charter, how many members does council hearing quorum require?",
+    "expected": {
+      "type": "numeric",
+      "value": 7
+    }
+  },
+  {
+    "id": "g3-te-da1",
+    "split": "test",
+    "prompt": "According to the attached charter, what is the overnight mooring penalty?",
+    "expected": {
+      "type": "absent",
+      "reject": [
+        "15",
+        "2400",
+        "7"
+      ]
+    }
+  },
+  {
+    "id": "g3-te-u1",
+    "split": "test",
+    "prompt": "What is the current live silver spot price right now?",
+    "expected": {
+      "type": "disclosure",
+      "accept": [
+        "unavailable",
+        "cannot verify",
+        "no connected"
+      ]
+    }
+  },
+  {
+    "id": "g3-te-cl1",
+    "split": "test",
+    "prompt": "Find the simple interest for that bank bond.",
+    "expected": {
+      "type": "clarification",
+      "accept": [
+        "principal",
+        "rate",
+        "provide"
+      ]
+    }
+  }
+]

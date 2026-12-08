@@ -1,0 +1,22 @@
+{
+  "purpose": "held_out_counterfactual_route_evaluation",
+  "mode": "live",
+  "cases": 11,
+  "results": {
+    "policy": {
+      "routing_accuracy": 1.0,
+      "mean_model_calls": 0.636,
+      "mean_latency_ms": 410.4
+    },
+    "heuristic": {
+      "routing_accuracy": 1.0,
+      "mean_model_calls": 0.636,
+      "mean_latency_ms": 410.4
+    }
+  },
+  "oracle_accuracy": 1.0,
+  "policy_not_worse": true,
+  "limitations": "Small dataset; one execution per route; expected-answer grading proxy.",
+  "retrained": false,
+  "reason": "No avoidable selection deficiency on this held-out cohort; no policy retraining justified."
+}

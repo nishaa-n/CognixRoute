@@ -1,0 +1,148 @@
+{
+  "status": "rejected_calibration_gate_failed",
+  "provider_mode": "HYBRID_FREE",
+  "feature_names": [
+    "complexity",
+    "deterministic",
+    "source",
+    "independent_model",
+    "model_check",
+    "failure",
+    "missing_evidence",
+    "ambiguous",
+    "route_quality"
+  ],
+  "coef": [
+    -1.264744770184132,
+    0.0,
+    1.2647798058873096,
+    0.9125686664426156,
+    0.9125686664426156,
+    -4.643037785206964,
+    -2.0025471823035126,
+    0.28887780087226084,
+    -0.4042383027402986
+  ],
+  "intercept": 2.566055424807761,
+  "selected_method": "logreg_C5.0_raw",
+  "supported_intent_groups": [
+    "document",
+    "document_calc",
+    "reasoning",
+    "simple_text",
+    "text"
+  ],
+  "feature_min": [
+    0.128,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "feature_max": [
+    0.813,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.94
+  ],
+  "dataset_sha256": "48eee74129313cb9ef117c0bec4a1175d1bf35cc037033909118fff86884a737",
+  "training_samples": 159,
+  "validation_samples": 111,
+  "test_samples": 75,
+  "validation": {
+    "samples": 111,
+    "positive": 91,
+    "negative": 20,
+    "brier": 0.0864,
+    "nll": 0.30324,
+    "ece_10_bins": 0.02774,
+    "reliability_bins": [
+      {
+        "low": 0.0,
+        "high": 0.1,
+        "count": 8,
+        "accuracy": 0.0,
+        "confidence": 0.078
+      },
+      {
+        "low": 0.5,
+        "high": 0.6,
+        "count": 6,
+        "accuracy": 0.5,
+        "confidence": 0.5664
+      },
+      {
+        "low": 0.8,
+        "high": 0.9,
+        "count": 52,
+        "accuracy": 0.8846,
+        "confidence": 0.8626
+      },
+      {
+        "low": 0.9,
+        "high": 1.0,
+        "count": 45,
+        "accuracy": 0.9333,
+        "confidence": 0.9536
+      }
+    ]
+  },
+  "test": {
+    "samples": 75,
+    "positive": 63,
+    "negative": 12,
+    "brier": 0.11434,
+    "nll": 0.41003,
+    "ece_10_bins": 0.09619,
+    "reliability_bins": [
+      {
+        "low": 0.0,
+        "high": 0.1,
+        "count": 2,
+        "accuracy": 0.0,
+        "confidence": 0.0739
+      },
+      {
+        "low": 0.5,
+        "high": 0.6,
+        "count": 4,
+        "accuracy": 0.5,
+        "confidence": 0.5652
+      },
+      {
+        "low": 0.7,
+        "high": 0.8,
+        "count": 1,
+        "accuracy": 1.0,
+        "confidence": 0.7637
+      },
+      {
+        "low": 0.8,
+        "high": 0.9,
+        "count": 33,
+        "accuracy": 0.9394,
+        "confidence": 0.87
+      },
+      {
+        "low": 0.9,
+        "high": 1.0,
+        "count": 35,
+        "accuracy": 0.8286,
+        "confidence": 0.9509
+      }
+    ]
+  },
+  "validation_base_rate_brier": 0.14773,
+  "test_base_rate_brier": 0.13466,
+  "trained": 1796622546.577066,
+  "method": "logreg_C5.0_raw over 9 runtime features; selected via OOF validation only, evaluated once on fresh untouched test"
+}

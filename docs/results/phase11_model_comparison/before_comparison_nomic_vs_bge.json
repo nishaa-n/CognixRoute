@@ -1,0 +1,3154 @@
+{
+  "track_a_eligible_only": {
+    "validation": {
+      "intent_category": {
+        "nomic_model": "cal_svc_C0.25_cw_balanced",
+        "bge_model": "logreg_C5.0_None",
+        "local_nomic": {
+          "cases": 1011,
+          "accuracy": 0.7903,
+          "macro_precision": 0.8031,
+          "macro_recall": 0.8645,
+          "macro_f1": 0.7848,
+          "worst_classes_by_f1": [
+            [
+              "metadata",
+              {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 50
+              }
+            ],
+            [
+              "financial_other",
+              {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 9
+              }
+            ],
+            [
+              "percentage",
+              {
+                "precision": 0.1324,
+                "recall": 1.0,
+                "f1": 0.2338,
+                "support": 9
+              }
+            ],
+            [
+              "image_understanding",
+              {
+                "precision": 0.1525,
+                "recall": 1.0,
+                "f1": 0.2647,
+                "support": 9
+              }
+            ],
+            [
+              "statistics",
+              {
+                "precision": 0.2093,
+                "recall": 1.0,
+                "f1": 0.3462,
+                "support": 9
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "arithmetic",
+              "pred": "percentage",
+              "count": 50
+            },
+            {
+              "true": "metadata",
+              "pred": "image_understanding",
+              "count": 50
+            },
+            {
+              "true": "multi_step_reasoning",
+              "pred": "financial_other",
+              "count": 39
+            },
+            {
+              "true": "scientific",
+              "pred": "statistics",
+              "count": 34
+            },
+            {
+              "true": "arithmetic",
+              "pred": "algebra",
+              "count": 9
+            },
+            {
+              "true": "financial_other",
+              "pred": "percentage",
+              "count": 9
+            },
+            {
+              "true": "scientific",
+              "pred": "arithmetic",
+              "count": 7
+            },
+            {
+              "true": "scientific",
+              "pred": "financial_other",
+              "count": 4
+            },
+            {
+              "true": "multi_step_reasoning",
+              "pred": "complex_reasoning",
+              "count": 4
+            },
+            {
+              "true": "ambiguous",
+              "pred": "conversation",
+              "count": 3
+            }
+          ]
+        },
+        "colab_bge": {
+          "cases": 1011,
+          "accuracy": 0.8249,
+          "macro_precision": 0.8299,
+          "macro_recall": 0.8623,
+          "macro_f1": 0.803,
+          "worst_classes_by_f1": [
+            [
+              "metadata",
+              {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 50
+              }
+            ],
+            [
+              "document_comparison",
+              {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 9
+              }
+            ],
+            [
+              "percentage",
+              {
+                "precision": 0.1475,
+                "recall": 1.0,
+                "f1": 0.2571,
+                "support": 9
+              }
+            ],
+            [
+              "scientific",
+              {
+                "precision": 1.0,
+                "recall": 0.1525,
+                "f1": 0.2647,
+                "support": 59
+              }
+            ],
+            [
+              "chart_interpretation",
+              {
+                "precision": 0.1525,
+                "recall": 1.0,
+                "f1": 0.2647,
+                "support": 9
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "scientific",
+              "pred": "arithmetic",
+              "count": 50
+            },
+            {
+              "true": "arithmetic",
+              "pred": "percentage",
+              "count": 50
+            },
+            {
+              "true": "metadata",
+              "pred": "chart_interpretation",
+              "count": 50
+            },
+            {
+              "true": "arithmetic",
+              "pred": "algebra",
+              "count": 9
+            },
+            {
+              "true": "document_comparison",
+              "pred": "document_calculation",
+              "count": 9
+            },
+            {
+              "true": "document_summary",
+              "pred": "document_qa",
+              "count": 6
+            },
+            {
+              "true": "financial_other",
+              "pred": "percentage",
+              "count": 2
+            },
+            {
+              "true": "conversation",
+              "pred": "translation",
+              "count": 1
+            }
+          ]
+        },
+        "winner": "BGE"
+      },
+      "complexity_level": {
+        "nomic_model": "logreg_C5.0_cw_balanced",
+        "bge_model": "logreg_C5.0_None",
+        "local_nomic": {
+          "cases": 1011,
+          "accuracy": 0.9407,
+          "macro_precision": 0.9642,
+          "macro_recall": 0.9592,
+          "macro_f1": 0.9595,
+          "worst_classes_by_f1": [
+            [
+              "simple",
+              {
+                "precision": 0.9977,
+                "recall": 0.8796,
+                "f1": 0.9349,
+                "support": 490
+              }
+            ],
+            [
+              "moderate",
+              {
+                "precision": 0.8948,
+                "recall": 0.998,
+                "f1": 0.9436,
+                "support": 503
+              }
+            ],
+            [
+              "complex",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 18
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "simple",
+              "pred": "moderate",
+              "count": 59
+            },
+            {
+              "true": "moderate",
+              "pred": "simple",
+              "count": 1
+            }
+          ]
+        },
+        "colab_bge": {
+          "cases": 1011,
+          "accuracy": 0.9367,
+          "macro_precision": 0.9621,
+          "macro_recall": 0.903,
+          "macro_f1": 0.9276,
+          "worst_classes_by_f1": [
+            [
+              "complex",
+              {
+                "precision": 1.0,
+                "recall": 0.8333,
+                "f1": 0.9091,
+                "support": 18
+              }
+            ],
+            [
+              "simple",
+              {
+                "precision": 0.9977,
+                "recall": 0.8776,
+                "f1": 0.9338,
+                "support": 490
+              }
+            ],
+            [
+              "moderate",
+              {
+                "precision": 0.8885,
+                "recall": 0.998,
+                "f1": 0.9401,
+                "support": 503
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "simple",
+              "pred": "moderate",
+              "count": 60
+            },
+            {
+              "true": "complex",
+              "pred": "moderate",
+              "count": 3
+            },
+            {
+              "true": "moderate",
+              "pred": "simple",
+              "count": 1
+            }
+          ]
+        },
+        "winner": "Nomic"
+      },
+      "risk_level": {
+        "nomic_model": "logreg_C0.5_cw_balanced",
+        "bge_model": "logreg_C1.0_None",
+        "local_nomic": {
+          "cases": 1011,
+          "accuracy": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "worst_classes_by_f1": [
+            [
+              "low",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 1002
+              }
+            ],
+            [
+              "high",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 9
+              }
+            ]
+          ],
+          "top_confusions": [],
+          "high_risk_recall": 1.0,
+          "high_risk_fpr": 0.0
+        },
+        "colab_bge": {
+          "cases": 1011,
+          "accuracy": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "worst_classes_by_f1": [
+            [
+              "low",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 1002
+              }
+            ],
+            [
+              "high",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 9
+              }
+            ]
+          ],
+          "top_confusions": [],
+          "high_risk_recall": 1.0,
+          "high_risk_fpr": 0.0
+        },
+        "winner": "TIE"
+      },
+      "expected_execution_pathway": {
+        "nomic_model": "logreg_C2.0_cw_balanced",
+        "bge_model": "logreg_C1.0_balanced",
+        "local_nomic": {
+          "cases": 1011,
+          "accuracy": 0.8922,
+          "macro_precision": 0.8607,
+          "macro_recall": 0.8567,
+          "macro_f1": 0.8339,
+          "worst_classes_by_f1": [
+            [
+              "local-metadata",
+              {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 50
+              }
+            ],
+            [
+              "vision:medium",
+              {
+                "precision": 0.2647,
+                "recall": 1.0,
+                "f1": 0.4186,
+                "support": 18
+              }
+            ],
+            [
+              "llm:medium",
+              {
+                "precision": 0.75,
+                "recall": 0.3506,
+                "f1": 0.4779,
+                "support": 77
+              }
+            ],
+            [
+              "llm:advanced+verify",
+              {
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6667,
+                "support": 18
+              }
+            ],
+            [
+              "local-deterministic",
+              {
+                "precision": 0.896,
+                "recall": 1.0,
+                "f1": 0.9452,
+                "support": 431
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "llm:medium",
+              "pred": "local-deterministic",
+              "count": 50
+            },
+            {
+              "true": "local-metadata",
+              "pred": "vision:medium",
+              "count": 50
+            },
+            {
+              "true": "llm:advanced+verify",
+              "pred": "llm:medium",
+              "count": 9
+            }
+          ]
+        },
+        "colab_bge": {
+          "cases": 1011,
+          "accuracy": 0.8872,
+          "macro_precision": 0.8135,
+          "macro_recall": 0.8036,
+          "macro_f1": 0.7514,
+          "worst_classes_by_f1": [
+            [
+              "local-metadata",
+              {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 50
+              }
+            ],
+            [
+              "rag-local-field-comparison",
+              {
+                "precision": 1.0,
+                "recall": 0.1111,
+                "f1": 0.2,
+                "support": 9
+              }
+            ],
+            [
+              "vision:medium",
+              {
+                "precision": 0.2647,
+                "recall": 1.0,
+                "f1": 0.4186,
+                "support": 18
+              }
+            ],
+            [
+              "llm:medium",
+              {
+                "precision": 0.9643,
+                "recall": 0.3506,
+                "f1": 0.5143,
+                "support": 77
+              }
+            ],
+            [
+              "rag-local-calc",
+              {
+                "precision": 0.5294,
+                "recall": 1.0,
+                "f1": 0.6923,
+                "support": 9
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "local-metadata",
+              "pred": "vision:medium",
+              "count": 50
+            },
+            {
+              "true": "llm:medium",
+              "pred": "local-deterministic",
+              "count": 39
+            },
+            {
+              "true": "llm:medium",
+              "pred": "llm:advanced+verify",
+              "count": 11
+            },
+            {
+              "true": "rag-local-field-comparison",
+              "pred": "rag-local-calc",
+              "count": 8
+            },
+            {
+              "true": "rag:medium",
+              "pred": "rag-local-extractive",
+              "count": 3
+            },
+            {
+              "true": "local-deterministic",
+              "pred": "llm:light",
+              "count": 1
+            },
+            {
+              "true": "llm:advanced+verify",
+              "pred": "llm:medium",
+              "count": 1
+            },
+            {
+              "true": "clarify",
+              "pred": "llm:light",
+              "count": 1
+            }
+          ]
+        },
+        "winner": "Nomic"
+      }
+    },
+    "testing": {
+      "intent_category": {
+        "nomic_model": "cal_svc_C0.25_cw_balanced",
+        "bge_model": "logreg_C5.0_None",
+        "local_nomic": {
+          "cases": 1103,
+          "accuracy": 0.9438,
+          "macro_precision": 0.9178,
+          "macro_recall": 0.9167,
+          "macro_f1": 0.9055,
+          "worst_classes_by_f1": [
+            [
+              "financial_other",
+              {
+                "precision": 0.0714,
+                "recall": 0.1111,
+                "f1": 0.087,
+                "support": 9
+              }
+            ],
+            [
+              "multi_step_reasoning",
+              {
+                "precision": 1.0,
+                "recall": 0.4444,
+                "f1": 0.6154,
+                "support": 9
+              }
+            ],
+            [
+              "percentage",
+              {
+                "precision": 0.5,
+                "recall": 0.8889,
+                "f1": 0.64,
+                "support": 9
+              }
+            ],
+            [
+              "scientific",
+              {
+                "precision": 1.0,
+                "recall": 0.5424,
+                "f1": 0.7033,
+                "support": 59
+              }
+            ],
+            [
+              "factual",
+              {
+                "precision": 0.6,
+                "recall": 1.0,
+                "f1": 0.75,
+                "support": 9
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "ambiguous",
+              "pred": "unit_conversion",
+              "count": 19
+            },
+            {
+              "true": "scientific",
+              "pred": "financial_other",
+              "count": 13
+            },
+            {
+              "true": "scientific",
+              "pred": "arithmetic",
+              "count": 10
+            },
+            {
+              "true": "financial_other",
+              "pred": "percentage",
+              "count": 8
+            },
+            {
+              "true": "multi_step_reasoning",
+              "pred": "factual",
+              "count": 5
+            },
+            {
+              "true": "scientific",
+              "pred": "statistics",
+              "count": 4
+            },
+            {
+              "true": "percentage",
+              "pred": "arithmetic",
+              "count": 1
+            },
+            {
+              "true": "unsupported_current",
+              "pred": "factual",
+              "count": 1
+            },
+            {
+              "true": "unsupported_current",
+              "pred": "summarization",
+              "count": 1
+            }
+          ]
+        },
+        "colab_bge": {
+          "cases": 1103,
+          "accuracy": 0.8858,
+          "macro_precision": 0.9232,
+          "macro_recall": 0.9061,
+          "macro_f1": 0.8987,
+          "worst_classes_by_f1": [
+            [
+              "financial_other",
+              {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 9
+              }
+            ],
+            [
+              "scientific",
+              {
+                "precision": 1.0,
+                "recall": 0.2373,
+                "f1": 0.3836,
+                "support": 59
+              }
+            ],
+            [
+              "percentage",
+              {
+                "precision": 0.4706,
+                "recall": 0.8889,
+                "f1": 0.6154,
+                "support": 9
+              }
+            ],
+            [
+              "ambiguous",
+              {
+                "precision": 1.0,
+                "recall": 0.5566,
+                "f1": 0.7152,
+                "support": 106
+              }
+            ],
+            [
+              "document_calculation",
+              {
+                "precision": 1.0,
+                "recall": 0.5932,
+                "f1": 0.7447,
+                "support": 59
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "ambiguous",
+              "pred": "unit_conversion",
+              "count": 47
+            },
+            {
+              "true": "scientific",
+              "pred": "arithmetic",
+              "count": 45
+            },
+            {
+              "true": "document_calculation",
+              "pred": "document_qa",
+              "count": 24
+            },
+            {
+              "true": "financial_other",
+              "pred": "percentage",
+              "count": 9
+            },
+            {
+              "true": "percentage",
+              "pred": "arithmetic",
+              "count": 1
+            }
+          ]
+        },
+        "winner": "Nomic"
+      },
+      "complexity_level": {
+        "nomic_model": "logreg_C5.0_cw_balanced",
+        "bge_model": "logreg_C5.0_None",
+        "local_nomic": {
+          "cases": 1103,
+          "accuracy": 0.9501,
+          "macro_precision": 0.9687,
+          "macro_recall": 0.9657,
+          "macro_f1": 0.9661,
+          "worst_classes_by_f1": [
+            [
+              "simple",
+              {
+                "precision": 0.9897,
+                "recall": 0.906,
+                "f1": 0.946,
+                "support": 532
+              }
+            ],
+            [
+              "moderate",
+              {
+                "precision": 0.9164,
+                "recall": 0.991,
+                "f1": 0.9522,
+                "support": 553
+              }
+            ],
+            [
+              "complex",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 18
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "simple",
+              "pred": "moderate",
+              "count": 50
+            },
+            {
+              "true": "moderate",
+              "pred": "simple",
+              "count": 5
+            }
+          ]
+        },
+        "colab_bge": {
+          "cases": 1103,
+          "accuracy": 0.9556,
+          "macro_precision": 0.9722,
+          "macro_recall": 0.9694,
+          "macro_f1": 0.9698,
+          "worst_classes_by_f1": [
+            [
+              "simple",
+              {
+                "precision": 0.9939,
+                "recall": 0.9135,
+                "f1": 0.952,
+                "support": 532
+              }
+            ],
+            [
+              "moderate",
+              {
+                "precision": 0.9228,
+                "recall": 0.9946,
+                "f1": 0.9574,
+                "support": 553
+              }
+            ],
+            [
+              "complex",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 18
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "simple",
+              "pred": "moderate",
+              "count": 46
+            },
+            {
+              "true": "moderate",
+              "pred": "simple",
+              "count": 3
+            }
+          ]
+        },
+        "winner": "BGE"
+      },
+      "risk_level": {
+        "nomic_model": "logreg_C0.5_cw_balanced",
+        "bge_model": "logreg_C1.0_None",
+        "local_nomic": {
+          "cases": 1103,
+          "accuracy": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "worst_classes_by_f1": [
+            [
+              "low",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 1094
+              }
+            ],
+            [
+              "high",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 9
+              }
+            ]
+          ],
+          "top_confusions": [],
+          "high_risk_recall": 1.0,
+          "high_risk_fpr": 0.0
+        },
+        "colab_bge": {
+          "cases": 1103,
+          "accuracy": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "worst_classes_by_f1": [
+            [
+              "low",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 1094
+              }
+            ],
+            [
+              "high",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 9
+              }
+            ]
+          ],
+          "top_confusions": [],
+          "high_risk_recall": 1.0,
+          "high_risk_fpr": 0.0
+        },
+        "winner": "TIE"
+      },
+      "expected_execution_pathway": {
+        "nomic_model": "logreg_C2.0_cw_balanced",
+        "bge_model": "logreg_C1.0_balanced",
+        "local_nomic": {
+          "cases": 1103,
+          "accuracy": 0.9955,
+          "macro_precision": 0.9914,
+          "macro_recall": 0.983,
+          "macro_f1": 0.986,
+          "worst_classes_by_f1": [
+            [
+              "unsupported-current",
+              {
+                "precision": 1.0,
+                "recall": 0.7778,
+                "f1": 0.875,
+                "support": 9
+              }
+            ],
+            [
+              "llm:light",
+              {
+                "precision": 0.8889,
+                "recall": 1.0,
+                "f1": 0.9412,
+                "support": 32
+              }
+            ],
+            [
+              "llm:medium",
+              {
+                "precision": 1.0,
+                "recall": 0.987,
+                "f1": 0.9935,
+                "support": 77
+              }
+            ],
+            [
+              "clarify",
+              {
+                "precision": 0.9907,
+                "recall": 1.0,
+                "f1": 0.9953,
+                "support": 106
+              }
+            ],
+            [
+              "local-deterministic",
+              {
+                "precision": 1.0,
+                "recall": 0.9968,
+                "f1": 0.9984,
+                "support": 630
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "local-deterministic",
+              "pred": "llm:light",
+              "count": 2
+            },
+            {
+              "true": "unsupported-current",
+              "pred": "llm:light",
+              "count": 2
+            },
+            {
+              "true": "llm:medium",
+              "pred": "clarify",
+              "count": 1
+            }
+          ]
+        },
+        "colab_bge": {
+          "cases": 1103,
+          "accuracy": 0.9483,
+          "macro_precision": 0.9847,
+          "macro_recall": 0.9562,
+          "macro_f1": 0.9649,
+          "worst_classes_by_f1": [
+            [
+              "clarify",
+              {
+                "precision": 1.0,
+                "recall": 0.5566,
+                "f1": 0.7152,
+                "support": 106
+              }
+            ],
+            [
+              "rag-local-calc",
+              {
+                "precision": 1.0,
+                "recall": 0.8305,
+                "f1": 0.9074,
+                "support": 59
+              }
+            ],
+            [
+              "rag-local-extractive",
+              {
+                "precision": 0.8551,
+                "recall": 1.0,
+                "f1": 0.9219,
+                "support": 59
+              }
+            ],
+            [
+              "local-deterministic",
+              {
+                "precision": 0.9306,
+                "recall": 1.0,
+                "f1": 0.964,
+                "support": 630
+              }
+            ],
+            [
+              "llm:medium",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 77
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "clarify",
+              "pred": "local-deterministic",
+              "count": 47
+            },
+            {
+              "true": "rag-local-calc",
+              "pred": "rag-local-extractive",
+              "count": 10
+            }
+          ]
+        },
+        "winner": "Nomic"
+      }
+    },
+    "final": {
+      "intent_category": {
+        "nomic_model": "cal_svc_C0.25_cw_balanced",
+        "bge_model": "logreg_C5.0_None",
+        "local_nomic": {
+          "cases": 87,
+          "accuracy": 0.977,
+          "macro_precision": 0.9862,
+          "macro_recall": 0.977,
+          "macro_f1": 0.9776,
+          "worst_classes_by_f1": [
+            [
+              "factual",
+              {
+                "precision": 0.6,
+                "recall": 1.0,
+                "f1": 0.75,
+                "support": 3
+              }
+            ],
+            [
+              "ambiguous",
+              {
+                "precision": 1.0,
+                "recall": 0.6667,
+                "f1": 0.8,
+                "support": 3
+              }
+            ],
+            [
+              "multi_step_reasoning",
+              {
+                "precision": 1.0,
+                "recall": 0.6667,
+                "f1": 0.8,
+                "support": 3
+              }
+            ],
+            [
+              "algebra",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 3
+              }
+            ],
+            [
+              "arithmetic",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 3
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "multi_step_reasoning",
+              "pred": "factual",
+              "count": 1
+            },
+            {
+              "true": "ambiguous",
+              "pred": "factual",
+              "count": 1
+            }
+          ]
+        },
+        "colab_bge": {
+          "cases": 87,
+          "accuracy": 0.9655,
+          "macro_precision": 0.9741,
+          "macro_recall": 0.9655,
+          "macro_f1": 0.9645,
+          "worst_classes_by_f1": [
+            [
+              "multi_step_reasoning",
+              {
+                "precision": 1.0,
+                "recall": 0.6667,
+                "f1": 0.8,
+                "support": 3
+              }
+            ],
+            [
+              "scientific",
+              {
+                "precision": 1.0,
+                "recall": 0.6667,
+                "f1": 0.8,
+                "support": 3
+              }
+            ],
+            [
+              "simple_interest",
+              {
+                "precision": 1.0,
+                "recall": 0.6667,
+                "f1": 0.8,
+                "support": 3
+              }
+            ],
+            [
+              "ambiguous",
+              {
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.8571,
+                "support": 3
+              }
+            ],
+            [
+              "arithmetic",
+              {
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.8571,
+                "support": 3
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "scientific",
+              "pred": "arithmetic",
+              "count": 1
+            },
+            {
+              "true": "simple_interest",
+              "pred": "ambiguous",
+              "count": 1
+            },
+            {
+              "true": "multi_step_reasoning",
+              "pred": "factual",
+              "count": 1
+            }
+          ]
+        },
+        "winner": "Nomic"
+      },
+      "complexity_level": {
+        "nomic_model": "logreg_C5.0_cw_balanced",
+        "bge_model": "logreg_C5.0_None",
+        "local_nomic": {
+          "cases": 87,
+          "accuracy": 0.977,
+          "macro_precision": 0.9468,
+          "macro_recall": 0.982,
+          "macro_f1": 0.963,
+          "worst_classes_by_f1": [
+            [
+              "complex",
+              {
+                "precision": 0.875,
+                "recall": 1.0,
+                "f1": 0.9333,
+                "support": 7
+              }
+            ],
+            [
+              "simple",
+              {
+                "precision": 0.9655,
+                "recall": 0.9655,
+                "f1": 0.9655,
+                "support": 29
+              }
+            ],
+            [
+              "moderate",
+              {
+                "precision": 1.0,
+                "recall": 0.9804,
+                "f1": 0.9901,
+                "support": 51
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "simple",
+              "pred": "complex",
+              "count": 1
+            },
+            {
+              "true": "moderate",
+              "pred": "simple",
+              "count": 1
+            }
+          ]
+        },
+        "colab_bge": {
+          "cases": 87,
+          "accuracy": 0.9425,
+          "macro_precision": 0.9544,
+          "macro_recall": 0.9213,
+          "macro_f1": 0.9356,
+          "worst_classes_by_f1": [
+            [
+              "complex",
+              {
+                "precision": 1.0,
+                "recall": 0.8571,
+                "f1": 0.9231,
+                "support": 7
+              }
+            ],
+            [
+              "simple",
+              {
+                "precision": 0.9032,
+                "recall": 0.9655,
+                "f1": 0.9333,
+                "support": 29
+              }
+            ],
+            [
+              "moderate",
+              {
+                "precision": 0.96,
+                "recall": 0.9412,
+                "f1": 0.9505,
+                "support": 51
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "moderate",
+              "pred": "simple",
+              "count": 3
+            },
+            {
+              "true": "simple",
+              "pred": "moderate",
+              "count": 1
+            },
+            {
+              "true": "complex",
+              "pred": "moderate",
+              "count": 1
+            }
+          ]
+        },
+        "winner": "Nomic"
+      },
+      "risk_level": {
+        "nomic_model": "logreg_C0.5_cw_balanced",
+        "bge_model": "logreg_C1.0_None",
+        "local_nomic": {
+          "cases": 87,
+          "accuracy": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "worst_classes_by_f1": [
+            [
+              "low",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 83
+              }
+            ],
+            [
+              "high",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 4
+              }
+            ]
+          ],
+          "top_confusions": [],
+          "high_risk_recall": 1.0,
+          "high_risk_fpr": 0.0
+        },
+        "colab_bge": {
+          "cases": 87,
+          "accuracy": 0.9885,
+          "macro_precision": 0.994,
+          "macro_recall": 0.875,
+          "macro_f1": 0.9256,
+          "worst_classes_by_f1": [
+            [
+              "high",
+              {
+                "precision": 1.0,
+                "recall": 0.75,
+                "f1": 0.8571,
+                "support": 4
+              }
+            ],
+            [
+              "low",
+              {
+                "precision": 0.9881,
+                "recall": 1.0,
+                "f1": 0.994,
+                "support": 83
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "high",
+              "pred": "low",
+              "count": 1
+            }
+          ],
+          "high_risk_recall": 0.75,
+          "high_risk_fpr": 0.0
+        },
+        "winner": "Nomic"
+      },
+      "expected_execution_pathway": {
+        "nomic_model": "logreg_C2.0_cw_balanced",
+        "bge_model": "logreg_C1.0_balanced",
+        "local_nomic": {
+          "cases": 87,
+          "accuracy": 0.9885,
+          "macro_precision": 0.9929,
+          "macro_recall": 0.9881,
+          "macro_f1": 0.9897,
+          "worst_classes_by_f1": [
+            [
+              "llm:advanced+verify",
+              {
+                "precision": 1.0,
+                "recall": 0.8333,
+                "f1": 0.9091,
+                "support": 6
+              }
+            ],
+            [
+              "llm:medium",
+              {
+                "precision": 0.9,
+                "recall": 1.0,
+                "f1": 0.9474,
+                "support": 9
+              }
+            ],
+            [
+              "local-deterministic",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 27
+              }
+            ],
+            [
+              "llm:light",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 12
+              }
+            ],
+            [
+              "vision:medium",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 6
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "llm:advanced+verify",
+              "pred": "llm:medium",
+              "count": 1
+            }
+          ]
+        },
+        "colab_bge": {
+          "cases": 87,
+          "accuracy": 0.9655,
+          "macro_precision": 0.9631,
+          "macro_recall": 0.9676,
+          "macro_f1": 0.9651,
+          "worst_classes_by_f1": [
+            [
+              "clarify",
+              {
+                "precision": 0.6667,
+                "recall": 0.6667,
+                "f1": 0.6667,
+                "support": 3
+              }
+            ],
+            [
+              "llm:light",
+              {
+                "precision": 0.9167,
+                "recall": 0.9167,
+                "f1": 0.9167,
+                "support": 12
+              }
+            ],
+            [
+              "llm:medium",
+              {
+                "precision": 0.9,
+                "recall": 1.0,
+                "f1": 0.9474,
+                "support": 9
+              }
+            ],
+            [
+              "local-deterministic",
+              {
+                "precision": 1.0,
+                "recall": 0.963,
+                "f1": 0.9811,
+                "support": 27
+              }
+            ],
+            [
+              "llm:advanced+verify",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 6
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "llm:light",
+              "pred": "llm:medium",
+              "count": 1
+            },
+            {
+              "true": "local-deterministic",
+              "pred": "clarify",
+              "count": 1
+            },
+            {
+              "true": "clarify",
+              "pred": "llm:light",
+              "count": 1
+            }
+          ]
+        },
+        "winner": "Nomic"
+      }
+    }
+  },
+  "track_b_expanded": {
+    "validation": {
+      "intent_category": {
+        "nomic_model": "cal_svc_C0.5_cw_None",
+        "bge_model": "logreg_C10.0_None",
+        "local_nomic": {
+          "cases": 1103,
+          "accuracy": 0.8413,
+          "macro_precision": 0.848,
+          "macro_recall": 0.878,
+          "macro_f1": 0.8256,
+          "worst_classes_by_f1": [
+            [
+              "financial_other",
+              {
+                "precision": 0.0227,
+                "recall": 0.1111,
+                "f1": 0.0377,
+                "support": 9
+              }
+            ],
+            [
+              "percentage",
+              {
+                "precision": 0.1343,
+                "recall": 1.0,
+                "f1": 0.2368,
+                "support": 9
+              }
+            ],
+            [
+              "statistics",
+              {
+                "precision": 0.2143,
+                "recall": 1.0,
+                "f1": 0.3529,
+                "support": 9
+              }
+            ],
+            [
+              "scientific",
+              {
+                "precision": 1.0,
+                "recall": 0.2373,
+                "f1": 0.3836,
+                "support": 59
+              }
+            ],
+            [
+              "unsupported_current",
+              {
+                "precision": 0.5294,
+                "recall": 0.4737,
+                "f1": 0.5,
+                "support": 19
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "arithmetic",
+              "pred": "percentage",
+              "count": 50
+            },
+            {
+              "true": "scientific",
+              "pred": "statistics",
+              "count": 33
+            },
+            {
+              "true": "unsupported_current",
+              "pred": "financial_other",
+              "count": 10
+            },
+            {
+              "true": "ambiguous",
+              "pred": "financial_other",
+              "count": 10
+            },
+            {
+              "true": "multi_step_reasoning",
+              "pred": "financial_other",
+              "count": 10
+            },
+            {
+              "true": "arithmetic",
+              "pred": "algebra",
+              "count": 9
+            },
+            {
+              "true": "financial_other",
+              "pred": "percentage",
+              "count": 8
+            },
+            {
+              "true": "high_risk",
+              "pred": "multi_step_reasoning",
+              "count": 8
+            },
+            {
+              "true": "high_risk",
+              "pred": "financial_other",
+              "count": 8
+            },
+            {
+              "true": "high_risk",
+              "pred": "unsupported_current",
+              "count": 8
+            }
+          ]
+        },
+        "colab_bge": {
+          "cases": 1103,
+          "accuracy": 0.8422,
+          "macro_precision": 0.8448,
+          "macro_recall": 0.8641,
+          "macro_f1": 0.8093,
+          "worst_classes_by_f1": [
+            [
+              "document_comparison",
+              {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 9
+              }
+            ],
+            [
+              "percentage",
+              {
+                "precision": 0.1475,
+                "recall": 1.0,
+                "f1": 0.2571,
+                "support": 9
+              }
+            ],
+            [
+              "scientific",
+              {
+                "precision": 1.0,
+                "recall": 0.1525,
+                "f1": 0.2647,
+                "support": 59
+              }
+            ],
+            [
+              "financial_other",
+              {
+                "precision": 0.2692,
+                "recall": 0.7778,
+                "f1": 0.4,
+                "support": 9
+              }
+            ],
+            [
+              "document_summary",
+              {
+                "precision": 1.0,
+                "recall": 0.3333,
+                "f1": 0.5,
+                "support": 9
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "scientific",
+              "pred": "arithmetic",
+              "count": 50
+            },
+            {
+              "true": "arithmetic",
+              "pred": "percentage",
+              "count": 50
+            },
+            {
+              "true": "high_risk",
+              "pred": "multi_step_reasoning",
+              "count": 19
+            },
+            {
+              "true": "multi_step_reasoning",
+              "pred": "financial_other",
+              "count": 10
+            },
+            {
+              "true": "arithmetic",
+              "pred": "algebra",
+              "count": 9
+            },
+            {
+              "true": "document_comparison",
+              "pred": "document_calculation",
+              "count": 9
+            },
+            {
+              "true": "ambiguous",
+              "pred": "translation",
+              "count": 9
+            },
+            {
+              "true": "high_risk",
+              "pred": "financial_other",
+              "count": 8
+            },
+            {
+              "true": "document_summary",
+              "pred": "document_qa",
+              "count": 6
+            },
+            {
+              "true": "financial_other",
+              "pred": "percentage",
+              "count": 2
+            }
+          ]
+        },
+        "winner": "BGE"
+      },
+      "complexity_level": {
+        "nomic_model": "logreg_C5.0_cw_balanced",
+        "bge_model": "logreg_C1.0_None",
+        "local_nomic": {
+          "cases": 1103,
+          "accuracy": 0.9764,
+          "macro_precision": 0.9838,
+          "macro_recall": 0.887,
+          "macro_f1": 0.9252,
+          "worst_classes_by_f1": [
+            [
+              "complex",
+              {
+                "precision": 1.0,
+                "recall": 0.68,
+                "f1": 0.8095,
+                "support": 50
+              }
+            ],
+            [
+              "simple",
+              {
+                "precision": 0.9684,
+                "recall": 0.983,
+                "f1": 0.9757,
+                "support": 530
+              }
+            ],
+            [
+              "moderate",
+              {
+                "precision": 0.9831,
+                "recall": 0.9981,
+                "f1": 0.9905,
+                "support": 523
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "complex",
+              "pred": "simple",
+              "count": 16
+            },
+            {
+              "true": "simple",
+              "pred": "moderate",
+              "count": 9
+            },
+            {
+              "true": "moderate",
+              "pred": "simple",
+              "count": 1
+            }
+          ]
+        },
+        "colab_bge": {
+          "cases": 1103,
+          "accuracy": 0.9211,
+          "macro_precision": 0.9363,
+          "macro_recall": 0.8788,
+          "macro_f1": 0.9017,
+          "worst_classes_by_f1": [
+            [
+              "complex",
+              {
+                "precision": 0.9512,
+                "recall": 0.78,
+                "f1": 0.8571,
+                "support": 50
+              }
+            ],
+            [
+              "moderate",
+              {
+                "precision": 0.8621,
+                "recall": 0.9924,
+                "f1": 0.9227,
+                "support": 523
+              }
+            ],
+            [
+              "simple",
+              {
+                "precision": 0.9957,
+                "recall": 0.8642,
+                "f1": 0.9253,
+                "support": 530
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "simple",
+              "pred": "moderate",
+              "count": 72
+            },
+            {
+              "true": "complex",
+              "pred": "moderate",
+              "count": 11
+            },
+            {
+              "true": "moderate",
+              "pred": "simple",
+              "count": 2
+            },
+            {
+              "true": "moderate",
+              "pred": "complex",
+              "count": 2
+            }
+          ]
+        },
+        "winner": "Nomic"
+      },
+      "risk_level": {
+        "nomic_model": "logreg_C0.5_cw_None",
+        "bge_model": "logreg_C5.0_balanced",
+        "local_nomic": {
+          "cases": 1103,
+          "accuracy": 0.9782,
+          "macro_precision": 0.989,
+          "macro_recall": 0.7073,
+          "macro_f1": 0.7875,
+          "worst_classes_by_f1": [
+            [
+              "high",
+              {
+                "precision": 1.0,
+                "recall": 0.4146,
+                "f1": 0.5862,
+                "support": 41
+              }
+            ],
+            [
+              "low",
+              {
+                "precision": 0.9779,
+                "recall": 1.0,
+                "f1": 0.9888,
+                "support": 1062
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "high",
+              "pred": "low",
+              "count": 24
+            }
+          ],
+          "high_risk_recall": 0.4146,
+          "high_risk_fpr": 0.0
+        },
+        "colab_bge": {
+          "cases": 1103,
+          "accuracy": 0.9855,
+          "macro_precision": 0.9926,
+          "macro_recall": 0.8049,
+          "macro_f1": 0.875,
+          "worst_classes_by_f1": [
+            [
+              "high",
+              {
+                "precision": 1.0,
+                "recall": 0.6098,
+                "f1": 0.7576,
+                "support": 41
+              }
+            ],
+            [
+              "low",
+              {
+                "precision": 0.9852,
+                "recall": 1.0,
+                "f1": 0.9925,
+                "support": 1062
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "high",
+              "pred": "low",
+              "count": 16
+            }
+          ],
+          "high_risk_recall": 0.6098,
+          "high_risk_fpr": 0.0
+        },
+        "winner": "BGE"
+      },
+      "expected_execution_pathway": {
+        "nomic_model": "logreg_C1.0_cw_balanced",
+        "bge_model": "logreg_C10.0_balanced",
+        "local_nomic": {
+          "cases": 1103,
+          "accuracy": 0.9039,
+          "macro_precision": 0.8536,
+          "macro_recall": 0.8228,
+          "macro_f1": 0.831,
+          "worst_classes_by_f1": [
+            [
+              "llm:medium+verify",
+              {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 10
+              }
+            ],
+            [
+              "llm:medium",
+              {
+                "precision": 0.75,
+                "recall": 0.3506,
+                "f1": 0.4779,
+                "support": 77
+              }
+            ],
+            [
+              "unsupported-current",
+              {
+                "precision": 0.5294,
+                "recall": 0.4737,
+                "f1": 0.5,
+                "support": 19
+              }
+            ],
+            [
+              "llm:advanced+verify",
+              {
+                "precision": 0.7143,
+                "recall": 0.5,
+                "f1": 0.5882,
+                "support": 50
+              }
+            ],
+            [
+              "llm:light",
+              {
+                "precision": 0.8,
+                "recall": 1.0,
+                "f1": 0.8889,
+                "support": 44
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "llm:medium",
+              "pred": "local-deterministic",
+              "count": 50
+            },
+            {
+              "true": "clarify",
+              "pred": "llm:light",
+              "count": 11
+            },
+            {
+              "true": "unsupported-current",
+              "pred": "llm:advanced+verify",
+              "count": 10
+            },
+            {
+              "true": "llm:medium+verify",
+              "pred": "local-deterministic",
+              "count": 10
+            },
+            {
+              "true": "llm:advanced+verify",
+              "pred": "llm:medium",
+              "count": 9
+            },
+            {
+              "true": "llm:advanced+verify",
+              "pred": "local-deterministic",
+              "count": 8
+            },
+            {
+              "true": "llm:advanced+verify",
+              "pred": "unsupported-current",
+              "count": 8
+            }
+          ]
+        },
+        "colab_bge": {
+          "cases": 1103,
+          "accuracy": 0.9148,
+          "macro_precision": 0.7959,
+          "macro_recall": 0.7798,
+          "macro_f1": 0.7678,
+          "worst_classes_by_f1": [
+            [
+              "llm:medium+verify",
+              {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 10
+              }
+            ],
+            [
+              "rag-local-field-comparison",
+              {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 9
+              }
+            ],
+            [
+              "llm:medium",
+              {
+                "precision": 0.9643,
+                "recall": 0.3506,
+                "f1": 0.5143,
+                "support": 77
+              }
+            ],
+            [
+              "rag-local-calc",
+              {
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6667,
+                "support": 9
+              }
+            ],
+            [
+              "rag:medium",
+              {
+                "precision": 1.0,
+                "recall": 0.5556,
+                "f1": 0.7143,
+                "support": 9
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "llm:medium",
+              "pred": "local-deterministic",
+              "count": 40
+            },
+            {
+              "true": "llm:medium",
+              "pred": "llm:advanced+verify",
+              "count": 10
+            },
+            {
+              "true": "rag-local-field-comparison",
+              "pred": "rag-local-calc",
+              "count": 9
+            },
+            {
+              "true": "clarify",
+              "pred": "llm:light",
+              "count": 9
+            },
+            {
+              "true": "llm:advanced+verify",
+              "pred": "local-deterministic",
+              "count": 8
+            },
+            {
+              "true": "llm:medium+verify",
+              "pred": "local-deterministic",
+              "count": 8
+            },
+            {
+              "true": "rag:medium",
+              "pred": "rag-local-extractive",
+              "count": 4
+            },
+            {
+              "true": "audio:local-whisper",
+              "pred": "audio:medium",
+              "count": 2
+            },
+            {
+              "true": "llm:medium+verify",
+              "pred": "llm:advanced+verify",
+              "count": 2
+            },
+            {
+              "true": "llm:advanced+verify",
+              "pred": "llm:medium",
+              "count": 1
+            }
+          ]
+        },
+        "winner": "BGE"
+      }
+    },
+    "testing": {
+      "intent_category": {
+        "nomic_model": "cal_svc_C0.5_cw_None",
+        "bge_model": "logreg_C10.0_None",
+        "local_nomic": {
+          "cases": 1203,
+          "accuracy": 0.9194,
+          "macro_precision": 0.9111,
+          "macro_recall": 0.9264,
+          "macro_f1": 0.9043,
+          "worst_classes_by_f1": [
+            [
+              "financial_other",
+              {
+                "precision": 0.1481,
+                "recall": 0.4444,
+                "f1": 0.2222,
+                "support": 9
+              }
+            ],
+            [
+              "complex_reasoning",
+              {
+                "precision": 0.4737,
+                "recall": 1.0,
+                "f1": 0.6429,
+                "support": 9
+              }
+            ],
+            [
+              "scientific",
+              {
+                "precision": 1.0,
+                "recall": 0.5254,
+                "f1": 0.6889,
+                "support": 59
+              }
+            ],
+            [
+              "percentage",
+              {
+                "precision": 0.6154,
+                "recall": 0.8889,
+                "f1": 0.7273,
+                "support": 9
+              }
+            ],
+            [
+              "ambiguous",
+              {
+                "precision": 1.0,
+                "recall": 0.6034,
+                "f1": 0.7527,
+                "support": 116
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "ambiguous",
+              "pred": "unit_conversion",
+              "count": 36
+            },
+            {
+              "true": "scientific",
+              "pred": "financial_other",
+              "count": 15
+            },
+            {
+              "true": "ambiguous",
+              "pred": "complex_reasoning",
+              "count": 10
+            },
+            {
+              "true": "scientific",
+              "pred": "arithmetic",
+              "count": 9
+            },
+            {
+              "true": "high_risk",
+              "pred": "financial_other",
+              "count": 8
+            },
+            {
+              "true": "multi_step_reasoning",
+              "pred": "factual",
+              "count": 7
+            },
+            {
+              "true": "financial_other",
+              "pred": "percentage",
+              "count": 5
+            },
+            {
+              "true": "scientific",
+              "pred": "statistics",
+              "count": 3
+            },
+            {
+              "true": "scientific",
+              "pred": "factual",
+              "count": 1
+            },
+            {
+              "true": "percentage",
+              "pred": "arithmetic",
+              "count": 1
+            }
+          ]
+        },
+        "colab_bge": {
+          "cases": 1203,
+          "accuracy": 0.8778,
+          "macro_precision": 0.9209,
+          "macro_recall": 0.9025,
+          "macro_f1": 0.8937,
+          "worst_classes_by_f1": [
+            [
+              "financial_other",
+              {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 9
+              }
+            ],
+            [
+              "scientific",
+              {
+                "precision": 1.0,
+                "recall": 0.2373,
+                "f1": 0.3836,
+                "support": 59
+              }
+            ],
+            [
+              "percentage",
+              {
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6667,
+                "support": 9
+              }
+            ],
+            [
+              "ambiguous",
+              {
+                "precision": 1.0,
+                "recall": 0.5086,
+                "f1": 0.6743,
+                "support": 116
+              }
+            ],
+            [
+              "document_calculation",
+              {
+                "precision": 1.0,
+                "recall": 0.5254,
+                "f1": 0.6889,
+                "support": 59
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "ambiguous",
+              "pred": "unit_conversion",
+              "count": 47
+            },
+            {
+              "true": "scientific",
+              "pred": "arithmetic",
+              "count": 45
+            },
+            {
+              "true": "document_calculation",
+              "pred": "document_qa",
+              "count": 28
+            },
+            {
+              "true": "ambiguous",
+              "pred": "coding",
+              "count": 10
+            },
+            {
+              "true": "financial_other",
+              "pred": "percentage",
+              "count": 9
+            },
+            {
+              "true": "high_risk",
+              "pred": "financial_other",
+              "count": 8
+            }
+          ]
+        },
+        "winner": "Nomic"
+      },
+      "complexity_level": {
+        "nomic_model": "logreg_C5.0_cw_balanced",
+        "bge_model": "logreg_C1.0_None",
+        "local_nomic": {
+          "cases": 1203,
+          "accuracy": 0.9235,
+          "macro_precision": 0.8904,
+          "macro_recall": 0.8982,
+          "macro_f1": 0.8933,
+          "worst_classes_by_f1": [
+            [
+              "complex",
+              {
+                "precision": 0.8077,
+                "recall": 0.84,
+                "f1": 0.8235,
+                "support": 50
+              }
+            ],
+            [
+              "moderate",
+              {
+                "precision": 0.8898,
+                "recall": 0.9581,
+                "f1": 0.9227,
+                "support": 573
+              }
+            ],
+            [
+              "simple",
+              {
+                "precision": 0.9738,
+                "recall": 0.8966,
+                "f1": 0.9336,
+                "support": 580
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "simple",
+              "pred": "moderate",
+              "count": 60
+            },
+            {
+              "true": "moderate",
+              "pred": "simple",
+              "count": 14
+            },
+            {
+              "true": "moderate",
+              "pred": "complex",
+              "count": 10
+            },
+            {
+              "true": "complex",
+              "pred": "moderate",
+              "count": 8
+            }
+          ]
+        },
+        "colab_bge": {
+          "cases": 1203,
+          "accuracy": 0.9393,
+          "macro_precision": 0.9592,
+          "macro_recall": 0.9092,
+          "macro_f1": 0.9312,
+          "worst_classes_by_f1": [
+            [
+              "complex",
+              {
+                "precision": 1.0,
+                "recall": 0.84,
+                "f1": 0.913,
+                "support": 50
+              }
+            ],
+            [
+              "simple",
+              {
+                "precision": 0.9651,
+                "recall": 0.9069,
+                "f1": 0.9351,
+                "support": 580
+              }
+            ],
+            [
+              "moderate",
+              {
+                "precision": 0.9123,
+                "recall": 0.9808,
+                "f1": 0.9453,
+                "support": 573
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "simple",
+              "pred": "moderate",
+              "count": 54
+            },
+            {
+              "true": "moderate",
+              "pred": "simple",
+              "count": 11
+            },
+            {
+              "true": "complex",
+              "pred": "simple",
+              "count": 8
+            }
+          ]
+        },
+        "winner": "BGE"
+      },
+      "risk_level": {
+        "nomic_model": "logreg_C0.5_cw_None",
+        "bge_model": "logreg_C5.0_balanced",
+        "local_nomic": {
+          "cases": 1203,
+          "accuracy": 0.9933,
+          "macro_precision": 0.9966,
+          "macro_recall": 0.9024,
+          "macro_f1": 0.9442,
+          "worst_classes_by_f1": [
+            [
+              "high",
+              {
+                "precision": 1.0,
+                "recall": 0.8049,
+                "f1": 0.8919,
+                "support": 41
+              }
+            ],
+            [
+              "low",
+              {
+                "precision": 0.9932,
+                "recall": 1.0,
+                "f1": 0.9966,
+                "support": 1162
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "high",
+              "pred": "low",
+              "count": 8
+            }
+          ],
+          "high_risk_recall": 0.8049,
+          "high_risk_fpr": 0.0
+        },
+        "colab_bge": {
+          "cases": 1203,
+          "accuracy": 0.9892,
+          "macro_precision": 0.9308,
+          "macro_recall": 0.9003,
+          "macro_f1": 0.9149,
+          "worst_classes_by_f1": [
+            [
+              "high",
+              {
+                "precision": 0.8684,
+                "recall": 0.8049,
+                "f1": 0.8354,
+                "support": 41
+              }
+            ],
+            [
+              "low",
+              {
+                "precision": 0.9931,
+                "recall": 0.9957,
+                "f1": 0.9944,
+                "support": 1162
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "high",
+              "pred": "low",
+              "count": 8
+            },
+            {
+              "true": "low",
+              "pred": "high",
+              "count": 5
+            }
+          ],
+          "high_risk_recall": 0.8049,
+          "high_risk_fpr": 0.0043
+        },
+        "winner": "Nomic"
+      },
+      "expected_execution_pathway": {
+        "nomic_model": "logreg_C1.0_cw_balanced",
+        "bge_model": "logreg_C10.0_balanced",
+        "local_nomic": {
+          "cases": 1203,
+          "accuracy": 0.9734,
+          "macro_precision": 0.9118,
+          "macro_recall": 0.9153,
+          "macro_f1": 0.9129,
+          "worst_classes_by_f1": [
+            [
+              "llm:medium+verify",
+              {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 10
+              }
+            ],
+            [
+              "llm:advanced+verify",
+              {
+                "precision": 0.8077,
+                "recall": 0.84,
+                "f1": 0.8235,
+                "support": 50
+              }
+            ],
+            [
+              "llm:medium",
+              {
+                "precision": 0.8851,
+                "recall": 1.0,
+                "f1": 0.939,
+                "support": 77
+              }
+            ],
+            [
+              "unsupported-current",
+              {
+                "precision": 1.0,
+                "recall": 0.8947,
+                "f1": 0.9444,
+                "support": 19
+              }
+            ],
+            [
+              "llm:light",
+              {
+                "precision": 0.9091,
+                "recall": 1.0,
+                "f1": 0.9524,
+                "support": 40
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "clarify",
+              "pred": "llm:medium",
+              "count": 10
+            },
+            {
+              "true": "llm:medium+verify",
+              "pred": "llm:advanced+verify",
+              "count": 10
+            },
+            {
+              "true": "llm:advanced+verify",
+              "pred": "local-deterministic",
+              "count": 8
+            },
+            {
+              "true": "local-deterministic",
+              "pred": "llm:light",
+              "count": 2
+            },
+            {
+              "true": "unsupported-current",
+              "pred": "llm:light",
+              "count": 2
+            }
+          ]
+        },
+        "colab_bge": {
+          "cases": 1203,
+          "accuracy": 0.9111,
+          "macro_precision": 0.9025,
+          "macro_recall": 0.8629,
+          "macro_f1": 0.8682,
+          "worst_classes_by_f1": [
+            [
+              "llm:medium+verify",
+              {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 10
+              }
+            ],
+            [
+              "rag-local-calc",
+              {
+                "precision": 1.0,
+                "recall": 0.4576,
+                "f1": 0.6279,
+                "support": 59
+              }
+            ],
+            [
+              "clarify",
+              {
+                "precision": 1.0,
+                "recall": 0.5086,
+                "f1": 0.6743,
+                "support": 116
+              }
+            ],
+            [
+              "rag-local-extractive",
+              {
+                "precision": 0.6484,
+                "recall": 1.0,
+                "f1": 0.7867,
+                "support": 59
+              }
+            ],
+            [
+              "llm:advanced+verify",
+              {
+                "precision": 1.0,
+                "recall": 0.84,
+                "f1": 0.913,
+                "support": 50
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "clarify",
+              "pred": "local-deterministic",
+              "count": 47
+            },
+            {
+              "true": "rag-local-calc",
+              "pred": "rag-local-extractive",
+              "count": 32
+            },
+            {
+              "true": "clarify",
+              "pred": "llm:medium",
+              "count": 10
+            },
+            {
+              "true": "llm:medium+verify",
+              "pred": "local-deterministic",
+              "count": 10
+            },
+            {
+              "true": "llm:advanced+verify",
+              "pred": "local-deterministic",
+              "count": 8
+            }
+          ]
+        },
+        "winner": "Nomic"
+      }
+    },
+    "final": {
+      "intent_category": {
+        "nomic_model": "cal_svc_C0.5_cw_None",
+        "bge_model": "logreg_C10.0_None",
+        "local_nomic": {
+          "cases": 87,
+          "accuracy": 0.9885,
+          "macro_precision": 0.9914,
+          "macro_recall": 0.9885,
+          "macro_f1": 0.9882,
+          "worst_classes_by_f1": [
+            [
+              "multi_step_reasoning",
+              {
+                "precision": 1.0,
+                "recall": 0.6667,
+                "f1": 0.8,
+                "support": 3
+              }
+            ],
+            [
+              "factual",
+              {
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.8571,
+                "support": 3
+              }
+            ],
+            [
+              "algebra",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 3
+              }
+            ],
+            [
+              "ambiguous",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 3
+              }
+            ],
+            [
+              "arithmetic",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 3
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "multi_step_reasoning",
+              "pred": "factual",
+              "count": 1
+            }
+          ]
+        },
+        "colab_bge": {
+          "cases": 87,
+          "accuracy": 0.9655,
+          "macro_precision": 0.9741,
+          "macro_recall": 0.9655,
+          "macro_f1": 0.9645,
+          "worst_classes_by_f1": [
+            [
+              "multi_step_reasoning",
+              {
+                "precision": 1.0,
+                "recall": 0.6667,
+                "f1": 0.8,
+                "support": 3
+              }
+            ],
+            [
+              "scientific",
+              {
+                "precision": 1.0,
+                "recall": 0.6667,
+                "f1": 0.8,
+                "support": 3
+              }
+            ],
+            [
+              "simple_interest",
+              {
+                "precision": 1.0,
+                "recall": 0.6667,
+                "f1": 0.8,
+                "support": 3
+              }
+            ],
+            [
+              "ambiguous",
+              {
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.8571,
+                "support": 3
+              }
+            ],
+            [
+              "arithmetic",
+              {
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.8571,
+                "support": 3
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "scientific",
+              "pred": "arithmetic",
+              "count": 1
+            },
+            {
+              "true": "simple_interest",
+              "pred": "ambiguous",
+              "count": 1
+            },
+            {
+              "true": "multi_step_reasoning",
+              "pred": "factual",
+              "count": 1
+            }
+          ]
+        },
+        "winner": "Nomic"
+      },
+      "complexity_level": {
+        "nomic_model": "logreg_C5.0_cw_balanced",
+        "bge_model": "logreg_C1.0_None",
+        "local_nomic": {
+          "cases": 87,
+          "accuracy": 0.9655,
+          "macro_precision": 0.9361,
+          "macro_recall": 0.9754,
+          "macro_f1": 0.9542,
+          "worst_classes_by_f1": [
+            [
+              "complex",
+              {
+                "precision": 0.875,
+                "recall": 1.0,
+                "f1": 0.9333,
+                "support": 7
+              }
+            ],
+            [
+              "simple",
+              {
+                "precision": 0.9333,
+                "recall": 0.9655,
+                "f1": 0.9492,
+                "support": 29
+              }
+            ],
+            [
+              "moderate",
+              {
+                "precision": 1.0,
+                "recall": 0.9608,
+                "f1": 0.98,
+                "support": 51
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "moderate",
+              "pred": "simple",
+              "count": 2
+            },
+            {
+              "true": "simple",
+              "pred": "complex",
+              "count": 1
+            }
+          ]
+        },
+        "colab_bge": {
+          "cases": 87,
+          "accuracy": 0.9195,
+          "macro_precision": 0.9387,
+          "macro_recall": 0.826,
+          "macro_f1": 0.8622,
+          "worst_classes_by_f1": [
+            [
+              "complex",
+              {
+                "precision": 1.0,
+                "recall": 0.5714,
+                "f1": 0.7273,
+                "support": 7
+              }
+            ],
+            [
+              "simple",
+              {
+                "precision": 0.875,
+                "recall": 0.9655,
+                "f1": 0.918,
+                "support": 29
+              }
+            ],
+            [
+              "moderate",
+              {
+                "precision": 0.9412,
+                "recall": 0.9412,
+                "f1": 0.9412,
+                "support": 51
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "moderate",
+              "pred": "simple",
+              "count": 3
+            },
+            {
+              "true": "complex",
+              "pred": "moderate",
+              "count": 2
+            },
+            {
+              "true": "simple",
+              "pred": "moderate",
+              "count": 1
+            },
+            {
+              "true": "complex",
+              "pred": "simple",
+              "count": 1
+            }
+          ]
+        },
+        "winner": "Nomic"
+      },
+      "risk_level": {
+        "nomic_model": "logreg_C0.5_cw_None",
+        "bge_model": "logreg_C5.0_balanced",
+        "local_nomic": {
+          "cases": 87,
+          "accuracy": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "worst_classes_by_f1": [
+            [
+              "low",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 83
+              }
+            ],
+            [
+              "high",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 4
+              }
+            ]
+          ],
+          "top_confusions": [],
+          "high_risk_recall": 1.0,
+          "high_risk_fpr": 0.0
+        },
+        "colab_bge": {
+          "cases": 87,
+          "accuracy": 0.9885,
+          "macro_precision": 0.9,
+          "macro_recall": 0.994,
+          "macro_f1": 0.9414,
+          "worst_classes_by_f1": [
+            [
+              "high",
+              {
+                "precision": 0.8,
+                "recall": 1.0,
+                "f1": 0.8889,
+                "support": 4
+              }
+            ],
+            [
+              "low",
+              {
+                "precision": 1.0,
+                "recall": 0.988,
+                "f1": 0.9939,
+                "support": 83
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "low",
+              "pred": "high",
+              "count": 1
+            }
+          ],
+          "high_risk_recall": 1.0,
+          "high_risk_fpr": 0.012
+        },
+        "winner": "Nomic"
+      },
+      "expected_execution_pathway": {
+        "nomic_model": "logreg_C1.0_cw_balanced",
+        "bge_model": "logreg_C10.0_balanced",
+        "local_nomic": {
+          "cases": 87,
+          "accuracy": 0.9885,
+          "macro_precision": 0.9945,
+          "macro_recall": 0.9881,
+          "macro_f1": 0.9906,
+          "worst_classes_by_f1": [
+            [
+              "llm:advanced+verify",
+              {
+                "precision": 1.0,
+                "recall": 0.8333,
+                "f1": 0.9091,
+                "support": 6
+              }
+            ],
+            [
+              "llm:light",
+              {
+                "precision": 0.9231,
+                "recall": 1.0,
+                "f1": 0.96,
+                "support": 12
+              }
+            ],
+            [
+              "local-deterministic",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 27
+              }
+            ],
+            [
+              "llm:medium",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 9
+              }
+            ],
+            [
+              "vision:medium",
+              {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 6
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "llm:advanced+verify",
+              "pred": "llm:light",
+              "count": 1
+            }
+          ]
+        },
+        "colab_bge": {
+          "cases": 87,
+          "accuracy": 0.954,
+          "macro_precision": 0.9581,
+          "macro_recall": 0.9557,
+          "macro_f1": 0.956,
+          "worst_classes_by_f1": [
+            [
+              "clarify",
+              {
+                "precision": 0.6667,
+                "recall": 0.6667,
+                "f1": 0.6667,
+                "support": 3
+              }
+            ],
+            [
+              "llm:light",
+              {
+                "precision": 0.8462,
+                "recall": 0.9167,
+                "f1": 0.88,
+                "support": 12
+              }
+            ],
+            [
+              "llm:advanced+verify",
+              {
+                "precision": 1.0,
+                "recall": 0.8333,
+                "f1": 0.9091,
+                "support": 6
+              }
+            ],
+            [
+              "llm:medium",
+              {
+                "precision": 0.9,
+                "recall": 1.0,
+                "f1": 0.9474,
+                "support": 9
+              }
+            ],
+            [
+              "local-deterministic",
+              {
+                "precision": 1.0,
+                "recall": 0.963,
+                "f1": 0.9811,
+                "support": 27
+              }
+            ]
+          ],
+          "top_confusions": [
+            {
+              "true": "llm:light",
+              "pred": "llm:medium",
+              "count": 1
+            },
+            {
+              "true": "local-deterministic",
+              "pred": "clarify",
+              "count": 1
+            },
+            {
+              "true": "llm:advanced+verify",
+              "pred": "llm:light",
+              "count": 1
+            },
+            {
+              "true": "clarify",
+              "pred": "llm:light",
+              "count": 1
+            }
+          ]
+        },
+        "winner": "Nomic"
+      }
+    }
+  }
+}

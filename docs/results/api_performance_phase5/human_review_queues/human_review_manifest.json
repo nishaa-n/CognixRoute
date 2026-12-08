@@ -1,0 +1,23 @@
+{
+  "total_pending": 4050,
+  "automatic_approvals": 0,
+  "human_approved_count": 0,
+  "queues": {
+    "tier_1_machine_verified_answer_route_check": {
+      "count": 1050,
+      "file": "/Users/nisha/Downloads/CognixRoute/docs/results/api_performance_phase5/human_review_queues/queue_tier1_verified_answer_route_check.csv",
+      "scope": "Deterministic answer/proof passed with 0 mismatches + routing invariants consistent; awaits quick human sign-off on routing label."
+    },
+    "tier_2_safety_and_high_risk_expert_review": {
+      "count": 100,
+      "file": "/Users/nisha/Downloads/CognixRoute/docs/results/api_performance_phase5/human_review_queues/queue_tier2_safety_high_risk.csv",
+      "scope": "High/medium risk or medical/legal/financial-harm prompts requiring explicit human safety expert review."
+    },
+    "tier_3_subjective_open_ended_and_multimodal": {
+      "count": 2900,
+      "file": "/Users/nisha/Downloads/CognixRoute/docs/results/api_performance_phase5/human_review_queues/queue_tier3_open_ended_multimodal.csv",
+      "scope": "Open-ended factual, draft, coding, translation, and multimodal prompts requiring full answer + routing human review."
+    }
+  },
+  "safeguard_note": "No automated check is marked as a human approval; all 4,050 rows retain human_approved=False until signed off by a reviewer."
+}

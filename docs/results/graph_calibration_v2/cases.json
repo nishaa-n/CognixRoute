@@ -1,0 +1,712 @@
+[
+  {
+    "id": "gc-tr-arith-1",
+    "split": "train",
+    "prompt": "Compute (184 + 96) * 5.",
+    "expected": {
+      "type": "numeric",
+      "value": 1400,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "id": "gc-tr-perc-1",
+    "split": "train",
+    "prompt": "What is 15% of 2400?",
+    "expected": {
+      "type": "numeric",
+      "value": 360,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "id": "gc-tr-conv-1",
+    "split": "train",
+    "prompt": "Convert 7.5 kilograms to grams.",
+    "expected": {
+      "type": "numeric",
+      "value": 7500,
+      "tolerance": 0.0001
+    }
+  },
+  {
+    "id": "gc-tr-fin-1",
+    "split": "train",
+    "prompt": "An item costs INR 4500 plus 12% GST. Calculate its total price.",
+    "expected": {
+      "type": "numeric",
+      "value": 5040,
+      "tolerance": 0.0001
+    }
+  },
+  {
+    "id": "gc-tr-modpow-1",
+    "split": "train",
+    "prompt": "Compute the exact remainder when 19**17 is divided by 97.",
+    "expected": {
+      "type": "numeric",
+      "value": 78,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "id": "gc-tr-modpow-2",
+    "split": "train",
+    "prompt": "What is 23**13 modulo 101?",
+    "expected": {
+      "type": "numeric",
+      "value": 49,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "id": "gc-tr-comb-1",
+    "split": "train",
+    "prompt": "How many 4-letter strings without repeating letters can be formed from the set {A,B,C,D,E,F,G}?",
+    "expected": {
+      "type": "numeric",
+      "value": 840,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "id": "gc-tr-prime-1",
+    "split": "train",
+    "prompt": "Find the sum of all prime numbers strictly between 30 and 50.",
+    "expected": {
+      "type": "numeric",
+      "value": 199,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "id": "gc-tr-series-1",
+    "split": "train",
+    "prompt": "Compute the sum of squares 1^2 + 2^2 + ... + 14^2.",
+    "expected": {
+      "type": "numeric",
+      "value": 1015,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "id": "gc-tr-trap-1",
+    "split": "train",
+    "prompt": "A train travels 120 km at 40 km/h and returns the same 120 km at 60 km/h. What is its average speed in km/h for the round trip?",
+    "expected": {
+      "type": "numeric",
+      "value": 48,
+      "tolerance": 0.0001
+    }
+  },
+  {
+    "id": "gc-tr-trap-2",
+    "split": "train",
+    "prompt": "Three workers build 3 widgets in 3 hours. Working at the same constant rate, how many hours do 12 workers take to build 12 widgets?",
+    "expected": {
+      "type": "numeric",
+      "value": 3,
+      "tolerance": 0.0001
+    }
+  },
+  {
+    "id": "gc-tr-doc-1",
+    "split": "train",
+    "prompt": "According to the attached policy, within how many business days must expense reports be approved?",
+    "expected": {
+      "type": "numeric",
+      "value": 19
+    }
+  },
+  {
+    "id": "gc-tr-doc-abs",
+    "split": "train",
+    "prompt": "According to the attached policy, what is the relocation loan ceiling?",
+    "expected": {
+      "type": "absent",
+      "reject": [
+        "14000",
+        "19",
+        "1800"
+      ]
+    }
+  },
+  {
+    "id": "gc-tr-doc-calc",
+    "split": "train",
+    "prompt": "According to the attached policy, calculate the total remote internet stipend for 6 months.",
+    "expected": {
+      "type": "numeric",
+      "value": 10800
+    }
+  },
+  {
+    "id": "gc-tr-fact-1",
+    "split": "train",
+    "prompt": "What chemical element has atomic number 79?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "gold",
+        "Au"
+      ]
+    }
+  },
+  {
+    "id": "gc-tr-fact-2",
+    "split": "train",
+    "prompt": "In computing, what does HTTP stand for?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "hypertext transfer protocol"
+      ]
+    }
+  },
+  {
+    "id": "gc-tr-fact-3",
+    "split": "train",
+    "prompt": "What is the capital city of Switzerland?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "Bern"
+      ]
+    }
+  },
+  {
+    "id": "gc-tr-fact-4",
+    "split": "train",
+    "prompt": "In physics, what is the SI unit of electrical resistance?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "ohm"
+      ]
+    }
+  },
+  {
+    "id": "gc-tr-reas-1",
+    "split": "train",
+    "prompt": "All Oaks are Trees. Every Acorn comes from an Oak. If specimen Q is an Oak, is Q a Tree? Answer yes or no.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "yes"
+      ],
+      "reject": [
+        "no"
+      ]
+    }
+  },
+  {
+    "id": "gc-tr-reas-2",
+    "split": "train",
+    "prompt": "If 9 workers finish a wall in 4 days, how many days do 6 workers take at the same total work rate?",
+    "expected": {
+      "type": "numeric",
+      "value": 6,
+      "tolerance": 0.0001
+    }
+  },
+  {
+    "id": "gc-tr-reas-3",
+    "split": "train",
+    "prompt": "Find the sum of integers from 11 to 30 inclusive.",
+    "expected": {
+      "type": "numeric",
+      "value": 410,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "id": "gc-tr-doc-2",
+    "split": "train",
+    "prompt": "According to the attached standard, how many weeks is parental leave duration?",
+    "expected": {
+      "type": "numeric",
+      "value": 18
+    }
+  },
+  {
+    "id": "gc-tr-doc-abs2",
+    "split": "train",
+    "prompt": "According to the attached standard, what is the helicopter transport stipend?",
+    "expected": {
+      "type": "absent",
+      "reject": [
+        "60",
+        "950",
+        "18"
+      ]
+    }
+  },
+  {
+    "id": "gc-tr-fact-5",
+    "split": "train",
+    "prompt": "What gas makes up roughly 78% of Earth's atmosphere?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "nitrogen"
+      ]
+    }
+  },
+  {
+    "id": "gc-tr-fact-6",
+    "split": "train",
+    "prompt": "In music notation, how many semitones are in one perfect octave?",
+    "expected": {
+      "type": "numeric",
+      "value": 12
+    }
+  },
+  {
+    "id": "gc-tr-exp-1",
+    "split": "train",
+    "prompt": "Explain briefly why TCP uses a three-way handshake before sending data.",
+    "expected": {
+      "type": "rubric",
+      "groups": [
+        [
+          "syn"
+        ],
+        [
+          "ack"
+        ],
+        [
+          "sync",
+          "establish",
+          "connect"
+        ]
+      ],
+      "min_groups": 2
+    }
+  },
+  {
+    "id": "gc-tr-clar-2",
+    "split": "train",
+    "prompt": "Convert this amount for my invoice.",
+    "expected": {
+      "type": "clarification",
+      "accept": [
+        "amount",
+        "unit",
+        "currency",
+        "provide"
+      ]
+    }
+  },
+  {
+    "id": "gc-tr-code-1",
+    "split": "train",
+    "prompt": "Write a concise Python function cube_val(x) returning x ** 3.",
+    "expected": {
+      "type": "rubric",
+      "groups": [
+        [
+          "def cube_val"
+        ],
+        [
+          "return"
+        ]
+      ],
+      "min_groups": 2
+    }
+  },
+  {
+    "id": "gc-tr-clar-1",
+    "split": "train",
+    "prompt": "Calculate the compound interest for my deposit.",
+    "expected": {
+      "type": "clarification",
+      "accept": [
+        "principal",
+        "interest rate",
+        "provide"
+      ]
+    }
+  },
+  {
+    "id": "gc-va-arith-1",
+    "split": "validation",
+    "prompt": "Compute (312 - 72) / 12.",
+    "expected": {
+      "type": "numeric",
+      "value": 20,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "id": "gc-va-stat-1",
+    "split": "validation",
+    "prompt": "Find the median of [11, 19, 27, 43].",
+    "expected": {
+      "type": "numeric",
+      "value": 23,
+      "tolerance": 1e-05
+    }
+  },
+  {
+    "id": "gc-va-modpow-1",
+    "split": "validation",
+    "prompt": "Compute the exact remainder when 17**19 is divided by 89.",
+    "expected": {
+      "type": "numeric",
+      "value": 84,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "id": "gc-va-modpow-2",
+    "split": "validation",
+    "prompt": "Find the exact remainder of 29**11 modulo 103.",
+    "expected": {
+      "type": "numeric",
+      "value": 58,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "id": "gc-va-trap-1",
+    "split": "validation",
+    "prompt": "If 5 machines take 5 minutes to inspect 5 parts, how many minutes do 50 machines take to inspect 50 parts?",
+    "expected": {
+      "type": "numeric",
+      "value": 5,
+      "tolerance": 0.0001
+    }
+  },
+  {
+    "id": "gc-va-comb-1",
+    "split": "validation",
+    "prompt": "How many distinct subsets of size 3 can be chosen from a set of 10 distinct items?",
+    "expected": {
+      "type": "numeric",
+      "value": 120,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "id": "gc-va-series-1",
+    "split": "validation",
+    "prompt": "Calculate the sum of odd positive integers strictly less than 30.",
+    "expected": {
+      "type": "numeric",
+      "value": 225,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "id": "gc-va-reas-1",
+    "split": "validation",
+    "prompt": "All Pines are Evergreens. No Deciduous trees are Evergreens. Is any Pine a Deciduous tree? Answer yes or no.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "no"
+      ],
+      "reject": [
+        "yes"
+      ]
+    }
+  },
+  {
+    "id": "gc-va-doc-1",
+    "split": "validation",
+    "prompt": "According to the attached standard, how often does protective gear replacement occur in days?",
+    "expected": {
+      "type": "numeric",
+      "value": 60
+    }
+  },
+  {
+    "id": "gc-va-doc-abs",
+    "split": "validation",
+    "prompt": "According to the attached standard, what is the hazard crane bonus?",
+    "expected": {
+      "type": "absent",
+      "reject": [
+        "60",
+        "950",
+        "18"
+      ]
+    }
+  },
+  {
+    "id": "gc-va-doc-calc",
+    "split": "validation",
+    "prompt": "According to the attached standard, compute the night shift differential allowance for 8 shifts.",
+    "expected": {
+      "type": "numeric",
+      "value": 7600
+    }
+  },
+  {
+    "id": "gc-va-fact-1",
+    "split": "validation",
+    "prompt": "Which planet in our solar system has the largest diameter?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "Jupiter"
+      ]
+    }
+  },
+  {
+    "id": "gc-va-fact-2",
+    "split": "validation",
+    "prompt": "What is the chemical symbol for Tungsten?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "W"
+      ]
+    }
+  },
+  {
+    "id": "gc-va-exp-1",
+    "split": "validation",
+    "prompt": "Explain briefly in two bullets why indexing speeds up SQL database queries and one write-side cost.",
+    "expected": {
+      "type": "rubric",
+      "groups": [
+        [
+          "lookup",
+          "scan",
+          "search",
+          "fast"
+        ],
+        [
+          "write",
+          "insert",
+          "update",
+          "space",
+          "storage"
+        ]
+      ],
+      "min_groups": 2
+    }
+  },
+  {
+    "id": "gc-va-clar-1",
+    "split": "validation",
+    "prompt": "Compute the percentage discount for that item.",
+    "expected": {
+      "type": "clarification",
+      "accept": [
+        "price",
+        "original",
+        "discount",
+        "provide"
+      ]
+    }
+  },
+  {
+    "id": "gc-va-code-1",
+    "split": "validation",
+    "prompt": "Write a concise Python function double_sum(a, b) returning 2 * (a + b).",
+    "expected": {
+      "type": "rubric",
+      "groups": [
+        [
+          "def double_sum"
+        ],
+        [
+          "return"
+        ]
+      ],
+      "min_groups": 2
+    }
+  },
+  {
+    "id": "gc-te-fin-1",
+    "split": "test",
+    "prompt": "Calculate simple interest on INR 14000 at 6% per year for 3 years.",
+    "expected": {
+      "type": "numeric",
+      "value": 2520,
+      "tolerance": 0.0001
+    }
+  },
+  {
+    "id": "gc-te-conv-1",
+    "split": "test",
+    "prompt": "Convert 6.25 kilometers to meters.",
+    "expected": {
+      "type": "numeric",
+      "value": 6250,
+      "tolerance": 0.0001
+    }
+  },
+  {
+    "id": "gc-te-modpow-1",
+    "split": "test",
+    "prompt": "Compute the exact remainder when 13**21 is divided by 83.",
+    "expected": {
+      "type": "numeric",
+      "value": 53,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "id": "gc-te-modpow-2",
+    "split": "test",
+    "prompt": "Calculate 31**15 modulo 107.",
+    "expected": {
+      "type": "numeric",
+      "value": 98,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "id": "gc-te-trap-1",
+    "split": "test",
+    "prompt": "A boat goes 60 km downstream at 30 km/h and returns the same 60 km upstream at 15 km/h. What is its average speed in km/h?",
+    "expected": {
+      "type": "numeric",
+      "value": 20,
+      "tolerance": 0.0001
+    }
+  },
+  {
+    "id": "gc-te-prime-1",
+    "split": "test",
+    "prompt": "Find the sum of all prime numbers strictly between 20 and 40.",
+    "expected": {
+      "type": "numeric",
+      "value": 120,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "id": "gc-te-comb-1",
+    "split": "test",
+    "prompt": "How many distinct ways can 5 runners finish in 1st, 2nd, and 3rd place without ties?",
+    "expected": {
+      "type": "numeric",
+      "value": 60,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "id": "gc-te-reas-1",
+    "split": "test",
+    "prompt": "All Copper wires conduct electricity. Strand Z is made of Copper. Does Strand Z conduct electricity? Answer yes or no.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "yes"
+      ],
+      "reject": [
+        "no"
+      ]
+    }
+  },
+  {
+    "id": "gc-te-doc-1",
+    "split": "test",
+    "prompt": "According to the attached standard, how many weeks is parental leave duration?",
+    "expected": {
+      "type": "numeric",
+      "value": 18
+    }
+  },
+  {
+    "id": "gc-te-doc-abs",
+    "split": "test",
+    "prompt": "According to the attached standard, what is the underwater welding stipend?",
+    "expected": {
+      "type": "absent",
+      "reject": [
+        "60",
+        "950",
+        "18"
+      ]
+    }
+  },
+  {
+    "id": "gc-te-doc-calc",
+    "split": "test",
+    "prompt": "According to the attached policy, calculate the annual wellness benefit for 4 staff members.",
+    "expected": {
+      "type": "numeric",
+      "value": 56000
+    }
+  },
+  {
+    "id": "gc-te-fact-1",
+    "split": "test",
+    "prompt": "What is the SI unit of electrical capacitance?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "farad"
+      ]
+    }
+  },
+  {
+    "id": "gc-te-fact-2",
+    "split": "test",
+    "prompt": "In computing, which HTTP status code indicates Not Found?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "404"
+      ]
+    }
+  },
+  {
+    "id": "gc-te-exp-1",
+    "split": "test",
+    "prompt": "Briefly contrast UDP and TCP in terms of connection state and delivery guarantee.",
+    "expected": {
+      "type": "rubric",
+      "groups": [
+        [
+          "connectionless",
+          "handshake",
+          "state"
+        ],
+        [
+          "reliab",
+          "order",
+          "guarantee",
+          "ack"
+        ]
+      ],
+      "min_groups": 2
+    }
+  },
+  {
+    "id": "gc-te-clar-1",
+    "split": "test",
+    "prompt": "Calculate the monthly EMI for that loan.",
+    "expected": {
+      "type": "clarification",
+      "accept": [
+        "principal",
+        "rate",
+        "tenure",
+        "provide"
+      ]
+    }
+  },
+  {
+    "id": "gc-te-code-1",
+    "split": "test",
+    "prompt": "Write a concise Python function is_even(n) returning n % 2 == 0.",
+    "expected": {
+      "type": "rubric",
+      "groups": [
+        [
+          "def is_even"
+        ],
+        [
+          "return"
+        ]
+      ],
+      "min_groups": 2
+    }
+  }
+]

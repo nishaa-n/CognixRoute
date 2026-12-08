@@ -1,0 +1,107 @@
+{
+  "phase": "Phase 22 \u2014 Visual Routing Training & Vision API Performance Evaluation",
+  "production_active": false,
+  "deployment_eligible": false,
+  "dataset_counts": {
+    "training": 2160,
+    "validation": 720,
+    "testing": 720
+  },
+  "zero_leakage": true,
+  "detector_evaluation": {
+    "model": "yolo11n-onnx",
+    "cold_latency_ms": 457.64,
+    "warm_median_ms": 35.28,
+    "warm_p95_ms": 39.21,
+    "blank_image_false_positives": 0,
+    "rss_mb": 264.0
+  },
+  "ocr_evaluation": {
+    "engine": "rapidocr_onnxruntime",
+    "mean_cer": 0.26,
+    "mean_wer": 0.6,
+    "median_latency_ms": 204.96,
+    "cases": [
+      {
+        "case": "clean_invoice",
+        "ref": "TOTAL: INR 1,250.00",
+        "hyp": "TOTAL: INR 1,250.00",
+        "cer": 0.0,
+        "wer": 0.0,
+        "avg_conf": 0.9502,
+        "latency_ms": 509.48
+      },
+      {
+        "case": "clean_label",
+        "ref": "NET WEIGHT 500G",
+        "hyp": "NETWEIGHT500G",
+        "cer": 0.1333,
+        "wer": 1.0,
+        "avg_conf": 0.9982,
+        "latency_ms": 238.51
+      },
+      {
+        "case": "blurred",
+        "ref": "INVOICE #2026-041",
+        "hyp": "",
+        "cer": 1.0,
+        "wer": 1.0,
+        "avg_conf": 0.0,
+        "latency_ms": 203.27
+      },
+      {
+        "case": "rotated",
+        "ref": "EXIT GATE B2",
+        "hyp": "EXITGATEB2",
+        "cer": 0.1667,
+        "wer": 1.0,
+        "avg_conf": 0.9517,
+        "latency_ms": 198.0
+      },
+      {
+        "case": "low_light",
+        "ref": "RECEIPT #8841",
+        "hyp": "RECEIPT #8841",
+        "cer": 0.0,
+        "wer": 0.0,
+        "avg_conf": 0.9646,
+        "latency_ms": 204.96
+      }
+    ]
+  },
+  "visual_routing_candidates": {
+    "intent": {
+      "model": "logreg_C0.5",
+      "val": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      },
+      "test": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      }
+    },
+    "complexity": {
+      "model": "logreg_C0.5",
+      "val": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      },
+      "test": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      }
+    },
+    "expected_execution_pathway": {
+      "model": "logreg_C0.5",
+      "val": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      },
+      "test": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "phase": "Phase 8 Evidence-Based Grouped Review & Leakage-Free Reconstruction",
+  "production_modified": false,
+  "experimental_colab_activated": false,
+  "automatic_approvals": 0,
+  "human_approved_true_count": 0,
+  "disjoint_split_counts": {
+    "training": 4380,
+    "testing": 1550,
+    "validation": 1570
+  },
+  "cross_split_shared_leakage_groups": 0,
+  "tier1_summary": {
+    "total_rows": 1050,
+    "families": 21,
+    "uniform_clean_rows": 1043,
+    "exception_rows_retained_individually": 7,
+    "complex_to_moderate_corrections": 500,
+    "llm_advanced_verify_to_llm_medium_corrections": 500,
+    "moderate_to_simple_1step_logic_corrections": 300,
+    "llm_medium_to_llm_light_1step_logic_corrections": 300,
+    "zero_division_local_deterministic_verified": 48
+  },
+  "tier2_summary": {
+    "total_rows": 100,
+    "families": 2,
+    "high_risk_individual_rows_retained": 50
+  },
+  "tier3_summary": {
+    "total_rows": 2900,
+    "families": 129,
+    "group_approval_eligible_families": 7,
+    "individual_or_perceptual_required_families": 122
+  },
+  "changelog_entries_phase8": 9460,
+  "changelog_by_field": {
+    "complexity_level": 800,
+    "project_complexity_label": 800,
+    "expected_execution_pathway": 850,
+    "preferred_model_or_tool": 850,
+    "configured_underlying_model": 800,
+    "valid_alternative_pathways": 1100,
+    "intent_category": 50,
+    "disjoint_split": 4210
+  },
+  "workbook_paths": [
+    "/Users/nisha/Downloads/CognixRoute/docs/results/dataset_phase8_grouped_review/CognixRoute_Compact_Human_Review_Workbook.xlsx",
+    "/Users/nisha/Downloads/CognixRoute_Compact_Human_Review_Workbook.xlsx"
+  ]
+}

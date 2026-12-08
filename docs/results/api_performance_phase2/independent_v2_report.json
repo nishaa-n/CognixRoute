@@ -1,0 +1,37 @@
+{
+  "cases": 30,
+  "scope": "Fresh prompts/values on supported task families; deliberate deterministic-heavy coverage, not a representative general-user accuracy estimate. Exact receipt wording is a regression family with new source values. High-risk safety classification tested separately, not asserted as answer accuracy.",
+  "summary": {
+    "experimental": {
+      "attempted": 30,
+      "answer_accuracy": 0.8666666666666667,
+      "mean_latency_ms": 870.5169333333333,
+      "median_latency_ms": 7.805,
+      "tokens": 353,
+      "model_calls": 4,
+      "tool_calls": 28,
+      "estimated_cost_usd": null,
+      "cost_complete": false,
+      "failure_rate": 0.06666666666666667,
+      "timeout_rate": 0.06666666666666667,
+      "verification_success_rate": 0.9333333333333333
+    },
+    "fixed": {
+      "attempted": 30,
+      "answer_accuracy": 0.36666666666666664,
+      "mean_latency_ms": 878.1677,
+      "median_latency_ms": 638.28,
+      "tokens": 5423,
+      "model_calls": 30,
+      "tool_calls": 4,
+      "estimated_cost_usd": 0.0,
+      "cost_complete": true,
+      "failure_rate": 0.0,
+      "timeout_rate": 0.0,
+      "verification_success_rate": 0.0
+    }
+  },
+  "fixed_pipeline": "Configured local light, identical inputs and 12-second/1-model-call budgets",
+  "production_activated": false,
+  "used_for_training": false
+}

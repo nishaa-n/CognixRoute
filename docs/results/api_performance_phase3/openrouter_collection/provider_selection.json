@@ -1,0 +1,38 @@
+{
+  "selected": {
+    "openrouter": "openrouter:liquid/lfm-3-1.7b:free"
+  },
+  "blocked": {},
+  "billing_tier_verified_by_api": false,
+  "free_plan_basis": "Existing credential-bound operator confirmations; OpenRouter zero-price catalog enforcement",
+  "configured_models": [
+    "gemini-3.1-flash-lite",
+    "groq:openai/gpt-oss-20b",
+    "openrouter:liquid/lfm-3-1.7b:free",
+    "gemini-3.5-flash-lite",
+    "openrouter:nvidia/nemotron-3.5-lightning:free",
+    "gemini-3.6-flash",
+    "gemini-3.8-flash",
+    "groq:openai/gpt-oss-120b",
+    "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+    "openrouter:google/gemma-4-26b-a4b-it:free"
+  ],
+  "specialized_prompts": {
+    "default": "adec5233c9553931cabfa12876c56468b83423f97f107bc216b85ef01635dfc4",
+    "factual": "d4c93dc3ea721ee370af673357e91a642fa405c2953fbc42344371669efa6499",
+    "explanation": "54f0157c6c200bcf597a15071419d1377c840a9bbcf446464af1acf278b97e15",
+    "coding": "daede0430a4a7f3b6e0f5bdfa9c61e9f66cd6353f20bb27e07b2026259df5517",
+    "reasoning": "9b97a41a09bc7c3baab52a5ffa564508937ec5ebba9f6927a68674166a281142",
+    "high_risk": "64ad7871cd5ae6cc374a88779fb0c82b560b19cf0a38a497d33530abc5c5eb03",
+    "document": "c3ea7353b6376bd484951d18e15ffc148ff6ccd93d09a3eeb3477b0403dc5628",
+    "math_explain": "55d5d510f0f8b4acec5c798b87a2afc922a57070c80a1e310d0c318d3551ce37",
+    "vision": "77bc1184b168e66853dae68ba6cb629c125fd10d94a7057473bd56958eb49555",
+    "audio": "52d8e081aeb2e029492cc2d070b04d66900ba56fd7e88cb3f9af864ac9010aeb",
+    "verifier": "c9f8e70264b11f52be5f26202c72f9db01aae6d68c0a2c28984a7b5e0d606cd7",
+    "classifier": "5c965f2c391d012bf6d3f9c0141c30b76f6b4f220b9656e028b67e2b739d071f",
+    "extract": "a218cf59f1f668c993e128dcd089054b1bbd0cb64a0ddbae05b84fbc5e81873a",
+    "unsupported_current": "6f4f0544061468f97d56164e5c32523f41f67bdd30eff1dea08e1931a53d0067",
+    "summarization": "25f0fa7c6a8a3e93dafd21eac4432c3176cf4d17d6b94e6fe4ddc8f563f67ce4",
+    "translation": "c88af77625e474ad205202fd3de5e83049b86f0ea6100b9caab7245789d745be"
+  }
+}

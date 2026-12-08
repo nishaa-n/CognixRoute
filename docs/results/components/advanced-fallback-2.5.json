@@ -1,0 +1,21 @@
+{
+  "ok": false,
+  "component": "advanced",
+  "failures": [
+    {
+      "model": "gemini-3.6-flash",
+      "error": "cooling down for 11754s (quota_daily)"
+    },
+    {
+      "model": "gemini-2.5-flash",
+      "component": "advanced",
+      "at": 1796532545.931007,
+      "test": "role-specific functional input/output check",
+      "ok": false,
+      "category": "model_not_found",
+      "error": "gemini-2.5-flash: Model ID not found or not available to this key",
+      "latency_ms": 197.49
+    }
+  ],
+  "error": "No configured model passed the role check"
+}

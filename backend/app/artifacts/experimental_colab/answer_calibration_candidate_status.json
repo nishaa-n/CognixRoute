@@ -1,0 +1,94 @@
+{
+  "status": "Runtime 9-feature HYBRID_FREE graph calibration ACTIVATED (v7 untouched test ECE 0.03988 < 0.05); experimental API calibration remains inactive (ECE 0.08922)",
+  "api_observations": 116,
+  "api_splits": {
+    "train": 53,
+    "validation": 33,
+    "test": 30
+  },
+  "api_metrics": {
+    "validation": {
+      "brier": 0.0766440009928089,
+      "nll": 0.3589479879085059,
+      "ece_10_bins": 0.08516621453759034
+    },
+    "test": {
+      "brier": 0.05518096087827719,
+      "nll": 0.27305644249418093,
+      "ece_10_bins": 0.08922084413443963
+    }
+  },
+  "graph_9_feature_calibration": {
+    "provider_mode": "HYBRID_FREE",
+    "selected_method": "logreg_C2.0_isotonic",
+    "supported_intent_groups": [
+      "document",
+      "reasoning",
+      "simple_text",
+      "text"
+    ],
+    "splits": {
+      "train": 180,
+      "validation": 135,
+      "test": 80
+    },
+    "outcome_breakdown": {
+      "train": {
+        "correct": 150,
+        "incorrect_or_failed": 30,
+        "uncertain_status": 153,
+        "failed_status": 21
+      },
+      "validation": {
+        "correct": 109,
+        "incorrect_or_failed": 26,
+        "uncertain_status": 112,
+        "failed_status": 16
+      },
+      "test": {
+        "correct": 57,
+        "incorrect_or_failed": 23,
+        "uncertain_status": 60,
+        "failed_status": 17
+      }
+    },
+    "validation": {
+      "samples": 135,
+      "positive": 109,
+      "negative": 26,
+      "brier": 0.03575,
+      "nll": 0.15787,
+      "ece_10_bins": 0.01062
+    },
+    "test": {
+      "samples": 80,
+      "positive": 57,
+      "negative": 23,
+      "brier": 0.06955,
+      "nll": 0.26552,
+      "ece_10_bins": 0.03988
+    },
+    "validation_base_rate_brier": 0.15617,
+    "test_base_rate_brier": 0.21944,
+    "prior_untouched_v6_test_ece": 0.057,
+    "prior_untouched_v5_test_ece": 0.09619,
+    "prior_untouched_v3_test_ece": 0.08043,
+    "gates": {
+      "min_train_50": true,
+      "min_val_15": true,
+      "min_test_15": true,
+      "both_classes_train": true,
+      "both_classes_val": true,
+      "both_classes_test": true,
+      "val_beats_prior_brier": true,
+      "test_beats_prior_brier": true,
+      "val_ece_below_0_05": true,
+      "test_ece_below_0_05": true
+    },
+    "status": "active",
+    "artifact": "backend/app/artifacts/answer_calibration_hybrid_free.json"
+  },
+  "active": true,
+  "production_calibration_changed": true,
+  "benchmark_test_rows_used_for_training": 0
+}

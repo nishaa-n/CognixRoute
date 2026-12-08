@@ -1,0 +1,62 @@
+{
+  "backend_http": 200,
+  "frontend_proxy_http": 200,
+  "key_configured": true,
+  "operational": 8,
+  "components": [
+    {
+      "id": "light",
+      "available": true,
+      "model": "ollama:gemma3:1b",
+      "reason": "Operational fallback: ollama:gemma3:1b. "
+    },
+    {
+      "id": "medium",
+      "available": true,
+      "model": "gemini-3.5-flash-lite",
+      "reason": "Operational primary. "
+    },
+    {
+      "id": "advanced",
+      "available": false,
+      "model": "gemini-3.6-flash",
+      "reason": "gemini-3.6-flash: timeout \u2014 gemini-3.6-flash: request timed out; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503)"
+    },
+    {
+      "id": "verifier",
+      "available": true,
+      "model": "ollama:gemma3:4b",
+      "reason": "Operational fallback: ollama:gemma3:4b. gemini-3.6-flash: timeout \u2014 gemini-3.6-flash: request timed out"
+    },
+    {
+      "id": "calculator",
+      "available": true,
+      "model": null,
+      "reason": "local"
+    },
+    {
+      "id": "conversion",
+      "available": true,
+      "model": null,
+      "reason": "local"
+    },
+    {
+      "id": "retriever",
+      "available": true,
+      "model": null,
+      "reason": "local"
+    },
+    {
+      "id": "csv",
+      "available": true,
+      "model": null,
+      "reason": "local"
+    },
+    {
+      "id": "metadata",
+      "available": true,
+      "model": null,
+      "reason": "local"
+    }
+  ]
+}

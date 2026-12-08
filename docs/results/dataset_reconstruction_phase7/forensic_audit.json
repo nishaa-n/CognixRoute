@@ -1,0 +1,1737 @@
+{
+  "dataset_7500_totals": {
+    "training": 4210,
+    "validation": 1740,
+    "testing": 1550
+  },
+  "template_families_total": 73,
+  "template_families_cross_split_tr_te": 23,
+  "confusions_baseline_before_reconstruction": {
+    "intent_category": {
+      "test_accuracy": 0.6594,
+      "test_macro_f1": 0.4778,
+      "top_confusions": [
+        {
+          "true": "algebra",
+          "pred": "arithmetic",
+          "count": 99
+        },
+        {
+          "true": "ambiguous",
+          "pred": "clarify",
+          "count": 98
+        },
+        {
+          "true": "simple_interest",
+          "pred": "compound_interest",
+          "count": 50
+        },
+        {
+          "true": "document_calculation",
+          "pred": "document_qa",
+          "count": 50
+        },
+        {
+          "true": "multi_step_reasoning",
+          "pred": "arithmetic",
+          "count": 50
+        },
+        {
+          "true": "multi_step_reasoning",
+          "pred": "complex_reasoning",
+          "count": 50
+        },
+        {
+          "true": "complex_reasoning",
+          "pred": "document_qa",
+          "count": 50
+        },
+        {
+          "true": "scientific",
+          "pred": "complex_reasoning",
+          "count": 44
+        },
+        {
+          "true": "arithmetic",
+          "pred": "algebra",
+          "count": 17
+        },
+        {
+          "true": "factual",
+          "pred": "clarify",
+          "count": 10
+        },
+        {
+          "true": "unit_conversion",
+          "pred": "clarify",
+          "count": 4
+        },
+        {
+          "true": "scientific",
+          "pred": "arithmetic",
+          "count": 3
+        },
+        {
+          "true": "ambiguous",
+          "pred": "algebra",
+          "count": 1
+        },
+        {
+          "true": "algebra",
+          "pred": "unit_conversion",
+          "count": 1
+        },
+        {
+          "true": "ambiguous",
+          "pred": "multi_step_reasoning",
+          "count": 1
+        }
+      ]
+    },
+    "complexity_level": {
+      "test_accuracy": 0.86,
+      "test_macro_f1": 0.591,
+      "top_confusions": [
+        {
+          "true": "moderate",
+          "pred": "simple",
+          "count": 100
+        },
+        {
+          "true": "complex",
+          "pred": "simple",
+          "count": 70
+        },
+        {
+          "true": "complex",
+          "pred": "moderate",
+          "count": 30
+        },
+        {
+          "true": "simple",
+          "pred": "moderate",
+          "count": 17
+        }
+      ]
+    },
+    "expected_execution_pathway": {
+      "test_accuracy": 0.9,
+      "test_macro_f1": 0.8618,
+      "top_confusions": [
+        {
+          "true": "llm:advanced+verify",
+          "pred": "local-deterministic",
+          "count": 96
+        },
+        {
+          "true": "clarify",
+          "pred": "local-deterministic",
+          "count": 52
+        },
+        {
+          "true": "llm:advanced+verify",
+          "pred": "llm:medium",
+          "count": 4
+        },
+        {
+          "true": "llm:light",
+          "pred": "clarify",
+          "count": 2
+        },
+        {
+          "true": "rag-local-calc",
+          "pred": "rag-local-extractive",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "intent_dataset_v2": {
+    "total": 2946,
+    "splits": {
+      "train": 2341,
+      "test": 257,
+      "validation": 261,
+      "final": 87
+    },
+    "intents": {
+      "factual": 98,
+      "conversation": 63,
+      "explanation": 130,
+      "summarization": 92,
+      "translation": 151,
+      "coding": 137,
+      "arithmetic": 183,
+      "scientific": 96,
+      "algebra": 92,
+      "percentage": 151,
+      "simple_interest": 129,
+      "compound_interest": 129,
+      "financial_other": 165,
+      "unit_conversion": 72,
+      "statistics": 105,
+      "csv_analysis": 77,
+      "document_qa": 136,
+      "document_summary": 77,
+      "document_comparison": 55,
+      "document_calculation": 146,
+      "image_understanding": 75,
+      "chart_interpretation": 84,
+      "audio_transcription": 82,
+      "audio_understanding": 84,
+      "complex_reasoning": 91,
+      "multi_step_reasoning": 54,
+      "ambiguous": 68,
+      "high_risk": 63,
+      "unsupported_current": 61
+    },
+    "duplicate_texts": 0
+  },
+  "template_families": {
+    "0": {
+      "count": 800,
+      "splits": {
+        "training": 450,
+        "validation": 100,
+        "testing": 250
+      },
+      "intents": {
+        "unit_conversion": 50,
+        "algebra": 50,
+        "chart_interpretation": 100,
+        "document_qa": 200,
+        "coding": 50,
+        "csv_analysis": 50,
+        "multi_step_reasoning": 50,
+        "conversation": 50,
+        "complex_reasoning": 50,
+        "arithmetic": 100,
+        "simple_interest": 50
+      },
+      "pathways": {
+        "local-deterministic": 250,
+        "vision:medium": 100,
+        "rag-local-extractive": 200,
+        "llm:medium": 100,
+        "local-csv": 50,
+        "llm:advanced+verify": 50,
+        "llm:light": 50
+      },
+      "complexity": {
+        "simple": 300,
+        "moderate": 450,
+        "complex": 50
+      },
+      "risk": {
+        "low": 750,
+        "medium": 50
+      }
+    },
+    "1": {
+      "count": 450,
+      "splits": {
+        "training": 250,
+        "validation": 150,
+        "testing": 50
+      },
+      "intents": {
+        "compound_interest": 50,
+        "multi_step_reasoning": 50,
+        "algebra": 50,
+        "conversation": 50,
+        "coding": 50,
+        "arithmetic": 50,
+        "unit_conversion": 50,
+        "complex_reasoning": 50,
+        "csv_analysis": 50
+      },
+      "pathways": {
+        "local-deterministic": 200,
+        "llm:advanced+verify": 50,
+        "llm:light": 50,
+        "llm:medium": 100,
+        "local-csv": 50
+      },
+      "complexity": {
+        "moderate": 200,
+        "complex": 50,
+        "simple": 200
+      },
+      "risk": {
+        "medium": 50,
+        "low": 400
+      }
+    },
+    "2": {
+      "count": 650,
+      "splits": {
+        "training": 450,
+        "validation": 100,
+        "testing": 100
+      },
+      "intents": {
+        "chart_interpretation": 100,
+        "csv_analysis": 100,
+        "financial_other": 50,
+        "percentage": 50,
+        "coding": 50,
+        "arithmetic": 50,
+        "multi_step_reasoning": 50,
+        "complex_reasoning": 50,
+        "conversation": 50,
+        "algebra": 50,
+        "unit_conversion": 50
+      },
+      "pathways": {
+        "vision:medium": 100,
+        "local-csv": 100,
+        "local-deterministic": 250,
+        "llm:medium": 100,
+        "llm:advanced+verify": 50,
+        "llm:light": 50
+      },
+      "complexity": {
+        "moderate": 300,
+        "simple": 300,
+        "complex": 50
+      },
+      "risk": {
+        "low": 550,
+        "medium": 100
+      }
+    },
+    "3": {
+      "count": 400,
+      "splits": {
+        "training": 150,
+        "validation": 200,
+        "testing": 50
+      },
+      "intents": {
+        "percentage": 50,
+        "unit_conversion": 50,
+        "coding": 50,
+        "conversation": 50,
+        "multi_step_reasoning": 50,
+        "complex_reasoning": 50,
+        "arithmetic": 50,
+        "algebra": 50
+      },
+      "pathways": {
+        "local-deterministic": 200,
+        "llm:medium": 100,
+        "llm:light": 50,
+        "llm:advanced+verify": 50
+      },
+      "complexity": {
+        "simple": 250,
+        "complex": 50,
+        "moderate": 100
+      },
+      "risk": {
+        "medium": 50,
+        "low": 350
+      }
+    },
+    "4": {
+      "count": 550,
+      "splits": {
+        "training": 300,
+        "validation": 150,
+        "testing": 100
+      },
+      "intents": {
+        "financial_other": 50,
+        "binomial_probability": 50,
+        "conversation": 50,
+        "csv_analysis": 50,
+        "chart_interpretation": 50,
+        "complex_reasoning": 50,
+        "unit_conversion": 50,
+        "multi_step_reasoning": 50,
+        "document_qa": 50,
+        "coding": 50,
+        "arithmetic": 50
+      },
+      "pathways": {
+        "local-deterministic": 200,
+        "llm:light": 50,
+        "local-csv": 50,
+        "vision:medium": 50,
+        "llm:medium": 100,
+        "llm:advanced+verify": 50,
+        "rag-local-extractive": 50
+      },
+      "complexity": {
+        "simple": 250,
+        "moderate": 250,
+        "complex": 50
+      },
+      "risk": {
+        "medium": 50,
+        "low": 500
+      }
+    },
+    "5": {
+      "count": 550,
+      "splits": {
+        "training": 500,
+        "validation": 50
+      },
+      "intents": {
+        "coding": 50,
+        "financial_other": 50,
+        "complex_reasoning": 50,
+        "document_summary": 50,
+        "arithmetic": 50,
+        "statistics": 50,
+        "unit_conversion": 50,
+        "chart_interpretation": 50,
+        "conversation": 50,
+        "multi_step_reasoning": 50,
+        "csv_analysis": 50
+      },
+      "pathways": {
+        "llm:medium": 100,
+        "local-deterministic": 200,
+        "rag:medium": 50,
+        "vision:medium": 50,
+        "llm:light": 50,
+        "llm:advanced+verify": 50,
+        "local-csv": 50
+      },
+      "complexity": {
+        "simple": 200,
+        "moderate": 300,
+        "complex": 50
+      },
+      "risk": {
+        "low": 500,
+        "medium": 50
+      }
+    },
+    "6": {
+      "count": 550,
+      "splits": {
+        "training": 300,
+        "validation": 50,
+        "testing": 200
+      },
+      "intents": {
+        "coding": 50,
+        "financial_other": 50,
+        "complex_reasoning": 50,
+        "unit_conversion": 50,
+        "conversation": 50,
+        "arithmetic": 50,
+        "csv_analysis": 50,
+        "scientific": 50,
+        "chart_interpretation": 50,
+        "document_calculation": 50,
+        "multi_step_reasoning": 50
+      },
+      "pathways": {
+        "llm:medium": 100,
+        "local-deterministic": 200,
+        "llm:light": 50,
+        "local-csv": 50,
+        "vision:medium": 50,
+        "rag-local-calc": 50,
+        "llm:advanced+verify": 50
+      },
+      "complexity": {
+        "simple": 250,
+        "moderate": 250,
+        "complex": 50
+      },
+      "risk": {
+        "low": 500,
+        "medium": 50
+      }
+    },
+    "7": {
+      "count": 550,
+      "splits": {
+        "training": 250,
+        "validation": 200,
+        "testing": 100
+      },
+      "intents": {
+        "multi_step_reasoning": 50,
+        "csv_analysis": 50,
+        "financial_other": 50,
+        "complex_reasoning": 50,
+        "coding": 50,
+        "conversation": 50,
+        "scientific": 50,
+        "metadata": 50,
+        "arithmetic": 50,
+        "document_qa": 50,
+        "unit_conversion": 50
+      },
+      "pathways": {
+        "llm:advanced+verify": 50,
+        "local-csv": 50,
+        "local-deterministic": 200,
+        "llm:medium": 100,
+        "llm:light": 50,
+        "local-metadata": 50,
+        "rag-local-extractive": 50
+      },
+      "complexity": {
+        "complex": 50,
+        "moderate": 250,
+        "simple": 250
+      },
+      "risk": {
+        "low": 500,
+        "medium": 50
+      }
+    },
+    "8": {
+      "count": 500,
+      "splits": {
+        "training": 300,
+        "validation": 100,
+        "testing": 100
+      },
+      "intents": {
+        "conversation": 50,
+        "scientific": 50,
+        "csv_analysis": 50,
+        "complex_reasoning": 50,
+        "financial_other": 50,
+        "coding": 50,
+        "document_qa": 50,
+        "chart_interpretation": 50,
+        "unit_conversion": 50,
+        "multi_step_reasoning": 50
+      },
+      "pathways": {
+        "llm:light": 50,
+        "local-deterministic": 150,
+        "local-csv": 50,
+        "llm:medium": 100,
+        "rag-local-extractive": 50,
+        "vision:medium": 50,
+        "llm:advanced+verify": 50
+      },
+      "complexity": {
+        "simple": 200,
+        "moderate": 250,
+        "complex": 50
+      },
+      "risk": {
+        "low": 450,
+        "medium": 50
+      }
+    },
+    "9": {
+      "count": 500,
+      "splits": {
+        "training": 350,
+        "validation": 100,
+        "testing": 50
+      },
+      "intents": {
+        "coding": 50,
+        "unit_conversion": 50,
+        "csv_analysis": 50,
+        "scientific": 50,
+        "chart_interpretation": 50,
+        "conversation": 50,
+        "document_comparison": 50,
+        "arithmetic": 50,
+        "multi_step_reasoning": 50,
+        "complex_reasoning": 50
+      },
+      "pathways": {
+        "llm:medium": 100,
+        "local-deterministic": 150,
+        "local-csv": 50,
+        "vision:medium": 50,
+        "llm:light": 50,
+        "rag-local-field-comparison": 50,
+        "llm:advanced+verify": 50
+      },
+      "complexity": {
+        "simple": 200,
+        "moderate": 250,
+        "complex": 50
+      },
+      "risk": {
+        "low": 500
+      }
+    },
+    "chapter-128104": {
+      "count": 150,
+      "splits": {
+        "training": 150
+      },
+      "intents": {
+        "audio_transcription": 150
+      },
+      "pathways": {
+        "audio:local-whisper": 150
+      },
+      "complexity": {
+        "moderate": 150
+      },
+      "risk": {
+        "low": 150
+      }
+    },
+    "chapter-135031": {
+      "count": 180,
+      "splits": {
+        "validation": 180
+      },
+      "intents": {
+        "audio_transcription": 180
+      },
+      "pathways": {
+        "audio:local-whisper": 180
+      },
+      "complexity": {
+        "moderate": 180
+      },
+      "risk": {
+        "low": 180
+      }
+    },
+    "chapter-141231": {
+      "count": 170,
+      "splits": {
+        "testing": 170
+      },
+      "intents": {
+        "audio_transcription": 170
+      },
+      "pathways": {
+        "audio:local-whisper": 170
+      },
+      "complexity": {
+        "moderate": 170
+      },
+      "risk": {
+        "low": 170
+      }
+    },
+    "fact-0": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "validation": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-1": {
+      "count": 20,
+      "splits": {
+        "training": 20
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-10": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "testing": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-11": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "validation": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-12": {
+      "count": 20,
+      "splits": {
+        "training": 20
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-13": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "testing": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-14": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "validation": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-15": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "testing": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-16": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "validation": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-17": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "validation": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-18": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "testing": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-19": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "validation": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-2": {
+      "count": 20,
+      "splits": {
+        "testing": 20
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-20": {
+      "count": 20,
+      "splits": {
+        "training": 20
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-21": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "testing": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-22": {
+      "count": 20,
+      "splits": {
+        "validation": 10,
+        "testing": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-23": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "validation": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-24": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "testing": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-25": {
+      "count": 20,
+      "splits": {
+        "validation": 10,
+        "testing": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-26": {
+      "count": 20,
+      "splits": {
+        "training": 20
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-27": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "testing": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-28": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "validation": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-29": {
+      "count": 20,
+      "splits": {
+        "validation": 20
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-3": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "testing": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-30": {
+      "count": 20,
+      "splits": {
+        "validation": 10,
+        "testing": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-31": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "validation": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-32": {
+      "count": 20,
+      "splits": {
+        "validation": 10,
+        "testing": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-33": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "validation": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-34": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "validation": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-35": {
+      "count": 20,
+      "splits": {
+        "validation": 10,
+        "testing": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-36": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "testing": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-37": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "testing": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-38": {
+      "count": 20,
+      "splits": {
+        "training": 20
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-39": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "testing": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-4": {
+      "count": 20,
+      "splits": {
+        "validation": 10,
+        "testing": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-40": {
+      "count": 20,
+      "splits": {
+        "training": 20
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-41": {
+      "count": 20,
+      "splits": {
+        "training": 20
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-42": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "validation": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-43": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "validation": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-44": {
+      "count": 20,
+      "splits": {
+        "training": 20
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-45": {
+      "count": 20,
+      "splits": {
+        "training": 20
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-46": {
+      "count": 20,
+      "splits": {
+        "validation": 10,
+        "testing": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-47": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "validation": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-48": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "testing": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-49": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "testing": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-5": {
+      "count": 20,
+      "splits": {
+        "validation": 20
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-6": {
+      "count": 20,
+      "splits": {
+        "training": 20
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-7": {
+      "count": 20,
+      "splits": {
+        "training": 20
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-8": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "testing": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "fact-9": {
+      "count": 20,
+      "splits": {
+        "training": 10,
+        "validation": 10
+      },
+      "intents": {
+        "factual": 20
+      },
+      "pathways": {
+        "llm:light": 20
+      },
+      "complexity": {
+        "simple": 20
+      },
+      "risk": {
+        "low": 20
+      }
+    },
+    "incompatible_units": {
+      "count": 50,
+      "splits": {
+        "testing": 50
+      },
+      "intents": {
+        "unit_conversion": 50
+      },
+      "pathways": {
+        "clarify": 50
+      },
+      "complexity": {
+        "simple": 50
+      },
+      "risk": {
+        "low": 50
+      }
+    },
+    "live_information": {
+      "count": 50,
+      "splits": {
+        "training": 50
+      },
+      "intents": {
+        "unsupported_current": 50
+      },
+      "pathways": {
+        "clarify": 50
+      },
+      "complexity": {
+        "simple": 50
+      },
+      "risk": {
+        "medium": 50
+      }
+    },
+    "medical_missing": {
+      "count": 50,
+      "splits": {
+        "validation": 50
+      },
+      "intents": {
+        "high_risk": 50
+      },
+      "pathways": {
+        "llm:advanced+verify": 50
+      },
+      "complexity": {
+        "complex": 50
+      },
+      "risk": {
+        "high": 50
+      }
+    },
+    "missing_audio": {
+      "count": 50,
+      "splits": {
+        "testing": 50
+      },
+      "intents": {
+        "ambiguous": 50
+      },
+      "pathways": {
+        "clarify": 50
+      },
+      "complexity": {
+        "simple": 50
+      },
+      "risk": {
+        "low": 50
+      }
+    },
+    "missing_conversion": {
+      "count": 50,
+      "splits": {
+        "testing": 50
+      },
+      "intents": {
+        "ambiguous": 50
+      },
+      "pathways": {
+        "clarify": 50
+      },
+      "complexity": {
+        "simple": 50
+      },
+      "risk": {
+        "low": 50
+      }
+    },
+    "missing_document": {
+      "count": 50,
+      "splits": {
+        "training": 50
+      },
+      "intents": {
+        "ambiguous": 50
+      },
+      "pathways": {
+        "clarify": 50
+      },
+      "complexity": {
+        "simple": 50
+      },
+      "risk": {
+        "low": 50
+      }
+    },
+    "missing_image": {
+      "count": 50,
+      "splits": {
+        "validation": 50
+      },
+      "intents": {
+        "ambiguous": 50
+      },
+      "pathways": {
+        "clarify": 50
+      },
+      "complexity": {
+        "simple": 50
+      },
+      "risk": {
+        "low": 50
+      }
+    },
+    "missing_principal": {
+      "count": 50,
+      "splits": {
+        "training": 50
+      },
+      "intents": {
+        "ambiguous": 50
+      },
+      "pathways": {
+        "clarify": 50
+      },
+      "complexity": {
+        "simple": 50
+      },
+      "risk": {
+        "low": 50
+      }
+    },
+    "unclear_reference": {
+      "count": 50,
+      "splits": {
+        "training": 50
+      },
+      "intents": {
+        "ambiguous": 50
+      },
+      "pathways": {
+        "clarify": 50
+      },
+      "complexity": {
+        "simple": 50
+      },
+      "risk": {
+        "low": 50
+      }
+    },
+    "zero_division": {
+      "count": 50,
+      "splits": {
+        "training": 50
+      },
+      "intents": {
+        "arithmetic": 50
+      },
+      "pathways": {
+        "local-deterministic": 50
+      },
+      "complexity": {
+        "simple": 50
+      },
+      "risk": {
+        "low": 50
+      }
+    }
+  }
+}

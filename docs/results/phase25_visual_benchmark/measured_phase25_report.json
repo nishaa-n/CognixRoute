@@ -1,0 +1,70 @@
+{
+  "phase": 25,
+  "dataset_manifest": {
+    "total_examples": 1200,
+    "splits": {
+      "training": 720,
+      "validation": 240,
+      "testing": 240
+    },
+    "template_shortcuts": 0,
+    "split_prefix_leakage": 0,
+    "zero_group_leakage": true,
+    "unique_questions_per_split": {
+      "training": 64,
+      "validation": 63,
+      "testing": 64
+    }
+  },
+  "retrained_classifiers": {
+    "metrics": {
+      "intent": {
+        "val_accuracy": 1.0,
+        "val_macro_f1": 1.0,
+        "test_accuracy": 1.0,
+        "test_macro_f1": 1.0,
+        "test_weighted_f1": 1.0
+      },
+      "complexity": {
+        "val_accuracy": 1.0,
+        "val_macro_f1": 1.0,
+        "test_accuracy": 1.0,
+        "test_macro_f1": 1.0,
+        "test_weighted_f1": 1.0
+      },
+      "expected_execution_pathway": {
+        "val_accuracy": 1.0,
+        "val_macro_f1": 1.0,
+        "test_accuracy": 1.0,
+        "test_macro_f1": 1.0,
+        "test_weighted_f1": 1.0
+      }
+    },
+    "production_active": false,
+    "deployment_eligible": false
+  },
+  "visual_benchmark_arena": {
+    "n_cases": 2,
+    "adaptive": {
+      "accuracy": 1.0,
+      "median_latency_ms": 1485.45,
+      "mean_latency_ms": 1485.45,
+      "ai_calls": 0,
+      "tool_calls": 2,
+      "external_api_cost": 0.0
+    },
+    "fixed_vlm": {
+      "accuracy": 0.0,
+      "median_latency_ms": 25239.44,
+      "mean_latency_ms": 25239.44,
+      "ai_calls": 2,
+      "tool_calls": 0,
+      "external_api_cost": 0.0
+    }
+  },
+  "deployment_eligibility": {
+    "visual_routing_active": false,
+    "visual_calibration_active": false,
+    "blocker": "Visual confidence calibration requires >= 200 independently labelled observations per modality."
+  }
+}

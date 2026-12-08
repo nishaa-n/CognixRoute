@@ -1,0 +1,337 @@
+{
+  "phase": 23,
+  "phase22_dataset_audit": {
+    "splits": {
+      "training": {
+        "rows": 2160,
+        "unique_image_paths": 1,
+        "target_shortcut_count": 2160,
+        "split_prefix_count": 2160
+      },
+      "validation": {
+        "rows": 720,
+        "unique_image_paths": 1,
+        "target_shortcut_count": 720,
+        "split_prefix_count": 720
+      },
+      "testing": {
+        "rows": 720,
+        "unique_image_paths": 1,
+        "target_shortcut_count": 720,
+        "split_prefix_count": 720
+      }
+    },
+    "finding": "Phase 22 100% routing accuracy was caused by template/label shortcuts ('(target: ...)' and '[TR/VA/TE-xxxx]' prefixes) and reused synthetic image paths.",
+    "experimental_bundle_active": false
+  },
+  "yolo11n_real_world_eval": {
+    "cold_warmup_ms": 594.21,
+    "warm_median_ms": 40.32,
+    "warm_mean_ms": 41.45,
+    "warm_p95_ms": 50.6,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "counting_exact_match_rate": 1.0,
+    "tp": 18,
+    "fp": 0,
+    "fn": 0,
+    "cases": [
+      {
+        "case": "bus_clean",
+        "gt_counts": {
+          "bus": 1,
+          "person": 4
+        },
+        "pred_counts": {
+          "bus": 1,
+          "person": 4
+        },
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "exact_count_match": true,
+        "latency_ms": 53.02
+      },
+      {
+        "case": "zidane_clean",
+        "gt_counts": {
+          "person": 2,
+          "tie": 1
+        },
+        "pred_counts": {
+          "person": 2,
+          "tie": 1
+        },
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "exact_count_match": true,
+        "latency_ms": 40.32
+      },
+      {
+        "case": "bus_low_light",
+        "gt_counts": {
+          "bus": 1,
+          "person": 4
+        },
+        "pred_counts": {
+          "bus": 1,
+          "person": 4
+        },
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "exact_count_match": true,
+        "latency_ms": 40.92
+      },
+      {
+        "case": "bus_blurred",
+        "gt_counts": {
+          "bus": 1,
+          "person": 4
+        },
+        "pred_counts": {
+          "bus": 1,
+          "person": 4
+        },
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "exact_count_match": true,
+        "latency_ms": 38.69
+      },
+      {
+        "case": "blank_image",
+        "gt_counts": {},
+        "pred_counts": {},
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "exact_count_match": true,
+        "latency_ms": 34.3
+      }
+    ]
+  },
+  "ocr_before_after_eval": {
+    "before_baseline": {
+      "mean_cer": 0.105,
+      "mean_wer": 0.15,
+      "empty_failure_rate": 0.1,
+      "median_latency_ms": 251.53,
+      "p95_latency_ms": 1341.34,
+      "details": [
+        {
+          "case": "clean_invoice",
+          "cer": 0.0,
+          "wer": 0.0,
+          "avg_conf": 0.9848,
+          "ops": [],
+          "latency_ms": 2183.61
+        },
+        {
+          "case": "clean_label",
+          "cer": 0.0,
+          "wer": 0.0,
+          "avg_conf": 0.9651,
+          "ops": [],
+          "latency_ms": 311.9
+        },
+        {
+          "case": "clean_receipt",
+          "cer": 0.0,
+          "wer": 0.0,
+          "avg_conf": 0.9815,
+          "ops": [],
+          "latency_ms": 246.41
+        },
+        {
+          "case": "low_light_1",
+          "cer": 0.05,
+          "wer": 0.5,
+          "avg_conf": 0.9925,
+          "ops": [],
+          "latency_ms": 238.42
+        },
+        {
+          "case": "low_light_2",
+          "cer": 0.0,
+          "wer": 0.0,
+          "avg_conf": 0.991,
+          "ops": [],
+          "latency_ms": 243.08
+        },
+        {
+          "case": "blurred_mild",
+          "cer": 0.0,
+          "wer": 0.0,
+          "avg_conf": 0.9526,
+          "ops": [],
+          "latency_ms": 266.4
+        },
+        {
+          "case": "blurred_heavy",
+          "cer": 1.0,
+          "wer": 1.0,
+          "avg_conf": 0.0,
+          "ops": [],
+          "latency_ms": 223.97
+        },
+        {
+          "case": "rotated_90",
+          "cer": 0.0,
+          "wer": 0.0,
+          "avg_conf": 0.9843,
+          "ops": [],
+          "latency_ms": 244.39
+        },
+        {
+          "case": "rotated_180",
+          "cer": 0.0,
+          "wer": 0.0,
+          "avg_conf": 0.9732,
+          "ops": [],
+          "latency_ms": 259.11
+        },
+        {
+          "case": "small_text",
+          "cer": 0.0,
+          "wer": 0.0,
+          "avg_conf": 0.9858,
+          "ops": [],
+          "latency_ms": 256.65
+        }
+      ]
+    },
+    "after_adaptive": {
+      "mean_cer": 0.105,
+      "mean_wer": 0.15,
+      "empty_failure_rate": 0.1,
+      "median_latency_ms": 277.19,
+      "p95_latency_ms": 914.81,
+      "details": [
+        {
+          "case": "clean_invoice",
+          "cer": 0.0,
+          "wer": 0.0,
+          "avg_conf": 0.9848,
+          "ops": [],
+          "latency_ms": 242.61
+        },
+        {
+          "case": "clean_label",
+          "cer": 0.0,
+          "wer": 0.0,
+          "avg_conf": 0.9651,
+          "ops": [],
+          "latency_ms": 255.13
+        },
+        {
+          "case": "clean_receipt",
+          "cer": 0.0,
+          "wer": 0.0,
+          "avg_conf": 0.9815,
+          "ops": [],
+          "latency_ms": 295.23
+        },
+        {
+          "case": "low_light_1",
+          "cer": 0.05,
+          "wer": 0.5,
+          "avg_conf": 0.9925,
+          "ops": [],
+          "latency_ms": 268.32
+        },
+        {
+          "case": "low_light_2",
+          "cer": 0.0,
+          "wer": 0.0,
+          "avg_conf": 0.991,
+          "ops": [],
+          "latency_ms": 289.89
+        },
+        {
+          "case": "blurred_mild",
+          "cer": 0.0,
+          "wer": 0.0,
+          "avg_conf": 0.9526,
+          "ops": [],
+          "latency_ms": 321.4
+        },
+        {
+          "case": "blurred_heavy",
+          "cer": 1.0,
+          "wer": 1.0,
+          "avg_conf": 0.0,
+          "ops": [
+            "upscale_1.38x",
+            "autocontrast_enhance",
+            "unsharp_mask"
+          ],
+          "latency_ms": 1400.32
+        },
+        {
+          "case": "rotated_90",
+          "cer": 0.0,
+          "wer": 0.0,
+          "avg_conf": 0.9843,
+          "ops": [],
+          "latency_ms": 236.82
+        },
+        {
+          "case": "rotated_180",
+          "cer": 0.0,
+          "wer": 0.0,
+          "avg_conf": 0.9732,
+          "ops": [],
+          "latency_ms": 248.93
+        },
+        {
+          "case": "small_text",
+          "cer": 0.0,
+          "wer": 0.0,
+          "avg_conf": 0.9858,
+          "ops": [],
+          "latency_ms": 286.06
+        }
+      ]
+    }
+  },
+  "vision_llm_eval": {
+    "local_model": "ollama:qwen2.5vl:3b",
+    "external_providers": "not_invoked_in_offline_eval",
+    "results": [
+      {
+        "case": "common_object",
+        "status": "ok",
+        "latency_ms": 5740.92,
+        "response_preview": "Electric bus in Madrid."
+      },
+      {
+        "case": "multi_object_count",
+        "status": "ok",
+        "latency_ms": 838.25,
+        "response_preview": "4"
+      },
+      {
+        "case": "scene_description",
+        "status": "ok",
+        "latency_ms": 1094.39,
+        "response_preview": "A group of people is walking on a street with a blue and white electric bus in the background."
+      }
+    ]
+  },
+  "visual_confidence_calibration": {
+    "n_observations": 15,
+    "accuracy": 0.9333,
+    "ece": 0.0552,
+    "brier_score": 0.0037,
+    "high_conf_errors_ge_0_80": 0,
+    "calibration_active": false,
+    "reason": "Sample size (< 200 per modality) insufficient for production calibrator activation."
+  },
+  "deployment_eligibility": {
+    "visual_routing_active": false,
+    "visual_calibration_active": false
+  }
+}

@@ -1,0 +1,123 @@
+[
+  {
+    "model": "groq:openai/gpt-oss-20b",
+    "component": "light",
+    "at": 1796560692.170662,
+    "test": "role-specific functional input/output check",
+    "ok": true,
+    "output": {
+      "capital": "Tokyo"
+    },
+    "expected": {
+      "capital": "Tokyo"
+    },
+    "usage": {
+      "promptTokenCount": 177,
+      "candidatesTokenCount": 45,
+      "totalTokenCount": 222
+    },
+    "estimated_api_cost_usd": 4.628999999999999e-05,
+    "attempts": 1,
+    "latency_ms": 390.13,
+    "fallback_active": true,
+    "primary_failures": []
+  },
+  {
+    "model": "groq:openai/gpt-oss-120b",
+    "component": "advanced",
+    "at": 1796560692.5652711,
+    "test": "role-specific functional input/output check",
+    "ok": true,
+    "output": {
+      "full_packets": 39,
+      "leftover_pens": 0
+    },
+    "expected": {
+      "full_packets": 39,
+      "leftover_pens": 0
+    },
+    "usage": {
+      "promptTokenCount": 182,
+      "candidatesTokenCount": 780,
+      "totalTokenCount": 962
+    },
+    "estimated_api_cost_usd": 0.0006138599999999999,
+    "attempts": 1,
+    "latency_ms": 2047.25,
+    "fallback_active": true,
+    "primary_failures": []
+  },
+  {
+    "model": "groq:openai/gpt-oss-20b",
+    "component": "verifier",
+    "at": 1796560694.6176152,
+    "test": "role-specific functional input/output check",
+    "ok": true,
+    "output": {
+      "claim_a_correct": true,
+      "claim_b_correct": false
+    },
+    "expected": {
+      "claim_a_correct": true,
+      "claim_b_correct": false
+    },
+    "usage": {
+      "promptTokenCount": 206,
+      "candidatesTokenCount": 165,
+      "totalTokenCount": 371
+    },
+    "estimated_api_cost_usd": 9.442e-05,
+    "attempts": 1,
+    "latency_ms": 712.14,
+    "fallback_active": true,
+    "primary_failures": []
+  },
+  {
+    "model": "openrouter:liquid/lfm-3-1.7b:free",
+    "component": "light",
+    "at": 1796560695.33502,
+    "test": "role-specific functional input/output check",
+    "ok": true,
+    "output": {
+      "capital": "Tokyo"
+    },
+    "expected": {
+      "capital": "Tokyo"
+    },
+    "usage": {
+      "promptTokenCount": 91,
+      "candidatesTokenCount": 95,
+      "totalTokenCount": 186
+    },
+    "estimated_api_cost_usd": 0.0,
+    "attempts": 1,
+    "latency_ms": 1375.64,
+    "fallback_active": true,
+    "primary_failures": []
+  },
+  {
+    "model": "groq:openai/gpt-oss-120b",
+    "component": "verifier",
+    "at": 1796561039.568063,
+    "test": "role-specific functional input/output check",
+    "ok": true,
+    "output": {
+      "claim_a_correct": true,
+      "claim_b_correct": false
+    },
+    "expected": {
+      "claim_a_correct": true,
+      "claim_b_correct": false
+    },
+    "usage": {
+      "promptTokenCount": 206,
+      "candidatesTokenCount": 122,
+      "totalTokenCount": 328
+    },
+    "estimated_api_cost_usd": 0.0001546,
+    "attempts": 1,
+    "latency_ms": 687.44,
+    "fallback_active": true,
+    "primary_failures": []
+  }
+]

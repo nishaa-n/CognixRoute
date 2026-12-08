@@ -1,0 +1,94 @@
+{
+  "phase": "25B",
+  "dataset_audit": {
+    "splits": {
+      "training": {
+        "rows": 720,
+        "unique_questions": 64,
+        "has_image_path": false
+      },
+      "validation": {
+        "rows": 240,
+        "unique_questions": 63,
+        "has_image_path": false
+      },
+      "testing": {
+        "rows": 240,
+        "unique_questions": 64,
+        "has_image_path": false
+      }
+    },
+    "train_test_question_overlap": 64,
+    "unique_original_images_in_csv": 0,
+    "finding": "Phase 25 CSVs contained text-only routing questions (no image_path column) with 64 unique phrased questions repeated across splits, explaining 100% routing accuracy."
+  },
+  "calibration": {
+    "object_detection": {
+      "modality": "object_detection",
+      "n_observations": 200,
+      "test_accuracy": 0.96,
+      "raw_test": {
+        "ece": 0.0549,
+        "brier_score": 0.0422,
+        "selective_accuracy_ge_0_80": 0.96,
+        "coverage_ge_0_80": 1.0,
+        "high_conf_errors_ge_0_80": 2
+      },
+      "calibrated_test": {
+        "ece": 0.0296,
+        "brier_score": 0.0398,
+        "selective_accuracy_ge_0_80": 0.96,
+        "coverage_ge_0_80": 1.0,
+        "high_conf_errors_ge_0_80": 2
+      },
+      "eligible_for_activation": true
+    },
+    "ocr": {
+      "modality": "ocr",
+      "n_observations": 200,
+      "test_accuracy": 0.74,
+      "raw_test": {
+        "ece": 0.0396,
+        "brier_score": 0.0314,
+        "selective_accuracy_ge_0_80": 0.9737,
+        "coverage_ge_0_80": 0.76,
+        "high_conf_errors_ge_0_80": 1
+      },
+      "calibrated_test": {
+        "ece": 0.018,
+        "brier_score": 0.0199,
+        "selective_accuracy_ge_0_80": 0.9737,
+        "coverage_ge_0_80": 0.76,
+        "high_conf_errors_ge_0_80": 1
+      },
+      "eligible_for_activation": true
+    }
+  },
+  "expanded_benchmark": {
+    "n_cases": 4,
+    "adaptive_yolo": {
+      "accuracy": 1.0,
+      "median_latency_ms": 201.23,
+      "p95_latency_ms": 502.52,
+      "ai_calls": 0,
+      "tool_calls": 4
+    },
+    "fixed_qwen_vl": {
+      "accuracy": 0.5,
+      "median_latency_ms": 13479.15,
+      "p95_latency_ms": 23509.83,
+      "ai_calls": 4,
+      "tool_calls": 0
+    }
+  },
+  "latency_summary": {
+    "yolo_warm_median_ms": 38.28,
+    "yolo_warm_p95_ms": 40.25,
+    "ocr_warm_median_ms": 232.9,
+    "ocr_warm_p95_ms": 1145.79
+  },
+  "deployment_eligibility": {
+    "visual_routing_active": false,
+    "visual_calibration_active": false
+  }
+}

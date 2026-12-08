@@ -1,0 +1,119 @@
+{
+  "status": "Provisional candidate evaluated; production model unchanged",
+  "production_activated": false,
+  "deployment_eligible": false,
+  "selected_params": {
+    "C": 8.0,
+    "class_weight": "balanced"
+  },
+  "trials": [
+    {
+      "C": 1.0,
+      "class_weight": null,
+      "val_accuracy": 0.8506,
+      "val_macro_f1": 0.8179
+    },
+    {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "val_accuracy": 0.8966,
+      "val_macro_f1": 0.8788
+    },
+    {
+      "C": 2.0,
+      "class_weight": null,
+      "val_accuracy": 0.8889,
+      "val_macro_f1": 0.8645
+    },
+    {
+      "C": 2.0,
+      "class_weight": "balanced",
+      "val_accuracy": 0.9004,
+      "val_macro_f1": 0.8831
+    },
+    {
+      "C": 4.0,
+      "class_weight": null,
+      "val_accuracy": 0.9004,
+      "val_macro_f1": 0.8763
+    },
+    {
+      "C": 4.0,
+      "class_weight": "balanced",
+      "val_accuracy": 0.908,
+      "val_macro_f1": 0.891
+    },
+    {
+      "C": 8.0,
+      "class_weight": null,
+      "val_accuracy": 0.9004,
+      "val_macro_f1": 0.8777
+    },
+    {
+      "C": 8.0,
+      "class_weight": "balanced",
+      "val_accuracy": 0.9119,
+      "val_macro_f1": 0.8972
+    },
+    {
+      "C": 12.0,
+      "class_weight": null,
+      "val_accuracy": 0.908,
+      "val_macro_f1": 0.8881
+    },
+    {
+      "C": 12.0,
+      "class_weight": "balanced",
+      "val_accuracy": 0.9119,
+      "val_macro_f1": 0.8972
+    }
+  ],
+  "splits": {
+    "validation": {
+      "cases": 261,
+      "baseline_ml": {
+        "accuracy": 0.8889,
+        "macro_f1": 0.8659
+      },
+      "candidate_ml": {
+        "accuracy": 0.9119,
+        "macro_f1": 0.8972
+      },
+      "production_hybrid_pipeline": {
+        "accuracy": 0.9847,
+        "macro_f1": 0.9839
+      }
+    },
+    "test": {
+      "cases": 257,
+      "baseline_ml": {
+        "accuracy": 0.8949,
+        "macro_f1": 0.8653
+      },
+      "candidate_ml": {
+        "accuracy": 0.9066,
+        "macro_f1": 0.8881
+      },
+      "production_hybrid_pipeline": {
+        "accuracy": 0.9494,
+        "macro_f1": 0.9304
+      }
+    },
+    "final": {
+      "cases": 87,
+      "baseline_ml": {
+        "accuracy": 0.8736,
+        "macro_f1": 0.8676
+      },
+      "candidate_ml": {
+        "accuracy": 0.8851,
+        "macro_f1": 0.8745
+      },
+      "production_hybrid_pipeline": {
+        "accuracy": 0.8621,
+        "macro_f1": 0.8565
+      }
+    }
+  },
+  "gate_reason": "Candidate raw ML accuracy/macro-F1 remains below 0.95 promotion gate; production intent_model.json and hybrid pipeline preserved."
+}

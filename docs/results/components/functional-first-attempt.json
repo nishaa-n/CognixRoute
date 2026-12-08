@@ -1,0 +1,1067 @@
+{
+  "local_tools": {
+    "calculator": true,
+    "conversion": true,
+    "csv": true,
+    "metadata": true,
+    "retriever": true
+  },
+  "roles": {
+    "light": {
+      "model": "gemini-3.1-flash-lite",
+      "component": "light",
+      "at": 1796532483.809001,
+      "test": "role-specific functional input/output check",
+      "ok": true,
+      "output": {
+        "capital": "Tokyo"
+      },
+      "expected": {
+        "capital": "Tokyo"
+      },
+      "usage": {
+        "promptTokenCount": 76,
+        "candidatesTokenCount": 6,
+        "totalTokenCount": 189,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 76
+          }
+        ],
+        "thoughtsTokenCount": 107,
+        "serviceTier": "standard"
+      },
+      "estimated_api_cost_usd": 0.0001885,
+      "attempts": 1,
+      "latency_ms": 1133.73,
+      "fallback_active": false,
+      "primary_failures": []
+    },
+    "medium": {
+      "model": "gemini-3.5-flash-lite",
+      "component": "medium",
+      "at": 1796532484.944696,
+      "test": "role-specific functional input/output check",
+      "ok": true,
+      "output": {
+        "evaporation_is_liquid_to_gas": true,
+        "condensation_is_gas_to_liquid": true
+      },
+      "expected": {
+        "evaporation_is_liquid_to_gas": true,
+        "condensation_is_gas_to_liquid": true
+      },
+      "usage": {
+        "promptTokenCount": 92,
+        "candidatesTokenCount": 33,
+        "totalTokenCount": 125,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "estimated_api_cost_usd": 0.00011009999999999999,
+      "attempts": 1,
+      "latency_ms": 641.48,
+      "fallback_active": false,
+      "primary_failures": []
+    },
+    "advanced": {
+      "ok": false,
+      "component": "advanced",
+      "failures": [
+        {
+          "model": "gemini-3.6-flash",
+          "component": "advanced",
+          "at": 1796532485.589043,
+          "test": "role-specific functional input/output check",
+          "ok": false,
+          "category": "quota_daily",
+          "error": "gemini-3.6-flash: Daily request quota exhausted (GenerateRequestsPerDayPerProjectPerModel-FreeTier)",
+          "latency_ms": 330.56
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "component": "advanced",
+          "at": 1796532485.9220212,
+          "test": "role-specific functional input/output check",
+          "ok": false,
+          "output": {
+            "full_packets": 38,
+            "leftover_pens": 3
+          },
+          "expected": {
+            "full_packets": 39,
+            "leftover_pens": 0
+          },
+          "usage": {
+            "promptTokenCount": 113,
+            "candidatesTokenCount": 24,
+            "totalTokenCount": 137,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 113
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "estimated_api_cost_usd": 9.39e-05,
+          "attempts": 1,
+          "category": "functional_failure",
+          "error": "Output did not pass independent reference checks",
+          "latency_ms": 512.31
+        }
+      ],
+      "error": "No configured model passed the role check"
+    },
+    "verifier": {
+      "model": "gemini-3.1-flash-lite",
+      "component": "verifier",
+      "at": 1796532486.436973,
+      "test": "role-specific functional input/output check",
+      "ok": true,
+      "output": {
+        "claim_a_correct": true,
+        "claim_b_correct": false
+      },
+      "expected": {
+        "claim_a_correct": true,
+        "claim_b_correct": false
+      },
+      "usage": {
+        "promptTokenCount": 120,
+        "candidatesTokenCount": 24,
+        "totalTokenCount": 275,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 120
+          }
+        ],
+        "thoughtsTokenCount": 131,
+        "serviceTier": "standard"
+      },
+      "estimated_api_cost_usd": 0.0002625,
+      "attempts": 1,
+      "latency_ms": 1487.48,
+      "fallback_active": true,
+      "primary_failures": [
+        {
+          "model": "gemini-3.6-flash",
+          "error": "cooling down for 11813s (quota_daily)"
+        }
+      ]
+    }
+  },
+  "fallback_checks": {
+    "light": {
+      "model": "gemini-3.5-flash-lite",
+      "component": "light",
+      "at": 1796532487.9264362,
+      "test": "role-specific functional input/output check",
+      "ok": true,
+      "output": {
+        "capital": "Tokyo"
+      },
+      "expected": {
+        "capital": "Tokyo"
+      },
+      "usage": {
+        "promptTokenCount": 76,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 87,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 76
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "estimated_api_cost_usd": 5.0299999999999996e-05,
+      "attempts": 1,
+      "latency_ms": 950.59,
+      "fallback_active": false,
+      "primary_failures": []
+    },
+    "medium": {
+      "model": "gemini-3.1-flash-lite",
+      "component": "medium",
+      "at": 1796532488.879061,
+      "test": "role-specific functional input/output check",
+      "ok": true,
+      "output": {
+        "evaporation_is_liquid_to_gas": true,
+        "condensation_is_gas_to_liquid": true
+      },
+      "expected": {
+        "evaporation_is_liquid_to_gas": true,
+        "condensation_is_gas_to_liquid": true
+      },
+      "usage": {
+        "promptTokenCount": 92,
+        "candidatesTokenCount": 33,
+        "totalTokenCount": 251,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          }
+        ],
+        "thoughtsTokenCount": 126,
+        "serviceTier": "standard"
+      },
+      "estimated_api_cost_usd": 0.0002615,
+      "attempts": 1,
+      "latency_ms": 1133.6,
+      "fallback_active": false,
+      "primary_failures": []
+    },
+    "advanced": {
+      "ok": false,
+      "component": "advanced",
+      "failures": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "component": "advanced",
+          "at": 1796532490.01518,
+          "test": "role-specific functional input/output check",
+          "ok": false,
+          "output": {
+            "full_packets": 41,
+            "leftover_pens": 2
+          },
+          "expected": {
+            "full_packets": 39,
+            "leftover_pens": 0
+          },
+          "usage": {
+            "promptTokenCount": 113,
+            "candidatesTokenCount": 24,
+            "totalTokenCount": 137,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 113
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "estimated_api_cost_usd": 9.39e-05,
+          "attempts": 1,
+          "category": "functional_failure",
+          "error": "Output did not pass independent reference checks",
+          "latency_ms": 506.43
+        }
+      ],
+      "error": "No configured model passed the role check"
+    },
+    "verifier": {
+      "model": "gemini-3.1-flash-lite",
+      "component": "verifier",
+      "at": 1796532490.5241249,
+      "test": "role-specific functional input/output check",
+      "ok": true,
+      "output": {
+        "claim_a_correct": true,
+        "claim_b_correct": false
+      },
+      "expected": {
+        "claim_a_correct": true,
+        "claim_b_correct": false
+      },
+      "usage": {
+        "promptTokenCount": 120,
+        "candidatesTokenCount": 24,
+        "totalTokenCount": 272,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 120
+          }
+        ],
+        "thoughtsTokenCount": 128,
+        "serviceTier": "standard"
+      },
+      "estimated_api_cost_usd": 0.000258,
+      "attempts": 1,
+      "latency_ms": 8323.97,
+      "fallback_active": false,
+      "primary_failures": []
+    }
+  },
+  "registry": [
+    {
+      "id": "light",
+      "name": "Light language model",
+      "kind": "model",
+      "provider": "Google Gemini",
+      "model": "gemini-3.1-flash-lite",
+      "fallbacks": [
+        "gemini-3.5-flash-lite"
+      ],
+      "enabled": true,
+      "attemptable": true,
+      "available": true,
+      "primary_model": "gemini-3.1-flash-lite",
+      "primary_health": {
+        "model": "gemini-3.1-flash-lite",
+        "available": true,
+        "status": "available",
+        "reason": "available",
+        "last_success": 1796532498.845206,
+        "last_failure": null,
+        "last_error": null,
+        "last_error_category": null,
+        "last_test": null,
+        "cooldown_until": null,
+        "success_count": 4,
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "median_success_latency_ms": 1485.8,
+        "requests_today": 4,
+        "limits": {},
+        "capabilities": {
+          "modalities": [
+            "text",
+            "image",
+            "audio",
+            "structured_output"
+          ],
+          "basis": "declared by model family (Gemini Flash/Pro are multimodal)",
+          "verified": []
+        },
+        "pricing": {
+          "input": 0.25,
+          "input_audio": 0.5,
+          "output": 1.5,
+          "cached_input": 0.025,
+          "currency": "USD",
+          "basis": "gemini-developer-api-standard-paid",
+          "source": "https://ai.google.dev/gemini-api/docs/pricing",
+          "updated": "2026-12-04",
+          "free_tier": "free of charge on the Developer API free tier",
+          "confidence": "official Developer API pricing page"
+        }
+      },
+      "fallback_active": false,
+      "functional_test": {
+        "model": "gemini-3.1-flash-lite",
+        "component": "light",
+        "at": 1796532483.809001,
+        "test": "role-specific functional input/output check",
+        "ok": true,
+        "output": {
+          "capital": "Tokyo"
+        },
+        "expected": {
+          "capital": "Tokyo"
+        },
+        "usage": {
+          "promptTokenCount": 76,
+          "candidatesTokenCount": 6,
+          "totalTokenCount": 189,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 76
+            }
+          ],
+          "thoughtsTokenCount": 107,
+          "serviceTier": "standard"
+        },
+        "estimated_api_cost_usd": 0.0001885,
+        "attempts": 1,
+        "latency_ms": 1133.73
+      },
+      "status": "available",
+      "reason": "primary",
+      "operations": [
+        "synthesize",
+        "llm_extract",
+        "classify",
+        "vision",
+        "audio"
+      ],
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "structured_output"
+      ],
+      "health": {
+        "model": "gemini-3.1-flash-lite",
+        "available": true,
+        "status": "available",
+        "reason": "available",
+        "last_success": 1796532498.845206,
+        "last_failure": null,
+        "last_error": null,
+        "last_error_category": null,
+        "last_test": null,
+        "cooldown_until": null,
+        "success_count": 4,
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "median_success_latency_ms": 1485.8,
+        "requests_today": 4,
+        "limits": {},
+        "capabilities": {
+          "modalities": [
+            "text",
+            "image",
+            "audio",
+            "structured_output"
+          ],
+          "basis": "declared by model family (Gemini Flash/Pro are multimodal)",
+          "verified": []
+        },
+        "pricing": {
+          "input": 0.25,
+          "input_audio": 0.5,
+          "output": 1.5,
+          "cached_input": 0.025,
+          "currency": "USD",
+          "basis": "gemini-developer-api-standard-paid",
+          "source": "https://ai.google.dev/gemini-api/docs/pricing",
+          "updated": "2026-12-04",
+          "free_tier": "free of charge on the Developer API free tier",
+          "confidence": "official Developer API pricing page"
+        }
+      },
+      "pricing": {
+        "input": 0.25,
+        "input_audio": 0.5,
+        "output": 1.5,
+        "cached_input": 0.025,
+        "currency": "USD",
+        "basis": "gemini-developer-api-standard-paid",
+        "source": "https://ai.google.dev/gemini-api/docs/pricing",
+        "updated": "2026-12-04",
+        "free_tier": "free of charge on the Developer API free tier",
+        "confidence": "official Developer API pricing page"
+      },
+      "pricing_status": "sourced list price",
+      "shared_with": [],
+      "configuration": "GEMINI_LIGHT_MODEL"
+    },
+    {
+      "id": "medium",
+      "name": "Medium language model",
+      "kind": "model",
+      "provider": "Google Gemini",
+      "model": "gemini-3.5-flash-lite",
+      "fallbacks": [
+        "gemini-3.1-flash-lite"
+      ],
+      "enabled": true,
+      "attemptable": true,
+      "available": true,
+      "primary_model": "gemini-3.5-flash-lite",
+      "primary_health": {
+        "model": "gemini-3.5-flash-lite",
+        "available": true,
+        "status": "available",
+        "reason": "available",
+        "last_success": 1796532490.519418,
+        "last_failure": null,
+        "last_error": null,
+        "last_error_category": null,
+        "last_test": null,
+        "cooldown_until": null,
+        "success_count": 4,
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "median_success_latency_ms": 638.8,
+        "requests_today": 4,
+        "limits": {},
+        "capabilities": {
+          "modalities": [
+            "text",
+            "image",
+            "audio",
+            "structured_output"
+          ],
+          "basis": "declared by model family (Gemini Flash/Pro are multimodal)",
+          "verified": []
+        },
+        "pricing": {
+          "input": 0.3,
+          "input_audio": 0.3,
+          "output": 2.5,
+          "cached_input": null,
+          "currency": "USD",
+          "basis": "vertex-ai-global-standard-list-price",
+          "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+          "updated": "2026-12-04",
+          "free_tier": "verify on the Developer API pricing page",
+          "confidence": "Vertex AI list price; the retrievable Developer API page copy did not list this model. Verify before relying on it."
+        }
+      },
+      "fallback_active": false,
+      "functional_test": {
+        "model": "gemini-3.5-flash-lite",
+        "component": "medium",
+        "at": 1796532484.944696,
+        "test": "role-specific functional input/output check",
+        "ok": true,
+        "output": {
+          "evaporation_is_liquid_to_gas": true,
+          "condensation_is_gas_to_liquid": true
+        },
+        "expected": {
+          "evaporation_is_liquid_to_gas": true,
+          "condensation_is_gas_to_liquid": true
+        },
+        "usage": {
+          "promptTokenCount": 92,
+          "candidatesTokenCount": 33,
+          "totalTokenCount": 125,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 92
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "estimated_api_cost_usd": 0.00011009999999999999,
+        "attempts": 1,
+        "latency_ms": 641.48
+      },
+      "status": "available",
+      "reason": "primary",
+      "operations": [
+        "synthesize",
+        "llm_extract",
+        "vision",
+        "audio"
+      ],
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "structured_output"
+      ],
+      "health": {
+        "model": "gemini-3.5-flash-lite",
+        "available": true,
+        "status": "available",
+        "reason": "available",
+        "last_success": 1796532490.519418,
+        "last_failure": null,
+        "last_error": null,
+        "last_error_category": null,
+        "last_test": null,
+        "cooldown_until": null,
+        "success_count": 4,
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "median_success_latency_ms": 638.8,
+        "requests_today": 4,
+        "limits": {},
+        "capabilities": {
+          "modalities": [
+            "text",
+            "image",
+            "audio",
+            "structured_output"
+          ],
+          "basis": "declared by model family (Gemini Flash/Pro are multimodal)",
+          "verified": []
+        },
+        "pricing": {
+          "input": 0.3,
+          "input_audio": 0.3,
+          "output": 2.5,
+          "cached_input": null,
+          "currency": "USD",
+          "basis": "vertex-ai-global-standard-list-price",
+          "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+          "updated": "2026-12-04",
+          "free_tier": "verify on the Developer API pricing page",
+          "confidence": "Vertex AI list price; the retrievable Developer API page copy did not list this model. Verify before relying on it."
+        }
+      },
+      "pricing": {
+        "input": 0.3,
+        "input_audio": 0.3,
+        "output": 2.5,
+        "cached_input": null,
+        "currency": "USD",
+        "basis": "vertex-ai-global-standard-list-price",
+        "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+        "updated": "2026-12-04",
+        "free_tier": "verify on the Developer API pricing page",
+        "confidence": "Vertex AI list price; the retrievable Developer API page copy did not list this model. Verify before relying on it."
+      },
+      "pricing_status": "sourced list price",
+      "shared_with": [],
+      "configuration": "GEMINI_MEDIUM_MODEL"
+    },
+    {
+      "id": "advanced",
+      "name": "Advanced language model",
+      "kind": "model",
+      "provider": "Google Gemini",
+      "model": "gemini-3.6-flash",
+      "fallbacks": [
+        "gemini-3.5-flash-lite"
+      ],
+      "enabled": true,
+      "attemptable": false,
+      "available": false,
+      "primary_model": "gemini-3.6-flash",
+      "primary_health": {
+        "model": "gemini-3.6-flash",
+        "available": false,
+        "status": "exhausted",
+        "reason": "cooling down for 11801s (quota_daily)",
+        "last_success": null,
+        "last_failure": 1796532485.917082,
+        "last_error": "gemini-3.6-flash: Daily request quota exhausted (GenerateRequestsPerDayPerProjectPerModel-FreeTier)",
+        "last_error_category": "quota_daily",
+        "last_test": null,
+        "cooldown_until": 1796544300.0,
+        "success_count": 0,
+        "failure_count": 1,
+        "failure_rate": 1.0,
+        "median_success_latency_ms": null,
+        "requests_today": 1,
+        "limits": {},
+        "capabilities": {
+          "modalities": [
+            "text",
+            "image",
+            "audio",
+            "structured_output"
+          ],
+          "basis": "declared by model family (Gemini Flash/Pro are multimodal)",
+          "verified": []
+        },
+        "pricing": {
+          "input": 1.5,
+          "input_audio": 1.5,
+          "output": 7.5,
+          "cached_input": null,
+          "currency": "USD",
+          "basis": "vertex-ai-global-standard-list-price",
+          "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+          "updated": "2026-12-04",
+          "free_tier": "verify on the Developer API pricing page",
+          "confidence": "Vertex AI standard list price ($1.50/$7.50); Vertex offers 50% credits-back through 2026-12-31, which is not applied here. Developer API page copy did not list this model. Verify before relying on it."
+        }
+      },
+      "fallback_active": false,
+      "functional_test": {},
+      "status": "exhausted",
+      "reason": "gemini-3.6-flash: failed functional role check; recovery probe pending; gemini-3.5-flash-lite: failed functional role check; recovery probe pending",
+      "operations": [
+        "synthesize",
+        "vision",
+        "audio"
+      ],
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "structured_output"
+      ],
+      "health": {
+        "model": "gemini-3.6-flash",
+        "available": false,
+        "status": "exhausted",
+        "reason": "cooling down for 11801s (quota_daily)",
+        "last_success": null,
+        "last_failure": 1796532485.917082,
+        "last_error": "gemini-3.6-flash: Daily request quota exhausted (GenerateRequestsPerDayPerProjectPerModel-FreeTier)",
+        "last_error_category": "quota_daily",
+        "last_test": null,
+        "cooldown_until": 1796544300.0,
+        "success_count": 0,
+        "failure_count": 1,
+        "failure_rate": 1.0,
+        "median_success_latency_ms": null,
+        "requests_today": 1,
+        "limits": {},
+        "capabilities": {
+          "modalities": [
+            "text",
+            "image",
+            "audio",
+            "structured_output"
+          ],
+          "basis": "declared by model family (Gemini Flash/Pro are multimodal)",
+          "verified": []
+        },
+        "pricing": {
+          "input": 1.5,
+          "input_audio": 1.5,
+          "output": 7.5,
+          "cached_input": null,
+          "currency": "USD",
+          "basis": "vertex-ai-global-standard-list-price",
+          "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+          "updated": "2026-12-04",
+          "free_tier": "verify on the Developer API pricing page",
+          "confidence": "Vertex AI standard list price ($1.50/$7.50); Vertex offers 50% credits-back through 2026-12-31, which is not applied here. Developer API page copy did not list this model. Verify before relying on it."
+        }
+      },
+      "pricing": {
+        "input": 1.5,
+        "input_audio": 1.5,
+        "output": 7.5,
+        "cached_input": null,
+        "currency": "USD",
+        "basis": "vertex-ai-global-standard-list-price",
+        "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+        "updated": "2026-12-04",
+        "free_tier": "verify on the Developer API pricing page",
+        "confidence": "Vertex AI standard list price ($1.50/$7.50); Vertex offers 50% credits-back through 2026-12-31, which is not applied here. Developer API page copy did not list this model. Verify before relying on it."
+      },
+      "pricing_status": "sourced list price",
+      "shared_with": [
+        "verifier"
+      ],
+      "configuration": "GEMINI_ADVANCED_MODEL"
+    },
+    {
+      "id": "verifier",
+      "name": "Verifier language model",
+      "kind": "model",
+      "provider": "Google Gemini",
+      "model": "gemini-3.1-flash-lite",
+      "fallbacks": [
+        "gemini-3.1-flash-lite"
+      ],
+      "enabled": true,
+      "attemptable": true,
+      "available": true,
+      "primary_model": "gemini-3.6-flash",
+      "primary_health": {
+        "model": "gemini-3.6-flash",
+        "available": false,
+        "status": "exhausted",
+        "reason": "cooling down for 11801s (quota_daily)",
+        "last_success": null,
+        "last_failure": 1796532485.917082,
+        "last_error": "gemini-3.6-flash: Daily request quota exhausted (GenerateRequestsPerDayPerProjectPerModel-FreeTier)",
+        "last_error_category": "quota_daily",
+        "last_test": null,
+        "cooldown_until": 1796544300.0,
+        "success_count": 0,
+        "failure_count": 1,
+        "failure_rate": 1.0,
+        "median_success_latency_ms": null,
+        "requests_today": 1,
+        "limits": {},
+        "capabilities": {
+          "modalities": [
+            "text",
+            "image",
+            "audio",
+            "structured_output"
+          ],
+          "basis": "declared by model family (Gemini Flash/Pro are multimodal)",
+          "verified": []
+        },
+        "pricing": {
+          "input": 1.5,
+          "input_audio": 1.5,
+          "output": 7.5,
+          "cached_input": null,
+          "currency": "USD",
+          "basis": "vertex-ai-global-standard-list-price",
+          "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+          "updated": "2026-12-04",
+          "free_tier": "verify on the Developer API pricing page",
+          "confidence": "Vertex AI standard list price ($1.50/$7.50); Vertex offers 50% credits-back through 2026-12-31, which is not applied here. Developer API page copy did not list this model. Verify before relying on it."
+        }
+      },
+      "fallback_active": true,
+      "functional_test": {
+        "model": "gemini-3.1-flash-lite",
+        "component": "verifier",
+        "at": 1796532490.5241249,
+        "test": "role-specific functional input/output check",
+        "ok": true,
+        "output": {
+          "claim_a_correct": true,
+          "claim_b_correct": false
+        },
+        "expected": {
+          "claim_a_correct": true,
+          "claim_b_correct": false
+        },
+        "usage": {
+          "promptTokenCount": 120,
+          "candidatesTokenCount": 24,
+          "totalTokenCount": 272,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 120
+            }
+          ],
+          "thoughtsTokenCount": 128,
+          "serviceTier": "standard"
+        },
+        "estimated_api_cost_usd": 0.000258,
+        "attempts": 1,
+        "latency_ms": 8323.97
+      },
+      "status": "fallback available",
+      "reason": "configured fallback",
+      "operations": [
+        "verify_model"
+      ],
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "structured_output"
+      ],
+      "health": {
+        "model": "gemini-3.1-flash-lite",
+        "available": true,
+        "status": "available",
+        "reason": "available",
+        "last_success": 1796532498.845206,
+        "last_failure": null,
+        "last_error": null,
+        "last_error_category": null,
+        "last_test": null,
+        "cooldown_until": null,
+        "success_count": 4,
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "median_success_latency_ms": 1485.8,
+        "requests_today": 4,
+        "limits": {},
+        "capabilities": {
+          "modalities": [
+            "text",
+            "image",
+            "audio",
+            "structured_output"
+          ],
+          "basis": "declared by model family (Gemini Flash/Pro are multimodal)",
+          "verified": []
+        },
+        "pricing": {
+          "input": 0.25,
+          "input_audio": 0.5,
+          "output": 1.5,
+          "cached_input": 0.025,
+          "currency": "USD",
+          "basis": "gemini-developer-api-standard-paid",
+          "source": "https://ai.google.dev/gemini-api/docs/pricing",
+          "updated": "2026-12-04",
+          "free_tier": "free of charge on the Developer API free tier",
+          "confidence": "official Developer API pricing page"
+        }
+      },
+      "pricing": {
+        "input": 0.25,
+        "input_audio": 0.5,
+        "output": 1.5,
+        "cached_input": 0.025,
+        "currency": "USD",
+        "basis": "gemini-developer-api-standard-paid",
+        "source": "https://ai.google.dev/gemini-api/docs/pricing",
+        "updated": "2026-12-04",
+        "free_tier": "free of charge on the Developer API free tier",
+        "confidence": "official Developer API pricing page"
+      },
+      "pricing_status": "sourced list price",
+      "shared_with": [
+        "light"
+      ],
+      "configuration": "GEMINI_VERIFIER_MODEL"
+    },
+    {
+      "id": "calculator",
+      "name": "Calculator",
+      "kind": "tool",
+      "provider": "Local deterministic tool",
+      "model": null,
+      "enabled": true,
+      "available": true,
+      "status": "available",
+      "reason": "local",
+      "operations": [
+        "arithmetic",
+        "scientific",
+        "percentage",
+        "simple_interest",
+        "compound_interest",
+        "loan_emi",
+        "discount",
+        "percent_change",
+        "profit_loss",
+        "statistics",
+        "binomial_probability",
+        "algebra",
+        "symbolic",
+        "chart_compute",
+        "document_calculation"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "health": {
+        "last_test": {
+          "ok": true,
+          "at": 1796532483.808186,
+          "test": "functional input/output check"
+        },
+        "functional_test": true
+      },
+      "pricing": {
+        "external_api_cost": 0
+      },
+      "pricing_status": "zero external API charge (local compute not metered)"
+    },
+    {
+      "id": "conversion",
+      "name": "Unit conversion",
+      "kind": "tool",
+      "provider": "Local deterministic tool",
+      "model": null,
+      "enabled": true,
+      "available": true,
+      "status": "available",
+      "reason": "local",
+      "operations": [
+        "length",
+        "mass",
+        "time",
+        "temperature",
+        "area",
+        "volume",
+        "speed",
+        "data",
+        "energy",
+        "pressure",
+        "power"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "health": {
+        "last_test": {
+          "ok": true,
+          "at": 1796532483.808186,
+          "test": "functional input/output check"
+        },
+        "functional_test": true
+      },
+      "pricing": {
+        "external_api_cost": 0
+      },
+      "pricing_status": "zero external API charge (local compute not metered)"
+    },
+    {
+      "id": "retriever",
+      "name": "Retriever",
+      "kind": "tool",
+      "provider": "Local deterministic tool",
+      "model": null,
+      "enabled": true,
+      "available": true,
+      "status": "available",
+      "reason": "local",
+      "operations": [
+        "hybrid BM25 + hashed-vector retrieval",
+        "citations"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "health": {
+        "last_test": {
+          "ok": true,
+          "at": 1796532483.808186,
+          "test": "functional input/output check"
+        },
+        "functional_test": true
+      },
+      "pricing": {
+        "external_api_cost": 0
+      },
+      "pricing_status": "zero external API charge (local compute not metered)"
+    },
+    {
+      "id": "csv",
+      "name": "CSV analysis",
+      "kind": "tool",
+      "provider": "Local deterministic tool",
+      "model": null,
+      "enabled": true,
+      "available": true,
+      "status": "available",
+      "reason": "local",
+      "operations": [
+        "profile",
+        "aggregates",
+        "grouped totals",
+        "filters",
+        "missing values"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "health": {
+        "last_test": {
+          "ok": true,
+          "at": 1796532483.808186,
+          "test": "functional input/output check"
+        },
+        "functional_test": true
+      },
+      "pricing": {
+        "external_api_cost": 0
+      },
+      "pricing_status": "zero external API charge (local compute not metered)"
+    },
+    {
+      "id": "metadata",
+      "name": "Metadata extraction",
+      "kind": "tool",
+      "provider": "Local deterministic tool",
+      "model": null,
+      "enabled": true,
+      "available": true,
+      "status": "available",
+      "reason": "local",
+      "operations": [
+        "file type/size",
+        "PDF pages",
+        "CSV shape",
+        "image dimensions",
+        "WAV duration"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "health": {
+        "last_test": {
+          "ok": true,
+          "at": 1796532483.808186,
+          "test": "functional input/output check"
+        },
+        "functional_test": true
+      },
+      "pricing": {
+        "external_api_cost": 0
+      },
+      "pricing_status": "zero external API charge (local compute not metered)"
+    }
+  ],
+  "operational_components": 8
+}

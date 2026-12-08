@@ -1,0 +1,37 @@
+{
+  "execution": {
+    "text": "- Product A: 120\n- Product B: 180\n- Product C: 90\n- Product D: 210",
+    "usage": {
+      "promptTokenCount": 1174,
+      "candidatesTokenCount": 35,
+      "totalTokenCount": 1209,
+      "provider": "ollama",
+      "load_duration_ms": 6117.365625,
+      "generation_duration_ms": 3821.548,
+      "speech": [],
+      "external_api_expenditure": 0,
+      "hardware": {
+        "at": 1796546910.655272,
+        "architecture": "arm64",
+        "platform": "Darwin",
+        "free_memory_percent": 29
+      },
+      "context_tokens": 4096,
+      "local_compute_note": "Local compute, energy and memory are consumed; only external API expenditure is zero"
+    },
+    "model": "ollama:qwen2.5vl:3b",
+    "cost": 0.0,
+    "attempts": 1,
+    "latency_ms": 24053.69,
+    "finish_reason": "STOP",
+    "provider": "ollama"
+  },
+  "source": "datasets/samples/sample_chart.png",
+  "reference": [
+    120,
+    180,
+    90,
+    210
+  ],
+  "passed": true
+}

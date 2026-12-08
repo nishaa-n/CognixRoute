@@ -1,0 +1,48 @@
+{
+  "generated": 35440,
+  "executed": 35440,
+  "passed": 35440,
+  "failed": 0,
+  "categories": {
+    "arithmetic": {
+      "generated": 15000,
+      "executed": 15000,
+      "passed": 15000,
+      "accuracy": 1.0
+    },
+    "finance": {
+      "generated": 10000,
+      "executed": 10000,
+      "passed": 10000,
+      "accuracy": 1.0
+    },
+    "matrix": {
+      "generated": 120,
+      "executed": 120,
+      "passed": 120,
+      "accuracy": 1.0
+    },
+    "probability": {
+      "generated": 120,
+      "executed": 120,
+      "passed": 120,
+      "accuracy": 1.0
+    },
+    "statistics": {
+      "generated": 200,
+      "executed": 200,
+      "passed": 200,
+      "accuracy": 1.0
+    },
+    "unit_conversion": {
+      "generated": 10000,
+      "executed": 10000,
+      "passed": 10000,
+      "accuracy": 1.0
+    }
+  },
+  "duration_seconds": 1.9931714170379564,
+  "p95_ms": 0.07466704118996859,
+  "failures": [],
+  "note": "Local supported numerical operations only. Not a 100,000-case cross-domain AI benchmark. No Gemini execution or training leakage; all references generated independently with Fraction/Decimal/statistics."
+}

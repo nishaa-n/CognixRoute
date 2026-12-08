@@ -1,0 +1,1081 @@
+{
+  "rows": [
+    {
+      "case_id": "learn-train-0",
+      "split": "train",
+      "collection_arm": "local",
+      "prompt": "Calculate 43 * 7.",
+      "expected": {
+        "type": "numeric",
+        "value": 301
+      },
+      "answer": "\\[43  \\times  7 = 301\\]\n\n**Final answer:** 301",
+      "trace_id": "01a2ed64d70744809288afc16308a161",
+      "intent": "arithmetic",
+      "intent_group": "deterministic",
+      "complexity": 0.087,
+      "route": "local-deterministic",
+      "route_family": "local",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 75.956,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "tokens": 0,
+      "cost": 0.0,
+      "models": [],
+      "confidence": 1.0,
+      "status": "completed",
+      "failure_category": null
+    },
+    {
+      "case_id": "learn-train-0",
+      "split": "train",
+      "collection_arm": "fixed_light",
+      "prompt": "Calculate 43 * 7.",
+      "expected": {
+        "type": "numeric",
+        "value": 301
+      },
+      "answer": "\\( 43 \\times 7 = 301 \\)",
+      "trace_id": "71c34ecebd894c09a8c232de6d4689db",
+      "intent": "arithmetic",
+      "intent_group": "deterministic",
+      "complexity": 0.087,
+      "route": "fixed_light",
+      "route_family": "baseline:fixed_light",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 810.506,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 352,
+      "cost": 0.0001055,
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "confidence": null,
+      "status": "uncertain",
+      "failure_category": "low_confidence"
+    },
+    {
+      "case_id": "learn-train-1",
+      "split": "train",
+      "collection_arm": "local",
+      "prompt": "Calculate 29 + 64.",
+      "expected": {
+        "type": "numeric",
+        "value": 93
+      },
+      "answer": "\\[29 + 64 = 93\\]\n\n**Final answer:** 93",
+      "trace_id": "a714545fa31b4b918cd22c404d53bbab",
+      "intent": "arithmetic",
+      "intent_group": "deterministic",
+      "complexity": 0.087,
+      "route": "local-deterministic",
+      "route_family": "local",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 8.799,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "tokens": 0,
+      "cost": 0.0,
+      "models": [],
+      "confidence": 1.0,
+      "status": "completed",
+      "failure_category": null
+    },
+    {
+      "case_id": "learn-train-1",
+      "split": "train",
+      "collection_arm": "fixed_light",
+      "prompt": "Calculate 29 + 64.",
+      "expected": {
+        "type": "numeric",
+        "value": 93
+      },
+      "answer": "\\( 29 + 64 = 93 \\)",
+      "trace_id": "98e152938c4b48f887a41a50072caccf",
+      "intent": "arithmetic",
+      "intent_group": "deterministic",
+      "complexity": 0.087,
+      "route": "fixed_light",
+      "route_family": "baseline:fixed_light",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 1406.378,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 352,
+      "cost": 0.00010425,
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "confidence": null,
+      "status": "uncertain",
+      "failure_category": "low_confidence"
+    },
+    {
+      "case_id": "learn-train-2",
+      "split": "train",
+      "collection_arm": "local",
+      "prompt": "What is 13% of 700?",
+      "expected": {
+        "type": "numeric",
+        "value": 91
+      },
+      "answer": "91\n\nFormula: value = percent / 100 \u00d7 base",
+      "trace_id": "0c5ce5cb48ca40f29c3a522f8270ecc3",
+      "intent": "percentage",
+      "intent_group": "deterministic",
+      "complexity": 0.088,
+      "route": "local-deterministic",
+      "route_family": "local",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 6.877,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "tokens": 0,
+      "cost": 0.0,
+      "models": [],
+      "confidence": 1.0,
+      "status": "completed",
+      "failure_category": null
+    },
+    {
+      "case_id": "learn-train-2",
+      "split": "train",
+      "collection_arm": "fixed_light",
+      "prompt": "What is 13% of 700?",
+      "expected": {
+        "type": "numeric",
+        "value": 91
+      },
+      "answer": "\\( 700 \\times 0.13 = 91 \\)\n\nThe answer is 91.",
+      "trace_id": "cedada2225bd42b6bc2ba06d22605533",
+      "intent": "percentage",
+      "intent_group": "deterministic",
+      "complexity": 0.088,
+      "route": "fixed_light",
+      "route_family": "baseline:fixed_light",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 693.793,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 367,
+      "cost": 0.000123,
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "confidence": null,
+      "status": "uncertain",
+      "failure_category": "low_confidence"
+    },
+    {
+      "case_id": "learn-train-3",
+      "split": "train",
+      "collection_arm": "local",
+      "prompt": "Calculate 57 * 8.",
+      "expected": {
+        "type": "numeric",
+        "value": 456
+      },
+      "answer": "\\[57  \\times  8 = 456\\]\n\n**Final answer:** 456",
+      "trace_id": "febf0d0c073f4391845295aa11d9f81d",
+      "intent": "arithmetic",
+      "intent_group": "deterministic",
+      "complexity": 0.087,
+      "route": "local-deterministic",
+      "route_family": "local",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 7.23,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "tokens": 0,
+      "cost": 0.0,
+      "models": [],
+      "confidence": 1.0,
+      "status": "completed",
+      "failure_category": null
+    },
+    {
+      "case_id": "learn-train-3",
+      "split": "train",
+      "collection_arm": "fixed_light",
+      "prompt": "Calculate 57 * 8.",
+      "expected": {
+        "type": "numeric",
+        "value": 456
+      },
+      "answer": "\\( 57 \\times 8 = 456 \\)",
+      "trace_id": "a0db78238c8d4a518018b946053a7351",
+      "intent": "arithmetic",
+      "intent_group": "deterministic",
+      "complexity": 0.087,
+      "route": "fixed_light",
+      "route_family": "baseline:fixed_light",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 800.07,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 352,
+      "cost": 0.0001055,
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "confidence": null,
+      "status": "uncertain",
+      "failure_category": "low_confidence"
+    },
+    {
+      "case_id": "learn-train-4",
+      "split": "train",
+      "collection_arm": "local",
+      "prompt": "Calculate 81 + 46.",
+      "expected": {
+        "type": "numeric",
+        "value": 127
+      },
+      "answer": "\\[81 + 46 = 127\\]\n\n**Final answer:** 127",
+      "trace_id": "f535263629fd4a56a3bedd40fd9a743d",
+      "intent": "arithmetic",
+      "intent_group": "deterministic",
+      "complexity": 0.087,
+      "route": "local-deterministic",
+      "route_family": "local",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 8.282,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "tokens": 0,
+      "cost": 0.0,
+      "models": [],
+      "confidence": 1.0,
+      "status": "completed",
+      "failure_category": null
+    },
+    {
+      "case_id": "learn-train-4",
+      "split": "train",
+      "collection_arm": "fixed_light",
+      "prompt": "Calculate 81 + 46.",
+      "expected": {
+        "type": "numeric",
+        "value": 127
+      },
+      "answer": "\\( 81 + 46 = 127 \\)",
+      "trace_id": "9fc518c1a1c345f08f9b80bf262f8c3c",
+      "intent": "arithmetic",
+      "intent_group": "deterministic",
+      "complexity": 0.087,
+      "route": "fixed_light",
+      "route_family": "baseline:fixed_light",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 707.634,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 353,
+      "cost": 0.00010575,
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "confidence": null,
+      "status": "uncertain",
+      "failure_category": "low_confidence"
+    },
+    {
+      "case_id": "learn-train-5",
+      "split": "train",
+      "collection_arm": "local",
+      "prompt": "What is 17% of 900?",
+      "expected": {
+        "type": "numeric",
+        "value": 153
+      },
+      "answer": "153\n\nFormula: value = percent / 100 \u00d7 base",
+      "trace_id": "2fbb28c6abc54675abdeac549374f810",
+      "intent": "percentage",
+      "intent_group": "deterministic",
+      "complexity": 0.088,
+      "route": "local-deterministic",
+      "route_family": "local",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 7.627,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "tokens": 0,
+      "cost": 0.0,
+      "models": [],
+      "confidence": 1.0,
+      "status": "completed",
+      "failure_category": null
+    },
+    {
+      "case_id": "learn-train-5",
+      "split": "train",
+      "collection_arm": "fixed_light",
+      "prompt": "What is 17% of 900?",
+      "expected": {
+        "type": "numeric",
+        "value": 153
+      },
+      "answer": "No final answer. gemini-3.1-flash-lite: request deadline exceeded while queued or executing \u2014 maximum escalations reached",
+      "trace_id": "40488844530d461c9ac32c5db9a19091",
+      "intent": "percentage",
+      "intent_group": "deterministic",
+      "complexity": 0.088,
+      "route": "fixed_light",
+      "route_family": "baseline:fixed_light",
+      "correct": 0,
+      "outcome": "incorrect",
+      "latency_ms": 20003.738,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 0,
+      "cost": 0,
+      "models": [],
+      "confidence": null,
+      "status": "failed",
+      "failure_category": "provider_timeout"
+    },
+    {
+      "case_id": "learn-val-0",
+      "split": "validation",
+      "collection_arm": "local",
+      "prompt": "Convert 2.7 km to metres.",
+      "expected": {
+        "type": "numeric",
+        "value": 2700
+      },
+      "answer": "2.7 km = 2,700 m\n\nFormula: 1 km = 1,000 m",
+      "trace_id": "3fccdc8f38bc4b409d7ba64657c967b6",
+      "intent": "unit_conversion",
+      "intent_group": "deterministic",
+      "complexity": 0.088,
+      "route": "local-deterministic",
+      "route_family": "local",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 15.738,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "tokens": 0,
+      "cost": 0.0,
+      "models": [],
+      "confidence": 1.0,
+      "status": "completed",
+      "failure_category": null
+    },
+    {
+      "case_id": "learn-val-0",
+      "split": "validation",
+      "collection_arm": "fixed_light",
+      "prompt": "Convert 2.7 km to metres.",
+      "expected": {
+        "type": "numeric",
+        "value": 2700
+      },
+      "answer": "To convert kilometres to metres, multiply by 1,000:\n\n\\(2.7 \\times 1,000 = 2,700\\)\n\n**Result:** 2,700 metres",
+      "trace_id": "169a7152b6a1478a8b84affecdc0bf91",
+      "intent": "unit_conversion",
+      "intent_group": "deterministic",
+      "complexity": 0.088,
+      "route": "fixed_light",
+      "route_family": "baseline:fixed_light",
+      "correct": 0,
+      "outcome": "incorrect",
+      "latency_ms": 1116.895,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 386,
+      "cost": 0.00015525,
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "confidence": null,
+      "status": "uncertain",
+      "failure_category": "low_confidence"
+    },
+    {
+      "case_id": "learn-val-1",
+      "split": "validation",
+      "collection_arm": "local",
+      "prompt": "Convert 4.3 kg to grams.",
+      "expected": {
+        "type": "numeric",
+        "value": 4300
+      },
+      "answer": "4.3 kg = 4,300 g\n\nFormula: 1 kg = 1,000 g",
+      "trace_id": "f55a6c549fed4d02ba212e65a59faaa9",
+      "intent": "unit_conversion",
+      "intent_group": "deterministic",
+      "complexity": 0.088,
+      "route": "local-deterministic",
+      "route_family": "local",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 8.349,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "tokens": 0,
+      "cost": 0.0,
+      "models": [],
+      "confidence": 1.0,
+      "status": "completed",
+      "failure_category": null
+    },
+    {
+      "case_id": "learn-val-1",
+      "split": "validation",
+      "collection_arm": "fixed_light",
+      "prompt": "Convert 4.3 kg to grams.",
+      "expected": {
+        "type": "numeric",
+        "value": 4300
+      },
+      "answer": "To convert kilograms to grams, multiply by 1,000:\n\n\\(4.3 \\text{ kg} \\times 1,000 = 4,300 \\text{ g}\\)\n\n**Final Answer:** 4,300 grams",
+      "trace_id": "050a0a9c32934776853b158eb09b921b",
+      "intent": "unit_conversion",
+      "intent_group": "deterministic",
+      "complexity": 0.088,
+      "route": "fixed_light",
+      "route_family": "baseline:fixed_light",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 719.579,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 397,
+      "cost": 0.00017175,
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "confidence": null,
+      "status": "uncertain",
+      "failure_category": "low_confidence"
+    },
+    {
+      "case_id": "learn-val-2",
+      "split": "validation",
+      "collection_arm": "local",
+      "prompt": "Convert 6.5 hours to minutes.",
+      "expected": {
+        "type": "numeric",
+        "value": 390
+      },
+      "answer": "6.5 h = 390 min\n\nFormula: 1 h = 60 min",
+      "trace_id": "3679fe18c3a64bf6950d1f618e212215",
+      "intent": "unit_conversion",
+      "intent_group": "deterministic",
+      "complexity": 0.088,
+      "route": "local-deterministic",
+      "route_family": "local",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 7.61,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "tokens": 0,
+      "cost": 0.0,
+      "models": [],
+      "confidence": 1.0,
+      "status": "completed",
+      "failure_category": null
+    },
+    {
+      "case_id": "learn-val-2",
+      "split": "validation",
+      "collection_arm": "fixed_light",
+      "prompt": "Convert 6.5 hours to minutes.",
+      "expected": {
+        "type": "numeric",
+        "value": 390
+      },
+      "answer": "6.5 hours = 390 minutes.\n\n**Calculation:**\n\\( 6.5 \\times 60 = 390 \\)",
+      "trace_id": "467c4e9ab1b54cad84f7fa22ce8b5d5b",
+      "intent": "unit_conversion",
+      "intent_group": "deterministic",
+      "complexity": 0.088,
+      "route": "fixed_light",
+      "route_family": "baseline:fixed_light",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 1091.968,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 371,
+      "cost": 0.00013275,
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "confidence": null,
+      "status": "uncertain",
+      "failure_category": "low_confidence"
+    },
+    {
+      "case_id": "learn-test-0",
+      "split": "test",
+      "collection_arm": "local",
+      "prompt": "Calculate the median of 11, 17, 29.",
+      "expected": {
+        "type": "numeric",
+        "value": 17
+      },
+      "answer": "median = 17\n\nFormula: standard library statistics (fsum, fmean, median, stdev/pstdev)",
+      "trace_id": "b854b325817d4f448e73179afddd47a7",
+      "intent": "statistics",
+      "intent_group": "deterministic",
+      "complexity": 0.32,
+      "route": "local-deterministic",
+      "route_family": "local",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 11.287,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "tokens": 0,
+      "cost": 0.0,
+      "models": [],
+      "confidence": 1.0,
+      "status": "completed",
+      "failure_category": null
+    },
+    {
+      "case_id": "learn-test-0",
+      "split": "test",
+      "collection_arm": "fixed_light",
+      "prompt": "Calculate the median of 11, 17, 29.",
+      "expected": {
+        "type": "numeric",
+        "value": 17
+      },
+      "answer": "To find the median of the set {11, 17, 29}:\n\n1.  **Order the data:** The set is already ordered (11, 17, 29).\n2.  **Identify the middle value:** Since there are 3 values (an odd number), the median is the value at the position \\(\\frac{n+1}{2} = \\frac{3+1}{2} = 2\\).\n\nThe median is **17**.",
+      "trace_id": "fdbf5439ec114e17a7b9a6fdf73f5118",
+      "intent": "statistics",
+      "intent_group": "deterministic",
+      "complexity": 0.32,
+      "route": "fixed_light",
+      "route_family": "baseline:fixed_light",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 1414.93,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 453,
+      "cost": 0.000247,
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "confidence": null,
+      "status": "uncertain",
+      "failure_category": "low_confidence"
+    },
+    {
+      "case_id": "learn-test-1",
+      "split": "test",
+      "collection_arm": "local",
+      "prompt": "Calculate the mean of 21, 27, 33.",
+      "expected": {
+        "type": "numeric",
+        "value": 27
+      },
+      "answer": "mean = 27\n\nFormula: standard library statistics (fsum, fmean, median, stdev/pstdev)",
+      "trace_id": "98217bafa7284eb28e8ceaabebba7002",
+      "intent": "statistics",
+      "intent_group": "deterministic",
+      "complexity": 0.32,
+      "route": "local-deterministic",
+      "route_family": "local",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 4.469,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "tokens": 0,
+      "cost": 0.0,
+      "models": [],
+      "confidence": 1.0,
+      "status": "completed",
+      "failure_category": null
+    },
+    {
+      "case_id": "learn-test-1",
+      "split": "test",
+      "collection_arm": "fixed_light",
+      "prompt": "Calculate the mean of 21, 27, 33.",
+      "expected": {
+        "type": "numeric",
+        "value": 27
+      },
+      "answer": "### Calculation\n\\[ \\text{Mean} = \\frac{21 + 27 + 33}{3} \\]\n\\[ \\text{Mean} = \\frac{81}{3} \\]\n\\[ \\text{Mean} = 27 \\]\n\n**Result:** 27",
+      "trace_id": "8f1ae2fe28e24c0ba2999ffe3480d46b",
+      "intent": "statistics",
+      "intent_group": "deterministic",
+      "complexity": 0.32,
+      "route": "fixed_light",
+      "route_family": "baseline:fixed_light",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 1140.74,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 409,
+      "cost": 0.000181,
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "confidence": null,
+      "status": "uncertain",
+      "failure_category": "low_confidence"
+    },
+    {
+      "case_id": "learn-test-2",
+      "split": "test",
+      "collection_arm": "local",
+      "prompt": "Calculate the median of 32, 41, 58.",
+      "expected": {
+        "type": "numeric",
+        "value": 41
+      },
+      "answer": "median = 41\n\nFormula: standard library statistics (fsum, fmean, median, stdev/pstdev)",
+      "trace_id": "10f80b00d2fb45738a057b8e03d38f25",
+      "intent": "statistics",
+      "intent_group": "deterministic",
+      "complexity": 0.32,
+      "route": "local-deterministic",
+      "route_family": "local",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 7.809,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "tokens": 0,
+      "cost": 0.0,
+      "models": [],
+      "confidence": 1.0,
+      "status": "completed",
+      "failure_category": null
+    },
+    {
+      "case_id": "learn-test-2",
+      "split": "test",
+      "collection_arm": "fixed_light",
+      "prompt": "Calculate the median of 32, 41, 58.",
+      "expected": {
+        "type": "numeric",
+        "value": 41
+      },
+      "answer": "To find the median of the set {32, 41, 58}:\n\n1.  **Order the data:** The numbers are already in ascending order (32, 41, 58).\n2.  **Identify the middle value:** Since there are 3 numbers (an odd count), the median is the middle term.\n\nThe median is **41**.",
+      "trace_id": "d11f69b67adb47d1b385822d04bdaee7",
+      "intent": "statistics",
+      "intent_group": "deterministic",
+      "complexity": 0.32,
+      "route": "fixed_light",
+      "route_family": "baseline:fixed_light",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 2389.188,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 429,
+      "cost": 0.000211,
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "confidence": null,
+      "status": "uncertain",
+      "failure_category": "low_confidence"
+    },
+    {
+      "case_id": "learn-fact-train-0",
+      "split": "train",
+      "collection_arm": "light",
+      "prompt": "What is the capital of Italy? Answer briefly.",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Rome"
+        ]
+      },
+      "answer": "The capital of Italy is Rome.",
+      "trace_id": "b0eb92750d714b9289f28fb505d33f8c",
+      "intent": "factual",
+      "intent_group": "simple_text",
+      "complexity": 0.133,
+      "route": "llm:light",
+      "route_family": "llm:light",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 1335.224,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 310,
+      "cost": 8.625e-05,
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "confidence": null,
+      "status": "uncertain",
+      "failure_category": "low_confidence"
+    },
+    {
+      "case_id": "learn-fact-train-1",
+      "split": "train",
+      "collection_arm": "light",
+      "prompt": "What is the capital of Spain? Answer briefly.",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Madrid"
+        ]
+      },
+      "answer": "The capital of Spain is Madrid.",
+      "trace_id": "b5abb30bc7a84e9fb9892fdfb9137d2e",
+      "intent": "factual",
+      "intent_group": "simple_text",
+      "complexity": 0.133,
+      "route": "llm:light",
+      "route_family": "llm:light",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 1234.995,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 310,
+      "cost": 8.625e-05,
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "confidence": null,
+      "status": "uncertain",
+      "failure_category": "low_confidence"
+    },
+    {
+      "case_id": "learn-fact-train-2",
+      "split": "train",
+      "collection_arm": "light",
+      "prompt": "What is the capital of Portugal? Answer briefly.",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Lisbon"
+        ]
+      },
+      "answer": "The capital of Portugal is Lisbon.",
+      "trace_id": "4ab22c9d91ef4a349ac87e9ec2bbd7d2",
+      "intent": "factual",
+      "intent_group": "simple_text",
+      "complexity": 0.133,
+      "route": "llm:light",
+      "route_family": "llm:light",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 1734.685,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 310,
+      "cost": 8.625e-05,
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "confidence": null,
+      "status": "uncertain",
+      "failure_category": "low_confidence"
+    },
+    {
+      "case_id": "learn-fact-train-3",
+      "split": "train",
+      "collection_arm": "light",
+      "prompt": "What is the capital of Canada? Answer briefly.",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Ottawa"
+        ]
+      },
+      "answer": "The capital of Canada is Ottawa.",
+      "trace_id": "44d4c1c08b4748298bc542d103498425",
+      "intent": "factual",
+      "intent_group": "simple_text",
+      "complexity": 0.133,
+      "route": "llm:light",
+      "route_family": "llm:light",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 775.285,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 310,
+      "cost": 8.625e-05,
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "confidence": null,
+      "status": "uncertain",
+      "failure_category": "low_confidence"
+    },
+    {
+      "case_id": "learn-fact-train-4",
+      "split": "train",
+      "collection_arm": "light",
+      "prompt": "What is the capital of Egypt? Answer briefly.",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Cairo"
+        ]
+      },
+      "answer": "The capital of Egypt is Cairo.",
+      "trace_id": "b51a8c5acdcd44f2a321e6a7d4081949",
+      "intent": "factual",
+      "intent_group": "simple_text",
+      "complexity": 0.133,
+      "route": "llm:light",
+      "route_family": "llm:light",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 3275.788,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 310,
+      "cost": 8.625e-05,
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "confidence": null,
+      "status": "uncertain",
+      "failure_category": "low_confidence"
+    },
+    {
+      "case_id": "learn-fact-train-5",
+      "split": "train",
+      "collection_arm": "light",
+      "prompt": "What is the capital of Kenya? Answer briefly.",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Nairobi"
+        ]
+      },
+      "answer": "The capital of Kenya is Nairobi.",
+      "trace_id": "2f331bcf1b1a46a2b0b32d91ae26ab52",
+      "intent": "factual",
+      "intent_group": "simple_text",
+      "complexity": 0.133,
+      "route": "llm:light",
+      "route_family": "llm:light",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 3614.513,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 310,
+      "cost": 8.625e-05,
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "confidence": null,
+      "status": "uncertain",
+      "failure_category": "low_confidence"
+    },
+    {
+      "case_id": "learn-fact-validation-0",
+      "split": "validation",
+      "collection_arm": "light",
+      "prompt": "What is Earth's natural satellite? Answer briefly.",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Moon"
+        ]
+      },
+      "answer": "Earth's only natural satellite is the Moon.",
+      "trace_id": "1aa6102c4c0745a5a8665d41b0969a99",
+      "intent": "factual",
+      "intent_group": "simple_text",
+      "complexity": 0.132,
+      "route": "llm:light",
+      "route_family": "llm:light",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 2765.172,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 314,
+      "cost": 9.1e-05,
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "confidence": null,
+      "status": "uncertain",
+      "failure_category": "low_confidence"
+    },
+    {
+      "case_id": "learn-fact-validation-1",
+      "split": "validation",
+      "collection_arm": "light",
+      "prompt": "What is the element with symbol He? Answer briefly.",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "helium"
+        ]
+      },
+      "answer": "The element with the symbol He is helium.",
+      "trace_id": "dc7139e31a1e4dbead3f667ce18d3afb",
+      "intent": "factual",
+      "intent_group": "simple_text",
+      "complexity": 0.135,
+      "route": "llm:light",
+      "route_family": "llm:light",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 1940.099,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 313,
+      "cost": 8.95e-05,
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "confidence": null,
+      "status": "uncertain",
+      "failure_category": "low_confidence"
+    },
+    {
+      "case_id": "learn-fact-validation-2",
+      "split": "validation",
+      "collection_arm": "light",
+      "prompt": "What is the SI unit of force? Answer briefly.",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "newton"
+        ]
+      },
+      "answer": "The SI unit of force is the **newton** (N).",
+      "trace_id": "212fb16ff0d543648e5a976f7af08e7c",
+      "intent": "factual",
+      "intent_group": "simple_text",
+      "complexity": 0.135,
+      "route": "llm:light",
+      "route_family": "llm:light",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 807.47,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 318,
+      "cost": 9.7e-05,
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "confidence": null,
+      "status": "uncertain",
+      "failure_category": "low_confidence"
+    },
+    {
+      "case_id": "learn-fact-test-0",
+      "split": "test",
+      "collection_arm": "light",
+      "prompt": "What is the full form of CPU? Answer briefly.",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "central processing unit"
+        ]
+      },
+      "answer": "The full form of CPU is **Central Processing Unit**.",
+      "trace_id": "6118c237d3a84889a4fea833f3205c1b",
+      "intent": "factual",
+      "intent_group": "simple_text",
+      "complexity": 0.135,
+      "route": "llm:light",
+      "route_family": "llm:light",
+      "correct": 1,
+      "outcome": "success",
+      "latency_ms": 1743.842,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 315,
+      "cost": 9.25e-05,
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "confidence": null,
+      "status": "uncertain",
+      "failure_category": "low_confidence"
+    },
+    {
+      "case_id": "learn-fact-test-1",
+      "split": "test",
+      "collection_arm": "light",
+      "prompt": "What is the meaning of HTTP status 404? Answer briefly.",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "not found"
+        ]
+      },
+      "answer": "HTTP status 404 indicates that the server cannot find the requested resource. This typically means the URL is incorrect or the page has been removed.",
+      "trace_id": "ba1ac48fcf5445e199854e389c1c9093",
+      "intent": "factual",
+      "intent_group": "simple_text",
+      "complexity": 0.137,
+      "route": "llm:light",
+      "route_family": "llm:light",
+      "correct": 0,
+      "outcome": "incorrect",
+      "latency_ms": 901.828,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 338,
+      "cost": 0.000122,
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "confidence": null,
+      "status": "uncertain",
+      "failure_category": "low_confidence"
+    },
+    {
+      "case_id": "learn-fact-test-2",
+      "split": "test",
+      "collection_arm": "light",
+      "prompt": "What is the full form of FIFO? Answer briefly.",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "first in first out"
+        ]
+      },
+      "answer": "No final answer. gemini-3.1-flash-lite: Requests-per-minute limit reached \u2014 maximum escalations reached",
+      "trace_id": "22ed40130e804d33bdaad06dfe0862fe",
+      "intent": "factual",
+      "intent_group": "simple_text",
+      "complexity": 0.135,
+      "route": "llm:light",
+      "route_family": "llm:light",
+      "correct": 0,
+      "outcome": "incorrect",
+      "latency_ms": 153.984,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens": 0,
+      "cost": 0,
+      "models": [],
+      "confidence": null,
+      "status": "failed",
+      "failure_category": "provider_rate_limit_minute"
+    }
+  ],
+  "note": "Original checkpoint, before reference/evaluator corrections"
+}

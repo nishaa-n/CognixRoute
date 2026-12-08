@@ -1,0 +1,34 @@
+{
+  "_comment": "USD per 1M tokens, Standard (non-batch) paid tier. Free-tier requests are free of charge per the Gemini Developer API pricing page; NeuroRoute cannot see your billing tier, so costs are reported as ESTIMATED LIST-PRICE, not billed cost. Override or extend with MODEL_PRICING_JSON in .env.",
+  "retrieved": "2026-12-04",
+  "models": {
+    "gemini-3.1-flash-lite": {
+      "input": 0.25, "input_audio": 0.50, "output": 1.50, "cached_input": 0.025,
+      "currency": "USD", "basis": "gemini-developer-api-standard-paid",
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "updated": "2026-12-04", "free_tier": "free of charge on the Developer API free tier",
+      "confidence": "official Developer API pricing page"
+    },
+    "gemini-3.5-flash-lite": {
+      "input": 0.30, "input_audio": 0.30, "output": 2.50, "cached_input": null,
+      "currency": "USD", "basis": "vertex-ai-global-standard-list-price",
+      "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+      "updated": "2026-12-04", "free_tier": "verify on the Developer API pricing page",
+      "confidence": "Vertex AI list price; the retrievable Developer API page copy did not list this model. Verify before relying on it."
+    },
+    "gemini-3.6-flash": {
+      "input": 1.50, "input_audio": 1.50, "output": 7.50, "cached_input": null,
+      "currency": "USD", "basis": "vertex-ai-global-standard-list-price",
+      "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+      "updated": "2026-12-04", "free_tier": "verify on the Developer API pricing page",
+      "confidence": "Vertex AI standard list price ($1.50/$7.50); Vertex offers 50% credits-back through 2026-12-31, which is not applied here. Developer API page copy did not list this model. Verify before relying on it."
+    },
+    "gemini-3.8-flash": {
+      "input": 1.50, "input_audio": 1.50, "output": 7.50, "cached_input": null,
+      "currency": "USD", "basis": "vertex-ai-global-standard-list-price",
+      "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+      "updated": "2026-12-04", "free_tier": "verify on the Developer API pricing page",
+      "confidence": "Vertex AI standard list price; verify before relying on it."
+    }
+  }
+}

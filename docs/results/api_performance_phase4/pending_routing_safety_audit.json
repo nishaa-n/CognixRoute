@@ -1,0 +1,62 @@
+{
+  "zip_path": "/Users/nisha/Downloads/CognixRoute_Training_7500.zip",
+  "source_csv_modified": false,
+  "automatic_approvals": 0,
+  "by_split": {
+    "training": {
+      "pending_total": 2110,
+      "rule_consistent": 2110,
+      "discrepancies": 0,
+      "risk_distribution": {
+        "low": 2060,
+        "medium": 50
+      },
+      "top_pathways": {
+        "llm:light": 810,
+        "vision:medium": 350,
+        "llm:medium": 250,
+        "llm:advanced+verify": 200,
+        "clarify": 200,
+        "audio:local-whisper": 150
+      }
+    },
+    "validation": {
+      "pending_total": 1090,
+      "rule_consistent": 1090,
+      "discrepancies": 0,
+      "risk_distribution": {
+        "low": 1040,
+        "high": 50
+      },
+      "top_pathways": {
+        "llm:light": 410,
+        "llm:advanced+verify": 250,
+        "audio:local-whisper": 180,
+        "llm:medium": 150,
+        "clarify": 50,
+        "vision:medium": 50
+      }
+    },
+    "testing": {
+      "pending_total": 850,
+      "rule_consistent": 850,
+      "discrepancies": 0,
+      "risk_distribution": {
+        "low": 850
+      },
+      "top_pathways": {
+        "llm:light": 280,
+        "audio:local-whisper": 170,
+        "clarify": 150,
+        "llm:medium": 100,
+        "llm:advanced+verify": 100,
+        "vision:medium": 50
+      }
+    }
+  },
+  "rule_consistent_routing_and_safety": 4050,
+  "discrepancies": [],
+  "still_requiring_human_review": 4050,
+  "total_pending_examined": 4050,
+  "policy": "Deterministic routing/capability/safety invariant check passed on consistent rows; open-ended routing tradeoffs, draft quality, and medical/legal safety labels still require human approval (0 automatic approvals)."
+}

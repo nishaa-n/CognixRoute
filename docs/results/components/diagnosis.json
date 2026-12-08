@@ -1,0 +1,2136 @@
+{
+  "env_exists": true,
+  "key_present": true,
+  "configured_models": {
+    "GEMINI_LIGHT_MODEL": "gemini-3.1-flash-lite",
+    "GEMINI_MEDIUM_MODEL": "gemini-3.5-flash-lite",
+    "GEMINI_ADVANCED_MODEL": "gemini-3.6-flash",
+    "GEMINI_VERIFIER_MODEL": "gemini-3.6-flash",
+    "GEMINI_ADVANCED_FALLBACK_MODEL": "",
+    "GEMINI_VERIFIER_FALLBACK_MODEL": "",
+    "GEMINI_LIGHT_FALLBACK_MODEL": "",
+    "GEMINI_MEDIUM_FALLBACK_MODEL": "",
+    "GEMINI_RATE_LIMITS_JSON": "{}",
+    "GEMINI_MODEL_CAPABILITIES_JSON": "{}"
+  },
+  "runtime": {
+    "key_configured": true,
+    "key_fingerprint": "e024097720e9",
+    "env_file": "/Users/nisha/Downloads/NeuroRoute/.env",
+    "env_exists": true,
+    "key_source": "project configuration or process environment",
+    "models": [
+      {
+        "tier": "light",
+        "model": "gemini-3.1-flash-lite",
+        "fallbacks": []
+      },
+      {
+        "tier": "medium",
+        "model": "gemini-3.5-flash-lite",
+        "fallbacks": []
+      },
+      {
+        "tier": "advanced",
+        "model": "gemini-3.6-flash",
+        "fallbacks": []
+      },
+      {
+        "tier": "verifier",
+        "model": "gemini-3.6-flash",
+        "fallbacks": []
+      }
+    ],
+    "shared_models": {
+      "gemini-3.6-flash": [
+        "advanced",
+        "verifier"
+      ]
+    },
+    "discovery": {
+      "at": 1796532326.476869,
+      "count": 67,
+      "ids": [
+        "gemini-2.5-flash-preview-tts",
+        "gemini-2.5-pro-preview-tts",
+        "gemma-4-26b-a4b-it",
+        "gemma-4-31b-it",
+        "gemini-flash-latest",
+        "gemini-flash-lite-latest",
+        "gemini-pro-latest",
+        "gemini-2.5-pro",
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite",
+        "gemini-2.5-flash-image",
+        "gemini-3-flash-preview",
+        "gemini-3.1-pro-preview",
+        "gemini-3.1-pro-preview-customtools",
+        "gemini-3.1-flash-lite-preview",
+        "gemini-3.1-flash-lite",
+        "gemini-3-pro-image-preview",
+        "gemini-3-pro-image",
+        "nano-banana-pro-preview",
+        "gemini-3.1-flash-image-preview",
+        "gemini-3.1-flash-image",
+        "gemini-3.1-flash-lite-image",
+        "gemini-nano-banana-2.1",
+        "gemini-3.5-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-omni-flash-preview",
+        "gemini-omni-1.1-flash",
+        "gemini-omni-1.2-flash",
+        "gemini-3.5-transcribe",
+        "gemini-3.6-flash",
+        "gemini-3.7-flash",
+        "gemini-3.8-flash",
+        "gemini-4-argon",
+        "gemini-4-carbon",
+        "gemini-4-hydrogen",
+        "gemini-4-neon",
+        "lyria-3-clip-preview",
+        "lyria-3-pro-preview",
+        "lyria-3.5",
+        "gemini-3.1-flash-tts-preview",
+        "gemini-3.8-flash-tts",
+        "gemini-3.8-flash-lite-tts",
+        "gemini-robotics-er-2-preview",
+        "gemini-2.5-computer-use-preview-10-2025",
+        "antigravity-preview-05-2026",
+        "antigravity-preview-09-2026",
+        "antigravity-preview-latest",
+        "deep-research-max-preview-04-2026",
+        "deep-research-preview-04-2026",
+        "gemini-embedding-001",
+        "gemini-embedding-2-preview",
+        "gemini-embedding-2",
+        "aqa",
+        "gemini-3.5-transcribe-live",
+        "gemini-2.5-flash-native-audio-latest",
+        "gemini-2.5-flash-native-audio-preview-09-2025",
+        "gemini-2.5-flash-native-audio-preview-12-2025",
+        "gemini-3.1-flash-live-preview",
+        "gemini-3.8-live",
+        "gemini-3.8-live-extended-thinking",
+        "gemini-4-live",
+        "genie-4",
+        "gemini-robotics-er-2-streaming-preview",
+        "gemini-3.5-live-translate-preview",
+        "gemini-4-live-translate",
+        "lyria-realtime-exp",
+        "gemini-decision-1"
+      ]
+    },
+    "pricing_file": "pricing.json"
+  },
+  "registry_before": [
+    {
+      "id": "light",
+      "name": "Light language model",
+      "kind": "model",
+      "provider": "Google Gemini",
+      "model": "gemini-3.1-flash-lite",
+      "fallbacks": [],
+      "enabled": true,
+      "attemptable": true,
+      "available": false,
+      "status": "unverified",
+      "reason": "unverified",
+      "operations": [
+        "synthesize",
+        "llm_extract",
+        "classify",
+        "vision",
+        "audio"
+      ],
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "structured_output"
+      ],
+      "health": {
+        "model": "gemini-3.1-flash-lite",
+        "available": true,
+        "status": "unverified",
+        "reason": "unverified",
+        "last_success": null,
+        "last_failure": null,
+        "last_error": null,
+        "last_error_category": null,
+        "last_test": null,
+        "cooldown_until": null,
+        "success_count": 0,
+        "failure_count": 0,
+        "failure_rate": null,
+        "median_success_latency_ms": null,
+        "requests_today": 0,
+        "limits": {},
+        "capabilities": {
+          "modalities": [
+            "text",
+            "image",
+            "audio",
+            "structured_output"
+          ],
+          "basis": "declared by model family (Gemini Flash/Pro are multimodal)",
+          "verified": []
+        },
+        "pricing": {
+          "input": 0.25,
+          "input_audio": 0.5,
+          "output": 1.5,
+          "cached_input": 0.025,
+          "currency": "USD",
+          "basis": "gemini-developer-api-standard-paid",
+          "source": "https://ai.google.dev/gemini-api/docs/pricing",
+          "updated": "2026-12-04",
+          "free_tier": "free of charge on the Developer API free tier",
+          "confidence": "official Developer API pricing page"
+        }
+      },
+      "pricing": {
+        "input": 0.25,
+        "input_audio": 0.5,
+        "output": 1.5,
+        "cached_input": 0.025,
+        "currency": "USD",
+        "basis": "gemini-developer-api-standard-paid",
+        "source": "https://ai.google.dev/gemini-api/docs/pricing",
+        "updated": "2026-12-04",
+        "free_tier": "free of charge on the Developer API free tier",
+        "confidence": "official Developer API pricing page"
+      },
+      "pricing_status": "sourced list price",
+      "shared_with": [],
+      "configuration": "GEMINI_LIGHT_MODEL"
+    },
+    {
+      "id": "medium",
+      "name": "Medium language model",
+      "kind": "model",
+      "provider": "Google Gemini",
+      "model": "gemini-3.5-flash-lite",
+      "fallbacks": [],
+      "enabled": true,
+      "attemptable": true,
+      "available": false,
+      "status": "unverified",
+      "reason": "unverified",
+      "operations": [
+        "synthesize",
+        "llm_extract",
+        "vision",
+        "audio"
+      ],
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "structured_output"
+      ],
+      "health": {
+        "model": "gemini-3.5-flash-lite",
+        "available": true,
+        "status": "unverified",
+        "reason": "unverified",
+        "last_success": null,
+        "last_failure": null,
+        "last_error": null,
+        "last_error_category": null,
+        "last_test": null,
+        "cooldown_until": null,
+        "success_count": 0,
+        "failure_count": 0,
+        "failure_rate": null,
+        "median_success_latency_ms": null,
+        "requests_today": 0,
+        "limits": {},
+        "capabilities": {
+          "modalities": [
+            "text",
+            "image",
+            "audio",
+            "structured_output"
+          ],
+          "basis": "declared by model family (Gemini Flash/Pro are multimodal)",
+          "verified": []
+        },
+        "pricing": {
+          "input": 0.3,
+          "input_audio": 0.3,
+          "output": 2.5,
+          "cached_input": null,
+          "currency": "USD",
+          "basis": "vertex-ai-global-standard-list-price",
+          "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+          "updated": "2026-12-04",
+          "free_tier": "verify on the Developer API pricing page",
+          "confidence": "Vertex AI list price; the retrievable Developer API page copy did not list this model. Verify before relying on it."
+        }
+      },
+      "pricing": {
+        "input": 0.3,
+        "input_audio": 0.3,
+        "output": 2.5,
+        "cached_input": null,
+        "currency": "USD",
+        "basis": "vertex-ai-global-standard-list-price",
+        "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+        "updated": "2026-12-04",
+        "free_tier": "verify on the Developer API pricing page",
+        "confidence": "Vertex AI list price; the retrievable Developer API page copy did not list this model. Verify before relying on it."
+      },
+      "pricing_status": "sourced list price",
+      "shared_with": [],
+      "configuration": "GEMINI_MEDIUM_MODEL"
+    },
+    {
+      "id": "advanced",
+      "name": "Advanced language model",
+      "kind": "model",
+      "provider": "Google Gemini",
+      "model": "gemini-3.6-flash",
+      "fallbacks": [],
+      "enabled": true,
+      "attemptable": true,
+      "available": false,
+      "status": "unverified",
+      "reason": "unverified",
+      "operations": [
+        "synthesize",
+        "vision",
+        "audio"
+      ],
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "structured_output"
+      ],
+      "health": {
+        "model": "gemini-3.6-flash",
+        "available": true,
+        "status": "unverified",
+        "reason": "unverified",
+        "last_success": null,
+        "last_failure": null,
+        "last_error": null,
+        "last_error_category": null,
+        "last_test": null,
+        "cooldown_until": null,
+        "success_count": 0,
+        "failure_count": 0,
+        "failure_rate": null,
+        "median_success_latency_ms": null,
+        "requests_today": 0,
+        "limits": {},
+        "capabilities": {
+          "modalities": [
+            "text",
+            "image",
+            "audio",
+            "structured_output"
+          ],
+          "basis": "declared by model family (Gemini Flash/Pro are multimodal)",
+          "verified": []
+        },
+        "pricing": {
+          "input": 1.5,
+          "input_audio": 1.5,
+          "output": 7.5,
+          "cached_input": null,
+          "currency": "USD",
+          "basis": "vertex-ai-global-standard-list-price",
+          "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+          "updated": "2026-12-04",
+          "free_tier": "verify on the Developer API pricing page",
+          "confidence": "Vertex AI standard list price ($1.50/$7.50); Vertex offers 50% credits-back through 2026-12-31, which is not applied here. Developer API page copy did not list this model. Verify before relying on it."
+        }
+      },
+      "pricing": {
+        "input": 1.5,
+        "input_audio": 1.5,
+        "output": 7.5,
+        "cached_input": null,
+        "currency": "USD",
+        "basis": "vertex-ai-global-standard-list-price",
+        "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+        "updated": "2026-12-04",
+        "free_tier": "verify on the Developer API pricing page",
+        "confidence": "Vertex AI standard list price ($1.50/$7.50); Vertex offers 50% credits-back through 2026-12-31, which is not applied here. Developer API page copy did not list this model. Verify before relying on it."
+      },
+      "pricing_status": "sourced list price",
+      "shared_with": [
+        "verifier"
+      ],
+      "configuration": "GEMINI_ADVANCED_MODEL"
+    },
+    {
+      "id": "verifier",
+      "name": "Verifier language model",
+      "kind": "model",
+      "provider": "Google Gemini",
+      "model": "gemini-3.6-flash",
+      "fallbacks": [],
+      "enabled": true,
+      "attemptable": true,
+      "available": false,
+      "status": "unverified",
+      "reason": "unverified",
+      "operations": [
+        "verify_model"
+      ],
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "structured_output"
+      ],
+      "health": {
+        "model": "gemini-3.6-flash",
+        "available": true,
+        "status": "unverified",
+        "reason": "unverified",
+        "last_success": null,
+        "last_failure": null,
+        "last_error": null,
+        "last_error_category": null,
+        "last_test": null,
+        "cooldown_until": null,
+        "success_count": 0,
+        "failure_count": 0,
+        "failure_rate": null,
+        "median_success_latency_ms": null,
+        "requests_today": 0,
+        "limits": {},
+        "capabilities": {
+          "modalities": [
+            "text",
+            "image",
+            "audio",
+            "structured_output"
+          ],
+          "basis": "declared by model family (Gemini Flash/Pro are multimodal)",
+          "verified": []
+        },
+        "pricing": {
+          "input": 1.5,
+          "input_audio": 1.5,
+          "output": 7.5,
+          "cached_input": null,
+          "currency": "USD",
+          "basis": "vertex-ai-global-standard-list-price",
+          "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+          "updated": "2026-12-04",
+          "free_tier": "verify on the Developer API pricing page",
+          "confidence": "Vertex AI standard list price ($1.50/$7.50); Vertex offers 50% credits-back through 2026-12-31, which is not applied here. Developer API page copy did not list this model. Verify before relying on it."
+        }
+      },
+      "pricing": {
+        "input": 1.5,
+        "input_audio": 1.5,
+        "output": 7.5,
+        "cached_input": null,
+        "currency": "USD",
+        "basis": "vertex-ai-global-standard-list-price",
+        "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+        "updated": "2026-12-04",
+        "free_tier": "verify on the Developer API pricing page",
+        "confidence": "Vertex AI standard list price ($1.50/$7.50); Vertex offers 50% credits-back through 2026-12-31, which is not applied here. Developer API page copy did not list this model. Verify before relying on it."
+      },
+      "pricing_status": "sourced list price",
+      "shared_with": [
+        "advanced"
+      ],
+      "configuration": "GEMINI_VERIFIER_MODEL"
+    },
+    {
+      "id": "calculator",
+      "name": "Calculator",
+      "kind": "tool",
+      "provider": "Local deterministic tool",
+      "model": null,
+      "enabled": true,
+      "available": true,
+      "status": "available",
+      "reason": "local",
+      "operations": [
+        "arithmetic",
+        "scientific",
+        "percentage",
+        "simple_interest",
+        "compound_interest",
+        "loan_emi",
+        "discount",
+        "percent_change",
+        "profit_loss",
+        "statistics",
+        "binomial_probability",
+        "algebra",
+        "symbolic",
+        "chart_compute",
+        "document_calculation"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "health": {
+        "last_test": {
+          "ok": true,
+          "at": 1796506351.005559,
+          "test": "functional input/output check"
+        },
+        "functional_test": true
+      },
+      "pricing": {
+        "external_api_cost": 0
+      },
+      "pricing_status": "zero external API charge (local compute not metered)"
+    },
+    {
+      "id": "conversion",
+      "name": "Unit conversion",
+      "kind": "tool",
+      "provider": "Local deterministic tool",
+      "model": null,
+      "enabled": true,
+      "available": true,
+      "status": "available",
+      "reason": "local",
+      "operations": [
+        "length",
+        "mass",
+        "time",
+        "temperature",
+        "area",
+        "volume",
+        "speed",
+        "data",
+        "energy",
+        "pressure",
+        "power"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "health": {
+        "last_test": {
+          "ok": true,
+          "at": 1796506351.005559,
+          "test": "functional input/output check"
+        },
+        "functional_test": true
+      },
+      "pricing": {
+        "external_api_cost": 0
+      },
+      "pricing_status": "zero external API charge (local compute not metered)"
+    },
+    {
+      "id": "retriever",
+      "name": "Retriever",
+      "kind": "tool",
+      "provider": "Local deterministic tool",
+      "model": null,
+      "enabled": true,
+      "available": true,
+      "status": "available",
+      "reason": "local",
+      "operations": [
+        "hybrid BM25 + hashed-vector retrieval",
+        "citations"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "health": {
+        "last_test": {
+          "ok": true,
+          "at": 1796506351.005559,
+          "test": "functional input/output check"
+        },
+        "functional_test": true
+      },
+      "pricing": {
+        "external_api_cost": 0
+      },
+      "pricing_status": "zero external API charge (local compute not metered)"
+    },
+    {
+      "id": "csv",
+      "name": "CSV analysis",
+      "kind": "tool",
+      "provider": "Local deterministic tool",
+      "model": null,
+      "enabled": true,
+      "available": true,
+      "status": "available",
+      "reason": "local",
+      "operations": [
+        "profile",
+        "aggregates",
+        "grouped totals",
+        "filters",
+        "missing values"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "health": {
+        "last_test": {
+          "ok": true,
+          "at": 1796506351.005559,
+          "test": "functional input/output check"
+        },
+        "functional_test": true
+      },
+      "pricing": {
+        "external_api_cost": 0
+      },
+      "pricing_status": "zero external API charge (local compute not metered)"
+    },
+    {
+      "id": "metadata",
+      "name": "Metadata extraction",
+      "kind": "tool",
+      "provider": "Local deterministic tool",
+      "model": null,
+      "enabled": true,
+      "available": true,
+      "status": "available",
+      "reason": "local",
+      "operations": [
+        "file type/size",
+        "PDF pages",
+        "CSV shape",
+        "image dimensions",
+        "WAV duration"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "health": {
+        "last_test": {
+          "ok": true,
+          "at": 1796506351.005559,
+          "test": "functional input/output check"
+        },
+        "functional_test": true
+      },
+      "pricing": {
+        "external_api_cost": 0
+      },
+      "pricing_status": "zero external API charge (local compute not metered)"
+    }
+  ],
+  "reload": {
+    "key_configured": true,
+    "changed": false,
+    "key_fingerprint": "e024097720e9"
+  },
+  "test_light": {
+    "ok": true,
+    "model": "gemini-3.1-flash-lite",
+    "latency_ms": 1098.7,
+    "usage": {
+      "promptTokenCount": 334,
+      "candidatesTokenCount": 1,
+      "totalTokenCount": 426,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 334
+        }
+      ],
+      "thoughtsTokenCount": 91,
+      "serviceTier": "standard"
+    },
+    "reply": "OK",
+    "at": 1796532333.6446269
+  },
+  "test_medium": {
+    "ok": true,
+    "model": "gemini-3.5-flash-lite",
+    "latency_ms": 517.0,
+    "usage": {
+      "promptTokenCount": 334,
+      "candidatesTokenCount": 1,
+      "totalTokenCount": 335,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 334
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "reply": "OK",
+    "at": 1796532334.164654
+  },
+  "test_advanced": {
+    "ok": true,
+    "model": "gemini-3.6-flash",
+    "latency_ms": 532.8,
+    "usage": {
+      "promptTokenCount": 334,
+      "candidatesTokenCount": 1,
+      "totalTokenCount": 335,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 334
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "reply": "OK",
+    "at": 1796532334.701157
+  },
+  "test_verifier": {
+    "ok": true,
+    "model": "gemini-3.6-flash",
+    "latency_ms": 532.8,
+    "usage": {
+      "promptTokenCount": 334,
+      "candidatesTokenCount": 1,
+      "totalTokenCount": 335,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 334
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "reply": "OK",
+    "at": 1796532334.701157,
+    "cached": true
+  },
+  "registry_after": [
+    {
+      "id": "light",
+      "name": "Light language model",
+      "kind": "model",
+      "provider": "Google Gemini",
+      "model": "gemini-3.1-flash-lite",
+      "fallbacks": [],
+      "enabled": true,
+      "attemptable": true,
+      "available": true,
+      "status": "available",
+      "reason": "available",
+      "operations": [
+        "synthesize",
+        "llm_extract",
+        "classify",
+        "vision",
+        "audio"
+      ],
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "structured_output"
+      ],
+      "health": {
+        "model": "gemini-3.1-flash-lite",
+        "available": true,
+        "status": "available",
+        "reason": "available",
+        "last_success": 1796532333.643379,
+        "last_failure": null,
+        "last_error": null,
+        "last_error_category": null,
+        "last_test": {
+          "ok": true,
+          "model": "gemini-3.1-flash-lite",
+          "latency_ms": 1098.7,
+          "usage": {
+            "promptTokenCount": 334,
+            "candidatesTokenCount": 1,
+            "totalTokenCount": 426,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 334
+              }
+            ],
+            "thoughtsTokenCount": 91,
+            "serviceTier": "standard"
+          },
+          "reply": "OK",
+          "at": 1796532333.6446269
+        },
+        "cooldown_until": null,
+        "success_count": 1,
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "median_success_latency_ms": 1097.4,
+        "requests_today": 1,
+        "limits": {},
+        "capabilities": {
+          "modalities": [
+            "text",
+            "image",
+            "audio",
+            "structured_output"
+          ],
+          "basis": "declared by model family (Gemini Flash/Pro are multimodal)",
+          "verified": []
+        },
+        "pricing": {
+          "input": 0.25,
+          "input_audio": 0.5,
+          "output": 1.5,
+          "cached_input": 0.025,
+          "currency": "USD",
+          "basis": "gemini-developer-api-standard-paid",
+          "source": "https://ai.google.dev/gemini-api/docs/pricing",
+          "updated": "2026-12-04",
+          "free_tier": "free of charge on the Developer API free tier",
+          "confidence": "official Developer API pricing page"
+        }
+      },
+      "pricing": {
+        "input": 0.25,
+        "input_audio": 0.5,
+        "output": 1.5,
+        "cached_input": 0.025,
+        "currency": "USD",
+        "basis": "gemini-developer-api-standard-paid",
+        "source": "https://ai.google.dev/gemini-api/docs/pricing",
+        "updated": "2026-12-04",
+        "free_tier": "free of charge on the Developer API free tier",
+        "confidence": "official Developer API pricing page"
+      },
+      "pricing_status": "sourced list price",
+      "shared_with": [],
+      "configuration": "GEMINI_LIGHT_MODEL"
+    },
+    {
+      "id": "medium",
+      "name": "Medium language model",
+      "kind": "model",
+      "provider": "Google Gemini",
+      "model": "gemini-3.5-flash-lite",
+      "fallbacks": [],
+      "enabled": true,
+      "attemptable": true,
+      "available": true,
+      "status": "available",
+      "reason": "available",
+      "operations": [
+        "synthesize",
+        "llm_extract",
+        "vision",
+        "audio"
+      ],
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "structured_output"
+      ],
+      "health": {
+        "model": "gemini-3.5-flash-lite",
+        "available": true,
+        "status": "available",
+        "reason": "available",
+        "last_success": 1796532334.16181,
+        "last_failure": null,
+        "last_error": null,
+        "last_error_category": null,
+        "last_test": {
+          "ok": true,
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 517.0,
+          "usage": {
+            "promptTokenCount": 334,
+            "candidatesTokenCount": 1,
+            "totalTokenCount": 335,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 334
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "reply": "OK",
+          "at": 1796532334.164654
+        },
+        "cooldown_until": null,
+        "success_count": 1,
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "median_success_latency_ms": 514.1,
+        "requests_today": 1,
+        "limits": {},
+        "capabilities": {
+          "modalities": [
+            "text",
+            "image",
+            "audio",
+            "structured_output"
+          ],
+          "basis": "declared by model family (Gemini Flash/Pro are multimodal)",
+          "verified": []
+        },
+        "pricing": {
+          "input": 0.3,
+          "input_audio": 0.3,
+          "output": 2.5,
+          "cached_input": null,
+          "currency": "USD",
+          "basis": "vertex-ai-global-standard-list-price",
+          "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+          "updated": "2026-12-04",
+          "free_tier": "verify on the Developer API pricing page",
+          "confidence": "Vertex AI list price; the retrievable Developer API page copy did not list this model. Verify before relying on it."
+        }
+      },
+      "pricing": {
+        "input": 0.3,
+        "input_audio": 0.3,
+        "output": 2.5,
+        "cached_input": null,
+        "currency": "USD",
+        "basis": "vertex-ai-global-standard-list-price",
+        "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+        "updated": "2026-12-04",
+        "free_tier": "verify on the Developer API pricing page",
+        "confidence": "Vertex AI list price; the retrievable Developer API page copy did not list this model. Verify before relying on it."
+      },
+      "pricing_status": "sourced list price",
+      "shared_with": [],
+      "configuration": "GEMINI_MEDIUM_MODEL"
+    },
+    {
+      "id": "advanced",
+      "name": "Advanced language model",
+      "kind": "model",
+      "provider": "Google Gemini",
+      "model": "gemini-3.6-flash",
+      "fallbacks": [],
+      "enabled": true,
+      "attemptable": true,
+      "available": true,
+      "status": "available",
+      "reason": "available",
+      "operations": [
+        "synthesize",
+        "vision",
+        "audio"
+      ],
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "structured_output"
+      ],
+      "health": {
+        "model": "gemini-3.6-flash",
+        "available": true,
+        "status": "available",
+        "reason": "available",
+        "last_success": 1796532334.699083,
+        "last_failure": null,
+        "last_error": null,
+        "last_error_category": null,
+        "last_test": {
+          "ok": true,
+          "model": "gemini-3.6-flash",
+          "latency_ms": 532.8,
+          "usage": {
+            "promptTokenCount": 334,
+            "candidatesTokenCount": 1,
+            "totalTokenCount": 335,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 334
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "reply": "OK",
+          "at": 1796532334.701157
+        },
+        "cooldown_until": null,
+        "success_count": 1,
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "median_success_latency_ms": 530.7,
+        "requests_today": 1,
+        "limits": {},
+        "capabilities": {
+          "modalities": [
+            "text",
+            "image",
+            "audio",
+            "structured_output"
+          ],
+          "basis": "declared by model family (Gemini Flash/Pro are multimodal)",
+          "verified": []
+        },
+        "pricing": {
+          "input": 1.5,
+          "input_audio": 1.5,
+          "output": 7.5,
+          "cached_input": null,
+          "currency": "USD",
+          "basis": "vertex-ai-global-standard-list-price",
+          "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+          "updated": "2026-12-04",
+          "free_tier": "verify on the Developer API pricing page",
+          "confidence": "Vertex AI standard list price ($1.50/$7.50); Vertex offers 50% credits-back through 2026-12-31, which is not applied here. Developer API page copy did not list this model. Verify before relying on it."
+        }
+      },
+      "pricing": {
+        "input": 1.5,
+        "input_audio": 1.5,
+        "output": 7.5,
+        "cached_input": null,
+        "currency": "USD",
+        "basis": "vertex-ai-global-standard-list-price",
+        "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+        "updated": "2026-12-04",
+        "free_tier": "verify on the Developer API pricing page",
+        "confidence": "Vertex AI standard list price ($1.50/$7.50); Vertex offers 50% credits-back through 2026-12-31, which is not applied here. Developer API page copy did not list this model. Verify before relying on it."
+      },
+      "pricing_status": "sourced list price",
+      "shared_with": [
+        "verifier"
+      ],
+      "configuration": "GEMINI_ADVANCED_MODEL"
+    },
+    {
+      "id": "verifier",
+      "name": "Verifier language model",
+      "kind": "model",
+      "provider": "Google Gemini",
+      "model": "gemini-3.6-flash",
+      "fallbacks": [],
+      "enabled": true,
+      "attemptable": true,
+      "available": true,
+      "status": "available",
+      "reason": "available",
+      "operations": [
+        "verify_model"
+      ],
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "structured_output"
+      ],
+      "health": {
+        "model": "gemini-3.6-flash",
+        "available": true,
+        "status": "available",
+        "reason": "available",
+        "last_success": 1796532334.699083,
+        "last_failure": null,
+        "last_error": null,
+        "last_error_category": null,
+        "last_test": {
+          "ok": true,
+          "model": "gemini-3.6-flash",
+          "latency_ms": 532.8,
+          "usage": {
+            "promptTokenCount": 334,
+            "candidatesTokenCount": 1,
+            "totalTokenCount": 335,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 334
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "reply": "OK",
+          "at": 1796532334.701157
+        },
+        "cooldown_until": null,
+        "success_count": 1,
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "median_success_latency_ms": 530.7,
+        "requests_today": 1,
+        "limits": {},
+        "capabilities": {
+          "modalities": [
+            "text",
+            "image",
+            "audio",
+            "structured_output"
+          ],
+          "basis": "declared by model family (Gemini Flash/Pro are multimodal)",
+          "verified": []
+        },
+        "pricing": {
+          "input": 1.5,
+          "input_audio": 1.5,
+          "output": 7.5,
+          "cached_input": null,
+          "currency": "USD",
+          "basis": "vertex-ai-global-standard-list-price",
+          "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+          "updated": "2026-12-04",
+          "free_tier": "verify on the Developer API pricing page",
+          "confidence": "Vertex AI standard list price ($1.50/$7.50); Vertex offers 50% credits-back through 2026-12-31, which is not applied here. Developer API page copy did not list this model. Verify before relying on it."
+        }
+      },
+      "pricing": {
+        "input": 1.5,
+        "input_audio": 1.5,
+        "output": 7.5,
+        "cached_input": null,
+        "currency": "USD",
+        "basis": "vertex-ai-global-standard-list-price",
+        "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+        "updated": "2026-12-04",
+        "free_tier": "verify on the Developer API pricing page",
+        "confidence": "Vertex AI standard list price ($1.50/$7.50); Vertex offers 50% credits-back through 2026-12-31, which is not applied here. Developer API page copy did not list this model. Verify before relying on it."
+      },
+      "pricing_status": "sourced list price",
+      "shared_with": [
+        "advanced"
+      ],
+      "configuration": "GEMINI_VERIFIER_MODEL"
+    },
+    {
+      "id": "calculator",
+      "name": "Calculator",
+      "kind": "tool",
+      "provider": "Local deterministic tool",
+      "model": null,
+      "enabled": true,
+      "available": true,
+      "status": "available",
+      "reason": "local",
+      "operations": [
+        "arithmetic",
+        "scientific",
+        "percentage",
+        "simple_interest",
+        "compound_interest",
+        "loan_emi",
+        "discount",
+        "percent_change",
+        "profit_loss",
+        "statistics",
+        "binomial_probability",
+        "algebra",
+        "symbolic",
+        "chart_compute",
+        "document_calculation"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "health": {
+        "last_test": {
+          "ok": true,
+          "at": 1796506351.005559,
+          "test": "functional input/output check"
+        },
+        "functional_test": true
+      },
+      "pricing": {
+        "external_api_cost": 0
+      },
+      "pricing_status": "zero external API charge (local compute not metered)"
+    },
+    {
+      "id": "conversion",
+      "name": "Unit conversion",
+      "kind": "tool",
+      "provider": "Local deterministic tool",
+      "model": null,
+      "enabled": true,
+      "available": true,
+      "status": "available",
+      "reason": "local",
+      "operations": [
+        "length",
+        "mass",
+        "time",
+        "temperature",
+        "area",
+        "volume",
+        "speed",
+        "data",
+        "energy",
+        "pressure",
+        "power"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "health": {
+        "last_test": {
+          "ok": true,
+          "at": 1796506351.005559,
+          "test": "functional input/output check"
+        },
+        "functional_test": true
+      },
+      "pricing": {
+        "external_api_cost": 0
+      },
+      "pricing_status": "zero external API charge (local compute not metered)"
+    },
+    {
+      "id": "retriever",
+      "name": "Retriever",
+      "kind": "tool",
+      "provider": "Local deterministic tool",
+      "model": null,
+      "enabled": true,
+      "available": true,
+      "status": "available",
+      "reason": "local",
+      "operations": [
+        "hybrid BM25 + hashed-vector retrieval",
+        "citations"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "health": {
+        "last_test": {
+          "ok": true,
+          "at": 1796506351.005559,
+          "test": "functional input/output check"
+        },
+        "functional_test": true
+      },
+      "pricing": {
+        "external_api_cost": 0
+      },
+      "pricing_status": "zero external API charge (local compute not metered)"
+    },
+    {
+      "id": "csv",
+      "name": "CSV analysis",
+      "kind": "tool",
+      "provider": "Local deterministic tool",
+      "model": null,
+      "enabled": true,
+      "available": true,
+      "status": "available",
+      "reason": "local",
+      "operations": [
+        "profile",
+        "aggregates",
+        "grouped totals",
+        "filters",
+        "missing values"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "health": {
+        "last_test": {
+          "ok": true,
+          "at": 1796506351.005559,
+          "test": "functional input/output check"
+        },
+        "functional_test": true
+      },
+      "pricing": {
+        "external_api_cost": 0
+      },
+      "pricing_status": "zero external API charge (local compute not metered)"
+    },
+    {
+      "id": "metadata",
+      "name": "Metadata extraction",
+      "kind": "tool",
+      "provider": "Local deterministic tool",
+      "model": null,
+      "enabled": true,
+      "available": true,
+      "status": "available",
+      "reason": "local",
+      "operations": [
+        "file type/size",
+        "PDF pages",
+        "CSV shape",
+        "image dimensions",
+        "WAV duration"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "health": {
+        "last_test": {
+          "ok": true,
+          "at": 1796506351.005559,
+          "test": "functional input/output check"
+        },
+        "functional_test": true
+      },
+      "pricing": {
+        "external_api_cost": 0
+      },
+      "pricing_status": "zero external API charge (local compute not metered)"
+    }
+  ],
+  "discovery": {
+    "ok": true,
+    "cached": false,
+    "models": [
+      {
+        "id": "gemini-2.5-flash-preview-tts",
+        "display_name": "Gemini 2.5 Flash Preview TTS",
+        "methods": [
+          "countTokens",
+          "generateContent"
+        ],
+        "input_token_limit": 8192,
+        "output_token_limit": 16384,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "gemini-2.5-pro-preview-tts",
+        "display_name": "Gemini 2.5 Pro Preview TTS",
+        "methods": [
+          "countTokens",
+          "generateContent",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 8192,
+        "output_token_limit": 16384,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "gemma-4-26b-a4b-it",
+        "display_name": "Gemma 4 26B A4B IT",
+        "methods": [
+          "generateContent",
+          "countTokens"
+        ],
+        "input_token_limit": 262144,
+        "output_token_limit": 32768,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemma-4-31b-it",
+        "display_name": "Gemma 4 31B IT",
+        "methods": [
+          "generateContent",
+          "countTokens"
+        ],
+        "input_token_limit": 262144,
+        "output_token_limit": 32768,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-flash-latest",
+        "display_name": "Gemini Flash Latest",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "createCachedContent",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-flash-lite-latest",
+        "display_name": "Gemini Flash-Lite Latest",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "createCachedContent",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-pro-latest",
+        "display_name": "Gemini Pro Latest",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "createCachedContent",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-2.5-pro",
+        "display_name": "Gemini 2.5 Pro",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "createCachedContent",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-2.5-flash",
+        "display_name": "Gemini 2.5 Flash",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "createCachedContent",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-2.5-flash-lite",
+        "display_name": "Gemini 2.5 Flash-Lite",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "createCachedContent",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-2.5-flash-image",
+        "display_name": "Nano Banana",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 32768,
+        "output_token_limit": 32768,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "gemini-3-flash-preview",
+        "display_name": "Gemini 3 Flash Preview",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "createCachedContent",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-3.1-pro-preview",
+        "display_name": "Gemini 3.1 Pro Preview",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "createCachedContent",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-3.1-pro-preview-customtools",
+        "display_name": "Gemini 3.1 Pro Preview Custom Tools",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "createCachedContent",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-3.1-flash-lite-preview",
+        "display_name": "Gemini 3.1 Flash Lite Preview",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "createCachedContent",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-3.1-flash-lite",
+        "display_name": "Gemini 3.1 Flash Lite",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "createCachedContent",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": true
+      },
+      {
+        "id": "gemini-3-pro-image-preview",
+        "display_name": "Nano Banana Pro",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 131072,
+        "output_token_limit": 32768,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-3-pro-image",
+        "display_name": "Nano Banana Pro",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 131072,
+        "output_token_limit": 32768,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "nano-banana-pro-preview",
+        "display_name": "Nano Banana Pro",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 131072,
+        "output_token_limit": 32768,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-3.1-flash-image-preview",
+        "display_name": "Nano Banana 2",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 65536,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-3.1-flash-image",
+        "display_name": "Nano Banana 2",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 65536,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-3.1-flash-lite-image",
+        "display_name": "Nano Banana 2 Lite",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 65536,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-nano-banana-2.1",
+        "display_name": "Nano Banana 2.1",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 65536,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-3.5-flash",
+        "display_name": "Gemini 3.5 Flash",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "createCachedContent",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-3.5-flash-lite",
+        "display_name": "Gemini 3.5 Flash Lite",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "createCachedContent",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": true
+      },
+      {
+        "id": "gemini-omni-flash-preview",
+        "display_name": "Gemini Omni Flash Preview",
+        "methods": [
+          "generateContent",
+          "countTokens"
+        ],
+        "input_token_limit": 131072,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-omni-1.1-flash",
+        "display_name": "Gemini Omni 1.1 Flash",
+        "methods": [
+          "generateContent",
+          "countTokens"
+        ],
+        "input_token_limit": 131072,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-omni-1.2-flash",
+        "display_name": "Gemini Omni 1.2 Flash",
+        "methods": [
+          "generateContent",
+          "countTokens"
+        ],
+        "input_token_limit": 131072,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-3.5-transcribe",
+        "display_name": "Gemini 3.5 Transcribe",
+        "methods": [
+          "generateContent",
+          "countTokens"
+        ],
+        "input_token_limit": 98304,
+        "output_token_limit": 32768,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "gemini-3.6-flash",
+        "display_name": "Gemini 3.6 Flash",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "createCachedContent",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": true
+      },
+      {
+        "id": "gemini-3.7-flash",
+        "display_name": "Gemini 3.7 Flash",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "createCachedContent",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-3.8-flash",
+        "display_name": "Gemini 3.8 Flash",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "createCachedContent",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-4-argon",
+        "display_name": "Gemini 4 Argon",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 32768,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-4-carbon",
+        "display_name": "Gemini 4 Carbon",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 32768,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-4-hydrogen",
+        "display_name": "Gemini 4 Hydrogen",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-4-neon",
+        "display_name": "Gemini 4 Neon",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "lyria-3-clip-preview",
+        "display_name": "Lyria 3 Clip Preview",
+        "methods": [
+          "generateContent",
+          "countTokens"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "lyria-3-pro-preview",
+        "display_name": "Lyria 3 Pro Preview",
+        "methods": [
+          "generateContent",
+          "countTokens"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "lyria-3.5",
+        "display_name": "Lyria 3.5",
+        "methods": [
+          "generateContent",
+          "countTokens"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "gemini-3.1-flash-tts-preview",
+        "display_name": "Gemini 3.1 Flash TTS Preview",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 8192,
+        "output_token_limit": 16384,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "gemini-3.8-flash-tts",
+        "display_name": "Gemini 3.8 Flash TTS",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 8192,
+        "output_token_limit": 16384,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "gemini-3.8-flash-lite-tts",
+        "display_name": "Gemini 3.8 Flash Lite TTS",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 8192,
+        "output_token_limit": 16384,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "gemini-robotics-er-2-preview",
+        "display_name": "Gemini Robotics-ER 2 Preview",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "createCachedContent",
+          "batchGenerateContent"
+        ],
+        "input_token_limit": 131072,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-2.5-computer-use-preview-10-2025",
+        "display_name": "Gemini 2.5 Computer Use Preview 10-2025",
+        "methods": [
+          "generateContent",
+          "countTokens"
+        ],
+        "input_token_limit": 131072,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "antigravity-preview-05-2026",
+        "display_name": "Antigravity Agent Preview",
+        "methods": [
+          "generateContent",
+          "countTokens"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "antigravity-preview-09-2026",
+        "display_name": "Antigravity Agent Preview",
+        "methods": [
+          "generateContent",
+          "countTokens"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "antigravity-preview-latest",
+        "display_name": "Antigravity Agent Preview Latest",
+        "methods": [
+          "generateContent",
+          "countTokens"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "deep-research-max-preview-04-2026",
+        "display_name": "Deep Research Max Preview (Apr-21-2026)",
+        "methods": [
+          "generateContent",
+          "countTokens"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "deep-research-preview-04-2026",
+        "display_name": "Deep Research Preview (Apr-21-2026)",
+        "methods": [
+          "generateContent",
+          "countTokens"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-embedding-001",
+        "display_name": "Gemini Embedding 001",
+        "methods": [
+          "embedContent",
+          "countTextTokens",
+          "countTokens",
+          "asyncBatchEmbedContent"
+        ],
+        "input_token_limit": 2048,
+        "output_token_limit": 1,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "gemini-embedding-2-preview",
+        "display_name": "Gemini Embedding 2 Preview",
+        "methods": [
+          "embedContent",
+          "countTextTokens",
+          "countTokens",
+          "asyncBatchEmbedContent"
+        ],
+        "input_token_limit": 8192,
+        "output_token_limit": 1,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "gemini-embedding-2",
+        "display_name": "Gemini Embedding 2",
+        "methods": [
+          "embedContent",
+          "countTextTokens",
+          "countTokens",
+          "asyncBatchEmbedContent"
+        ],
+        "input_token_limit": 8192,
+        "output_token_limit": 1,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "aqa",
+        "display_name": "Model that performs Attributed Question Answering.",
+        "methods": [
+          "generateAnswer"
+        ],
+        "input_token_limit": 7168,
+        "output_token_limit": 1024,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "gemini-3.5-transcribe-live",
+        "display_name": "Gemini 3.5 Transcribe Live",
+        "methods": [
+          "bidiGenerateContent"
+        ],
+        "input_token_limit": 131072,
+        "output_token_limit": 65536,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "gemini-2.5-flash-native-audio-latest",
+        "display_name": "Gemini 2.5 Flash Native Audio Latest",
+        "methods": [
+          "countTokens",
+          "bidiGenerateContent"
+        ],
+        "input_token_limit": 131072,
+        "output_token_limit": 8192,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-2.5-flash-native-audio-preview-09-2025",
+        "display_name": "Gemini 2.5 Flash Native Audio Preview 09-2025",
+        "methods": [
+          "countTokens",
+          "bidiGenerateContent"
+        ],
+        "input_token_limit": 131072,
+        "output_token_limit": 8192,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-2.5-flash-native-audio-preview-12-2025",
+        "display_name": "Gemini 2.5 Flash Native Audio Preview 12-2025",
+        "methods": [
+          "countTokens",
+          "bidiGenerateContent"
+        ],
+        "input_token_limit": 131072,
+        "output_token_limit": 8192,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-3.1-flash-live-preview",
+        "display_name": "Gemini 3.1 Flash Live Preview",
+        "methods": [
+          "bidiGenerateContent"
+        ],
+        "input_token_limit": 131072,
+        "output_token_limit": 65536,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "gemini-3.8-live",
+        "display_name": "Gemini 3.8 Live",
+        "methods": [
+          "bidiGenerateContent"
+        ],
+        "input_token_limit": 131072,
+        "output_token_limit": 65536,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "gemini-3.8-live-extended-thinking",
+        "display_name": "Gemini 3.8 Live Extended Thinking",
+        "methods": [
+          "bidiGenerateContent"
+        ],
+        "input_token_limit": 131072,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "gemini-4-live",
+        "display_name": "Gemini 4 Live",
+        "methods": [
+          "bidiGenerateContent"
+        ],
+        "input_token_limit": 131072,
+        "output_token_limit": 65536,
+        "thinking": true,
+        "configured": false
+      },
+      {
+        "id": "genie-4",
+        "display_name": "Genie 4",
+        "methods": [],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "gemini-robotics-er-2-streaming-preview",
+        "display_name": "Gemini Robotics-ER 2 Streaming Preview",
+        "methods": [
+          "bidiGenerateContent"
+        ],
+        "input_token_limit": 131072,
+        "output_token_limit": 65536,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "gemini-3.5-live-translate-preview",
+        "display_name": "Gemini 3.5 Live Translate Preview",
+        "methods": [
+          "bidiGenerateContent"
+        ],
+        "input_token_limit": 16384,
+        "output_token_limit": 32768,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "gemini-4-live-translate",
+        "display_name": "Gemini 4 Live Translate",
+        "methods": [
+          "bidiGenerateContent"
+        ],
+        "input_token_limit": 16384,
+        "output_token_limit": 32768,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "lyria-realtime-exp",
+        "display_name": "Lyria Realtime Experimental",
+        "methods": [
+          "bidiGenerateMusic"
+        ],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "thinking": null,
+        "configured": false
+      },
+      {
+        "id": "gemini-decision-1",
+        "display_name": "Gemini Decision 1",
+        "methods": [
+          "createDecision"
+        ],
+        "input_token_limit": 262144,
+        "output_token_limit": 1,
+        "thinking": null,
+        "configured": false
+      }
+    ],
+    "configured_missing": []
+  }
+}

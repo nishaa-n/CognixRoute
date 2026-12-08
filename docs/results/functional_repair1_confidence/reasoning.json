@@ -1,0 +1,1824 @@
+{
+  "test": "reasoning_with_required_verification_budget",
+  "request": {
+    "prompt": "Explain why decreasing network traffic can coexist with rising server latency and give two diagnostic checks.",
+    "provider_mode": "HYBRID_FREE",
+    "mode": "live",
+    "threshold": 0.95,
+    "budget": {
+      "model_calls": 2,
+      "escalations": 0,
+      "seconds": 35,
+      "output_tokens": 768
+    }
+  },
+  "http_status": 202,
+  "result_http_status": 200,
+  "trace": {
+    "routing_mode": "production",
+    "evaluation_only": false,
+    "id": "42fb49e913764a029ed2411f4bfeea97",
+    "engine_version": "3.0",
+    "client_request_id": null,
+    "mode": "live",
+    "document_ids": [],
+    "attachment_ids": [],
+    "prompt": "Explain why decreasing network traffic can coexist with rising server latency and give two diagnostic checks.",
+    "profile": "auto",
+    "baseline": false,
+    "candidate": null,
+    "budget": {
+      "memory_mb": null,
+      "model_calls": 2,
+      "tool_calls": 12,
+      "escalations": 0,
+      "seconds": 35.0,
+      "output_tokens": 768,
+      "input_tokens": 60000,
+      "max_cost": null
+    },
+    "optimization_weights": {
+      "quality": 0.55,
+      "cost": 0.15,
+      "latency": 0.15,
+      "risk": 0.15
+    },
+    "threshold": 0.95,
+    "status": "uncertain",
+    "analysis": {
+      "complexity_prediction": null,
+      "intent": "high_risk",
+      "operation": "high_risk",
+      "secondary_intents": [
+        "complex_reasoning"
+      ],
+      "group": "reasoning",
+      "category": "high-risk",
+      "complexity": "complex",
+      "score": 0.907,
+      "risk": "high",
+      "capabilities": [
+        "generation"
+      ],
+      "tools": [],
+      "modalities": [
+        "text"
+      ],
+      "retrieval": false,
+      "verification": "independent_model",
+      "parameters": {},
+      "confidence": 0.4818,
+      "source": "classifier",
+      "classifier": {
+        "label": "complex_reasoning",
+        "confidence": 0.4818,
+        "top": [
+          [
+            "complex_reasoning",
+            0.4818
+          ],
+          [
+            "explanation",
+            0.1714
+          ],
+          [
+            "multi_step_reasoning",
+            0.0689
+          ],
+          [
+            "document_comparison",
+            0.0623
+          ],
+          [
+            "high_risk",
+            0.0191
+          ],
+          [
+            "arithmetic",
+            0.0183
+          ]
+        ]
+      },
+      "needs_llm_classification": true,
+      "current_evidence_missing": false,
+      "rationale": "Trained classifier: complex_reasoning (p=0.48); High-risk domain (medical/legal/financial-advice/self-harm) \u2192 strongest model + independent verification + disclaimer"
+    },
+    "plans": [
+      {
+        "id": "llm:advanced+verify",
+        "family": "llm:advanced+v",
+        "nodes": [
+          {
+            "id": "synthesis",
+            "component": "advanced",
+            "operation": "synthesize",
+            "dependencies": [],
+            "kind": "model",
+            "provider": "groq",
+            "model": "groq:openai/gpt-oss-120b",
+            "params": {
+              "purpose": "high_risk"
+            },
+            "status": "completed",
+            "timeout": 35.0,
+            "retries": 0,
+            "attempts": 1,
+            "max_tokens": 768,
+            "expected_cost": null,
+            "duration_ms": 999.742,
+            "usage": {
+              "promptTokenCount": 523,
+              "candidatesTokenCount": 222,
+              "thoughtsTokenCount": 8,
+              "totalTokenCount": 745
+            },
+            "cost": 0.00033589,
+            "input": null,
+            "output": {
+              "text": "**Answer**  \nDecreasing network traffic can coexist with rising server latency because the bottleneck may shift from the network to the server itself\u2014e.g., higher CPU, memory, or I/O load, inefficient code, or resource contention can cause each request to take longer even though fewer packets travel over the link.\n\n**Two diagnostic checks**\n\n| Check | What to look for |\n|-------|------------------|\n| **Server resource utilization** | Monitor CPU, RAM, disk I/O, and thread pool metrics (e.g., via `top`, `perf`, or cloud monitoring). Spikes or sustained high usage suggest the server is the limiting factor. |\n| **Application\u2011level profiling** | Use tracing or profiling tools (e.g., APM, `strace`, or language\u2011specific profilers) to identify slow code paths, database query latency, or thread contention that increase processing time per request. |\n\n*These checks help determine whether the latency rise is due to server\u2011side constraints rather than network load.*",
+              "model": "groq:openai/gpt-oss-120b",
+              "finish_reason": "stop"
+            },
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "verification",
+            "component": "verifier",
+            "operation": "verify_model",
+            "dependencies": [
+              "synthesis"
+            ],
+            "kind": "model",
+            "provider": "groq",
+            "model": "groq:openai/gpt-oss-20b",
+            "params": {},
+            "status": "completed",
+            "timeout": 35.0,
+            "retries": 0,
+            "attempts": 1,
+            "max_tokens": 768,
+            "expected_cost": null,
+            "duration_ms": 590.729,
+            "usage": {
+              "promptTokenCount": 477,
+              "candidatesTokenCount": 89,
+              "thoughtsTokenCount": 39,
+              "totalTokenCount": 566
+            },
+            "cost": 0.00012717,
+            "input": null,
+            "output": {
+              "supported": true,
+              "contradiction": false,
+              "issues": [],
+              "reason": "The answer accurately explains why server latency can rise while network traffic falls and provides two appropriate diagnostic checks, matching the question.",
+              "model": "groq:openai/gpt-oss-20b",
+              "independent": true
+            },
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "verification"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "completed",
+            "timeout": 35.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 768,
+            "expected_cost": null,
+            "duration_ms": 0.1,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": {
+              "answer": "**Answer**  \nDecreasing network traffic can coexist with rising server latency because the bottleneck may shift from the network to the server itself\u2014e.g., higher CPU, memory, or I/O load, inefficient code, or resource contention can cause each request to take longer even though fewer packets travel over the link.\n\n**Two diagnostic checks**\n\n| Check | What to look for |\n|-------|------------------|\n| **Server resource utilization** | Monitor CPU, RAM, disk I/O, and thread pool metrics (e.g., via `top`, `perf`, or cloud monitoring). Spikes or sustained high usage suggest the server is the limiting factor. |\n| **Application\u2011level profiling** | Use tracing or profiling tools (e.g., APM, `strace`, or language\u2011specific profilers) to identify slow code paths, database query latency, or thread contention that increase processing time per request. |\n\n*These checks help determine whether the latency rise is due to server\u2011side constraints rather than network load.*",
+              "steps": [],
+              "verification_status": "model_verified",
+              "checks": [
+                "Verifier groq:openai/gpt-oss-20b: supported, no contradiction"
+              ]
+            },
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.3856,
+        "predicted_latency_ms": 7204.0,
+        "expected_quality": 0.94,
+        "expected_cost": 0.00104662,
+        "cost_status": "estimated list price",
+        "reliability": 1.0,
+        "model_calls": 2,
+        "tool_calls": 0,
+        "rationale": "llm:advanced+verify: expected quality 0.94 (prior), predicted 7.20s, 2 model / 0 tool calls, cost estimated list price. Utility 0.386 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: Independent available verifier selected using functional status and measured latency.",
+        "rejections": [],
+        "not_selected_reason": null,
+        "independent_verifier": true,
+        "learned_performance": {}
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "llm:medium+verify",
+        "family": "llm:medium+v",
+        "nodes": [
+          {
+            "id": "synthesis",
+            "component": "medium",
+            "operation": "synthesize",
+            "dependencies": [],
+            "kind": "model",
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "params": {
+              "purpose": "high_risk"
+            },
+            "status": "pending",
+            "timeout": 35.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 768,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "verification",
+            "component": "verifier",
+            "operation": "verify_model",
+            "dependencies": [
+              "synthesis"
+            ],
+            "kind": "model",
+            "provider": "groq",
+            "model": "groq:openai/gpt-oss-20b",
+            "params": {},
+            "status": "pending",
+            "timeout": 35.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 768,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "verification"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "pending",
+            "timeout": 35.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 768,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.20644,
+        "predicted_latency_ms": 4404.0,
+        "expected_quality": 0.76,
+        "expected_cost": 0.00287517,
+        "cost_status": "estimated list price",
+        "reliability": 1.0,
+        "model_calls": 2,
+        "tool_calls": 0,
+        "rationale": "llm:medium+verify: expected quality 0.76 (prior), predicted 4.40s, 2 model / 0 tool calls, cost estimated list price. Utility 0.206 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: Independent available verifier selected using functional status and measured latency.",
+        "rejections": [],
+        "not_selected_reason": "lower utility: lower expected quality, more expensive",
+        "independent_verifier": true,
+        "learned_performance": {
+          "estimated_from": "validated historical live execution models",
+          "predictions": {
+            "latency_ms": 4379.087515188841,
+            "tokens": 598.8240566526358,
+            "route_success": 0.9306479353200873
+          },
+          "note": "Small historical sample; these are predictions, not measured request outcomes."
+        }
+      },
+      {
+        "id": "llm:advanced",
+        "family": "llm:advanced",
+        "nodes": [
+          {
+            "id": "synthesis",
+            "component": "advanced",
+            "operation": "synthesize",
+            "dependencies": [],
+            "kind": "model",
+            "provider": "groq",
+            "model": "groq:openai/gpt-oss-120b",
+            "params": {
+              "purpose": "high_risk"
+            },
+            "status": "pending",
+            "timeout": 35.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 768,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "synthesis"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "pending",
+            "timeout": 35.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 768,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.37814,
+        "predicted_latency_ms": 5004.0,
+        "expected_quality": 0.88,
+        "expected_cost": 0.00077555,
+        "cost_status": "estimated list price",
+        "reliability": 1.0,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "rationale": "llm:advanced: expected quality 0.88 (prior), predicted 5.00s, 1 model / 0 tool calls, cost estimated list price. Utility 0.378 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+        "rejections": [
+          "high-risk request requires model verification"
+        ],
+        "not_selected_reason": "rejected: high-risk request requires model verification",
+        "independent_verifier": null,
+        "learned_performance": {}
+      },
+      {
+        "id": "llm:medium",
+        "family": "llm:medium",
+        "nodes": [
+          {
+            "id": "synthesis",
+            "component": "medium",
+            "operation": "synthesize",
+            "dependencies": [],
+            "kind": "model",
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "params": {
+              "purpose": "high_risk"
+            },
+            "status": "pending",
+            "timeout": 35.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 768,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "synthesis"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "pending",
+            "timeout": 35.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 768,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.20665,
+        "predicted_latency_ms": 2204.0,
+        "expected_quality": 0.7,
+        "expected_cost": 0.0026041,
+        "cost_status": "estimated list price",
+        "reliability": 1.0,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "rationale": "llm:medium: expected quality 0.70 (prior), predicted 2.20s, 1 model / 0 tool calls, cost estimated list price. Utility 0.207 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+        "rejections": [
+          "high-risk request requires model verification"
+        ],
+        "not_selected_reason": "rejected: high-risk request requires model verification",
+        "independent_verifier": null,
+        "learned_performance": {
+          "estimated_from": "validated historical live execution models",
+          "predictions": {
+            "latency_ms": 3584.5723329271455,
+            "tokens": 445.8998206096741,
+            "route_success": 0.9306479353200873
+          },
+          "note": "Small historical sample; these are predictions, not measured request outcomes."
+        }
+      }
+    ],
+    "events": [
+      {
+        "event": "analysis",
+        "request_id": "42fb49e913764a029ed2411f4bfeea97",
+        "elapsed_ms": 3.36,
+        "analysis": {
+          "complexity_prediction": null,
+          "intent": "high_risk",
+          "operation": "high_risk",
+          "secondary_intents": [
+            "complex_reasoning"
+          ],
+          "group": "reasoning",
+          "category": "high-risk",
+          "complexity": "complex",
+          "score": 0.907,
+          "risk": "high",
+          "capabilities": [
+            "generation"
+          ],
+          "tools": [],
+          "modalities": [
+            "text"
+          ],
+          "retrieval": false,
+          "verification": "independent_model",
+          "parameters": {},
+          "confidence": 0.4818,
+          "source": "classifier",
+          "classifier": {
+            "label": "complex_reasoning",
+            "confidence": 0.4818,
+            "top": [
+              [
+                "complex_reasoning",
+                0.4818
+              ],
+              [
+                "explanation",
+                0.1714
+              ],
+              [
+                "multi_step_reasoning",
+                0.0689
+              ],
+              [
+                "document_comparison",
+                0.0623
+              ],
+              [
+                "high_risk",
+                0.0191
+              ],
+              [
+                "arithmetic",
+                0.0183
+              ]
+            ]
+          },
+          "needs_llm_classification": true,
+          "current_evidence_missing": false,
+          "rationale": "Trained classifier: complex_reasoning (p=0.48); High-risk domain (medical/legal/financial-advice/self-harm) \u2192 strongest model + independent verification + disclaimer"
+        },
+        "duration_ms": 3.353
+      },
+      {
+        "event": "plan",
+        "request_id": "42fb49e913764a029ed2411f4bfeea97",
+        "elapsed_ms": 32.19,
+        "plan": {
+          "id": "llm:advanced+verify",
+          "family": "llm:advanced+v",
+          "nodes": [
+            {
+              "id": "synthesis",
+              "component": "advanced",
+              "operation": "synthesize",
+              "dependencies": [],
+              "kind": "model",
+              "provider": "groq",
+              "model": "groq:openai/gpt-oss-120b",
+              "params": {
+                "purpose": "high_risk"
+              },
+              "status": "pending",
+              "timeout": 35.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 768,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "verification",
+              "component": "verifier",
+              "operation": "verify_model",
+              "dependencies": [
+                "synthesis"
+              ],
+              "kind": "model",
+              "provider": "groq",
+              "model": "groq:openai/gpt-oss-20b",
+              "params": {},
+              "status": "pending",
+              "timeout": 35.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 768,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compose",
+              "component": "composer",
+              "operation": "compose",
+              "dependencies": [
+                "verification"
+              ],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {},
+              "status": "pending",
+              "timeout": 35.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 768,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            }
+          ],
+          "score": 0.3856,
+          "predicted_latency_ms": 7204.0,
+          "expected_quality": 0.94,
+          "expected_cost": 0.00104662,
+          "cost_status": "estimated list price",
+          "reliability": 1.0,
+          "model_calls": 2,
+          "tool_calls": 0,
+          "rationale": "llm:advanced+verify: expected quality 0.94 (prior), predicted 7.20s, 2 model / 0 tool calls, cost estimated list price. Utility 0.386 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: Independent available verifier selected using functional status and measured latency.",
+          "rejections": [],
+          "not_selected_reason": null,
+          "independent_verifier": true,
+          "learned_performance": {}
+        },
+        "alternatives": [
+          {
+            "id": "llm:medium+verify",
+            "family": "llm:medium+v",
+            "nodes": [
+              {
+                "id": "synthesis",
+                "component": "medium",
+                "operation": "synthesize",
+                "dependencies": [],
+                "kind": "model",
+                "provider": "gemini",
+                "model": "gemini-3.5-flash-lite",
+                "params": {
+                  "purpose": "high_risk"
+                },
+                "status": "pending",
+                "timeout": 35.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 768,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "verification",
+                "component": "verifier",
+                "operation": "verify_model",
+                "dependencies": [
+                  "synthesis"
+                ],
+                "kind": "model",
+                "provider": "groq",
+                "model": "groq:openai/gpt-oss-20b",
+                "params": {},
+                "status": "pending",
+                "timeout": 35.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 768,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "verification"
+                ],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 35.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 768,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.20644,
+            "predicted_latency_ms": 4404.0,
+            "expected_quality": 0.76,
+            "expected_cost": 0.00287517,
+            "cost_status": "estimated list price",
+            "reliability": 1.0,
+            "model_calls": 2,
+            "tool_calls": 0,
+            "rationale": "llm:medium+verify: expected quality 0.76 (prior), predicted 4.40s, 2 model / 0 tool calls, cost estimated list price. Utility 0.206 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: Independent available verifier selected using functional status and measured latency.",
+            "rejections": [],
+            "not_selected_reason": "lower utility: lower expected quality, more expensive",
+            "independent_verifier": true,
+            "learned_performance": {
+              "estimated_from": "validated historical live execution models",
+              "predictions": {
+                "latency_ms": 4379.087515188841,
+                "tokens": 598.8240566526358,
+                "route_success": 0.9306479353200873
+              },
+              "note": "Small historical sample; these are predictions, not measured request outcomes."
+            }
+          },
+          {
+            "id": "llm:advanced",
+            "family": "llm:advanced",
+            "nodes": [
+              {
+                "id": "synthesis",
+                "component": "advanced",
+                "operation": "synthesize",
+                "dependencies": [],
+                "kind": "model",
+                "provider": "groq",
+                "model": "groq:openai/gpt-oss-120b",
+                "params": {
+                  "purpose": "high_risk"
+                },
+                "status": "pending",
+                "timeout": 35.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 768,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "synthesis"
+                ],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 35.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 768,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.37814,
+            "predicted_latency_ms": 5004.0,
+            "expected_quality": 0.88,
+            "expected_cost": 0.00077555,
+            "cost_status": "estimated list price",
+            "reliability": 1.0,
+            "model_calls": 1,
+            "tool_calls": 0,
+            "rationale": "llm:advanced: expected quality 0.88 (prior), predicted 5.00s, 1 model / 0 tool calls, cost estimated list price. Utility 0.378 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+            "rejections": [
+              "high-risk request requires model verification"
+            ],
+            "not_selected_reason": "rejected: high-risk request requires model verification",
+            "independent_verifier": null,
+            "learned_performance": {}
+          },
+          {
+            "id": "llm:medium",
+            "family": "llm:medium",
+            "nodes": [
+              {
+                "id": "synthesis",
+                "component": "medium",
+                "operation": "synthesize",
+                "dependencies": [],
+                "kind": "model",
+                "provider": "gemini",
+                "model": "gemini-3.5-flash-lite",
+                "params": {
+                  "purpose": "high_risk"
+                },
+                "status": "pending",
+                "timeout": 35.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 768,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "synthesis"
+                ],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 35.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 768,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.20665,
+            "predicted_latency_ms": 2204.0,
+            "expected_quality": 0.7,
+            "expected_cost": 0.0026041,
+            "cost_status": "estimated list price",
+            "reliability": 1.0,
+            "model_calls": 1,
+            "tool_calls": 0,
+            "rationale": "llm:medium: expected quality 0.70 (prior), predicted 2.20s, 1 model / 0 tool calls, cost estimated list price. Utility 0.207 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+            "rejections": [
+              "high-risk request requires model verification"
+            ],
+            "not_selected_reason": "rejected: high-risk request requires model verification",
+            "independent_verifier": null,
+            "learned_performance": {
+              "estimated_from": "validated historical live execution models",
+              "predictions": {
+                "latency_ms": 3584.5723329271455,
+                "tokens": 445.8998206096741,
+                "route_success": 0.9306479353200873
+              },
+              "note": "Small historical sample; these are predictions, not measured request outcomes."
+            }
+          }
+        ],
+        "attempt": 0,
+        "duration_ms": 24.438
+      },
+      {
+        "event": "node_started",
+        "request_id": "42fb49e913764a029ed2411f4bfeea97",
+        "elapsed_ms": 32.94,
+        "node": {
+          "id": "synthesis",
+          "component": "advanced",
+          "operation": "synthesize",
+          "dependencies": [],
+          "kind": "model",
+          "provider": "groq",
+          "model": "groq:openai/gpt-oss-120b",
+          "params": {
+            "purpose": "high_risk"
+          },
+          "status": "running",
+          "timeout": 35.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 768,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_finished",
+        "request_id": "42fb49e913764a029ed2411f4bfeea97",
+        "elapsed_ms": 1032.72,
+        "node": {
+          "id": "synthesis",
+          "component": "advanced",
+          "operation": "synthesize",
+          "dependencies": [],
+          "kind": "model",
+          "provider": "groq",
+          "model": "groq:openai/gpt-oss-120b",
+          "params": {
+            "purpose": "high_risk"
+          },
+          "status": "completed",
+          "timeout": 35.0,
+          "retries": 0,
+          "attempts": 1,
+          "max_tokens": 768,
+          "expected_cost": null,
+          "duration_ms": 999.742,
+          "usage": {
+            "promptTokenCount": 523,
+            "candidatesTokenCount": 222,
+            "thoughtsTokenCount": 8,
+            "totalTokenCount": 745
+          },
+          "cost": 0.00033589,
+          "input": null,
+          "output": {
+            "text": "**Answer**  \nDecreasing network traffic can coexist with rising server latency because the bottleneck may shift from the network to the server itself\u2014e.g., higher CPU, memory, or I/O load, inefficient code, or resource contention can cause each request to take longer even though fewer packets travel over the link.\n\n**Two diagnostic checks**\n\n| Check | What to look for |\n|-------|------------------|\n| **Server resource utilization** | Monitor CPU, RAM, disk I/O, and thread pool metrics (e.g., via `top`, `perf`, or cloud monitoring). Spikes or sustained high usage suggest the server is the limiting factor. |\n| **Application\u2011level profiling** | Use tracing or profiling tools (e.g., APM, `strace`, or language\u2011specific profilers) to identify slow code paths, database query latency, or thread contention that increase processing time per request. |\n\n*These checks help determine whether the latency rise is due to server\u2011side constraints rather than network load.*",
+            "model": "groq:openai/gpt-oss-120b",
+            "finish_reason": "stop"
+          },
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_started",
+        "request_id": "42fb49e913764a029ed2411f4bfeea97",
+        "elapsed_ms": 1032.93,
+        "node": {
+          "id": "verification",
+          "component": "verifier",
+          "operation": "verify_model",
+          "dependencies": [
+            "synthesis"
+          ],
+          "kind": "model",
+          "provider": "groq",
+          "model": "groq:openai/gpt-oss-20b",
+          "params": {},
+          "status": "running",
+          "timeout": 35.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 768,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_finished",
+        "request_id": "42fb49e913764a029ed2411f4bfeea97",
+        "elapsed_ms": 1623.66,
+        "node": {
+          "id": "verification",
+          "component": "verifier",
+          "operation": "verify_model",
+          "dependencies": [
+            "synthesis"
+          ],
+          "kind": "model",
+          "provider": "groq",
+          "model": "groq:openai/gpt-oss-20b",
+          "params": {},
+          "status": "completed",
+          "timeout": 35.0,
+          "retries": 0,
+          "attempts": 1,
+          "max_tokens": 768,
+          "expected_cost": null,
+          "duration_ms": 590.729,
+          "usage": {
+            "promptTokenCount": 477,
+            "candidatesTokenCount": 89,
+            "thoughtsTokenCount": 39,
+            "totalTokenCount": 566
+          },
+          "cost": 0.00012717,
+          "input": null,
+          "output": {
+            "supported": true,
+            "contradiction": false,
+            "issues": [],
+            "reason": "The answer accurately explains why server latency can rise while network traffic falls and provides two appropriate diagnostic checks, matching the question.",
+            "model": "groq:openai/gpt-oss-20b",
+            "independent": true
+          },
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_started",
+        "request_id": "42fb49e913764a029ed2411f4bfeea97",
+        "elapsed_ms": 1623.75,
+        "node": {
+          "id": "compose",
+          "component": "composer",
+          "operation": "compose",
+          "dependencies": [
+            "verification"
+          ],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {},
+          "status": "running",
+          "timeout": 35.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 768,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_finished",
+        "request_id": "42fb49e913764a029ed2411f4bfeea97",
+        "elapsed_ms": 1623.85,
+        "node": {
+          "id": "compose",
+          "component": "composer",
+          "operation": "compose",
+          "dependencies": [
+            "verification"
+          ],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {},
+          "status": "completed",
+          "timeout": 35.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 768,
+          "expected_cost": null,
+          "duration_ms": 0.1,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": {
+            "answer": "**Answer**  \nDecreasing network traffic can coexist with rising server latency because the bottleneck may shift from the network to the server itself\u2014e.g., higher CPU, memory, or I/O load, inefficient code, or resource contention can cause each request to take longer even though fewer packets travel over the link.\n\n**Two diagnostic checks**\n\n| Check | What to look for |\n|-------|------------------|\n| **Server resource utilization** | Monitor CPU, RAM, disk I/O, and thread pool metrics (e.g., via `top`, `perf`, or cloud monitoring). Spikes or sustained high usage suggest the server is the limiting factor. |\n| **Application\u2011level profiling** | Use tracing or profiling tools (e.g., APM, `strace`, or language\u2011specific profilers) to identify slow code paths, database query latency, or thread contention that increase processing time per request. |\n\n*These checks help determine whether the latency rise is due to server\u2011side constraints rather than network load.*",
+            "steps": [],
+            "verification_status": "model_verified",
+            "checks": [
+              "Verifier groq:openai/gpt-oss-20b: supported, no contradiction"
+            ]
+          },
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "done",
+        "request_id": "42fb49e913764a029ed2411f4bfeea97",
+        "elapsed_ms": 1624.74,
+        "trace": {
+          "routing_mode": "production",
+          "evaluation_only": false,
+          "id": "42fb49e913764a029ed2411f4bfeea97",
+          "engine_version": "3.0",
+          "client_request_id": null,
+          "mode": "live",
+          "document_ids": [],
+          "attachment_ids": [],
+          "prompt": "Explain why decreasing network traffic can coexist with rising server latency and give two diagnostic checks.",
+          "profile": "auto",
+          "baseline": false,
+          "candidate": null,
+          "budget": {
+            "memory_mb": null,
+            "model_calls": 2,
+            "tool_calls": 12,
+            "escalations": 0,
+            "seconds": 35.0,
+            "output_tokens": 768,
+            "input_tokens": 60000,
+            "max_cost": null
+          },
+          "optimization_weights": {
+            "quality": 0.55,
+            "cost": 0.15,
+            "latency": 0.15,
+            "risk": 0.15
+          },
+          "threshold": 0.95,
+          "status": "uncertain",
+          "analysis": {
+            "complexity_prediction": null,
+            "intent": "high_risk",
+            "operation": "high_risk",
+            "secondary_intents": [
+              "complex_reasoning"
+            ],
+            "group": "reasoning",
+            "category": "high-risk",
+            "complexity": "complex",
+            "score": 0.907,
+            "risk": "high",
+            "capabilities": [
+              "generation"
+            ],
+            "tools": [],
+            "modalities": [
+              "text"
+            ],
+            "retrieval": false,
+            "verification": "independent_model",
+            "parameters": {},
+            "confidence": 0.4818,
+            "source": "classifier",
+            "classifier": {
+              "label": "complex_reasoning",
+              "confidence": 0.4818,
+              "top": [
+                [
+                  "complex_reasoning",
+                  0.4818
+                ],
+                [
+                  "explanation",
+                  0.1714
+                ],
+                [
+                  "multi_step_reasoning",
+                  0.0689
+                ],
+                [
+                  "document_comparison",
+                  0.0623
+                ],
+                [
+                  "high_risk",
+                  0.0191
+                ],
+                [
+                  "arithmetic",
+                  0.0183
+                ]
+              ]
+            },
+            "needs_llm_classification": true,
+            "current_evidence_missing": false,
+            "rationale": "Trained classifier: complex_reasoning (p=0.48); High-risk domain (medical/legal/financial-advice/self-harm) \u2192 strongest model + independent verification + disclaimer"
+          },
+          "plans": [
+            {
+              "id": "llm:advanced+verify",
+              "family": "llm:advanced+v",
+              "nodes": [
+                {
+                  "id": "synthesis",
+                  "component": "advanced",
+                  "operation": "synthesize",
+                  "dependencies": [],
+                  "kind": "model",
+                  "provider": "groq",
+                  "model": "groq:openai/gpt-oss-120b",
+                  "params": {
+                    "purpose": "high_risk"
+                  },
+                  "status": "completed",
+                  "timeout": 35.0,
+                  "retries": 0,
+                  "attempts": 1,
+                  "max_tokens": 768,
+                  "expected_cost": null,
+                  "duration_ms": 999.742,
+                  "usage": {
+                    "promptTokenCount": 523,
+                    "candidatesTokenCount": 222,
+                    "thoughtsTokenCount": 8,
+                    "totalTokenCount": 745
+                  },
+                  "cost": 0.00033589,
+                  "input": null,
+                  "output": {
+                    "text": "**Answer**  \nDecreasing network traffic can coexist with rising server latency because the bottleneck may shift from the network to the server itself\u2014e.g., higher CPU, memory, or I/O load, inefficient code, or resource contention can cause each request to take longer even though fewer packets travel over the link.\n\n**Two diagnostic checks**\n\n| Check | What to look for |\n|-------|------------------|\n| **Server resource utilization** | Monitor CPU, RAM, disk I/O, and thread pool metrics (e.g., via `top`, `perf`, or cloud monitoring). Spikes or sustained high usage suggest the server is the limiting factor. |\n| **Application\u2011level profiling** | Use tracing or profiling tools (e.g., APM, `strace`, or language\u2011specific profilers) to identify slow code paths, database query latency, or thread contention that increase processing time per request. |\n\n*These checks help determine whether the latency rise is due to server\u2011side constraints rather than network load.*",
+                    "model": "groq:openai/gpt-oss-120b",
+                    "finish_reason": "stop"
+                  },
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "verification",
+                  "component": "verifier",
+                  "operation": "verify_model",
+                  "dependencies": [
+                    "synthesis"
+                  ],
+                  "kind": "model",
+                  "provider": "groq",
+                  "model": "groq:openai/gpt-oss-20b",
+                  "params": {},
+                  "status": "completed",
+                  "timeout": 35.0,
+                  "retries": 0,
+                  "attempts": 1,
+                  "max_tokens": 768,
+                  "expected_cost": null,
+                  "duration_ms": 590.729,
+                  "usage": {
+                    "promptTokenCount": 477,
+                    "candidatesTokenCount": 89,
+                    "thoughtsTokenCount": 39,
+                    "totalTokenCount": 566
+                  },
+                  "cost": 0.00012717,
+                  "input": null,
+                  "output": {
+                    "supported": true,
+                    "contradiction": false,
+                    "issues": [],
+                    "reason": "The answer accurately explains why server latency can rise while network traffic falls and provides two appropriate diagnostic checks, matching the question.",
+                    "model": "groq:openai/gpt-oss-20b",
+                    "independent": true
+                  },
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "verification"
+                  ],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "completed",
+                  "timeout": 35.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 768,
+                  "expected_cost": null,
+                  "duration_ms": 0.1,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": {
+                    "answer": "**Answer**  \nDecreasing network traffic can coexist with rising server latency because the bottleneck may shift from the network to the server itself\u2014e.g., higher CPU, memory, or I/O load, inefficient code, or resource contention can cause each request to take longer even though fewer packets travel over the link.\n\n**Two diagnostic checks**\n\n| Check | What to look for |\n|-------|------------------|\n| **Server resource utilization** | Monitor CPU, RAM, disk I/O, and thread pool metrics (e.g., via `top`, `perf`, or cloud monitoring). Spikes or sustained high usage suggest the server is the limiting factor. |\n| **Application\u2011level profiling** | Use tracing or profiling tools (e.g., APM, `strace`, or language\u2011specific profilers) to identify slow code paths, database query latency, or thread contention that increase processing time per request. |\n\n*These checks help determine whether the latency rise is due to server\u2011side constraints rather than network load.*",
+                    "steps": [],
+                    "verification_status": "model_verified",
+                    "checks": [
+                      "Verifier groq:openai/gpt-oss-20b: supported, no contradiction"
+                    ]
+                  },
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.3856,
+              "predicted_latency_ms": 7204.0,
+              "expected_quality": 0.94,
+              "expected_cost": 0.00104662,
+              "cost_status": "estimated list price",
+              "reliability": 1.0,
+              "model_calls": 2,
+              "tool_calls": 0,
+              "rationale": "llm:advanced+verify: expected quality 0.94 (prior), predicted 7.20s, 2 model / 0 tool calls, cost estimated list price. Utility 0.386 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: Independent available verifier selected using functional status and measured latency.",
+              "rejections": [],
+              "not_selected_reason": null,
+              "independent_verifier": true,
+              "learned_performance": {}
+            }
+          ],
+          "alternatives": [
+            {
+              "id": "llm:medium+verify",
+              "family": "llm:medium+v",
+              "nodes": [
+                {
+                  "id": "synthesis",
+                  "component": "medium",
+                  "operation": "synthesize",
+                  "dependencies": [],
+                  "kind": "model",
+                  "provider": "gemini",
+                  "model": "gemini-3.5-flash-lite",
+                  "params": {
+                    "purpose": "high_risk"
+                  },
+                  "status": "pending",
+                  "timeout": 35.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 768,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "verification",
+                  "component": "verifier",
+                  "operation": "verify_model",
+                  "dependencies": [
+                    "synthesis"
+                  ],
+                  "kind": "model",
+                  "provider": "groq",
+                  "model": "groq:openai/gpt-oss-20b",
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 35.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 768,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "verification"
+                  ],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 35.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 768,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.20644,
+              "predicted_latency_ms": 4404.0,
+              "expected_quality": 0.76,
+              "expected_cost": 0.00287517,
+              "cost_status": "estimated list price",
+              "reliability": 1.0,
+              "model_calls": 2,
+              "tool_calls": 0,
+              "rationale": "llm:medium+verify: expected quality 0.76 (prior), predicted 4.40s, 2 model / 0 tool calls, cost estimated list price. Utility 0.206 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: Independent available verifier selected using functional status and measured latency.",
+              "rejections": [],
+              "not_selected_reason": "lower utility: lower expected quality, more expensive",
+              "independent_verifier": true,
+              "learned_performance": {
+                "estimated_from": "validated historical live execution models",
+                "predictions": {
+                  "latency_ms": 4379.087515188841,
+                  "tokens": 598.8240566526358,
+                  "route_success": 0.9306479353200873
+                },
+                "note": "Small historical sample; these are predictions, not measured request outcomes."
+              }
+            },
+            {
+              "id": "llm:advanced",
+              "family": "llm:advanced",
+              "nodes": [
+                {
+                  "id": "synthesis",
+                  "component": "advanced",
+                  "operation": "synthesize",
+                  "dependencies": [],
+                  "kind": "model",
+                  "provider": "groq",
+                  "model": "groq:openai/gpt-oss-120b",
+                  "params": {
+                    "purpose": "high_risk"
+                  },
+                  "status": "pending",
+                  "timeout": 35.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 768,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "synthesis"
+                  ],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 35.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 768,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.37814,
+              "predicted_latency_ms": 5004.0,
+              "expected_quality": 0.88,
+              "expected_cost": 0.00077555,
+              "cost_status": "estimated list price",
+              "reliability": 1.0,
+              "model_calls": 1,
+              "tool_calls": 0,
+              "rationale": "llm:advanced: expected quality 0.88 (prior), predicted 5.00s, 1 model / 0 tool calls, cost estimated list price. Utility 0.378 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+              "rejections": [
+                "high-risk request requires model verification"
+              ],
+              "not_selected_reason": "rejected: high-risk request requires model verification",
+              "independent_verifier": null,
+              "learned_performance": {}
+            },
+            {
+              "id": "llm:medium",
+              "family": "llm:medium",
+              "nodes": [
+                {
+                  "id": "synthesis",
+                  "component": "medium",
+                  "operation": "synthesize",
+                  "dependencies": [],
+                  "kind": "model",
+                  "provider": "gemini",
+                  "model": "gemini-3.5-flash-lite",
+                  "params": {
+                    "purpose": "high_risk"
+                  },
+                  "status": "pending",
+                  "timeout": 35.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 768,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "synthesis"
+                  ],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 35.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 768,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.20665,
+              "predicted_latency_ms": 2204.0,
+              "expected_quality": 0.7,
+              "expected_cost": 0.0026041,
+              "cost_status": "estimated list price",
+              "reliability": 1.0,
+              "model_calls": 1,
+              "tool_calls": 0,
+              "rationale": "llm:medium: expected quality 0.70 (prior), predicted 2.20s, 1 model / 0 tool calls, cost estimated list price. Utility 0.207 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+              "rejections": [
+                "high-risk request requires model verification"
+              ],
+              "not_selected_reason": "rejected: high-risk request requires model verification",
+              "independent_verifier": null,
+              "learned_performance": {
+                "estimated_from": "validated historical live execution models",
+                "predictions": {
+                  "latency_ms": 3584.5723329271455,
+                  "tokens": 445.8998206096741,
+                  "route_success": 0.9306479353200873
+                },
+                "note": "Small historical sample; these are predictions, not measured request outcomes."
+              }
+            }
+          ],
+          "answer": "**Answer**  \nDecreasing network traffic can coexist with rising server latency because the bottleneck may shift from the network to the server itself\u2014e.g., higher CPU, memory, or I/O load, inefficient code, or resource contention can cause each request to take longer even though fewer packets travel over the link.\n\n**Two diagnostic checks**\n\n| Check | What to look for |\n|-------|------------------|\n| **Server resource utilization** | Monitor CPU, RAM, disk I/O, and thread pool metrics (e.g., via `top`, `perf`, or cloud monitoring). Spikes or sustained high usage suggest the server is the limiting factor. |\n| **Application\u2011level profiling** | Use tracing or profiling tools (e.g., APM, `strace`, or language\u2011specific profilers) to identify slow code paths, database query latency, or thread contention that increase processing time per request. |\n\n*These checks help determine whether the latency rise is due to server\u2011side constraints rather than network load.*",
+          "steps": [],
+          "citations": [],
+          "verification": {
+            "status": "model_verified",
+            "checks": [
+              "Verifier groq:openai/gpt-oss-20b: supported, no contradiction"
+            ]
+          },
+          "confidence": {
+            "score": null,
+            "raw_route_quality": 0.94,
+            "features": [
+              0.907,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.94
+            ],
+            "calibrated_probability": null,
+            "calibration": {
+              "probability": null,
+              "status": "unavailable",
+              "reason": "Execution evidence is outside the artifact validation bounds",
+              "artifact_key": "answer_calibration:HYBRID_FREE",
+              "plateau": false
+            },
+            "independent_verification": true,
+            "kind": "uncalibrated; probability unavailable",
+            "status": "model_verified",
+            "verified": true,
+            "category": "unavailable",
+            "calibrated": false,
+            "threshold": 0.95,
+            "meets_requirement": false,
+            "policy": "Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+            "checks": [
+              "Verifier groq:openai/gpt-oss-20b: supported, no contradiction"
+            ],
+            "uncertainty": [
+              "Execution evidence is outside the artifact validation bounds; no numerical correctness probability is claimed"
+            ]
+          },
+          "model_calls": 2,
+          "provider_attempts": 2,
+          "tool_calls": 0,
+          "tokens": 1311,
+          "token_breakdown": {
+            "input": 1000,
+            "output": 311,
+            "thinking": 47
+          },
+          "cost": 0.00046305999999999995,
+          "cost_status": "estimated list price from provider-reported tokens (free-tier usage is not billed)",
+          "cost_by_model": {
+            "groq:openai/gpt-oss-120b": 0.00033589,
+            "groq:openai/gpt-oss-20b": 0.00012717
+          },
+          "models_used": [
+            "groq:openai/gpt-oss-120b",
+            "groq:openai/gpt-oss-20b"
+          ],
+          "tools_used": [],
+          "duration_ms": 1624.731,
+          "timing": {
+            "planner_ms": 27.75,
+            "model_ms": 1589.22,
+            "tool_ms": 0.1,
+            "retrieval_ms": 0,
+            "verification_ms": 0,
+            "escalation_ms": 0
+          },
+          "escalations": 0,
+          "escalation_log": [],
+          "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (model_verified) \u2014 maximum escalations reached",
+          "error": {
+            "category": "low_confidence",
+            "message": "Confidence target 0.95 not met: uncalibrated; probability unavailable (model_verified)",
+            "node": null
+          },
+          "simulated": false,
+          "provider_mode": "HYBRID_FREE",
+          "provider_executions": [
+            {
+              "model": "groq:openai/gpt-oss-120b",
+              "provider": "groq",
+              "load_duration_ms": null,
+              "latency_ms": 992.93,
+              "usage": {
+                "promptTokenCount": 523,
+                "candidatesTokenCount": 222,
+                "thoughtsTokenCount": 8,
+                "totalTokenCount": 745
+              },
+              "request_scoped_cache_hit": false,
+              "estimated_api_cost": 0.00033589,
+              "actual_external_expenditure": null
+            },
+            {
+              "model": "groq:openai/gpt-oss-20b",
+              "provider": "groq",
+              "load_duration_ms": null,
+              "latency_ms": 581.27,
+              "usage": {
+                "promptTokenCount": 477,
+                "candidatesTokenCount": 89,
+                "thoughtsTokenCount": 39,
+                "totalTokenCount": 566
+              },
+              "request_scoped_cache_hit": false,
+              "estimated_api_cost": 0.00012717,
+              "actual_external_expenditure": null
+            }
+          ],
+          "successful": false
+        }
+      }
+    ],
+    "answer": "**Answer**  \nDecreasing network traffic can coexist with rising server latency because the bottleneck may shift from the network to the server itself\u2014e.g., higher CPU, memory, or I/O load, inefficient code, or resource contention can cause each request to take longer even though fewer packets travel over the link.\n\n**Two diagnostic checks**\n\n| Check | What to look for |\n|-------|------------------|\n| **Server resource utilization** | Monitor CPU, RAM, disk I/O, and thread pool metrics (e.g., via `top`, `perf`, or cloud monitoring). Spikes or sustained high usage suggest the server is the limiting factor. |\n| **Application\u2011level profiling** | Use tracing or profiling tools (e.g., APM, `strace`, or language\u2011specific profilers) to identify slow code paths, database query latency, or thread contention that increase processing time per request. |\n\n*These checks help determine whether the latency rise is due to server\u2011side constraints rather than network load.*",
+    "steps": [],
+    "citations": [],
+    "verification": {
+      "status": "model_verified",
+      "checks": [
+        "Verifier groq:openai/gpt-oss-20b: supported, no contradiction"
+      ]
+    },
+    "confidence": {
+      "score": null,
+      "raw_route_quality": 0.94,
+      "features": [
+        0.907,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.94
+      ],
+      "calibrated_probability": null,
+      "calibration": {
+        "probability": null,
+        "status": "unavailable",
+        "reason": "Execution evidence is outside the artifact validation bounds",
+        "artifact_key": "answer_calibration:HYBRID_FREE",
+        "plateau": false
+      },
+      "independent_verification": true,
+      "kind": "uncalibrated; probability unavailable",
+      "status": "model_verified",
+      "verified": true,
+      "category": "unavailable",
+      "calibrated": false,
+      "threshold": 0.95,
+      "meets_requirement": false,
+      "policy": "Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+      "checks": [
+        "Verifier groq:openai/gpt-oss-20b: supported, no contradiction"
+      ],
+      "uncertainty": [
+        "Execution evidence is outside the artifact validation bounds; no numerical correctness probability is claimed"
+      ]
+    },
+    "model_calls": 2,
+    "provider_attempts": 2,
+    "tool_calls": 0,
+    "tokens": 1311,
+    "token_breakdown": {
+      "input": 1000,
+      "output": 311,
+      "thinking": 47
+    },
+    "cost": 0.00046305999999999995,
+    "cost_status": "estimated list price from provider-reported tokens (free-tier usage is not billed)",
+    "cost_by_model": {
+      "groq:openai/gpt-oss-120b": 0.00033589,
+      "groq:openai/gpt-oss-20b": 0.00012717
+    },
+    "models_used": [
+      "groq:openai/gpt-oss-120b",
+      "groq:openai/gpt-oss-20b"
+    ],
+    "tools_used": [],
+    "duration_ms": 1624.731,
+    "timing": {
+      "planner_ms": 27.75,
+      "model_ms": 1589.22,
+      "tool_ms": 0.1,
+      "retrieval_ms": 0,
+      "verification_ms": 0,
+      "escalation_ms": 0
+    },
+    "escalations": 0,
+    "escalation_log": [],
+    "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (model_verified) \u2014 maximum escalations reached",
+    "error": {
+      "category": "low_confidence",
+      "message": "Confidence target 0.95 not met: uncalibrated; probability unavailable (model_verified)",
+      "node": null
+    },
+    "simulated": false,
+    "provider_mode": "HYBRID_FREE",
+    "provider_executions": [
+      {
+        "model": "groq:openai/gpt-oss-120b",
+        "provider": "groq",
+        "load_duration_ms": null,
+        "latency_ms": 992.93,
+        "usage": {
+          "promptTokenCount": 523,
+          "candidatesTokenCount": 222,
+          "thoughtsTokenCount": 8,
+          "totalTokenCount": 745
+        },
+        "request_scoped_cache_hit": false,
+        "estimated_api_cost": 0.00033589,
+        "actual_external_expenditure": null
+      },
+      {
+        "model": "groq:openai/gpt-oss-20b",
+        "provider": "groq",
+        "load_duration_ms": null,
+        "latency_ms": 581.27,
+        "usage": {
+          "promptTokenCount": 477,
+          "candidatesTokenCount": 89,
+          "thoughtsTokenCount": 39,
+          "totalTokenCount": 566
+        },
+        "request_scoped_cache_hit": false,
+        "estimated_api_cost": 0.00012717,
+        "actual_external_expenditure": null
+      }
+    ],
+    "successful": false,
+    "created": "2026-12-08 05:38:32",
+    "legacy": false
+  }
+}

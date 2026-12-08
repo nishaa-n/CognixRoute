@@ -1,0 +1,52 @@
+{
+  "source_path": "/Users/nisha/Downloads/CognixRoute/data/workspaces/b5368758fbf34339ba5df7d02d0de9c1/router-training/live/collection_v3.json",
+  "source_sha256": "4e26931f40b9712307d813d2c9a74382b53ac6632764b88f279c84f0f8d27c5f",
+  "samples": {
+    "train": 59,
+    "validation": 28,
+    "test": 43
+  },
+  "components": {
+    "latency_ms": {
+      "samples": {
+        "train": 51,
+        "validation": 24,
+        "test": 39
+      },
+      "before_validation_error": 4544.855713161453,
+      "constant_prior_validation_error": 5530.172000000001,
+      "before_test_error": 2360.95469481291,
+      "metric": "MAE",
+      "retrained": false,
+      "reason": "Existing estimator beats the constant validation prior; no retraining justified."
+    },
+    "tokens": {
+      "samples": {
+        "train": 51,
+        "validation": 24,
+        "test": 39
+      },
+      "before_validation_error": 292.8523537119965,
+      "constant_prior_validation_error": 384.9166666666667,
+      "before_test_error": 346.20095038717255,
+      "metric": "MAE",
+      "retrained": false,
+      "reason": "Existing estimator beats the constant validation prior; no retraining justified."
+    },
+    "route_success": {
+      "samples": {
+        "train": 59,
+        "validation": 28,
+        "test": 43
+      },
+      "before_validation_error": 0.10787357493587271,
+      "constant_prior_validation_error": 0.1225017441621866,
+      "before_test_error": 0.07629999119242248,
+      "metric": "Brier",
+      "retrained": false,
+      "reason": "Existing estimator beats the constant validation prior; no retraining justified."
+    }
+  },
+  "production_active": false,
+  "limitations": "Recorded live outcomes replayed; no new provider execution or independently labelled selection regret. Historical model provenance may share this cohort."
+}

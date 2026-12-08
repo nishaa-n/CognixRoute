@@ -1,0 +1,44 @@
+{
+  "branding": "CognixRoute",
+  "meaning": "Cognitive Intelligence and Execution",
+  "description": "Self-Optimizing Adaptive AI Inference Architecture.",
+  "frontend_tests_passed": 24,
+  "backend_tests_passed": 218,
+  "lint": "passed",
+  "build": "passed (existing chunk-size advisory)",
+  "browser": {
+    "desktop": {
+      "width": 1440,
+      "card_height": 370,
+      "card_width": 364.6640625
+    },
+    "tablet": {
+      "width": 768,
+      "card_height": 370,
+      "card_width": 353
+    },
+    "mobile": {
+      "width": 390,
+      "document_width": 390,
+      "card_height": 360,
+      "card_width": 358
+    },
+    "verifier_scroll": {
+      "before": 0,
+      "after": 275.5,
+      "card_top_before_and_after": 158.125,
+      "header_top_before_and_after": 180.125,
+      "footer_top_before_and_after": 454.125
+    },
+    "connection_action": "Calculator Test connection executed; functional-test timestamps updated"
+  },
+  "preserved": [
+    "private .env",
+    "SQLite filename/data",
+    "environment names",
+    "API paths",
+    "session storage keys",
+    "trained artifact data",
+    "historical evaluation records"
+  ]
+}

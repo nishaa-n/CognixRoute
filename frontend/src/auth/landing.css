@@ -1,0 +1,144 @@
+/* Public landing page only. Workspace/global theme files are intentionally untouched. */
+.cr-public-landing.cr-auth-shell{--landing-bg:#080c16;--landing-panel:#0e1523;--landing-line:#24364e;background:radial-gradient(ellipse at 18% 46%,#10253c88,transparent 51%),var(--landing-bg);height:100dvh;min-height:0;overflow:hidden;align-items:stretch;color:#eaf1fa}
+.cr-public-landing main.cr-auth-container{max-width:1640px;width:100%;height:100%;padding:clamp(24px,4vh,44px) clamp(24px,4vw,64px);grid-template-columns:minmax(0,45fr) minmax(0,55fr);gap:clamp(24px,4vw,60px);align-items:center;min-width:0;min-height:0}
+.cr-public-landing .cr-landing-showcase{min-width:0;min-height:0;height:min(85dvh,900px);display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,34px)}
+.cr-public-landing .cr-brand-lockup{gap:13px;flex:none}
+.cr-public-landing .cr-brand-badge{width:46px;height:50px;border-radius:14px;box-shadow:0 0 26px #1a84cf25;background:linear-gradient(145deg,#173f68,#10233e);border-color:#3f80b4}
+.cr-public-landing .cr-brand-svg{width:36px;height:36px}
+.cr-public-landing .cr-brand-title{font-size:clamp(22px,2.2vw,31px);line-height:1.1;letter-spacing:-1px}
+.cr-public-landing .cr-brand-sub{font-size:9px;letter-spacing:1.6px;margin-top:7px;color:#9aafc8}
+.cr-public-landing .cr-eyebrow{display:block;color:#71adce;font-size:9px;letter-spacing:2px;font-weight:700;line-height:1.7}
+.cr-public-landing .cr-landing-heading h1{font-family:'Space Grotesk','DM Sans',sans-serif;font-size:clamp(28px,3.1vw,46px);font-weight:600;letter-spacing:-1.7px;line-height:1.13;margin:12px 0 17px;max-width:600px}
+.cr-public-landing .cr-landing-heading h1 span{color:#62cde9}
+.cr-public-landing .cr-landing-heading p{font-size:clamp(12px,1vw,14px);line-height:1.8;color:#9eb0c7;max-width:480px;margin:0}
+.cr-public-landing .cr-routing-visual{position:relative;margin:0;flex:1 1 260px;min-height:180px;max-height:370px;isolation:isolate}
+.cr-public-landing .cr-routing-visual:before{content:'';position:absolute;inset:12% 5%;background:radial-gradient(ellipse,#20769d18,transparent 65%);pointer-events:none;z-index:-1}
+.cr-public-landing .cr-scene-host,.cr-public-landing .cr-scene-fallback{position:absolute;inset:0 0 24px;width:100%;min-width:0}
+.cr-public-landing .cr-scene-host[hidden]{display:none}
+.cr-public-landing .cr-scene-fallback svg{width:100%;height:100%}
+.cr-public-landing .cr-routing-visual figcaption{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;color:#8298b2;font-size:9px;letter-spacing:.4px}
+.cr-public-landing .cr-routing-visual figcaption span{display:flex;align-items:center;gap:7px}
+.cr-public-landing .cr-routing-visual figcaption i{width:5px;height:5px;border-radius:50%;background:#4ba9c7}
+.cr-public-landing .cr-routing-visual figcaption button{background:#111e30;border:1px solid #2a3e54;color:#93b7cf;border-radius:7px;padding:5px;display:flex;cursor:pointer}
+.cr-public-landing .cr-routing-visual figcaption button:disabled{opacity:.45;cursor:default}
+.cr-public-landing .cr-concept-workflow{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:10px;color:#a2b7cf;border-top:1px solid #1d3045;padding-top:15px;flex:none}
+.cr-public-landing .cr-concept-workflow span{color:#487697}
+.cr-public-landing .cr-landing-panel{height:85dvh;max-height:930px;min-height:0;min-width:0;display:flex;flex-direction:column;background:linear-gradient(155deg,#101d2e,#0e1523 55%);border:1px solid #2c415c;border-radius:24px;box-shadow:0 24px 60px #00000024,inset 0 1px #96c2dc0a;overflow:hidden}
+.cr-public-landing .cr-landing-tabs{display:flex;flex-direction:row;width:auto;max-width:none;align-items:center;gap:8px;padding:15px 24px;border-bottom:1px solid #23344a;flex:none;background:#0d1726}
+.cr-public-landing .cr-landing-tabs button{font:inherit;font-size:12px;font-weight:600;border:1px solid transparent;border-radius:9px;padding:10px 19px;color:#8fa5bf;background:transparent;cursor:pointer;transition:background .2s,color .2s}
+.cr-public-landing .cr-landing-tabs button[aria-selected=true]{background:#183044;color:#9de1f5;border-color:#28546b;box-shadow:inset 0 1px #66b4d61a}
+.cr-public-landing .cr-landing-tabs:after{content:'COGNIXROUTE / PUBLIC';margin-left:auto;letter-spacing:1.4px;font-size:8px;color:#526d88}
+.cr-public-landing .cr-landing-content{flex:1;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#354d68 transparent;scrollbar-gutter:stable}
+.cr-public-landing .cr-landing-content[hidden]{display:none}
+.cr-public-landing .cr-landing-content::-webkit-scrollbar{width:5px}
+.cr-public-landing .cr-landing-content::-webkit-scrollbar-thumb{background:#354d68;border-radius:9px}
+.cr-public-landing .cr-public-overview{padding:clamp(24px,3vw,40px);min-width:0;font-size:12px;line-height:1.8;overflow-wrap:break-word}
+.cr-public-landing .cr-overview-intro{display:block;position:static;height:auto;min-height:0;width:auto;background:transparent;border:0;box-shadow:none;padding:4px 0 32px}
+.cr-public-landing .cr-overview-intro h2{font-family:'Space Grotesk','DM Sans',sans-serif;font-size:clamp(27px,3vw,40px);letter-spacing:-1.3px;line-height:1.15;margin:11px 0 16px;font-weight:500}
+.cr-public-landing .cr-overview-intro h2 span{color:#69c8e2}
+.cr-public-landing .cr-public-overview p{color:#9cb0c9;margin:10px 0 14px;font-size:12px;line-height:1.85}
+.cr-public-landing .cr-public-overview small{color:#7f97b1;font-size:10px;line-height:1.7;display:block}
+.cr-public-landing .cr-overview-cta{display:inline-flex;align-items:center;gap:14px;border:1px solid #31627c;border-radius:9px;background:#17364c;color:#c6eff9;padding:10px 15px;font:inherit;font-size:11px;font-weight:600;cursor:pointer;margin-top:7px;transition:background .2s}
+.cr-public-landing .cr-overview-cta:hover{background:#20485f}
+.cr-public-landing .cr-overview-section{border-top:1px solid #25364a;padding:25px 0}
+.cr-public-landing .cr-section-heading{display:flex;align-items:center;gap:10px;color:#66bbd8;flex-wrap:wrap}
+.cr-public-landing .cr-section-heading h3{font-size:15px;letter-spacing:-.3px;color:#dfeaf5;margin:0;font-weight:600;line-height:1.4}
+.cr-public-landing .cr-architecture-compare{display:grid;grid-template-columns:1fr;gap:7px;margin-top:17px}
+.cr-public-landing .cr-architecture-compare>div{background:#0b1523;border:1px solid #233a50;border-radius:9px;padding:10px 12px}
+.cr-public-landing .cr-architecture-compare small{font-size:8px;letter-spacing:1.2px;color:#6d91ae}
+.cr-public-landing .cr-architecture-compare span{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#a8bdd1;font-size:11px}
+.cr-public-landing .cr-architecture-compare svg,.cr-public-landing .cr-studio-flow svg{width:12px;height:12px;flex:none;color:#477f9d}
+.cr-public-landing .cr-workflow{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.cr-public-landing .cr-workflow li{position:relative;display:flex;align-items:center;gap:9px;padding:10px;background:#111f30;border:1px solid #24384d;border-radius:8px;font-size:10px;min-width:0;color:#adc1d5;line-height:1.4}
+.cr-public-landing .cr-workflow li>span{font-size:9px;color:#63bad4;font-variant-numeric:tabular-nums}
+.cr-public-landing .cr-workflow li>svg{margin-left:auto;flex:none;color:#406581}
+.cr-public-landing .cr-capability-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}
+.cr-public-landing .cr-capability{min-width:0;border:1px solid #26394f;border-radius:10px;background:#111e2f;padding:15px}
+.cr-public-landing .cr-capability>svg{color:#69bdd7;margin-bottom:10px}
+.cr-public-landing .cr-capability h4{font-size:11px;margin:0;color:#c2d6e8}
+.cr-public-landing .cr-capability p{font-size:10px;line-height:1.7;margin-bottom:0}
+.cr-public-landing .cr-feature-pills,.cr-public-landing .cr-tool-list{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0 0;padding:0;list-style:none}
+.cr-public-landing .cr-feature-pills span,.cr-public-landing .cr-tool-list li{display:flex;align-items:center;gap:6px;border:1px solid #294259;padding:5px 9px;border-radius:6px;color:#9cbad0;font-size:9px;background:#112133}
+.cr-public-landing .cr-tool-list svg{color:#60bca8}
+.cr-public-landing .cr-studio-flow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0d1a29;padding:13px;border-radius:9px;font-size:10px;color:#a4bfd5}
+.cr-public-landing .cr-feature-status{margin-left:auto;color:#ccb78d;border:1px solid #66583a;background:#302b2133;border-radius:5px;padding:3px 7px;font-size:8px}
+.cr-public-landing .cr-note{display:flex;align-items:flex-start;gap:9px;border-left:2px solid #3b6b82;padding:10px 12px;background:#142737;font-size:10px;color:#90b0c6}
+.cr-public-landing .cr-note svg{flex:none;margin-top:2px}
+.cr-public-landing .cr-innovation{padding-bottom:0}
+.cr-public-landing .cr-auth-card{border:0;border-radius:0;box-shadow:none;backdrop-filter:none;background:transparent;padding:clamp(24px,3vw,42px) clamp(26px,4vw,52px) 28px;width:100%;max-width:580px;margin:0 auto;box-sizing:border-box;min-width:0}
+.cr-public-landing .cr-auth-card input{box-sizing:border-box;max-width:100%}
+.cr-public-landing .cr-auth-card .cr-card-header{margin-bottom:25px}
+.cr-public-landing .cr-auth-card .cr-card-header h1{font-size:32px}
+.cr-public-landing .cr-auth-card .cr-card-header p{font-size:12px;color:#9db1cb}
+.cr-public-landing :is(button,input):focus-visible{outline:2px solid #6dd5f3;outline-offset:3px}
+.cr-public-landing .cr-legal{font-size:10px;line-height:1.7}
+@media(min-width:1700px){.cr-public-landing .cr-public-overview p{font-size:13px}.cr-public-landing .cr-auth-card{padding-top:55px}}
+@media(max-height:760px) and (min-width:901px){.cr-public-landing .cr-landing-showcase{gap:18px}.cr-public-landing .cr-landing-heading h1{font-size:32px}.cr-public-landing .cr-brand-badge{height:43px;width:43px}.cr-public-landing .cr-routing-visual{min-height:150px}.cr-public-landing .cr-auth-card{padding-top:22px}}
+@media(max-width:1100px){.cr-public-landing main.cr-auth-container{gap:24px;padding:24px}.cr-public-landing .cr-brand-sub{font-size:8px;letter-spacing:1px}.cr-public-landing .cr-landing-heading h1{font-size:33px}.cr-public-landing .cr-landing-tabs{padding-inline:16px}.cr-public-landing .cr-landing-tabs:after{display:none}.cr-public-landing .cr-auth-card{padding-inline:24px}}
+@media(max-width:900px){.cr-public-landing.cr-auth-shell{height:auto;min-height:100dvh;overflow:visible;display:block}.cr-public-landing main.cr-auth-container{height:auto;display:flex;flex-direction:column;gap:30px;max-width:720px;padding:30px 24px}.cr-public-landing .cr-landing-showcase{height:auto;width:100%;gap:23px}.cr-public-landing .cr-landing-heading h1{font-size:clamp(32px,6vw,45px)}.cr-public-landing .cr-routing-visual{flex:none;height:300px;max-height:none}.cr-public-landing .cr-landing-panel{width:100%;height:82dvh;min-height:480px;max-height:850px}.cr-public-landing .cr-concept-workflow{font-size:11px}}
+@media(max-width:480px){.cr-public-landing main.cr-auth-container{padding:24px 16px}.cr-public-landing .cr-brand-title{font-size:25px}.cr-public-landing .cr-brand-sub{font-size:7px}.cr-public-landing .cr-landing-heading h1{font-size:32px;letter-spacing:-1.2px}.cr-public-landing .cr-landing-heading p{font-size:12px}.cr-public-landing .cr-routing-visual{height:250px}.cr-public-landing .cr-concept-workflow{font-size:9px}.cr-public-landing .cr-public-overview{padding:24px 20px}.cr-public-landing .cr-workflow{grid-template-columns:1fr}.cr-public-landing .cr-capability{padding:12px}.cr-public-landing .cr-landing-panel{border-radius:18px}.cr-public-landing .cr-auth-card{padding:24px 20px}.cr-public-landing .cr-studio-flow{font-size:9px;padding:10px}}
+@media(prefers-reduced-motion:reduce){.cr-public-landing *,.cr-public-landing *:before,.cr-public-landing *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Landing correction pass: right-aligned tabs, expanded scene, compact desktop auth. */
+.cr-public-landing .cr-landing-showcase{gap:18px}
+.cr-public-landing .cr-routing-visual{flex:1 1 340px;min-height:220px;max-height:470px;margin-inline:-14px}
+.cr-public-landing .cr-landing-tabs{justify-content:flex-end;gap:9px;padding:12px 24px}
+.cr-public-landing .cr-landing-tabs:after{order:-1;margin-left:0;margin-right:auto}
+.cr-public-landing .cr-landing-tabs button{min-width:84px;display:inline-flex;justify-content:center;border:1px solid #2b4a63;background:#101d2c;padding:10px 16px}
+.cr-public-landing .cr-landing-tabs button[aria-selected=true]{border-color:#4b9cbb;background:#153346;box-shadow:inset 0 0 15px #27a0c512,0 0 12px #2caad00b;color:#c5f4ff}
+.cr-public-landing .cr-concept-workflow{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0;padding:0;border-top:0}
+.cr-public-landing .cr-concept-workflow li{position:relative;min-width:0;min-height:59px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px solid #28536d;border-radius:9px;background:linear-gradient(145deg,#102335aa,#0b1826aa);color:#bdd9e9;font-size:10px;line-height:1.2;animation:cr-concept-step 6s ease-in-out infinite}
+.cr-public-landing .cr-concept-workflow li>span{color:inherit}
+.cr-public-landing .cr-concept-workflow .cr-workflow-icon{color:#77d3ed;flex:none}
+.cr-public-landing .cr-concept-workflow .cr-workflow-arrow{position:absolute;right:-11px;top:calc(50% - 5px);color:#5687a1}
+@keyframes cr-concept-step{0%,17%,100%{border-color:#28536d;box-shadow:none}5%,12%{border-color:#51b5d3;box-shadow:0 0 13px #1a9cca22,inset 0 0 16px #2187ac10}}
+@media(min-width:901px) and (min-height:700px){
+ .cr-public-landing #cr-panel-signin{overflow-y:hidden;scrollbar-gutter:auto}
+ .cr-public-landing .cr-auth-card{padding:12px 34px 10px;max-width:570px}
+ .cr-public-landing .cr-auth-card .cr-card-header{margin-bottom:12px}
+ .cr-public-landing .cr-auth-card .cr-card-header h1{font-size:27px}
+ .cr-public-landing .cr-auth-card .cr-card-header p{margin-top:4px;font-size:12px;line-height:1.4}
+ .cr-public-landing .cr-auth-form{gap:9px}
+ .cr-public-landing .cr-field{gap:4px}
+ .cr-public-landing .cr-auth-card .cr-field label{font-size:12px;line-height:16px}
+ .cr-public-landing .cr-auth-card .cr-input-wrap input{height:40px;padding-block:8px;font-size:13px}
+ .cr-public-landing .cr-auth-card button.cr-primary-btn{height:41px;padding-block:8px;margin-top:0;font-size:14px}
+ .cr-public-landing .cr-auth-card button.cr-google-btn{height:40px;padding-block:8px;font-size:13px}
+ .cr-public-landing .cr-auth-card .cr-divider{margin:9px 0;font-size:11px;line-height:14px}
+ .cr-public-landing .cr-auth-card .cr-switch-row{margin:10px 0;font-size:12px;line-height:17px}
+ .cr-public-landing .cr-auth-card button.cr-demo-btn{min-height:48px;padding:8px 12px;gap:10px}
+ .cr-public-landing .cr-auth-card .cr-demo-copy strong{font-size:13px}
+ .cr-public-landing .cr-auth-card .cr-demo-copy small{font-size:10px}
+ .cr-public-landing .cr-auth-card .cr-legal{margin-top:10px;font-size:9px;line-height:1.5}
+ .cr-public-landing .cr-auth-card .cr-form-options{min-height:18px}
+ .cr-public-landing .cr-auth-card .cr-auth-form:has(#cr-register-name){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px;row-gap:10px}
+ .cr-public-landing .cr-auth-form:has(#cr-register-name) .cr-form-options,.cr-public-landing .cr-auth-form:has(#cr-register-name)>.cr-primary-btn{grid-column:1/-1}
+ .cr-public-landing .cr-auth-form:has(#cr-register-name) .cr-field{min-width:0}
+ .cr-public-landing .cr-auth-form:has(#cr-register-name) small{font-size:10px;line-height:1.4}
+ .cr-public-landing #cr-panel-signin:has([role=alert]),.cr-public-landing #cr-panel-signin:has([role=status]){overflow-y:auto}
+}
+@media(max-width:1100px) and (min-width:901px){.cr-public-landing .cr-landing-heading h1{font-size:30px}.cr-public-landing .cr-landing-showcase{gap:15px}.cr-public-landing .cr-auth-card{padding-inline:25px}.cr-public-landing .cr-concept-workflow li{font-size:9px}}
+@media(max-height:760px) and (min-width:901px){.cr-public-landing .cr-routing-visual{min-height:170px}.cr-public-landing .cr-landing-heading h1{font-size:30px}.cr-public-landing .cr-landing-heading p{font-size:12px;line-height:1.7}.cr-public-landing .cr-concept-workflow li{min-height:52px;gap:5px}}
+@media(max-width:900px){.cr-public-landing .cr-routing-visual{flex:none;height:360px;max-height:none;min-height:260px;margin-inline:-8px}.cr-public-landing .cr-landing-showcase{gap:22px}.cr-public-landing #cr-panel-signin{overflow-y:auto}.cr-public-landing .cr-concept-workflow li{min-height:57px}.cr-public-landing .cr-landing-tabs{justify-content:flex-end}}
+@media(max-width:480px){.cr-public-landing .cr-routing-visual{height:300px}.cr-public-landing .cr-concept-workflow{gap:8px}.cr-public-landing .cr-concept-workflow li{font-size:9px;min-height:54px}.cr-public-landing .cr-concept-workflow .cr-workflow-arrow{right:-9px;width:9px}.cr-public-landing .cr-landing-tabs{padding:12px 16px}}
+@media(prefers-reduced-motion:reduce){.cr-public-landing .cr-concept-workflow li{animation:none}}
+
+@media(min-width:901px){.cr-public-landing .cr-landing-showcase{height:min(92dvh,960px)}.cr-public-landing .cr-landing-heading h1{font-size:clamp(28px,2.8vw,42px)}.cr-public-landing .cr-landing-heading p{line-height:1.7}}
+
+/* Compact centered authentication content; the outer panel and tabs stay fixed. */
+.cr-public-landing .cr-auth-card{max-width:440px;padding-inline:24px}
+@media(min-width:901px){
+ .cr-public-landing #cr-panel-signin:not([hidden]){display:flex;flex-direction:column}
+ .cr-public-landing #cr-panel-signin>.cr-auth-card{flex:none;width:100%;margin:auto;max-width:440px;padding:18px 24px}
+}
+@media(max-width:900px){.cr-public-landing .cr-auth-card{max-width:440px}}
+
+/* Overview-only spacing: expose the next section heading without changing the frame. */
+.cr-public-landing #cr-panel-overview .cr-public-overview{padding-top:20px;padding-bottom:32px}
+.cr-public-landing #cr-panel-overview .cr-overview-intro{padding-top:0;padding-bottom:20px}
+.cr-public-landing #cr-panel-overview .cr-overview-intro h2{margin-top:8px;margin-bottom:10px}
+.cr-public-landing #cr-panel-overview .cr-overview-intro p{margin-top:8px;margin-bottom:10px}
+.cr-public-landing #cr-panel-overview .cr-overview-intro .cr-overview-cta{margin-top:3px}
+.cr-public-landing #cr-panel-overview .cr-overview-intro+.cr-overview-section{padding-top:18px;padding-bottom:18px}
+.cr-public-landing #cr-panel-overview .cr-overview-intro+.cr-overview-section p{margin-top:8px;margin-bottom:10px}
+.cr-public-landing #cr-panel-overview .cr-overview-intro+.cr-overview-section .cr-architecture-compare{margin-top:12px}

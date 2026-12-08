@@ -1,0 +1,18 @@
+
+> cognixroute-studio@0.2.0 test
+> vitest run --run
+
+
+ RUN  v3.2.7 /Users/nisha/Downloads/NeuroRoute/frontend
+
+ ✓ src/UsageTable.test.tsx (3 tests) 170ms
+ ✓ src/currency.test.tsx (3 tests) 37ms
+ ✓ src/RouteIntelligence.test.tsx (3 tests) 58ms
+ ✓ src/Response.test.tsx (5 tests) 174ms
+ ✓ src/App.test.tsx (10 tests) 525ms
+
+ Test Files  5 passed (5)
+      Tests  24 passed (24)
+   Start at  18:16:06
+   Duration  1.94s (transform 556ms, setup 0ms, collect 2.97s, tests 964ms, environment 2.20s, prepare 264ms)
+

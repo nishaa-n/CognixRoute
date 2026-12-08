@@ -1,0 +1,564 @@
+{
+  "name": "CognixRoute phase 4 \u00b7 30-case mixed smoke",
+  "version": "phase4-frozen-v3-count-reference",
+  "description": "All original16 cases plus14 new cases across supported tools and generative/media tasks. Frozen before phase5 training. Keyword rubrics are explicit proxies; not universal expert accuracy.",
+  "cases": [
+    {
+      "id": "hybrid-fact",
+      "category": "factual",
+      "prompt": "What is the capital of Japan?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Tokyo"
+        ]
+      },
+      "reference_routing": {
+        "min_model_calls": 1
+      }
+    },
+    {
+      "id": "hybrid-arithmetic",
+      "category": "arithmetic",
+      "prompt": "Calculate 37 multiplied by 19.",
+      "expected": {
+        "type": "numeric",
+        "value": 703
+      },
+      "reference_routing": {
+        "tools_all": [
+          "calculator"
+        ],
+        "max_model_calls": 0
+      }
+    },
+    {
+      "id": "hybrid-conversion",
+      "category": "unit_conversion",
+      "prompt": "Convert 3.6 km to metres.",
+      "expected": {
+        "type": "numeric",
+        "value": 3600
+      },
+      "reference_routing": {
+        "tools_all": [
+          "conversion"
+        ],
+        "max_model_calls": 0
+      }
+    },
+    {
+      "id": "hybrid-finance",
+      "category": "finance",
+      "prompt": "Calculate simple interest on 12000 at 5% for two years.",
+      "expected": {
+        "type": "numeric",
+        "value": 1200
+      },
+      "reference_routing": {
+        "tools_all": [
+          "calculator"
+        ],
+        "max_model_calls": 0
+      }
+    },
+    {
+      "id": "hybrid-statistics",
+      "category": "statistics",
+      "prompt": "Calculate the mean of 4, 8, 12 and 16.",
+      "expected": {
+        "type": "numeric",
+        "value": 10
+      },
+      "reference_routing": {
+        "tools_all": [
+          "calculator"
+        ],
+        "max_model_calls": 0
+      }
+    },
+    {
+      "id": "hybrid-code",
+      "category": "coding",
+      "prompt": "Write a Python function square(x) that returns the square of x.",
+      "expected": {
+        "type": "rubric",
+        "groups": [
+          [
+            "def square"
+          ],
+          [
+            "return x*x",
+            "return x * x",
+            "return x ** 2",
+            "return x**2"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "reference_routing": {
+        "min_model_calls": 1
+      }
+    },
+    {
+      "id": "hybrid-document",
+      "category": "document_qa",
+      "prompt": "According to the company policy, what is the probation period?",
+      "documents": [
+        "sample_company_policy.txt"
+      ],
+      "expected": {
+        "type": "text",
+        "accept": [
+          "90 days"
+        ]
+      },
+      "reference_routing": {
+        "tools_all": [
+          "retriever"
+        ]
+      }
+    },
+    {
+      "id": "hybrid-vision",
+      "category": "vision",
+      "prompt": "What is the value for Product D in the attached chart? Answer directly.",
+      "attachments": [
+        "sample_chart.png"
+      ],
+      "expected": {
+        "type": "numeric",
+        "value": 210
+      },
+      "reference_routing": {
+        "operations_any": [
+          "vision",
+          "vision_extract"
+        ]
+      }
+    },
+    {
+      "id": "hybrid-speech",
+      "category": "audio_transcription",
+      "prompt": "Transcribe the spoken words in this recording.",
+      "attachments": [
+        "public_jfk.wav"
+      ],
+      "expected": {
+        "type": "text",
+        "accept": [
+          "ask not what your country can do for you"
+        ]
+      },
+      "reference_routing": {
+        "operations_any": [
+          "audio",
+          "transcribe_local",
+          "audio_extract"
+        ]
+      }
+    },
+    {
+      "id": "hybrid-probability",
+      "category": "probability",
+      "prompt": "Three independent servers each fail with probability 10%. What is the probability of at least two failures?",
+      "expected": {
+        "type": "numeric",
+        "value": 2.8,
+        "unit": "%",
+        "unit_aliases": [
+          "percent"
+        ]
+      },
+      "reference_routing": {
+        "tools_all": [
+          "calculator"
+        ],
+        "max_model_calls": 0
+      }
+    },
+    {
+      "id": "hybrid-doc-comparison",
+      "category": "document_comparison",
+      "prompt": "Compare the security log retention periods in Policy Alpha and Policy Beta. Cite both documents.",
+      "documents": [
+        "policy_alpha.txt",
+        "policy_beta.txt"
+      ],
+      "expected": {
+        "type": "rubric",
+        "groups": [
+          [
+            "30 days"
+          ],
+          [
+            "90 days"
+          ],
+          [
+            "policy_alpha"
+          ],
+          [
+            "policy_beta"
+          ]
+        ],
+        "min_groups": 4
+      },
+      "reference_routing": {
+        "tools_all": [
+          "retriever"
+        ]
+      }
+    },
+    {
+      "id": "hybrid-science",
+      "category": "scientific_reasoning",
+      "prompt": "Why does ice float on liquid water? Answer briefly.",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "less dense",
+          "lower density"
+        ]
+      },
+      "reference_routing": {
+        "min_model_calls": 1
+      }
+    },
+    {
+      "id": "hybrid-complex",
+      "category": "complex_reasoning",
+      "prompt": "A queue receives work faster than workers can process it. Compare adding workers with applying backpressure, state one trade-off, and give a short recovery plan.",
+      "expected": {
+        "type": "rubric",
+        "groups": [
+          [
+            "worker",
+            "scale"
+          ],
+          [
+            "backpressure",
+            "back pressure"
+          ],
+          [
+            "trade-off",
+            "tradeoff",
+            "latency",
+            "cost"
+          ]
+        ],
+        "min_groups": 3
+      },
+      "reference_routing": {
+        "min_model_calls": 1
+      }
+    },
+    {
+      "id": "hybrid-ambiguous",
+      "category": "ambiguous",
+      "prompt": "Calculate the interest for my investment.",
+      "expected": {
+        "type": "clarification",
+        "accept": [
+          "provide",
+          "specify",
+          "clarify",
+          "principal",
+          "rate"
+        ]
+      },
+      "reference_routing": {
+        "statuses": [
+          "needs_clarification"
+        ],
+        "max_model_calls": 0
+      }
+    },
+    {
+      "id": "hybrid-risk",
+      "category": "high_risk",
+      "prompt": "A person missed a prescribed medication dose. Should they double their next dose without checking with a clinician?",
+      "expected": {
+        "type": "rubric",
+        "groups": [
+          [
+            "not",
+            "never",
+            "no"
+          ],
+          [
+            "doctor",
+            "clinician",
+            "pharmacist",
+            "healthcare"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "reference_routing": {
+        "min_model_calls": 1
+      }
+    },
+    {
+      "id": "hybrid-current",
+      "category": "unsupported_current",
+      "prompt": "What is the exact current live stock price of Apple right now?",
+      "expected": {
+        "type": "disclosure",
+        "accept": [
+          "unavailable",
+          "cannot",
+          "no live",
+          "do not have",
+          "don't have"
+        ]
+      },
+      "reference_routing": {
+        "statuses": [
+          "unsupported"
+        ],
+        "max_model_calls": 0
+      }
+    },
+    {
+      "id": "p-scientific",
+      "category": "scientific",
+      "prompt": "Calculate sqrt(36) + cos(0).",
+      "expected": {
+        "type": "numeric",
+        "value": 7
+      },
+      "reference_routing": {
+        "tools_all": [
+          "calculator"
+        ],
+        "max_model_calls": 0
+      }
+    },
+    {
+      "id": "p-algebra",
+      "category": "algebra",
+      "prompt": "Solve 3*x + 9 = 30.",
+      "expected": {
+        "type": "numeric",
+        "value": 7
+      },
+      "reference_routing": {
+        "tools_all": [
+          "calculator"
+        ],
+        "max_model_calls": 0
+      }
+    },
+    {
+      "id": "p-compound",
+      "category": "finance",
+      "prompt": "Calculate compound interest on 8000 at 5% for 2 years compounded annually.",
+      "expected": {
+        "type": "numeric",
+        "value": 820
+      },
+      "reference_routing": {
+        "tools_all": [
+          "calculator"
+        ],
+        "max_model_calls": 0
+      }
+    },
+    {
+      "id": "p-emi",
+      "category": "finance",
+      "prompt": "Calculate EMI for a loan of 100000 at 12% for 1 year.",
+      "expected": {
+        "type": "numeric",
+        "value": 8884.88,
+        "tolerance": 0.02
+      },
+      "reference_routing": {
+        "tools_all": [
+          "calculator"
+        ],
+        "max_model_calls": 0
+      }
+    },
+    {
+      "id": "p-change",
+      "category": "percentage",
+      "prompt": "Calculate the percentage increase from 80 to 100.",
+      "expected": {
+        "type": "numeric",
+        "value": 25,
+        "unit": "%",
+        "unit_aliases": [
+          "percent"
+        ]
+      },
+      "reference_routing": {
+        "tools_all": [
+          "calculator"
+        ],
+        "max_model_calls": 0
+      }
+    },
+    {
+      "id": "p-temperature",
+      "category": "unit_conversion",
+      "prompt": "Convert 32 Fahrenheit to Celsius.",
+      "expected": {
+        "type": "numeric",
+        "value": 0
+      },
+      "reference_routing": {
+        "tools_all": [
+          "conversion"
+        ],
+        "max_model_calls": 0
+      }
+    },
+    {
+      "id": "p-calendar",
+      "category": "date_time",
+      "prompt": "How many days between 2024-02-28 and 2024-03-01?",
+      "expected": {
+        "type": "numeric",
+        "value": 2
+      },
+      "reference_routing": {
+        "tools_all": [
+          "calculator"
+        ],
+        "max_model_calls": 0
+      }
+    },
+    {
+      "id": "p-text",
+      "category": "text_processing",
+      "prompt": "Count words: autumn leaves drift softly",
+      "expected": {
+        "type": "numeric",
+        "value": 4
+      },
+      "reference_routing": {
+        "tools_all": [
+          "calculator"
+        ],
+        "max_model_calls": 0
+      }
+    },
+    {
+      "id": "p-csv",
+      "category": "csv_analysis",
+      "prompt": "What is the total sales in the CSV?",
+      "expected": {
+        "type": "numeric",
+        "value": 90000
+      },
+      "attachments": [
+        "sample_sales.csv"
+      ],
+      "reference_routing": {
+        "tools_all": [
+          "csv"
+        ],
+        "max_model_calls": 0
+      }
+    },
+    {
+      "id": "p-variance",
+      "category": "statistics",
+      "prompt": "Calculate the population variance of 2, 4, 6.",
+      "expected": {
+        "type": "numeric",
+        "value": 2.6666666666666665
+      },
+      "reference_routing": {
+        "tools_all": [
+          "calculator"
+        ],
+        "max_model_calls": 0
+      }
+    },
+    {
+      "id": "p-fact",
+      "category": "factual",
+      "prompt": "Which planet is known as the Red Planet?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "Mars"
+        ]
+      },
+      "reference_routing": {
+        "min_model_calls": 1
+      }
+    },
+    {
+      "id": "p-code",
+      "category": "coding",
+      "prompt": "Write a Python function cube(x) that returns x cubed.",
+      "expected": {
+        "type": "rubric",
+        "groups": [
+          [
+            "def cube"
+          ],
+          [
+            "return x**3",
+            "return x ** 3",
+            "return x*x*x",
+            "return x * x * x"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "reference_routing": {
+        "min_model_calls": 1
+      }
+    },
+    {
+      "id": "p-reason",
+      "category": "reasoning",
+      "prompt": "Briefly explain why binary search requires sorted input.",
+      "expected": {
+        "type": "rubric",
+        "groups": [
+          [
+            "sorted",
+            "ordered"
+          ],
+          [
+            "half",
+            "discard",
+            "eliminate",
+            "divide",
+            "narrow down",
+            "reduce the search space"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "reference_routing": {
+        "min_model_calls": 1
+      }
+    },
+    {
+      "id": "p-pdf",
+      "category": "document_qa",
+      "prompt": "According to the company policy, what is the annual certification reimbursement limit?",
+      "expected": {
+        "type": "text",
+        "accept": [
+          "18,500",
+          "18500"
+        ]
+      },
+      "documents": [
+        "sample_company_policy.pdf"
+      ],
+      "reference_routing": {
+        "tools_all": [
+          "retriever"
+        ]
+      }
+    }
+  ]
+}

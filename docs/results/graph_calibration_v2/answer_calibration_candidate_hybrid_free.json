@@ -1,0 +1,129 @@
+{
+  "status": "rejected_calibration_gate_failed",
+  "provider_mode": "HYBRID_FREE",
+  "feature_names": [
+    "complexity",
+    "deterministic",
+    "source",
+    "independent_model",
+    "model_check",
+    "failure",
+    "missing_evidence",
+    "ambiguous",
+    "route_quality"
+  ],
+  "coef": [
+    -0.14391980184145783,
+    -1.0064270001790634,
+    0.8246675834468233,
+    1.6329202613841844,
+    1.6329202613841844,
+    -6.071216221697386,
+    0.0,
+    1.1915669671740954,
+    1.1318069268429944
+  ],
+  "intercept": 1.6398630880320655,
+  "selected_C": 10.0,
+  "platt_recalibrated_on_validation": true,
+  "supported_intent_groups": [
+    "deterministic",
+    "document",
+    "document_calc",
+    "reasoning",
+    "simple_text",
+    "text"
+  ],
+  "feature_min": [
+    0.088,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "feature_max": [
+    0.727,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.99
+  ],
+  "dataset_sha256": "ec055ba787c923613f03eae0c629482e2c8549a1c6d15688c19b4082c02bae80",
+  "training_samples": 73,
+  "validation_samples": 40,
+  "test_samples": 40,
+  "validation": {
+    "samples": 40,
+    "positive": 28,
+    "negative": 12,
+    "brier": 0.08846,
+    "nll": 0.29955,
+    "ece_10_bins": 0.04828,
+    "reliability_bins": [
+      {
+        "low": 0.0,
+        "high": 0.1,
+        "count": 8,
+        "accuracy": 0.0,
+        "confidence": 0.0181
+      },
+      {
+        "low": 0.8,
+        "high": 0.9,
+        "count": 24,
+        "accuracy": 0.875,
+        "confidence": 0.8348
+      },
+      {
+        "low": 0.9,
+        "high": 1.0,
+        "count": 8,
+        "accuracy": 0.875,
+        "confidence": 0.9776
+      }
+    ]
+  },
+  "test": {
+    "samples": 40,
+    "positive": 33,
+    "negative": 7,
+    "brier": 0.07357,
+    "nll": 0.27087,
+    "ece_10_bins": 0.08043,
+    "reliability_bins": [
+      {
+        "low": 0.0,
+        "high": 0.1,
+        "count": 4,
+        "accuracy": 0.0,
+        "confidence": 0.0157
+      },
+      {
+        "low": 0.8,
+        "high": 0.9,
+        "count": 26,
+        "accuracy": 0.9231,
+        "confidence": 0.8337
+      },
+      {
+        "low": 0.9,
+        "high": 1.0,
+        "count": 10,
+        "accuracy": 0.9,
+        "confidence": 0.9831
+      }
+    ]
+  },
+  "validation_base_rate_brier": 0.21,
+  "test_base_rate_brier": 0.16034,
+  "trained": 1796619965.170877,
+  "method": "Regularized logistic regression over 9 runtime answer_calibration features (group-disjoint splits)"
+}

@@ -1,0 +1,42 @@
+{
+  "total_pending_labels": 4050,
+  "automatic_approvals": 0,
+  "human_approved_true_count": 0,
+  "rule": "No pending item is ever auto-approved; reviewers must set reviewer_decision and human_approved manually.",
+  "tiers": {
+    "tier_1_machine_verified": {
+      "count": 1050,
+      "proposed_intents": {
+        "multi_step_reasoning": 500,
+        "arithmetic": 50,
+        "complex_reasoning": 500
+      },
+      "rows_with_proposed_corrections": 0
+    },
+    "tier_2_safety_and_high_risk": {
+      "count": 100,
+      "proposed_intents": {
+        "unsupported_current": 50,
+        "high_risk": 50
+      },
+      "rows_with_proposed_corrections": 50
+    },
+    "tier_3_open_ended_and_multimodal": {
+      "count": 2900,
+      "proposed_intents": {
+        "chart_interpretation": 450,
+        "ambiguous": 350,
+        "factual": 1000,
+        "document_summary": 50,
+        "audio_transcription": 500,
+        "conversation": 500,
+        "document_comparison": 50
+      },
+      "rows_with_proposed_corrections": 550
+    }
+  },
+  "exported_directories": [
+    "/Users/nisha/Downloads/CognixRoute/docs/results/dataset_reconstruction_phase7/human_review_queues",
+    "/Users/nisha/Downloads/CognixRoute_Human_Review_Queues"
+  ]
+}

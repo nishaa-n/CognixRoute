@@ -1,0 +1,947 @@
+[
+  {
+    "text": "Multiply 15 by 3.",
+    "label": "simple",
+    "domain": "arithmetic",
+    "group": "simple:arithmetic",
+    "split": "train"
+  },
+  {
+    "text": "Multiply 22 by 4.",
+    "label": "simple",
+    "domain": "arithmetic",
+    "group": "simple:arithmetic",
+    "split": "train"
+  },
+  {
+    "text": "Multiply 29 by 5.",
+    "label": "simple",
+    "domain": "arithmetic",
+    "group": "simple:arithmetic",
+    "split": "train"
+  },
+  {
+    "text": "Multiply 36 by 6.",
+    "label": "simple",
+    "domain": "arithmetic",
+    "group": "simple:arithmetic",
+    "split": "train"
+  },
+  {
+    "text": "Multiply 43 by 7.",
+    "label": "simple",
+    "domain": "arithmetic",
+    "group": "simple:arithmetic",
+    "split": "train"
+  },
+  {
+    "text": "Find simple interest on 15 at 3% for one year.",
+    "label": "simple",
+    "domain": "finance",
+    "group": "simple:finance",
+    "split": "train"
+  },
+  {
+    "text": "Find simple interest on 22 at 4% for one year.",
+    "label": "simple",
+    "domain": "finance",
+    "group": "simple:finance",
+    "split": "train"
+  },
+  {
+    "text": "Find simple interest on 29 at 5% for one year.",
+    "label": "simple",
+    "domain": "finance",
+    "group": "simple:finance",
+    "split": "train"
+  },
+  {
+    "text": "Find simple interest on 36 at 6% for one year.",
+    "label": "simple",
+    "domain": "finance",
+    "group": "simple:finance",
+    "split": "train"
+  },
+  {
+    "text": "Find simple interest on 43 at 7% for one year.",
+    "label": "simple",
+    "domain": "finance",
+    "group": "simple:finance",
+    "split": "train"
+  },
+  {
+    "text": "Write a function that adds two integers.",
+    "label": "simple",
+    "domain": "coding",
+    "group": "simple:coding",
+    "split": "train"
+  },
+  {
+    "text": "Write a function that adds two integers.",
+    "label": "simple",
+    "domain": "coding",
+    "group": "simple:coding",
+    "split": "train"
+  },
+  {
+    "text": "Write a function that adds two integers.",
+    "label": "simple",
+    "domain": "coding",
+    "group": "simple:coding",
+    "split": "train"
+  },
+  {
+    "text": "Write a function that adds two integers.",
+    "label": "simple",
+    "domain": "coding",
+    "group": "simple:coding",
+    "split": "train"
+  },
+  {
+    "text": "Write a function that adds two integers.",
+    "label": "simple",
+    "domain": "coding",
+    "group": "simple:coding",
+    "split": "train"
+  },
+  {
+    "text": "Find the stated renewal date in one paragraph.",
+    "label": "simple",
+    "domain": "document",
+    "group": "simple:document",
+    "split": "train"
+  },
+  {
+    "text": "Find the stated renewal date in one paragraph.",
+    "label": "simple",
+    "domain": "document",
+    "group": "simple:document",
+    "split": "train"
+  },
+  {
+    "text": "Find the stated renewal date in one paragraph.",
+    "label": "simple",
+    "domain": "document",
+    "group": "simple:document",
+    "split": "train"
+  },
+  {
+    "text": "Find the stated renewal date in one paragraph.",
+    "label": "simple",
+    "domain": "document",
+    "group": "simple:document",
+    "split": "train"
+  },
+  {
+    "text": "Find the stated renewal date in one paragraph.",
+    "label": "simple",
+    "domain": "document",
+    "group": "simple:document",
+    "split": "train"
+  },
+  {
+    "text": "Find the mean of 15, 3, and 10.",
+    "label": "simple",
+    "domain": "statistics",
+    "group": "simple:statistics",
+    "split": "train"
+  },
+  {
+    "text": "Find the mean of 22, 4, and 10.",
+    "label": "simple",
+    "domain": "statistics",
+    "group": "simple:statistics",
+    "split": "train"
+  },
+  {
+    "text": "Find the mean of 29, 5, and 10.",
+    "label": "simple",
+    "domain": "statistics",
+    "group": "simple:statistics",
+    "split": "train"
+  },
+  {
+    "text": "Find the mean of 36, 6, and 10.",
+    "label": "simple",
+    "domain": "statistics",
+    "group": "simple:statistics",
+    "split": "train"
+  },
+  {
+    "text": "Find the mean of 43, 7, and 10.",
+    "label": "simple",
+    "domain": "statistics",
+    "group": "simple:statistics",
+    "split": "train"
+  },
+  {
+    "text": "Explain what a queue is in one sentence.",
+    "label": "simple",
+    "domain": "reasoning",
+    "group": "simple:reasoning",
+    "split": "validation"
+  },
+  {
+    "text": "Explain what a queue is in one sentence.",
+    "label": "simple",
+    "domain": "reasoning",
+    "group": "simple:reasoning",
+    "split": "validation"
+  },
+  {
+    "text": "Explain what a queue is in one sentence.",
+    "label": "simple",
+    "domain": "reasoning",
+    "group": "simple:reasoning",
+    "split": "validation"
+  },
+  {
+    "text": "Explain what a queue is in one sentence.",
+    "label": "simple",
+    "domain": "reasoning",
+    "group": "simple:reasoning",
+    "split": "validation"
+  },
+  {
+    "text": "Explain what a queue is in one sentence.",
+    "label": "simple",
+    "domain": "reasoning",
+    "group": "simple:reasoning",
+    "split": "validation"
+  },
+  {
+    "text": "Convert 15 kilometres into metres.",
+    "label": "simple",
+    "domain": "units",
+    "group": "simple:units",
+    "split": "validation"
+  },
+  {
+    "text": "Convert 22 kilometres into metres.",
+    "label": "simple",
+    "domain": "units",
+    "group": "simple:units",
+    "split": "validation"
+  },
+  {
+    "text": "Convert 29 kilometres into metres.",
+    "label": "simple",
+    "domain": "units",
+    "group": "simple:units",
+    "split": "validation"
+  },
+  {
+    "text": "Convert 36 kilometres into metres.",
+    "label": "simple",
+    "domain": "units",
+    "group": "simple:units",
+    "split": "validation"
+  },
+  {
+    "text": "Convert 43 kilometres into metres.",
+    "label": "simple",
+    "domain": "units",
+    "group": "simple:units",
+    "split": "validation"
+  },
+  {
+    "text": "Solve x + 15 = 3.",
+    "label": "simple",
+    "domain": "algebra",
+    "group": "simple:algebra",
+    "split": "test"
+  },
+  {
+    "text": "Solve x + 22 = 4.",
+    "label": "simple",
+    "domain": "algebra",
+    "group": "simple:algebra",
+    "split": "test"
+  },
+  {
+    "text": "Solve x + 29 = 5.",
+    "label": "simple",
+    "domain": "algebra",
+    "group": "simple:algebra",
+    "split": "test"
+  },
+  {
+    "text": "Solve x + 36 = 6.",
+    "label": "simple",
+    "domain": "algebra",
+    "group": "simple:algebra",
+    "split": "test"
+  },
+  {
+    "text": "Solve x + 43 = 7.",
+    "label": "simple",
+    "domain": "algebra",
+    "group": "simple:algebra",
+    "split": "test"
+  },
+  {
+    "text": "Calculate force when mass is 15 kg and acceleration is 3 m/s squared.",
+    "label": "simple",
+    "domain": "science",
+    "group": "simple:science",
+    "split": "test"
+  },
+  {
+    "text": "Calculate force when mass is 22 kg and acceleration is 4 m/s squared.",
+    "label": "simple",
+    "domain": "science",
+    "group": "simple:science",
+    "split": "test"
+  },
+  {
+    "text": "Calculate force when mass is 29 kg and acceleration is 5 m/s squared.",
+    "label": "simple",
+    "domain": "science",
+    "group": "simple:science",
+    "split": "test"
+  },
+  {
+    "text": "Calculate force when mass is 36 kg and acceleration is 6 m/s squared.",
+    "label": "simple",
+    "domain": "science",
+    "group": "simple:science",
+    "split": "test"
+  },
+  {
+    "text": "Calculate force when mass is 43 kg and acceleration is 7 m/s squared.",
+    "label": "simple",
+    "domain": "science",
+    "group": "simple:science",
+    "split": "test"
+  },
+  {
+    "text": "Compute the discounted subtotal for 15 items at 3 each, add 12 percent tax, and divide the total between three people.",
+    "label": "moderate",
+    "domain": "arithmetic",
+    "group": "moderate:arithmetic",
+    "split": "train"
+  },
+  {
+    "text": "Compute the discounted subtotal for 22 items at 4 each, add 12 percent tax, and divide the total between three people.",
+    "label": "moderate",
+    "domain": "arithmetic",
+    "group": "moderate:arithmetic",
+    "split": "train"
+  },
+  {
+    "text": "Compute the discounted subtotal for 29 items at 5 each, add 12 percent tax, and divide the total between three people.",
+    "label": "moderate",
+    "domain": "arithmetic",
+    "group": "moderate:arithmetic",
+    "split": "train"
+  },
+  {
+    "text": "Compute the discounted subtotal for 36 items at 6 each, add 12 percent tax, and divide the total between three people.",
+    "label": "moderate",
+    "domain": "arithmetic",
+    "group": "moderate:arithmetic",
+    "split": "train"
+  },
+  {
+    "text": "Compute the discounted subtotal for 43 items at 7 each, add 12 percent tax, and divide the total between three people.",
+    "label": "moderate",
+    "domain": "arithmetic",
+    "group": "moderate:arithmetic",
+    "split": "train"
+  },
+  {
+    "text": "Compare quarterly and annual compounding on principal 15 at 3% for five years and explain the difference.",
+    "label": "moderate",
+    "domain": "finance",
+    "group": "moderate:finance",
+    "split": "train"
+  },
+  {
+    "text": "Compare quarterly and annual compounding on principal 22 at 4% for five years and explain the difference.",
+    "label": "moderate",
+    "domain": "finance",
+    "group": "moderate:finance",
+    "split": "train"
+  },
+  {
+    "text": "Compare quarterly and annual compounding on principal 29 at 5% for five years and explain the difference.",
+    "label": "moderate",
+    "domain": "finance",
+    "group": "moderate:finance",
+    "split": "train"
+  },
+  {
+    "text": "Compare quarterly and annual compounding on principal 36 at 6% for five years and explain the difference.",
+    "label": "moderate",
+    "domain": "finance",
+    "group": "moderate:finance",
+    "split": "train"
+  },
+  {
+    "text": "Compare quarterly and annual compounding on principal 43 at 7% for five years and explain the difference.",
+    "label": "moderate",
+    "domain": "finance",
+    "group": "moderate:finance",
+    "split": "train"
+  },
+  {
+    "text": "Implement a parser with validation and tests for malformed CSV rows.",
+    "label": "moderate",
+    "domain": "coding",
+    "group": "moderate:coding",
+    "split": "train"
+  },
+  {
+    "text": "Implement a parser with validation and tests for malformed CSV rows.",
+    "label": "moderate",
+    "domain": "coding",
+    "group": "moderate:coding",
+    "split": "train"
+  },
+  {
+    "text": "Implement a parser with validation and tests for malformed CSV rows.",
+    "label": "moderate",
+    "domain": "coding",
+    "group": "moderate:coding",
+    "split": "train"
+  },
+  {
+    "text": "Implement a parser with validation and tests for malformed CSV rows.",
+    "label": "moderate",
+    "domain": "coding",
+    "group": "moderate:coding",
+    "split": "train"
+  },
+  {
+    "text": "Implement a parser with validation and tests for malformed CSV rows.",
+    "label": "moderate",
+    "domain": "coding",
+    "group": "moderate:coding",
+    "split": "train"
+  },
+  {
+    "text": "Combine the warranty and cancellation clauses from two supplied documents and cite each.",
+    "label": "moderate",
+    "domain": "document",
+    "group": "moderate:document",
+    "split": "train"
+  },
+  {
+    "text": "Combine the warranty and cancellation clauses from two supplied documents and cite each.",
+    "label": "moderate",
+    "domain": "document",
+    "group": "moderate:document",
+    "split": "train"
+  },
+  {
+    "text": "Combine the warranty and cancellation clauses from two supplied documents and cite each.",
+    "label": "moderate",
+    "domain": "document",
+    "group": "moderate:document",
+    "split": "train"
+  },
+  {
+    "text": "Combine the warranty and cancellation clauses from two supplied documents and cite each.",
+    "label": "moderate",
+    "domain": "document",
+    "group": "moderate:document",
+    "split": "train"
+  },
+  {
+    "text": "Combine the warranty and cancellation clauses from two supplied documents and cite each.",
+    "label": "moderate",
+    "domain": "document",
+    "group": "moderate:document",
+    "split": "train"
+  },
+  {
+    "text": "Compute sample variance and standard deviation for 15, 3, 12, 15 and explain the difference from population variance.",
+    "label": "moderate",
+    "domain": "statistics",
+    "group": "moderate:statistics",
+    "split": "train"
+  },
+  {
+    "text": "Compute sample variance and standard deviation for 22, 4, 12, 15 and explain the difference from population variance.",
+    "label": "moderate",
+    "domain": "statistics",
+    "group": "moderate:statistics",
+    "split": "train"
+  },
+  {
+    "text": "Compute sample variance and standard deviation for 29, 5, 12, 15 and explain the difference from population variance.",
+    "label": "moderate",
+    "domain": "statistics",
+    "group": "moderate:statistics",
+    "split": "train"
+  },
+  {
+    "text": "Compute sample variance and standard deviation for 36, 6, 12, 15 and explain the difference from population variance.",
+    "label": "moderate",
+    "domain": "statistics",
+    "group": "moderate:statistics",
+    "split": "train"
+  },
+  {
+    "text": "Compute sample variance and standard deviation for 43, 7, 12, 15 and explain the difference from population variance.",
+    "label": "moderate",
+    "domain": "statistics",
+    "group": "moderate:statistics",
+    "split": "train"
+  },
+  {
+    "text": "Compare two caching strategies and explain their trade-offs under a stated workload.",
+    "label": "moderate",
+    "domain": "reasoning",
+    "group": "moderate:reasoning",
+    "split": "validation"
+  },
+  {
+    "text": "Compare two caching strategies and explain their trade-offs under a stated workload.",
+    "label": "moderate",
+    "domain": "reasoning",
+    "group": "moderate:reasoning",
+    "split": "validation"
+  },
+  {
+    "text": "Compare two caching strategies and explain their trade-offs under a stated workload.",
+    "label": "moderate",
+    "domain": "reasoning",
+    "group": "moderate:reasoning",
+    "split": "validation"
+  },
+  {
+    "text": "Compare two caching strategies and explain their trade-offs under a stated workload.",
+    "label": "moderate",
+    "domain": "reasoning",
+    "group": "moderate:reasoning",
+    "split": "validation"
+  },
+  {
+    "text": "Compare two caching strategies and explain their trade-offs under a stated workload.",
+    "label": "moderate",
+    "domain": "reasoning",
+    "group": "moderate:reasoning",
+    "split": "validation"
+  },
+  {
+    "text": "Convert 15 litres per minute to cubic metres per second and calculate the volume after 3 minutes.",
+    "label": "moderate",
+    "domain": "units",
+    "group": "moderate:units",
+    "split": "validation"
+  },
+  {
+    "text": "Convert 22 litres per minute to cubic metres per second and calculate the volume after 4 minutes.",
+    "label": "moderate",
+    "domain": "units",
+    "group": "moderate:units",
+    "split": "validation"
+  },
+  {
+    "text": "Convert 29 litres per minute to cubic metres per second and calculate the volume after 5 minutes.",
+    "label": "moderate",
+    "domain": "units",
+    "group": "moderate:units",
+    "split": "validation"
+  },
+  {
+    "text": "Convert 36 litres per minute to cubic metres per second and calculate the volume after 6 minutes.",
+    "label": "moderate",
+    "domain": "units",
+    "group": "moderate:units",
+    "split": "validation"
+  },
+  {
+    "text": "Convert 43 litres per minute to cubic metres per second and calculate the volume after 7 minutes.",
+    "label": "moderate",
+    "domain": "units",
+    "group": "moderate:units",
+    "split": "validation"
+  },
+  {
+    "text": "Solve two simultaneous linear equations and substitute both values to check the solution.",
+    "label": "moderate",
+    "domain": "algebra",
+    "group": "moderate:algebra",
+    "split": "test"
+  },
+  {
+    "text": "Solve two simultaneous linear equations and substitute both values to check the solution.",
+    "label": "moderate",
+    "domain": "algebra",
+    "group": "moderate:algebra",
+    "split": "test"
+  },
+  {
+    "text": "Solve two simultaneous linear equations and substitute both values to check the solution.",
+    "label": "moderate",
+    "domain": "algebra",
+    "group": "moderate:algebra",
+    "split": "test"
+  },
+  {
+    "text": "Solve two simultaneous linear equations and substitute both values to check the solution.",
+    "label": "moderate",
+    "domain": "algebra",
+    "group": "moderate:algebra",
+    "split": "test"
+  },
+  {
+    "text": "Solve two simultaneous linear equations and substitute both values to check the solution.",
+    "label": "moderate",
+    "domain": "algebra",
+    "group": "moderate:algebra",
+    "split": "test"
+  },
+  {
+    "text": "Calculate travel time with acceleration then constant speed, checking dimensions at both stages.",
+    "label": "moderate",
+    "domain": "science",
+    "group": "moderate:science",
+    "split": "test"
+  },
+  {
+    "text": "Calculate travel time with acceleration then constant speed, checking dimensions at both stages.",
+    "label": "moderate",
+    "domain": "science",
+    "group": "moderate:science",
+    "split": "test"
+  },
+  {
+    "text": "Calculate travel time with acceleration then constant speed, checking dimensions at both stages.",
+    "label": "moderate",
+    "domain": "science",
+    "group": "moderate:science",
+    "split": "test"
+  },
+  {
+    "text": "Calculate travel time with acceleration then constant speed, checking dimensions at both stages.",
+    "label": "moderate",
+    "domain": "science",
+    "group": "moderate:science",
+    "split": "test"
+  },
+  {
+    "text": "Calculate travel time with acceleration then constant speed, checking dimensions at both stages.",
+    "label": "moderate",
+    "domain": "science",
+    "group": "moderate:science",
+    "split": "test"
+  },
+  {
+    "text": "Optimize an integer allocation across 15 warehouses with capacity, shipping and fairness constraints; prove feasibility and compare alternative solutions.",
+    "label": "complex",
+    "domain": "arithmetic",
+    "group": "complex:arithmetic",
+    "split": "train"
+  },
+  {
+    "text": "Optimize an integer allocation across 22 warehouses with capacity, shipping and fairness constraints; prove feasibility and compare alternative solutions.",
+    "label": "complex",
+    "domain": "arithmetic",
+    "group": "complex:arithmetic",
+    "split": "train"
+  },
+  {
+    "text": "Optimize an integer allocation across 29 warehouses with capacity, shipping and fairness constraints; prove feasibility and compare alternative solutions.",
+    "label": "complex",
+    "domain": "arithmetic",
+    "group": "complex:arithmetic",
+    "split": "train"
+  },
+  {
+    "text": "Optimize an integer allocation across 36 warehouses with capacity, shipping and fairness constraints; prove feasibility and compare alternative solutions.",
+    "label": "complex",
+    "domain": "arithmetic",
+    "group": "complex:arithmetic",
+    "split": "train"
+  },
+  {
+    "text": "Optimize an integer allocation across 43 warehouses with capacity, shipping and fairness constraints; prove feasibility and compare alternative solutions.",
+    "label": "complex",
+    "domain": "arithmetic",
+    "group": "complex:arithmetic",
+    "split": "train"
+  },
+  {
+    "text": "Model correlated credit losses under three macroeconomic scenarios, quantify sensitivity, justify assumptions and evaluate robustness of a hedging strategy.",
+    "label": "complex",
+    "domain": "finance",
+    "group": "complex:finance",
+    "split": "train"
+  },
+  {
+    "text": "Model correlated credit losses under three macroeconomic scenarios, quantify sensitivity, justify assumptions and evaluate robustness of a hedging strategy.",
+    "label": "complex",
+    "domain": "finance",
+    "group": "complex:finance",
+    "split": "train"
+  },
+  {
+    "text": "Model correlated credit losses under three macroeconomic scenarios, quantify sensitivity, justify assumptions and evaluate robustness of a hedging strategy.",
+    "label": "complex",
+    "domain": "finance",
+    "group": "complex:finance",
+    "split": "train"
+  },
+  {
+    "text": "Model correlated credit losses under three macroeconomic scenarios, quantify sensitivity, justify assumptions and evaluate robustness of a hedging strategy.",
+    "label": "complex",
+    "domain": "finance",
+    "group": "complex:finance",
+    "split": "train"
+  },
+  {
+    "text": "Model correlated credit losses under three macroeconomic scenarios, quantify sensitivity, justify assumptions and evaluate robustness of a hedging strategy.",
+    "label": "complex",
+    "domain": "finance",
+    "group": "complex:finance",
+    "split": "train"
+  },
+  {
+    "text": "Design a distributed consensus implementation, reason about Byzantine failure and concurrency, prove key invariants and propose adversarial tests.",
+    "label": "complex",
+    "domain": "coding",
+    "group": "complex:coding",
+    "split": "train"
+  },
+  {
+    "text": "Design a distributed consensus implementation, reason about Byzantine failure and concurrency, prove key invariants and propose adversarial tests.",
+    "label": "complex",
+    "domain": "coding",
+    "group": "complex:coding",
+    "split": "train"
+  },
+  {
+    "text": "Design a distributed consensus implementation, reason about Byzantine failure and concurrency, prove key invariants and propose adversarial tests.",
+    "label": "complex",
+    "domain": "coding",
+    "group": "complex:coding",
+    "split": "train"
+  },
+  {
+    "text": "Design a distributed consensus implementation, reason about Byzantine failure and concurrency, prove key invariants and propose adversarial tests.",
+    "label": "complex",
+    "domain": "coding",
+    "group": "complex:coding",
+    "split": "train"
+  },
+  {
+    "text": "Design a distributed consensus implementation, reason about Byzantine failure and concurrency, prove key invariants and propose adversarial tests.",
+    "label": "complex",
+    "domain": "coding",
+    "group": "complex:coding",
+    "split": "train"
+  },
+  {
+    "text": "Reconcile conflicting definitions across six long contracts, trace clause dependencies, identify exceptions and explain unresolved ambiguities with citations.",
+    "label": "complex",
+    "domain": "document",
+    "group": "complex:document",
+    "split": "train"
+  },
+  {
+    "text": "Reconcile conflicting definitions across six long contracts, trace clause dependencies, identify exceptions and explain unresolved ambiguities with citations.",
+    "label": "complex",
+    "domain": "document",
+    "group": "complex:document",
+    "split": "train"
+  },
+  {
+    "text": "Reconcile conflicting definitions across six long contracts, trace clause dependencies, identify exceptions and explain unresolved ambiguities with citations.",
+    "label": "complex",
+    "domain": "document",
+    "group": "complex:document",
+    "split": "train"
+  },
+  {
+    "text": "Reconcile conflicting definitions across six long contracts, trace clause dependencies, identify exceptions and explain unresolved ambiguities with citations.",
+    "label": "complex",
+    "domain": "document",
+    "group": "complex:document",
+    "split": "train"
+  },
+  {
+    "text": "Reconcile conflicting definitions across six long contracts, trace clause dependencies, identify exceptions and explain unresolved ambiguities with citations.",
+    "label": "complex",
+    "domain": "document",
+    "group": "complex:document",
+    "split": "train"
+  },
+  {
+    "text": "Choose a causal identification strategy for observational time series with confounding and missingness; derive uncertainty and assess sensitivity to assumptions.",
+    "label": "complex",
+    "domain": "statistics",
+    "group": "complex:statistics",
+    "split": "train"
+  },
+  {
+    "text": "Choose a causal identification strategy for observational time series with confounding and missingness; derive uncertainty and assess sensitivity to assumptions.",
+    "label": "complex",
+    "domain": "statistics",
+    "group": "complex:statistics",
+    "split": "train"
+  },
+  {
+    "text": "Choose a causal identification strategy for observational time series with confounding and missingness; derive uncertainty and assess sensitivity to assumptions.",
+    "label": "complex",
+    "domain": "statistics",
+    "group": "complex:statistics",
+    "split": "train"
+  },
+  {
+    "text": "Choose a causal identification strategy for observational time series with confounding and missingness; derive uncertainty and assess sensitivity to assumptions.",
+    "label": "complex",
+    "domain": "statistics",
+    "group": "complex:statistics",
+    "split": "train"
+  },
+  {
+    "text": "Choose a causal identification strategy for observational time series with confounding and missingness; derive uncertainty and assess sensitivity to assumptions.",
+    "label": "complex",
+    "domain": "statistics",
+    "group": "complex:statistics",
+    "split": "train"
+  },
+  {
+    "text": "Diagnose interacting failures across a distributed system from incomplete contradictory logs, compare causal hypotheses and design discriminating experiments.",
+    "label": "complex",
+    "domain": "reasoning",
+    "group": "complex:reasoning",
+    "split": "validation"
+  },
+  {
+    "text": "Diagnose interacting failures across a distributed system from incomplete contradictory logs, compare causal hypotheses and design discriminating experiments.",
+    "label": "complex",
+    "domain": "reasoning",
+    "group": "complex:reasoning",
+    "split": "validation"
+  },
+  {
+    "text": "Diagnose interacting failures across a distributed system from incomplete contradictory logs, compare causal hypotheses and design discriminating experiments.",
+    "label": "complex",
+    "domain": "reasoning",
+    "group": "complex:reasoning",
+    "split": "validation"
+  },
+  {
+    "text": "Diagnose interacting failures across a distributed system from incomplete contradictory logs, compare causal hypotheses and design discriminating experiments.",
+    "label": "complex",
+    "domain": "reasoning",
+    "group": "complex:reasoning",
+    "split": "validation"
+  },
+  {
+    "text": "Diagnose interacting failures across a distributed system from incomplete contradictory logs, compare causal hypotheses and design discriminating experiments.",
+    "label": "complex",
+    "domain": "reasoning",
+    "group": "complex:reasoning",
+    "split": "validation"
+  },
+  {
+    "text": "Design and verify a dimensionally consistent coupled fluid and thermal simulation with nonlinear feedback, stability analysis and bounded numerical error.",
+    "label": "complex",
+    "domain": "units",
+    "group": "complex:units",
+    "split": "validation"
+  },
+  {
+    "text": "Design and verify a dimensionally consistent coupled fluid and thermal simulation with nonlinear feedback, stability analysis and bounded numerical error.",
+    "label": "complex",
+    "domain": "units",
+    "group": "complex:units",
+    "split": "validation"
+  },
+  {
+    "text": "Design and verify a dimensionally consistent coupled fluid and thermal simulation with nonlinear feedback, stability analysis and bounded numerical error.",
+    "label": "complex",
+    "domain": "units",
+    "group": "complex:units",
+    "split": "validation"
+  },
+  {
+    "text": "Design and verify a dimensionally consistent coupled fluid and thermal simulation with nonlinear feedback, stability analysis and bounded numerical error.",
+    "label": "complex",
+    "domain": "units",
+    "group": "complex:units",
+    "split": "validation"
+  },
+  {
+    "text": "Design and verify a dimensionally consistent coupled fluid and thermal simulation with nonlinear feedback, stability analysis and bounded numerical error.",
+    "label": "complex",
+    "domain": "units",
+    "group": "complex:units",
+    "split": "validation"
+  },
+  {
+    "text": "Analyze a parameter-dependent nonlinear system, determine bifurcation conditions and prove stability in each regime.",
+    "label": "complex",
+    "domain": "algebra",
+    "group": "complex:algebra",
+    "split": "test"
+  },
+  {
+    "text": "Analyze a parameter-dependent nonlinear system, determine bifurcation conditions and prove stability in each regime.",
+    "label": "complex",
+    "domain": "algebra",
+    "group": "complex:algebra",
+    "split": "test"
+  },
+  {
+    "text": "Analyze a parameter-dependent nonlinear system, determine bifurcation conditions and prove stability in each regime.",
+    "label": "complex",
+    "domain": "algebra",
+    "group": "complex:algebra",
+    "split": "test"
+  },
+  {
+    "text": "Analyze a parameter-dependent nonlinear system, determine bifurcation conditions and prove stability in each regime.",
+    "label": "complex",
+    "domain": "algebra",
+    "group": "complex:algebra",
+    "split": "test"
+  },
+  {
+    "text": "Analyze a parameter-dependent nonlinear system, determine bifurcation conditions and prove stability in each regime.",
+    "label": "complex",
+    "domain": "algebra",
+    "group": "complex:algebra",
+    "split": "test"
+  },
+  {
+    "text": "Derive and solve coupled differential equations for a damped driven system, analyze resonance and validate conservation and limiting cases.",
+    "label": "complex",
+    "domain": "science",
+    "group": "complex:science",
+    "split": "test"
+  },
+  {
+    "text": "Derive and solve coupled differential equations for a damped driven system, analyze resonance and validate conservation and limiting cases.",
+    "label": "complex",
+    "domain": "science",
+    "group": "complex:science",
+    "split": "test"
+  },
+  {
+    "text": "Derive and solve coupled differential equations for a damped driven system, analyze resonance and validate conservation and limiting cases.",
+    "label": "complex",
+    "domain": "science",
+    "group": "complex:science",
+    "split": "test"
+  },
+  {
+    "text": "Derive and solve coupled differential equations for a damped driven system, analyze resonance and validate conservation and limiting cases.",
+    "label": "complex",
+    "domain": "science",
+    "group": "complex:science",
+    "split": "test"
+  },
+  {
+    "text": "Derive and solve coupled differential equations for a damped driven system, analyze resonance and validate conservation and limiting cases.",
+    "label": "complex",
+    "domain": "science",
+    "group": "complex:science",
+    "split": "test"
+  }
+]

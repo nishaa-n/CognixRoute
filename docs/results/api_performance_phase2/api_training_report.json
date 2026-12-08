@@ -1,0 +1,15 @@
+{
+  "production_activated": false,
+  "status": "Blocked: insufficient independent measured observations",
+  "split_counts": {
+    "train": 1,
+    "validation": 0,
+    "test": 0
+  },
+  "models": {},
+  "answer_calibration": {
+    "status": "Blocked: require >=50 training, >=15 validation, >=15 test and both correctness classes in training/validation"
+  },
+  "data_basis": "Actual provider calls only; failed and timed-out attempts remain included",
+  "artifacts_provisional": true
+}

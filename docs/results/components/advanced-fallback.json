@@ -1,0 +1,21 @@
+{
+  "ok": false,
+  "component": "advanced",
+  "failures": [
+    {
+      "model": "gemini-3.6-flash",
+      "error": "cooling down for 11764s (quota_daily)"
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "component": "advanced",
+      "at": 1796532535.328109,
+      "test": "role-specific functional input/output check",
+      "ok": false,
+      "category": "quota_daily",
+      "error": "gemini-3.5-flash: Daily request quota exhausted (GenerateRequestsPerDayPerProjectPerModel-FreeTier)",
+      "latency_ms": 243.5
+    }
+  ],
+  "error": "No configured model passed the role check"
+}

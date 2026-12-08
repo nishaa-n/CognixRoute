@@ -1,0 +1,119 @@
+{
+  "status": "Provisional candidates evaluated; production activation remains gated",
+  "production_activated": false,
+  "deployment_eligible": false,
+  "intent_v2": {
+    "features": "Nomic local embeddings (768d, nomic-embed-text:latest) + Word/Char TF-IDF + Structural Cues",
+    "selected_C_by_validation": 20.0,
+    "trials": [
+      {
+        "C": 2.0,
+        "val_accuracy": 0.9387,
+        "val_macro_f1": 0.9289
+      },
+      {
+        "C": 4.0,
+        "val_accuracy": 0.9579,
+        "val_macro_f1": 0.9544
+      },
+      {
+        "C": 8.0,
+        "val_accuracy": 0.9655,
+        "val_macro_f1": 0.9618
+      },
+      {
+        "C": 12.0,
+        "val_accuracy": 0.9693,
+        "val_macro_f1": 0.9654
+      },
+      {
+        "C": 20.0,
+        "val_accuracy": 0.9808,
+        "val_macro_f1": 0.9796
+      }
+    ],
+    "splits": {
+      "validation": {
+        "cases": 261,
+        "baseline_ml": {
+          "accuracy": 0.8889,
+          "macro_f1": 0.8659
+        },
+        "candidate_fused_ml": {
+          "accuracy": 0.9808,
+          "macro_f1": 0.9796,
+          "high_risk_recall": 1.0
+        },
+        "production_hybrid_pipeline": {
+          "accuracy": 0.9847,
+          "macro_f1": 0.9839
+        }
+      },
+      "test": {
+        "cases": 257,
+        "baseline_ml": {
+          "accuracy": 0.8949,
+          "macro_f1": 0.8653
+        },
+        "candidate_fused_ml": {
+          "accuracy": 0.9767,
+          "macro_f1": 0.9754,
+          "high_risk_recall": 1.0
+        },
+        "production_hybrid_pipeline": {
+          "accuracy": 0.9494,
+          "macro_f1": 0.9304
+        }
+      },
+      "final": {
+        "cases": 87,
+        "baseline_ml": {
+          "accuracy": 0.8736,
+          "macro_f1": 0.8676
+        },
+        "candidate_fused_ml": {
+          "accuracy": 0.977,
+          "macro_f1": 0.9764,
+          "high_risk_recall": 1.0
+        },
+        "production_hybrid_pipeline": {
+          "accuracy": 0.8621,
+          "macro_f1": 0.8565
+        }
+      }
+    }
+  },
+  "routing_and_risk_7500": {
+    "expected_execution_pathway": {
+      "selected_C": 3.0,
+      "results": {
+        "validation": {
+          "cases": 1740,
+          "accuracy": 0.7701,
+          "macro_f1": 0.6667
+        },
+        "testing": {
+          "cases": 1550,
+          "accuracy": 0.7419,
+          "macro_f1": 0.5738
+        }
+      }
+    },
+    "risk_level": {
+      "selected_C": 8.0,
+      "results": {
+        "validation": {
+          "cases": 1740,
+          "accuracy": 0.9713,
+          "macro_f1": 0.6617
+        },
+        "testing": {
+          "cases": 1550,
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        }
+      }
+    }
+  },
+  "gate_note": "Fused Nomic+TF-IDF+Cues intent classifier exceeds 97% across validation/test/final, and provisional routing/risk estimators beat prior Colab baselines; runtime production intent/routing artifacts remain isolated because 4,050 human labels in the 7,500 dataset require human approval and testing_dataset.csv contains 0 high-risk rows."
+}

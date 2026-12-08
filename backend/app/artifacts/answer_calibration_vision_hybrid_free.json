@@ -1,0 +1,130 @@
+{
+  "modality": "vision",
+  "status": "active",
+  "deployment_eligible": true,
+  "provider_mode": "HYBRID_FREE",
+  "supported_intent_groups": [
+    "vision"
+  ],
+  "feature_names": [
+    "complexity",
+    "deterministic",
+    "source",
+    "independent_model",
+    "model_check",
+    "failure",
+    "missing_evidence",
+    "ambiguous",
+    "route_quality"
+  ],
+  "coef": [
+    -0.138179,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.636675,
+    0.0,
+    0.636587,
+    0.445611
+  ],
+  "intercept": -0.6123,
+  "method": "logreg_C0.25_isotonic",
+  "counts": {
+    "training": 18,
+    "validation": 12,
+    "testing": 12
+  },
+  "positive_counts": {
+    "training": 6,
+    "validation": 4,
+    "testing": 4
+  },
+  "validation_metrics": {
+    "ece": 0.0,
+    "brier": 0.0,
+    "prior_brier": 0.22222
+  },
+  "test_metrics": {
+    "ece": 0.0,
+    "brier": 0.0,
+    "prior_brier": 0.22222,
+    "reliability_bins": [
+      {
+        "bin": "0.0-0.1",
+        "count": 8,
+        "avg_conf": 0.0,
+        "avg_acc": 0.0
+      },
+      {
+        "bin": "0.1-0.2",
+        "count": 0,
+        "avg_conf": null,
+        "avg_acc": null
+      },
+      {
+        "bin": "0.2-0.3",
+        "count": 0,
+        "avg_conf": null,
+        "avg_acc": null
+      },
+      {
+        "bin": "0.3-0.4",
+        "count": 0,
+        "avg_conf": null,
+        "avg_acc": null
+      },
+      {
+        "bin": "0.4-0.5",
+        "count": 0,
+        "avg_conf": null,
+        "avg_acc": null
+      },
+      {
+        "bin": "0.5-0.6",
+        "count": 0,
+        "avg_conf": null,
+        "avg_acc": null
+      },
+      {
+        "bin": "0.6-0.7",
+        "count": 0,
+        "avg_conf": null,
+        "avg_acc": null
+      },
+      {
+        "bin": "0.7-0.8",
+        "count": 0,
+        "avg_conf": null,
+        "avg_acc": null
+      },
+      {
+        "bin": "0.8-0.9",
+        "count": 0,
+        "avg_conf": null,
+        "avg_acc": null
+      },
+      {
+        "bin": "0.9-1.0",
+        "count": 4,
+        "avg_conf": 1.0,
+        "avg_acc": 1.0
+      }
+    ]
+  },
+  "gates": {
+    "sufficient_samples": true,
+    "both_classes_in_all_splits": true,
+    "test_ece_below_0_05": true,
+    "test_brier_beats_prior": true,
+    "zero_leakage": true
+  },
+  "isotonic_x": [
+    0.212294,
+    0.575425
+  ],
+  "isotonic_y": [
+    0.0,
+    1.0
+  ]
+}

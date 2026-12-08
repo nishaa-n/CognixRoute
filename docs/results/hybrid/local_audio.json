@@ -1,0 +1,12 @@
+{
+  "text": "And so my fellow Americans ask not what your country can do for you ask what you can do for your country.",
+  "language": "en",
+  "audio_duration_s": 11.0,
+  "model": "Whisper tiny.en",
+  "device": "CPU int8",
+  "external_api_expenditure": 0,
+  "duration_ms": 1338.32,
+  "source": "https://raw.githubusercontent.com/openai/whisper/main/tests/jfk.flac",
+  "test": "Actual public JFK speech clip; fixed reference words",
+  "passed": true
+}

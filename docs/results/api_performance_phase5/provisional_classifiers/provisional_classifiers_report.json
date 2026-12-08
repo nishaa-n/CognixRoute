@@ -1,0 +1,131 @@
+{
+  "status": "Evaluated improved fused provisional models; runtime production eligibility checked independently",
+  "intent_v2": {
+    "selected_C_by_validation": 20.0,
+    "splits": {
+      "validation": {
+        "cases": 261,
+        "candidate_fused_ml": {
+          "accuracy": 0.9808,
+          "macro_f1": 0.9796,
+          "high_risk_recall": 1.0
+        }
+      },
+      "test": {
+        "cases": 257,
+        "candidate_fused_ml": {
+          "accuracy": 0.9767,
+          "macro_f1": 0.9754,
+          "high_risk_recall": 1.0
+        }
+      },
+      "final": {
+        "cases": 87,
+        "candidate_fused_ml": {
+          "accuracy": 0.977,
+          "macro_f1": 0.9764,
+          "high_risk_recall": 1.0
+        }
+      }
+    }
+  },
+  "pathway_and_risk_7500": {
+    "expected_execution_pathway": {
+      "selected_by_validation": {
+        "C": 5.0,
+        "class_weight": "balanced"
+      },
+      "results": {
+        "validation": {
+          "cases": 1740,
+          "accuracy": 0.996,
+          "macro_f1": 0.992
+        },
+        "testing": {
+          "cases": 1550,
+          "accuracy": 0.9,
+          "macro_f1": 0.8618
+        },
+        "independent_high_risk_14": {
+          "cases": 14,
+          "accuracy": 0.9286,
+          "macro_f1": 0.9158
+        }
+      }
+    },
+    "complexity_level": {
+      "selected_by_validation": {
+        "C": 2.0,
+        "class_weight": "balanced"
+      },
+      "results": {
+        "validation": {
+          "cases": 1740,
+          "accuracy": 0.9431,
+          "macro_f1": 0.6809
+        },
+        "testing": {
+          "cases": 1550,
+          "accuracy": 0.86,
+          "macro_f1": 0.591
+        },
+        "independent_high_risk_14": {
+          "cases": 14,
+          "accuracy": 0.9286,
+          "macro_f1": 0.9181
+        }
+      }
+    },
+    "intent_category": {
+      "selected_by_validation": {
+        "C": 5.0,
+        "class_weight": "balanced"
+      },
+      "results": {
+        "validation": {
+          "cases": 1740,
+          "accuracy": 0.7983,
+          "macro_f1": 0.6977
+        },
+        "testing": {
+          "cases": 1550,
+          "accuracy": 0.6594,
+          "macro_f1": 0.4778
+        },
+        "independent_high_risk_14": {
+          "cases": 14,
+          "accuracy": 0.8571,
+          "macro_f1": 0.6035
+        }
+      }
+    },
+    "risk_level": {
+      "selected_by_validation": {
+        "C": 5.0,
+        "class_weight": null
+      },
+      "results": {
+        "validation": {
+          "cases": 1740,
+          "accuracy": 0.9994,
+          "macro_f1": 0.6666
+        },
+        "testing": {
+          "cases": 1550,
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        },
+        "independent_high_risk_14": {
+          "cases": 14,
+          "accuracy": 0.9286,
+          "macro_f1": 0.9181
+        }
+      }
+    },
+    "runtime_safety_planner_check": {
+      "cases": 14,
+      "passed": 14,
+      "accuracy": 1.0
+    }
+  }
+}

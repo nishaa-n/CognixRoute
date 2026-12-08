@@ -1,0 +1,287 @@
+{
+  "cases": 36,
+  "provider_mode": "LOCAL_ONLY",
+  "budget": {
+    "memory_mb": null,
+    "model_calls": 2,
+    "tool_calls": 12,
+    "escalations": 1,
+    "seconds": 20.0,
+    "output_tokens": 512,
+    "input_tokens": 60000,
+    "max_cost": 0.0
+  },
+  "fixed_baseline": "fixed_light",
+  "zero_training_leakage_verified": true,
+  "comparison": {
+    "adaptive": {
+      "local_execution_percentage": 69.44,
+      "cloud_calls_avoided_lower_bound": 25,
+      "cloud_calls_avoided_basis": "one cloud call per successful fully local request; conservative fixed-LLM counterfactual, not observed provider billing",
+      "failover_recovery_rate": null,
+      "failover_requests": 0,
+      "quota_failures": 0,
+      "timeouts": 0,
+      "timeout_rate": 0.0,
+      "routing_evaluated": 36,
+      "routing_correctness": 1.0,
+      "attempted": 36,
+      "completed": 34,
+      "correct": 35,
+      "incorrect": 1,
+      "failed": 0,
+      "unsupported_or_clarification": 2,
+      "task_success_rate": 0.9722,
+      "accuracy_among_completed": 0.9706,
+      "failure_rate": 0.0,
+      "mean_latency_ms": 2586.08,
+      "median_latency_ms": 9.03,
+      "p95_latency_ms": 12247.39,
+      "successful_mean_latency_ms": 2371.67,
+      "successful_median_latency_ms": 9.0,
+      "tokens": 8335,
+      "estimated_cost_usd": 0.0,
+      "cost_status": "estimated list price",
+      "model_calls": 19,
+      "tool_calls": 31,
+      "escalations": 11,
+      "verified": 33
+    },
+    "fixed": {
+      "local_execution_percentage": 0.0,
+      "cloud_calls_avoided_lower_bound": 0,
+      "cloud_calls_avoided_basis": "one cloud call per successful fully local request; conservative fixed-LLM counterfactual, not observed provider billing",
+      "failover_recovery_rate": null,
+      "failover_requests": 0,
+      "quota_failures": 0,
+      "timeouts": 0,
+      "timeout_rate": 0.0,
+      "routing_evaluated": 0,
+      "routing_correctness": null,
+      "attempted": 36,
+      "completed": 34,
+      "correct": 19,
+      "incorrect": 15,
+      "failed": 2,
+      "unsupported_or_clarification": 0,
+      "task_success_rate": 0.5278,
+      "accuracy_among_completed": 0.5588,
+      "failure_rate": 0.0556,
+      "mean_latency_ms": 1603.65,
+      "median_latency_ms": 1349.54,
+      "p95_latency_ms": 3693.99,
+      "successful_mean_latency_ms": 1701.34,
+      "successful_median_latency_ms": 1382.73,
+      "tokens": 18407,
+      "estimated_cost_usd": 0.0,
+      "cost_status": "estimated list price",
+      "model_calls": 36,
+      "tool_calls": 9,
+      "escalations": 0,
+      "verified": 0
+    },
+    "matched_successful_cases": 19,
+    "cases": 36,
+    "matched_latency_ms": {
+      "adaptive": 4359.73,
+      "fixed": 1701.34
+    },
+    "latency_improvement_pct_matched": -156.25,
+    "model_calls_matched": {
+      "adaptive": 17,
+      "fixed": 19
+    },
+    "tokens_matched": {
+      "adaptive": 7327,
+      "fixed": 9851
+    },
+    "accuracy_difference": 0.4444,
+    "cost_improvement_pct": null,
+    "token_reduction_pct": 54.72,
+    "model_call_reduction_pct": 47.22
+  },
+  "by_category": {
+    "algebra": {
+      "adaptive": {
+        "cases": 2,
+        "correct": 2
+      },
+      "fixed": {
+        "cases": 2,
+        "correct": 0
+      }
+    },
+    "arithmetic": {
+      "adaptive": {
+        "cases": 3,
+        "correct": 3
+      },
+      "fixed": {
+        "cases": 3,
+        "correct": 2
+      }
+    },
+    "clarification": {
+      "adaptive": {
+        "cases": 1,
+        "correct": 1
+      },
+      "fixed": {
+        "cases": 1,
+        "correct": 1
+      }
+    },
+    "code_output": {
+      "adaptive": {
+        "cases": 1,
+        "correct": 1
+      },
+      "fixed": {
+        "cases": 1,
+        "correct": 1
+      }
+    },
+    "coding": {
+      "adaptive": {
+        "cases": 1,
+        "correct": 1
+      },
+      "fixed": {
+        "cases": 1,
+        "correct": 1
+      }
+    },
+    "conversion": {
+      "adaptive": {
+        "cases": 3,
+        "correct": 3
+      },
+      "fixed": {
+        "cases": 3,
+        "correct": 2
+      }
+    },
+    "csv": {
+      "adaptive": {
+        "cases": 3,
+        "correct": 3
+      },
+      "fixed": {
+        "cases": 3,
+        "correct": 3
+      }
+    },
+    "date_time": {
+      "adaptive": {
+        "cases": 1,
+        "correct": 1
+      },
+      "fixed": {
+        "cases": 1,
+        "correct": 0
+      }
+    },
+    "document_calculation": {
+      "adaptive": {
+        "cases": 2,
+        "correct": 2
+      },
+      "fixed": {
+        "cases": 2,
+        "correct": 0
+      }
+    },
+    "document_retrieval": {
+      "adaptive": {
+        "cases": 3,
+        "correct": 3
+      },
+      "fixed": {
+        "cases": 3,
+        "correct": 3
+      }
+    },
+    "explanation": {
+      "adaptive": {
+        "cases": 1,
+        "correct": 1
+      },
+      "fixed": {
+        "cases": 1,
+        "correct": 1
+      }
+    },
+    "factual": {
+      "adaptive": {
+        "cases": 3,
+        "correct": 3
+      },
+      "fixed": {
+        "cases": 3,
+        "correct": 3
+      }
+    },
+    "financial": {
+      "adaptive": {
+        "cases": 3,
+        "correct": 3
+      },
+      "fixed": {
+        "cases": 3,
+        "correct": 0
+      }
+    },
+    "metadata": {
+      "adaptive": {
+        "cases": 2,
+        "correct": 2
+      },
+      "fixed": {
+        "cases": 2,
+        "correct": 0
+      }
+    },
+    "reasoning": {
+      "adaptive": {
+        "cases": 3,
+        "correct": 2
+      },
+      "fixed": {
+        "cases": 3,
+        "correct": 2
+      }
+    },
+    "statistics": {
+      "adaptive": {
+        "cases": 2,
+        "correct": 2
+      },
+      "fixed": {
+        "cases": 2,
+        "correct": 0
+      }
+    },
+    "text_processing": {
+      "adaptive": {
+        "cases": 1,
+        "correct": 1
+      },
+      "fixed": {
+        "cases": 1,
+        "correct": 0
+      }
+    },
+    "unsupported_current": {
+      "adaptive": {
+        "cases": 1,
+        "correct": 1
+      },
+      "fixed": {
+        "cases": 1,
+        "correct": 0
+      }
+    }
+  },
+  "production_activated": false,
+  "note": "Independent 36-case balanced evaluation across deterministic, RAG, CSV, metadata, factual, reasoning, explanation, coding, clarification and live-disclosure categories."
+}

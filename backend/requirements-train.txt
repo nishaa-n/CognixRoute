@@ -1,0 +1,7 @@
+# Only needed to RE-TRAIN the intent classifier (python -m scripts.train_intent).
+# The running app loads the exported JSON artifact with pure-Python inference and does not need these.
+-r requirements.txt
+scikit-learn>=1.5
+numpy>=1.26
+reportlab>=4.0
+matplotlib>=3.8

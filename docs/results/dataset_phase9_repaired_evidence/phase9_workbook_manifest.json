@@ -1,0 +1,30 @@
+{
+  "automatic_approvals": 0,
+  "human_approved_true_count": 0,
+  "experimental_colab_activated": false,
+  "tier1_families_summary": {
+    "total": 21,
+    "proposed_pass": 17,
+    "proposed_fail": 4,
+    "group_eligible_count": 17,
+    "held_for_failure_count": 4
+  },
+  "tier1_exceptions_summary": {
+    "total": 7,
+    "proposed_pass": 5,
+    "proposed_fail": 2
+  },
+  "tier2_summary": {
+    "families": 2,
+    "families_pass": 2,
+    "mandatory_individual_high_risk_rows": 50
+  },
+  "tier3_summary": {
+    "families": 129,
+    "live_executed": 34,
+    "classification_probed_only": 95,
+    "live_pass": 28,
+    "live_partial": 2,
+    "live_fail": 4
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "at": 1796734345.1367,
+  "free_only": true,
+  "gemini_catalog": {
+    "ok": true,
+    "category": null,
+    "error": null,
+    "configured_present": {
+      "gemini-3.6-flash": true
+    }
+  },
+  "checks": [
+    {
+      "tier": "advanced",
+      "model": "gemini-3.6-flash",
+      "attemptable": [
+        true,
+        "exhausted"
+      ],
+      "result": {
+        "ok": false,
+        "component": "advanced",
+        "failures": [
+          {
+            "model": "gemini-3.6-flash",
+            "category": "probe_budget",
+            "error": "Health probe budget exhausted; inference quota is prioritized",
+            "recovery_at": 1796739231.272369
+          }
+        ],
+        "error": "No configured model passed the role check"
+      }
+    },
+    {
+      "tier": "advanced",
+      "model": "groq:openai/gpt-oss-120b",
+      "attemptable": [
+        true,
+        "available"
+      ],
+      "result": {
+        "ok": false,
+        "component": "advanced",
+        "failures": [
+          {
+            "model": "groq:openai/gpt-oss-120b",
+            "category": "probe_budget",
+            "error": "Health probe budget exhausted; inference quota is prioritized",
+            "recovery_at": 1796739231.272369
+          }
+        ],
+        "error": "No configured model passed the role check"
+      }
+    },
+    {
+      "tier": "verifier",
+      "model": "groq:openai/gpt-oss-20b",
+      "attemptable": [
+        true,
+        "available"
+      ],
+      "result": {
+        "ok": false,
+        "component": "verifier",
+        "failures": [
+          {
+            "model": "groq:openai/gpt-oss-20b",
+            "category": "probe_budget",
+            "error": "Health probe budget exhausted; inference quota is prioritized",
+            "recovery_at": 1796739231.272369
+          }
+        ],
+        "error": "No configured model passed the role check"
+      }
+    },
+    {
+      "tier": "advanced",
+      "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "attemptable": [
+        true,
+        "available"
+      ],
+      "result": {
+        "ok": false,
+        "component": "advanced",
+        "failures": [
+          {
+            "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+            "category": "probe_budget",
+            "error": "Health probe budget exhausted; inference quota is prioritized",
+            "recovery_at": 1796739231.272369
+          }
+        ],
+        "error": "No configured model passed the role check"
+      }
+    },
+    {
+      "tier": "verifier",
+      "model": "openrouter:google/gemma-4-26b-a4b-it:free",
+      "attemptable": [
+        true,
+        "cooldown"
+      ],
+      "result": {
+        "ok": false,
+        "component": "verifier",
+        "failures": [
+          {
+            "model": "openrouter:google/gemma-4-26b-a4b-it:free",
+            "category": "probe_budget",
+            "error": "Health probe budget exhausted; inference quota is prioritized",
+            "recovery_at": 1796739231.272369
+          }
+        ],
+        "error": "No configured model passed the role check"
+      }
+    }
+  ],
+  "operational_assignments": {},
+  "registry": {
+    "advanced": {
+      "model": "gemini-3.6-flash",
+      "available": false,
+      "fallback_active": false,
+      "primary_health": {
+        "model": "gemini-3.6-flash",
+        "available": true,
+        "status": "exhausted",
+        "reason": "exhausted",
+        "last_success": 1796653720.2105322,
+        "last_failure": 1796664120.633677,
+        "last_error": "gemini-3.6-flash: Daily request quota exhausted (GenerateRequestsPerDayPerProjectPerModel-FreeTier)",
+        "last_error_category": "quota_daily",
+        "last_test": null,
+        "cooldown_until": null,
+        "recovery_at": 1796717100.0,
+        "provider": "gemini",
+        "quota_headers": {},
+        "quota_updated_at": null,
+        "provider_status": "Recovering",
+        "remaining_provider_quota": null,
+        "quota_note": "Provider remaining balance is not exposed; counters cover this app's observed requests only",
+        "success_count": 1,
+        "failure_count": 3,
+        "failure_rate": 0.75,
+        "median_success_latency_ms": 2425.2,
+        "requests_today": 0,
+        "limits": {},
+        "capabilities": {
+          "modalities": [
+            "text",
+            "image",
+            "audio",
+            "structured_output"
+          ],
+          "basis": "declared by model family (Gemini Flash/Pro are multimodal)",
+          "verified": []
+        },
+        "pricing": {
+          "input": 1.5,
+          "input_audio": 1.5,
+          "output": 7.5,
+          "cached_input": null,
+          "currency": "USD",
+          "basis": "vertex-ai-global-standard-list-price",
+          "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+          "updated": "2026-12-04",
+          "free_tier": "verify on the Developer API pricing page",
+          "confidence": "Vertex AI standard list price ($1.50/$7.50); Vertex offers 50% credits-back through 2026-12-31, which is not applied here. Developer API page copy did not list this model. Verify before relying on it."
+        }
+      },
+      "functional_test": {
+        "model": "gemini-3.6-flash",
+        "component": "advanced",
+        "at": 1796653717.7852612,
+        "test": "role-specific functional input/output check",
+        "ok": true,
+        "output": {
+          "full_packets": 39,
+          "leftover_pens": 0
+        },
+        "expected": {
+          "full_packets": 39,
+          "leftover_pens": 0
+        },
+        "usage": {
+          "promptTokenCount": 227,
+          "candidatesTokenCount": 24,
+          "totalTokenCount": 478,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 227
+            }
+          ],
+          "thoughtsTokenCount": 227,
+          "serviceTier": "standard"
+        },
+        "estimated_api_cost_usd": 0.002223,
+        "attempts": 1,
+        "latency_ms": 2429.54
+      },
+      "reason": "gemini-3.8-flash: unavailable \u2014 Gemini model not in confirmed free-tier allowlist",
+      "recovery_at": null,
+      "status": "exhausted"
+    },
+    "verifier": {
+      "model": "groq:openai/gpt-oss-20b",
+      "available": false,
+      "fallback_active": true,
+      "primary_health": {
+        "model": "gemini-3.6-flash",
+        "available": true,
+        "status": "exhausted",
+        "reason": "exhausted",
+        "last_success": 1796653720.2105322,
+        "last_failure": 1796664120.633677,
+        "last_error": "gemini-3.6-flash: Daily request quota exhausted (GenerateRequestsPerDayPerProjectPerModel-FreeTier)",
+        "last_error_category": "quota_daily",
+        "last_test": null,
+        "cooldown_until": null,
+        "recovery_at": 1796717100.0,
+        "provider": "gemini",
+        "quota_headers": {},
+        "quota_updated_at": null,
+        "provider_status": "Recovering",
+        "remaining_provider_quota": null,
+        "quota_note": "Provider remaining balance is not exposed; counters cover this app's observed requests only",
+        "success_count": 1,
+        "failure_count": 3,
+        "failure_rate": 0.75,
+        "median_success_latency_ms": 2425.2,
+        "requests_today": 0,
+        "limits": {},
+        "capabilities": {
+          "modalities": [
+            "text",
+            "image",
+            "audio",
+            "structured_output"
+          ],
+          "basis": "declared by model family (Gemini Flash/Pro are multimodal)",
+          "verified": []
+        },
+        "pricing": {
+          "input": 1.5,
+          "input_audio": 1.5,
+          "output": 7.5,
+          "cached_input": null,
+          "currency": "USD",
+          "basis": "vertex-ai-global-standard-list-price",
+          "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+          "updated": "2026-12-04",
+          "free_tier": "verify on the Developer API pricing page",
+          "confidence": "Vertex AI standard list price ($1.50/$7.50); Vertex offers 50% credits-back through 2026-12-31, which is not applied here. Developer API page copy did not list this model. Verify before relying on it."
+        }
+      },
+      "functional_test": {
+        "model": "groq:openai/gpt-oss-20b",
+        "component": "verifier",
+        "at": 1796664784.156883,
+        "test": "role-specific functional input/output check",
+        "ok": true,
+        "output": {
+          "claim_a_correct": true,
+          "claim_b_correct": false
+        },
+        "expected": {
+          "claim_a_correct": true,
+          "claim_b_correct": false
+        },
+        "usage": {
+          "promptTokenCount": 264,
+          "candidatesTokenCount": 56,
+          "thoughtsTokenCount": 34,
+          "totalTokenCount": 320
+        },
+        "estimated_api_cost_usd": 7.728e-05,
+        "attempts": 1,
+        "latency_ms": 666.15
+      },
+      "reason": "gemini-3.6-flash: quota_daily \u2014 gemini-3.6-flash: Daily request quota exhausted (GenerateRequestsPerDayPerProjectPerModel-FreeTier); openrouter:google/gemma-4-26b-a4b-it:free: rate_limit_minute \u2014 Rate limited (HTTP 429)",
+      "recovery_at": null,
+      "status": "exhausted"
+    }
+  },
+  "synthesis_selection": "gemini-3.6-flash",
+  "independent_verifier_selection": [
+    "groq:openai/gpt-oss-20b",
+    true,
+    "Independent available verifier selected using functional status and measured latency"
+  ]
+}

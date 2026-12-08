@@ -1,0 +1,288 @@
+{
+  "at": 1796734417.239924,
+  "source": "Explicitly requested bounded Live inference tests; provider quotas/cooldowns enforced, background probe log untouched",
+  "requests": [
+    {
+      "component": "advanced",
+      "model": "groq:openai/gpt-oss-120b",
+      "at": 1796734417.239926,
+      "source": "user-requested Live inference",
+      "test": "independently computed integer/boolean reference",
+      "expected": {
+        "full_boxes": 32,
+        "remaining_items": 1
+      },
+      "prompt": "A warehouse receives 23 cartons with 18 items each. It ships 157 items and packs the remainder into boxes of 8. Return JSON only with integer fields full_boxes and remaining_items.",
+      "ok": true,
+      "output": {
+        "full_boxes": 32,
+        "remaining_items": 1
+      },
+      "usage": {
+        "promptTokenCount": 312,
+        "candidatesTokenCount": 96,
+        "thoughtsTokenCount": 76,
+        "totalTokenCount": 408
+      },
+      "estimated_api_cost_usd": 0.00022507999999999998,
+      "attempts": 1,
+      "latency_ms": 888.77
+    },
+    {
+      "component": "verifier",
+      "model": "groq:openai/gpt-oss-20b",
+      "at": 1796734418.1297731,
+      "source": "user-requested Live inference",
+      "test": "independently computed integer/boolean reference",
+      "expected": {
+        "claim_a_correct": true,
+        "claim_b_correct": false
+      },
+      "prompt": "Independently check these two claims: A: 23*18-157=257. B: floor(257/8)=33. Return JSON only with boolean fields claim_a_correct and claim_b_correct.",
+      "ok": true,
+      "output": {
+        "claim_a_correct": true,
+        "claim_b_correct": false
+      },
+      "usage": {
+        "promptTokenCount": 264,
+        "candidatesTokenCount": 79,
+        "thoughtsTokenCount": 57,
+        "totalTokenCount": 343
+      },
+      "estimated_api_cost_usd": 9.384000000000001e-05,
+      "attempts": 1,
+      "latency_ms": 492.56
+    },
+    {
+      "component": "advanced",
+      "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "at": 1796734418.6253152,
+      "source": "user-requested Live inference",
+      "test": "independently computed integer/boolean reference",
+      "expected": {
+        "full_boxes": 32,
+        "remaining_items": 1
+      },
+      "prompt": "A warehouse receives 23 cartons with 18 items each. It ships 157 items and packs the remainder into boxes of 8. Return JSON only with integer fields full_boxes and remaining_items.",
+      "ok": true,
+      "output": {
+        "full_boxes": 32,
+        "remaining_items": 1
+      },
+      "usage": {
+        "promptTokenCount": 234,
+        "candidatesTokenCount": 151,
+        "thoughtsTokenCount": 133,
+        "totalTokenCount": 385
+      },
+      "estimated_api_cost_usd": 0.0,
+      "attempts": 1,
+      "latency_ms": 6099.13
+    },
+    {
+      "component": "verifier",
+      "model": "openrouter:google/gemma-4-26b-a4b-it:free",
+      "at": 1796734424.727299,
+      "source": "user-requested Live inference",
+      "test": "independently computed integer/boolean reference",
+      "expected": {
+        "claim_a_correct": true,
+        "claim_b_correct": false
+      },
+      "prompt": "Independently check these two claims: A: 23*18-157=257. B: floor(257/8)=33. Return JSON only with boolean fields claim_a_correct and claim_b_correct.",
+      "ok": false,
+      "category": "rate_limit_minute",
+      "error": "Rate limited (HTTP 429)",
+      "attempts": 1,
+      "latency_ms": 190.33
+    },
+    {
+      "component": "advanced",
+      "model": "gemini-3.6-flash",
+      "at": 1796734424.918737,
+      "source": "user-requested Live inference",
+      "test": "independently computed integer/boolean reference",
+      "expected": {
+        "full_boxes": 32,
+        "remaining_items": 1
+      },
+      "prompt": "A warehouse receives 23 cartons with 18 items each. It ships 157 items and packs the remainder into boxes of 8. Return JSON only with integer fields full_boxes and remaining_items.",
+      "ok": false,
+      "category": "timeout",
+      "error": "gemini-3.6-flash: request deadline exceeded while queued or executing",
+      "attempts": 0,
+      "latency_ms": 35017.04
+    }
+  ],
+  "selected_advanced": "groq:openai/gpt-oss-120b",
+  "selected_verifier": [
+    "groq:openai/gpt-oss-20b",
+    true,
+    "Independent available verifier selected using functional status and measured latency"
+  ],
+  "registry": {
+    "advanced": {
+      "model": "groq:openai/gpt-oss-120b",
+      "available": true,
+      "fallback_active": true,
+      "primary_health": {
+        "model": "gemini-3.6-flash",
+        "available": true,
+        "status": "exhausted",
+        "reason": "exhausted",
+        "last_success": 1796653720.2105322,
+        "last_failure": 1796664120.633677,
+        "last_error": "gemini-3.6-flash: Daily request quota exhausted (GenerateRequestsPerDayPerProjectPerModel-FreeTier)",
+        "last_error_category": "quota_daily",
+        "last_test": null,
+        "cooldown_until": null,
+        "recovery_at": 1796717100.0,
+        "provider": "gemini",
+        "quota_headers": {},
+        "quota_updated_at": null,
+        "provider_status": "Recovering",
+        "remaining_provider_quota": null,
+        "quota_note": "Provider remaining balance is not exposed; counters cover this app's observed requests only",
+        "success_count": 1,
+        "failure_count": 3,
+        "failure_rate": 0.75,
+        "median_success_latency_ms": 2425.2,
+        "requests_today": 1,
+        "limits": {},
+        "capabilities": {
+          "modalities": [
+            "text",
+            "image",
+            "audio",
+            "structured_output"
+          ],
+          "basis": "declared by model family (Gemini Flash/Pro are multimodal)",
+          "verified": []
+        },
+        "pricing": {
+          "input": 1.5,
+          "input_audio": 1.5,
+          "output": 7.5,
+          "cached_input": null,
+          "currency": "USD",
+          "basis": "vertex-ai-global-standard-list-price",
+          "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+          "updated": "2026-12-04",
+          "free_tier": "verify on the Developer API pricing page",
+          "confidence": "Vertex AI standard list price ($1.50/$7.50); Vertex offers 50% credits-back through 2026-12-31, which is not applied here. Developer API page copy did not list this model. Verify before relying on it."
+        }
+      },
+      "functional_test": {
+        "component": "advanced",
+        "model": "groq:openai/gpt-oss-120b",
+        "at": 1796734417.239926,
+        "source": "user-requested Live inference",
+        "test": "independently computed integer/boolean reference",
+        "expected": {
+          "full_boxes": 32,
+          "remaining_items": 1
+        },
+        "prompt": "A warehouse receives 23 cartons with 18 items each. It ships 157 items and packs the remainder into boxes of 8. Return JSON only with integer fields full_boxes and remaining_items.",
+        "ok": true,
+        "output": {
+          "full_boxes": 32,
+          "remaining_items": 1
+        },
+        "usage": {
+          "promptTokenCount": 312,
+          "candidatesTokenCount": 96,
+          "thoughtsTokenCount": 76,
+          "totalTokenCount": 408
+        },
+        "estimated_api_cost_usd": 0.00022507999999999998,
+        "attempts": 1,
+        "latency_ms": 888.77
+      },
+      "reason": "Operational fallback: groq:openai/gpt-oss-120b. gemini-3.8-flash: unavailable \u2014 Gemini model not in confirmed free-tier allowlist",
+      "recovery_at": null,
+      "status": "fallback available"
+    },
+    "verifier": {
+      "model": "groq:openai/gpt-oss-20b",
+      "available": true,
+      "fallback_active": true,
+      "primary_health": {
+        "model": "gemini-3.6-flash",
+        "available": true,
+        "status": "exhausted",
+        "reason": "exhausted",
+        "last_success": 1796653720.2105322,
+        "last_failure": 1796664120.633677,
+        "last_error": "gemini-3.6-flash: Daily request quota exhausted (GenerateRequestsPerDayPerProjectPerModel-FreeTier)",
+        "last_error_category": "quota_daily",
+        "last_test": null,
+        "cooldown_until": null,
+        "recovery_at": 1796717100.0,
+        "provider": "gemini",
+        "quota_headers": {},
+        "quota_updated_at": null,
+        "provider_status": "Recovering",
+        "remaining_provider_quota": null,
+        "quota_note": "Provider remaining balance is not exposed; counters cover this app's observed requests only",
+        "success_count": 1,
+        "failure_count": 3,
+        "failure_rate": 0.75,
+        "median_success_latency_ms": 2425.2,
+        "requests_today": 1,
+        "limits": {},
+        "capabilities": {
+          "modalities": [
+            "text",
+            "image",
+            "audio",
+            "structured_output"
+          ],
+          "basis": "declared by model family (Gemini Flash/Pro are multimodal)",
+          "verified": []
+        },
+        "pricing": {
+          "input": 1.5,
+          "input_audio": 1.5,
+          "output": 7.5,
+          "cached_input": null,
+          "currency": "USD",
+          "basis": "vertex-ai-global-standard-list-price",
+          "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+          "updated": "2026-12-04",
+          "free_tier": "verify on the Developer API pricing page",
+          "confidence": "Vertex AI standard list price ($1.50/$7.50); Vertex offers 50% credits-back through 2026-12-31, which is not applied here. Developer API page copy did not list this model. Verify before relying on it."
+        }
+      },
+      "functional_test": {
+        "component": "verifier",
+        "model": "groq:openai/gpt-oss-20b",
+        "at": 1796734418.1297731,
+        "source": "user-requested Live inference",
+        "test": "independently computed integer/boolean reference",
+        "expected": {
+          "claim_a_correct": true,
+          "claim_b_correct": false
+        },
+        "prompt": "Independently check these two claims: A: 23*18-157=257. B: floor(257/8)=33. Return JSON only with boolean fields claim_a_correct and claim_b_correct.",
+        "ok": true,
+        "output": {
+          "claim_a_correct": true,
+          "claim_b_correct": false
+        },
+        "usage": {
+          "promptTokenCount": 264,
+          "candidatesTokenCount": 79,
+          "thoughtsTokenCount": 57,
+          "totalTokenCount": 343
+        },
+        "estimated_api_cost_usd": 9.384000000000001e-05,
+        "attempts": 1,
+        "latency_ms": 492.56
+      },
+      "reason": "Operational fallback: groq:openai/gpt-oss-20b. gemini-3.6-flash: quota_daily \u2014 gemini-3.6-flash: Daily request quota exhausted (GenerateRequestsPerDayPerProjectPerModel-FreeTier); openrouter:google/gemma-4-26b-a4b-it:free: rate_limit_minute \u2014 Rate limited (HTTP 429)",
+      "recovery_at": null,
+      "status": "fallback available"
+    }
+  }
+}

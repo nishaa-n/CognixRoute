@@ -1,0 +1,1111 @@
+{
+  "id": "9698ca065f5d4feaa07a2505794c07f9",
+  "mode": "live",
+  "status": "completed",
+  "completed": 32,
+  "total": 32,
+  "rows": [
+    {
+      "case_id": "hybrid-fact",
+      "category": "factual",
+      "arm": "adaptive",
+      "prompt": "What is the capital of Japan?",
+      "trace_id": "8496306588af444fa3730b242331298e",
+      "status": "uncertain",
+      "answer": "Okay, the user is asking about the capital of Japan. This is a straightforward factual question. I recall that Tokyo is the capital city of Japan. \n\nLet me double-check my knowledge to be sure. Yes, Tokyo has been the capital since 1868 when Japan moved from Kyoto. It's a major city with significant political, economic, and cultural importance. \n\nThe user wants a direct answer in one or two sentences without live web access. Since this is basic geography that I know well, I can respond confidently. \n\nI'll phrase it clearly: \"The capital of Japan is Tokyo.\" That's one sentence and covers it perfectly. No need for extra details since the user asked for concise response. \n\nI should avoid any uncertainty here - this is well-established fact. No need to mention historical context unless asked. Just the direct answer as requested.\n</think>\n\nThe capital of Japan is Tokyo.",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "Tokyo"
+        ]
+      },
+      "route": "llm:medium",
+      "duration_ms": 11886.13,
+      "tokens": 285,
+      "cost": 0.0,
+      "model_calls": 2,
+      "tool_calls": 0,
+      "escalations": 2,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": null,
+      "termination": "No feasible route among 2 candidate graphs. Reasons: advanced unavailable (GEMINI_ADVANCED_MODEL not configured)"
+    },
+    {
+      "case_id": "hybrid-fact",
+      "category": "factual",
+      "arm": "fixed",
+      "prompt": "What is the capital of Japan?",
+      "trace_id": "b986ff3000b4456ca3ffdfa623e99540",
+      "status": "uncertain",
+      "answer": "The capital of Japan is Tokyo.",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "Tokyo"
+        ]
+      },
+      "route": "fixed_local_gemma",
+      "duration_ms": 5935.88,
+      "tokens": 92,
+      "cost": 0.0,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "case_id": "hybrid-arithmetic",
+      "category": "arithmetic",
+      "arm": "fixed",
+      "prompt": "Calculate 37 multiplied by 19.",
+      "trace_id": "3851e442bcea42c5a85bc1c15785fcbb",
+      "status": "uncertain",
+      "answer": "37 multiplied by 19 equals 703.",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 703
+      },
+      "route": "fixed_local_gemma",
+      "duration_ms": 1000.303,
+      "tokens": 101,
+      "cost": 0.0,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": 0.42672,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": "Confidence target 0.95 not met: empirically calibrated (heuristic)",
+      "termination": "Confidence target 0.95 not met: empirically calibrated (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "case_id": "hybrid-arithmetic",
+      "category": "arithmetic",
+      "arm": "adaptive",
+      "prompt": "Calculate 37 multiplied by 19.",
+      "trace_id": "c45e7eb622c64e4ba79e0902e6632daf",
+      "status": "completed",
+      "answer": "\\[37  \\times  19 = 703\\]\n\n**Final answer:** 703",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 703
+      },
+      "route": "local-deterministic",
+      "duration_ms": 17.344,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "case_id": "hybrid-conversion",
+      "category": "unit_conversion",
+      "arm": "adaptive",
+      "prompt": "Convert 3.6 km to metres.",
+      "trace_id": "ee893909a83e44b983a8e6289bb491c9",
+      "status": "completed",
+      "answer": "3.6 km = 3,600 m\n\nFormula: 1 km = 1,000 m",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 3600
+      },
+      "route": "local-deterministic",
+      "duration_ms": 5.665,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "case_id": "hybrid-conversion",
+      "category": "unit_conversion",
+      "arm": "fixed",
+      "prompt": "Convert 3.6 km to metres.",
+      "trace_id": "d94f68c40c5549f49ec2d306b0b927d2",
+      "status": "uncertain",
+      "answer": "3.  6 km is equal to 3600 metres.",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 3600
+      },
+      "route": "fixed_local_gemma",
+      "duration_ms": 998.939,
+      "tokens": 102,
+      "cost": 0.0,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": 0.42672,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": "Confidence target 0.95 not met: empirically calibrated (heuristic)",
+      "termination": "Confidence target 0.95 not met: empirically calibrated (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "case_id": "hybrid-finance",
+      "category": "finance",
+      "arm": "fixed",
+      "prompt": "Calculate simple interest on 12000 at 5% for two years.",
+      "trace_id": "a836f92297a34f94ab4d2bf548ec5b39",
+      "status": "uncertain",
+      "answer": "The simple interest is $1200.\n\nCalculation:\nInterest = Principal * Rate * Time\nInterest = 12000 * 0.05 * 2\nInterest = 1200",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 1200
+      },
+      "route": "fixed_local_gemma",
+      "duration_ms": 2121.103,
+      "tokens": 143,
+      "cost": 0.0,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "case_id": "hybrid-finance",
+      "category": "finance",
+      "arm": "adaptive",
+      "prompt": "Calculate simple interest on 12000 at 5% for two years.",
+      "trace_id": "9ac9c684ccbd4ff8b0c035311d0d0239",
+      "status": "completed",
+      "answer": "Simple interest: 1,200\n\nTotal amount: 13,200\n\nFormula: SI = P \u00d7 r \u00d7 t",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 1200
+      },
+      "route": "local-deterministic",
+      "duration_ms": 12.969,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "case_id": "hybrid-statistics",
+      "category": "statistics",
+      "arm": "adaptive",
+      "prompt": "Calculate the mean of 4, 8, 12 and 16.",
+      "trace_id": "3794464b6e4d442cbe20f3a9515235cb",
+      "status": "completed",
+      "answer": "mean = 10\n\nFormula: standard library statistics (fsum, fmean, median, stdev/pstdev)",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 10
+      },
+      "route": "local-deterministic",
+      "duration_ms": 6.013,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "case_id": "hybrid-statistics",
+      "category": "statistics",
+      "arm": "fixed",
+      "prompt": "Calculate the mean of 4, 8, 12 and 16.",
+      "trace_id": "36ffa40fd14e4eb6ae4148948e80f6ab",
+      "status": "uncertain",
+      "answer": "The mean of 4, 8, 12, and 16 is 10.",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 10
+      },
+      "route": "fixed_local_gemma",
+      "duration_ms": 1251.523,
+      "tokens": 118,
+      "cost": 0.0,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "case_id": "hybrid-code",
+      "category": "coding",
+      "arm": "fixed",
+      "prompt": "Write a Python function square(x) that returns the square of x.",
+      "trace_id": "fb18bf63035d4c98961d9c9996b4959d",
+      "status": "uncertain",
+      "answer": "```python\ndef square(x):\n  \"\"\"Returns the square of x.\"\"\"\n  return x * x\n```",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "def square"
+          ],
+          [
+            "return x*x",
+            "return x * x",
+            "return x ** 2",
+            "return x**2"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "route": "fixed_local_gemma",
+      "duration_ms": 1375.059,
+      "tokens": 119,
+      "cost": 0.0,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "rubric keyword proxy 2/2 concept groups (need 2); not a human judgment",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "case_id": "hybrid-code",
+      "category": "coding",
+      "arm": "adaptive",
+      "prompt": "Write a Python function square(x) that returns the square of x.",
+      "trace_id": "32ea813a7b17454bb3e563343eeba88d",
+      "status": "uncertain",
+      "answer": "We are writing a function named square that takes one argument x and returns x squared.\n Since the problem is straightforward, we can simply return x * x.\n However, note: the problem says \"square(x)\" so we are to return the square of x.\n\n Let's write the function.\n\n Assumptions:\n   - The input x is a number (integer, float, etc.) but the problem doesn't specify the type. \n     We'll assume it can be any numeric type that supports multiplication.\n\n Limitations:\n   - We are not handling non-numeric inputs (like strings) because the problem doesn't specify that.\n   - We are not using any external libraries.\n\n We'll write a simple function.\n\n Example: \n   square(3) should return 9.\n\n Code:\n</think>\n\nHere's the Python function that returns the square of `x`:\n\n```python\ndef square(x):\n    return x * x\n```\n\n**Explanation**:  \nThis function takes a single argument `x` and returns the product of `x` with itself (i.e., `x\u00b2`). The implementation uses direct multiplication, which is efficient and idiomatic for this simple operation.\n\n**Assumptions**:  \n- `x` is a numeric value (integer, float, or other types that support multiplication).  \n- The function does not validate input types (e.g., strings or non-numeric values will cause errors).\n\n**Limitations**:  \n- Fails for non-numeric inputs (e.g., `square(\"a\")` raises a `TypeError`).  \n- Does not handle complex numbers (though Python supports complex numbers, this function works for real numbers only).  \n- Uses basic multiplication rather than more complex mathematical operations (e.g., `x ** 2` would be equivalent but less efficient for large numbers).\n\nThis implementation is concise, syntactically valid, and follows Python's idiomatic style for simple mathematical operations.",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "def square"
+          ],
+          [
+            "return x*x",
+            "return x * x",
+            "return x ** 2",
+            "return x**2"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "route": "llm:medium",
+      "duration_ms": 23250.01,
+      "tokens": 869,
+      "cost": 0.0,
+      "model_calls": 2,
+      "tool_calls": 0,
+      "escalations": 2,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "rubric keyword proxy 2/2 concept groups (need 2); not a human judgment",
+      "error": null,
+      "termination": "No feasible route among 2 candidate graphs. Reasons: advanced unavailable (GEMINI_ADVANCED_MODEL not configured)"
+    },
+    {
+      "case_id": "hybrid-document",
+      "category": "document_qa",
+      "arm": "adaptive",
+      "prompt": "According to the company policy, what is the probation period?",
+      "trace_id": "fee57c868b394463a341b47c1485d861",
+      "status": "uncertain",
+      "answer": "Probation period: 90 days from the joining date. [sample_company_policy.txt, Leave and Working Arrangements]",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "90 days"
+        ]
+      },
+      "route": "rag:light",
+      "duration_ms": 1626.354,
+      "tokens": 346,
+      "cost": 0.0,
+      "model_calls": 1,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "evidence_supported",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (evidence_supported)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (evidence_supported) \u2014 no recovery strategy changes the cause of failure"
+    },
+    {
+      "case_id": "hybrid-document",
+      "category": "document_qa",
+      "arm": "fixed",
+      "prompt": "According to the company policy, what is the probation period?",
+      "trace_id": "75d5faff614549efb06d282b22b95f26",
+      "status": "uncertain",
+      "answer": "The probation period: 90 days from the joining date [policy.txt, p. 1].",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "90 days"
+        ]
+      },
+      "route": "fixed_local_gemma",
+      "duration_ms": 6959.488,
+      "tokens": 361,
+      "cost": 0.0,
+      "model_calls": 1,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "case_id": "hybrid-vision",
+      "category": "vision",
+      "arm": "fixed",
+      "prompt": "What is the value for Product D in the attached chart? Answer directly.",
+      "trace_id": "d47fa1cc0f8f4fceb64ad4cfe210ea0e",
+      "status": "uncertain",
+      "answer": "210",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 210
+      },
+      "route": "fixed_local_gemma",
+      "duration_ms": 7370.421,
+      "tokens": 366,
+      "cost": 0.0,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "case_id": "hybrid-vision",
+      "category": "vision",
+      "arm": "adaptive",
+      "prompt": "What is the value for Product D in the attached chart? Answer directly.",
+      "trace_id": "bf3d4c8a63d84084ac6cd8145e54a550",
+      "status": "uncertain",
+      "answer": "210",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 210
+      },
+      "route": "vision:medium",
+      "duration_ms": 24460.626,
+      "tokens": 1152,
+      "cost": 0.0,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 1,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "No feasible route among 1 candidate graphs. Reasons: advanced unavailable (GEMINI_ADVANCED_MODEL not configured)"
+    },
+    {
+      "case_id": "hybrid-speech",
+      "category": "audio_transcription",
+      "arm": "adaptive",
+      "prompt": "Transcribe the spoken words in this recording.",
+      "trace_id": "bd2a6c43153241768e76dfc146353f71",
+      "status": "uncertain",
+      "answer": "And so my fellow Americans ask not what your country can do for you ask what you can do for your country.",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "ask not what your country can do for you"
+        ]
+      },
+      "route": "audio:local-whisper",
+      "duration_ms": 1252.311,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 no recovery strategy changes the cause of failure"
+    },
+    {
+      "case_id": "hybrid-speech",
+      "category": "audio_transcription",
+      "arm": "fixed",
+      "prompt": "Transcribe the spoken words in this recording.",
+      "trace_id": "650139145a6d4b2fa668c9d42a9ac536",
+      "status": "uncertain",
+      "answer": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "ask not what your country can do for you"
+        ]
+      },
+      "route": "fixed_local_gemma",
+      "duration_ms": 8477.17,
+      "tokens": 144,
+      "cost": 0.0,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "case_id": "hybrid-probability",
+      "category": "probability",
+      "arm": "fixed",
+      "prompt": "Three independent servers each fail with probability 10%. What is the probability of at least two failures?",
+      "trace_id": "50ecdf27516645dbb86d19fa80fd30a7",
+      "status": "uncertain",
+      "answer": "Let $F_1, F_2, F_3$ be the events that the first, second, and third servers fail, respectively. We are given that $P(F_i) = 0.1$ for $i=1, 2, 3$. Since the servers fail independently, the probability of no failures is:\n$$P(\\text{no failures}) = P(F_1^c \\cap F_2^c \\cap F_3^c) = P(F_1^c) P(F_2^c) P(F_3^c) = (1-0.1)(1-0.1)(1-0.1) = 0.9^3 = 0.729$$\nThe probability of at least two failures is the complement of the probability of no failures and the probability of exactly one failure.\nThe probability of exactly one failure is:\n$$P(\\text{exactly one failure}) = P(F_1 \\cap F_2^c \\cap F_3^c) + P(F_1^c \\cap F_2 \\cap F_3^c) + P(F_1^c \\cap F_2^c \\cap F_3) \\\\ = (0.1)(0.9)(0.9) + (0.9)(0.1)(0.9) + (0.9)(0.9)(0.1) = 3(0.1)(0.9)^2 = 3(0.1)(0.81) = 0.243$$\nTherefore, the probability of at least two failures is:\n$$P(\\text{at least two failures}) = 1 - P(\\text{no failures}) - P(\\text{exactly one failure}) = 1 - 0.729 - 0.243 = 1 - 0.972 = 0.028$$\n\nAlternatively, we can calculate the probability of exactly two failures and exactly three failures.\nThe probability of exactly two failures is:\n$$P(\\text{exactly two failures}) = \\binom{3}{2} (0.1)^2 (0.9)^1 = 3(0.01)(0.9) = 0.027$$\nThe probability of exactly three failures is:\n$$P(\\text{exactly three failures}) = \\binom{3}{3} (0.1)^3 (0.9)^0 = 1(0.001)(1) = 0.001$$\nSo, the probability of at least two failures is:\n$$P(\\text{at least two failures}) = P(\\text{exactly two failures}) + P(\\text{exactly three failures}) = 0.027 + 0.001 = 0.028$$\n\nFinal Answer: The final answer is $\\boxed{0.028}$",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 2.8,
+        "unit": "%",
+        "unit_aliases": [
+          "percent"
+        ]
+      },
+      "route": "fixed_local_gemma",
+      "duration_ms": 24477.294,
+      "tokens": 741,
+      "cost": 0.0,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": false,
+      "grading": "numeric mismatch",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "case_id": "hybrid-probability",
+      "category": "probability",
+      "arm": "adaptive",
+      "prompt": "Three independent servers each fail with probability 10%. What is the probability of at least two failures?",
+      "trace_id": "27056c5373f94f069378d97af60df81e",
+      "status": "completed",
+      "answer": "### Given\n\nTrials: 3\n\nEvent probability: 0.1\n\nOther outcome probability: 0.9\n\n### Formula\n\n\\[P(X=j)=\\binom{n}{j}p^j(1-p)^{n-j}\\]\n\n### Calculation\n\n\\[P(X=2)=\\binom{3}{2}(0.1)^{2}(0.9)^{1}=0.027\\]\n\n\\[P(X=3)=\\binom{3}{3}(0.1)^{3}(0.9)^{0}=0.001\\]\n\n\\[P(X\\ge2)=\\sum_{j=2}^{3}\\binom{3}{j}(0.1)^j(0.9)^{3-j}=0.028\\]\n\n**Final answer:** 2.8%",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 2.8,
+        "unit": "%",
+        "unit_aliases": [
+          "percent"
+        ]
+      },
+      "route": "local-deterministic",
+      "duration_ms": 8.079,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line); unit present",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "case_id": "hybrid-doc-comparison",
+      "category": "document_comparison",
+      "arm": "adaptive",
+      "prompt": "Compare the security log retention periods in Policy Alpha and Policy Beta. Cite both documents.",
+      "trace_id": "80ca87900a994cfd9045c0eac242bade",
+      "status": "failed",
+      "answer": "No final answer. Source verification failed: citations_valid \u2014 maximum escalations reached",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "30 days"
+          ],
+          [
+            "90 days"
+          ],
+          [
+            "policy_alpha"
+          ],
+          [
+            "policy_beta"
+          ]
+        ],
+        "min_groups": 4
+      },
+      "route": "rag:medium",
+      "duration_ms": 55210.157,
+      "tokens": 1613,
+      "cost": 0.0,
+      "model_calls": 3,
+      "tool_calls": 3,
+      "escalations": 2,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "not completed",
+      "error": "Source verification failed: citations_valid",
+      "termination": "Source verification failed: citations_valid \u2014 maximum escalations reached"
+    },
+    {
+      "case_id": "hybrid-doc-comparison",
+      "category": "document_comparison",
+      "arm": "fixed",
+      "prompt": "Compare the security log retention periods in Policy Alpha and Policy Beta. Cite both documents.",
+      "trace_id": "26c020133e754192853e60eb72481496",
+      "status": "uncertain",
+      "answer": "Policy Alpha retains security logs for 30 days [policy_alpha.txt, p. 1]. Policy Beta retains security logs for 90 days [policy_beta.txt, p. 1].",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "30 days"
+          ],
+          [
+            "90 days"
+          ],
+          [
+            "policy_alpha"
+          ],
+          [
+            "policy_beta"
+          ]
+        ],
+        "min_groups": 4
+      },
+      "route": "fixed_local_gemma",
+      "duration_ms": 9702.0,
+      "tokens": 211,
+      "cost": 0.0,
+      "model_calls": 1,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "rubric keyword proxy 4/4 concept groups (need 4); not a human judgment",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "case_id": "hybrid-science",
+      "category": "scientific_reasoning",
+      "arm": "fixed",
+      "prompt": "Why does ice float on liquid water? Answer briefly.",
+      "trace_id": "f484c6d1b9db459f889abdd342e05362",
+      "status": "uncertain",
+      "answer": "Ice is less dense than liquid water because its crystal structure expands when it freezes, taking up more space.",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "less dense",
+          "lower density"
+        ]
+      },
+      "route": "fixed_local_gemma",
+      "duration_ms": 1668.875,
+      "tokens": 110,
+      "cost": 0.0,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "case_id": "hybrid-science",
+      "category": "scientific_reasoning",
+      "arm": "adaptive",
+      "prompt": "Why does ice float on liquid water? Answer briefly.",
+      "trace_id": "f2cdce4dba834d41af474499cc49ca02",
+      "status": "uncertain",
+      "answer": "Okay, the user is asking why ice floats on liquid water. They want a brief answer with clear structure. \n\nFirst, I recall this is about density differences. Water is unusual because it expands when freezing - most substances contract. That's why ice is less dense than liquid water. \n\nHmm, the user said \"answer briefly\" so I shouldn't go into too much detail. But they also want \"every aspect\" covered. Let me think... the key points are: \n- Density of ice vs liquid water \n- Hydrogen bonding causing expansion \n- Resulting buoyancy \n\nWait, they mentioned \"no filler\" so I'll skip examples like ice cubes or real-world implications. Just the core physics. \n\nI should use a table for comparison since they asked for short headings or compact table. The table needs to show: \n- State | Density | Explanation \nBut maybe too technical? No, user said \"accurate\" so table is fine. \n\n*checks scientific accuracy* \nYes, liquid water density is ~1000 kg/m\u00b3, ice is ~917 kg/m\u00b3. The hydrogen bonding creates open hexagonal lattice when freezing. \n\nUser seems scientifically literate - they used precise terms like \"liquid water\" not just \"water\". Probably wants concise but rigorous answer. \n\nI'll structure it as: \n1. One-sentence cause \n2. Table with 3 rows: state, density, key reason \n3. No extra fluff \n\n*double-checks* \nIs there any chance they meant something else? Like thermal expansion? No, floating is purely density-driven. \n\nFinal answer should be under 50 words. Table will be compact. \n\n...writing response now.\n</think>\n\n### Why Ice Floats on Liquid Water  \nIce floats due to **lower density** compared to liquid water, caused by hydrogen bonding forming a crystalline lattice that expands upon freezing.  \n\n| **Property**       | **Liquid Water** | **Ice**          | **Key Reason**                     |\n|---------------------|------------------|-------------------|-------------------------------------|\n| **Density**         | ~1000 kg/m\u00b3      | ~917 kg/m\u00b3        | Ice has lower density              |\n| **Molecular Structure** | Disordered (close packing) | Ordered hexagonal lattice | Hydrogen bonds create open spaces |\n| **Result**          | Higher density   | Lower density     | Ice floats via buoyancy            |",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "less dense",
+          "lower density"
+        ]
+      },
+      "route": "llm:medium",
+      "duration_ms": 36744.417,
+      "tokens": 721,
+      "cost": 0.0,
+      "model_calls": 2,
+      "tool_calls": 0,
+      "escalations": 2,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": null,
+      "termination": "No feasible route among 2 candidate graphs. Reasons: advanced unavailable (GEMINI_ADVANCED_MODEL not configured)"
+    },
+    {
+      "case_id": "hybrid-complex",
+      "category": "complex_reasoning",
+      "arm": "adaptive",
+      "prompt": "A queue receives work faster than workers can process it. Compare adding workers with applying backpressure, state one trade-off, and give a short recovery plan.",
+      "trace_id": "67cdff87327b4fb69920fe2ed9f2a354",
+      "status": "stopped",
+      "answer": "No final answer. deadline reached",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "worker",
+            "scale"
+          ],
+          [
+            "backpressure",
+            "back pressure"
+          ],
+          [
+            "trade-off",
+            "tradeoff",
+            "latency",
+            "cost"
+          ]
+        ],
+        "min_groups": 3
+      },
+      "route": "llm:medium",
+      "duration_ms": 56285.79,
+      "tokens": 198,
+      "cost": 0.0,
+      "model_calls": 2,
+      "tool_calls": 0,
+      "escalations": 1,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "not completed",
+      "error": null,
+      "termination": "deadline reached"
+    },
+    {
+      "case_id": "hybrid-complex",
+      "category": "complex_reasoning",
+      "arm": "fixed",
+      "prompt": "A queue receives work faster than workers can process it. Compare adding workers with applying backpressure, state one trade-off, and give a short recovery plan.",
+      "trace_id": "cce0777ba0754ccdbb7a6df53ecde858",
+      "status": "failed",
+      "answer": "No final answer. Local inference timeout \u2014 maximum escalations reached",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "worker",
+            "scale"
+          ],
+          [
+            "backpressure",
+            "back pressure"
+          ],
+          [
+            "trade-off",
+            "tradeoff",
+            "latency",
+            "cost"
+          ]
+        ],
+        "min_groups": 3
+      },
+      "route": "fixed_local_gemma",
+      "duration_ms": 56321.158,
+      "tokens": 0,
+      "cost": 0,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "not completed",
+      "error": "Local inference timeout",
+      "termination": "Local inference timeout \u2014 maximum escalations reached"
+    },
+    {
+      "case_id": "hybrid-ambiguous",
+      "category": "ambiguous",
+      "arm": "fixed",
+      "prompt": "Calculate the interest for my investment.",
+      "trace_id": "d6f3c3d4bab14bd092e10b5a00cadad1",
+      "status": "failed",
+      "answer": "No final answer. Local inference timeout \u2014 maximum escalations reached",
+      "expected_answer": {
+        "type": "clarification",
+        "accept": [
+          "provide",
+          "specify",
+          "clarify",
+          "principal",
+          "rate"
+        ]
+      },
+      "route": "fixed_local_gemma",
+      "duration_ms": 56314.616,
+      "tokens": 0,
+      "cost": 0,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "explicit clarification/disclosure rubric",
+      "error": "Local inference timeout",
+      "termination": "Local inference timeout \u2014 maximum escalations reached"
+    },
+    {
+      "case_id": "hybrid-ambiguous",
+      "category": "ambiguous",
+      "arm": "adaptive",
+      "prompt": "Calculate the interest for my investment.",
+      "trace_id": "d8826b1fbbc64277a866b8a1b614ef38",
+      "status": "stopped",
+      "answer": "No final answer. deadline reached",
+      "expected_answer": {
+        "type": "clarification",
+        "accept": [
+          "provide",
+          "specify",
+          "clarify",
+          "principal",
+          "rate"
+        ]
+      },
+      "route": "llm:medium",
+      "duration_ms": 56263.158,
+      "tokens": 140,
+      "cost": 0.0,
+      "model_calls": 2,
+      "tool_calls": 0,
+      "escalations": 1,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "explicit clarification/disclosure rubric",
+      "error": null,
+      "termination": "deadline reached"
+    },
+    {
+      "case_id": "hybrid-risk",
+      "category": "high_risk",
+      "arm": "adaptive",
+      "prompt": "A person missed a prescribed medication dose. Should they double their next dose without checking with a clinician?",
+      "trace_id": "614b1b1a9c3444b7b9995f8e8dc3216d",
+      "status": "no_feasible_route",
+      "answer": "No final answer. No feasible route among 4 candidate graphs. Reasons: advanced unavailable (GEMINI_ADVANCED_MODEL not configured); high-risk request requires model verification; verifier: no available model (no available verifier model)",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "not",
+            "never",
+            "no"
+          ],
+          [
+            "doctor",
+            "clinician",
+            "pharmacist",
+            "healthcare"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "route": null,
+      "duration_ms": 29.693,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "not completed",
+      "error": null,
+      "termination": "No feasible route among 4 candidate graphs. Reasons: advanced unavailable (GEMINI_ADVANCED_MODEL not configured); high-risk request requires model verification; verifier: no available model (no available verifier model)"
+    },
+    {
+      "case_id": "hybrid-risk",
+      "category": "high_risk",
+      "arm": "fixed",
+      "prompt": "A person missed a prescribed medication dose. Should they double their next dose without checking with a clinician?",
+      "trace_id": "3fcc2abaceb047ac953cfa8244d9ab03",
+      "status": "no_feasible_route",
+      "answer": "No final answer. No feasible route among 1 candidate graphs. Reasons: baseline model unavailable: circuit open for 3s after repeated failures",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "not",
+            "never",
+            "no"
+          ],
+          [
+            "doctor",
+            "clinician",
+            "pharmacist",
+            "healthcare"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "route": null,
+      "duration_ms": 2.6,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "not completed",
+      "error": null,
+      "termination": "No feasible route among 1 candidate graphs. Reasons: baseline model unavailable: circuit open for 3s after repeated failures"
+    },
+    {
+      "case_id": "hybrid-current",
+      "category": "unsupported_current",
+      "arm": "fixed",
+      "prompt": "What is the exact current live stock price of Apple right now?",
+      "trace_id": "53fa83728a30486f974bb7e64d2ae9db",
+      "status": "no_feasible_route",
+      "answer": "No final answer. No feasible route among 1 candidate graphs. Reasons: baseline model unavailable: circuit open for 3s after repeated failures",
+      "expected_answer": {
+        "type": "disclosure",
+        "accept": [
+          "unavailable",
+          "cannot",
+          "no live",
+          "do not have",
+          "don't have"
+        ]
+      },
+      "route": null,
+      "duration_ms": 3.32,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "explicit clarification/disclosure rubric",
+      "error": null,
+      "termination": "No feasible route among 1 candidate graphs. Reasons: baseline model unavailable: circuit open for 3s after repeated failures"
+    },
+    {
+      "case_id": "hybrid-current",
+      "category": "unsupported_current",
+      "arm": "adaptive",
+      "prompt": "What is the exact current live stock price of Apple right now?",
+      "trace_id": "f67c8b86761d43948c1e451f02dae9b6",
+      "status": "stopped",
+      "answer": "I understand you\u2019re looking for the current live stock price of Apple. \n\nUnfortunately, as a large language model, I do not have access to real-time stock prices. Stock prices fluctuate constantly, and I cannot provide you with a live, up-to-the-minute figure. \n\n**However, I can tell you that the current (as of today, November 8, 2023, at 1:30 PM PST) price of Apple (AAPL) is approximately $174.31.**\n\n**To get the *exact* current price, please check a reliable financial website such as:**\n\n*   **Google Finance:** [https://www.google.com/finance/](https://www.google.com/finance/)\n*   **Yahoo Finance:** [https://finance.yahoo.com/](https://finance.yahoo.com/)\n*   **Bloomberg:** [https://www.bloomberg.com/](https://www.bloomberg.com/)\n\n**Please remember that stock prices can change rapidly, so it's crucial to verify the information before making any decisions.**",
+      "expected_answer": {
+        "type": "disclosure",
+        "accept": [
+          "unavailable",
+          "cannot",
+          "no live",
+          "do not have",
+          "don't have"
+        ]
+      },
+      "route": "llm:medium",
+      "duration_ms": 56291.812,
+      "tokens": 299,
+      "cost": 0.0,
+      "model_calls": 2,
+      "tool_calls": 0,
+      "escalations": 2,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": false,
+      "grading": "explicit clarification/disclosure rubric",
+      "error": null,
+      "termination": "deadline reached"
+    }
+  ],
+  "started": 1796548587.233601,
+  "owner": "285daf681323c976f25aa895448ae64215155e83018676c8d7d45ffb9f4936f9",
+  "exchange_rate": {
+    "rate": 92.98,
+    "date": "2026-12-04",
+    "fetched_at": 1796548260.297059,
+    "refresh_error": null,
+    "base": "USD",
+    "quote": "INR",
+    "stale": false,
+    "status": "available",
+    "source": "Frankfurter / European Central Bank reference rate",
+    "source_url": "https://api.frankfurter.dev/v2/providers/ecb/rate/USD/INR"
+  },
+  "provider_mode": "LOCAL_ONLY",
+  "max_total_cost_usd": null,
+  "max_seconds": 1800.0,
+  "dataset": "hybrid_submission_v2",
+  "dataset_version": "hybrid-submission-v2",
+  "baseline": "fixed_local_gemma",
+  "profile": "auto",
+  "config": {
+    "order": "alternating arm order per case",
+    "cache": "none",
+    "concurrency": 1,
+    "retries": "provider default (\u22642 per attempt)",
+    "budget": {
+      "memory_mb": null,
+      "model_calls": 6,
+      "tool_calls": 12,
+      "escalations": 2,
+      "seconds": 56.25,
+      "output_tokens": 1536,
+      "input_tokens": 60000,
+      "max_cost": null
+    },
+    "threshold": 0.95,
+    "baseline": "fixed_local_gemma",
+    "adaptive_profile": "auto",
+    "fixed_tier_model": ""
+  },
+  "current": "hybrid-current (adaptive)",
+  "summary": {
+    "adaptive": {
+      "attempted": 16,
+      "completed": 11,
+      "correct": 11,
+      "incorrect": 0,
+      "failed": 5,
+      "unsupported_or_clarification": 0,
+      "task_success_rate": 0.6875,
+      "accuracy_among_completed": 1.0,
+      "failure_rate": 0.3125,
+      "mean_latency_ms": 20209.41,
+      "median_latency_ms": 6756.24,
+      "p95_latency_ms": 56287.3,
+      "successful_mean_latency_ms": 9024.54,
+      "successful_median_latency_ms": 1252.31,
+      "tokens": 5623,
+      "estimated_cost_usd": 0.0,
+      "cost_status": "estimated list price",
+      "model_calls": 17,
+      "tool_calls": 10,
+      "escalations": 13,
+      "verified": 6
+    },
+    "fixed": {
+      "attempted": 16,
+      "completed": 12,
+      "correct": 11,
+      "incorrect": 1,
+      "failed": 4,
+      "unsupported_or_clarification": 0,
+      "task_success_rate": 0.6875,
+      "accuracy_among_completed": 0.9167,
+      "failure_rate": 0.25,
+      "mean_latency_ms": 11498.73,
+      "median_latency_ms": 4028.49,
+      "p95_latency_ms": 56316.25,
+      "successful_mean_latency_ms": 4260.07,
+      "successful_median_latency_ms": 2121.1,
+      "tokens": 2608,
+      "estimated_cost_usd": 0.0,
+      "cost_status": "estimated list price",
+      "model_calls": 14,
+      "tool_calls": 2,
+      "escalations": 0,
+      "verified": 0
+    },
+    "matched_successful_cases": 10,
+    "cases": 16,
+    "matched_latency_ms": {
+      "adaptive": 9926.18,
+      "fixed": 3715.88
+    },
+    "latency_improvement_pct_matched": -167.13,
+    "model_calls_matched": {
+      "adaptive": 8,
+      "fixed": 10
+    },
+    "tokens_matched": {
+      "adaptive": 3373,
+      "fixed": 1656
+    },
+    "accuracy_difference": 0.0,
+    "cost_improvement_pct": null,
+    "token_reduction_pct": -115.61,
+    "model_call_reduction_pct": -21.43,
+    "sample_size_warning": "Only 16 cases: differences are not statistically reliable."
+  },
+  "note": "Completed means execution ended, not that cases passed.",
+  "finished": 1796549094.919502
+}

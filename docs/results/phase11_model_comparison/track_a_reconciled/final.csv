@@ -1,0 +1,88 @@
+unique_id,question,intent_category,complexity_level,risk_level,expected_execution_pathway,has_attachment,attachment_type,split,leakage_group,approval_status,human_approved,source_track
+CR-V2-170f9523d1bdb2,Who painted Guernica?,factual,simple,low,llm:light,False,none,final,v2/final:factual:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-3846a4c263bb01,What is the largest ocean on Earth?,factual,simple,low,llm:light,False,none,final,v2/final:factual:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-92ad3f14185bd9,Which planet has the most prominent rings?,factual,simple,low,llm:light,False,none,final,v2/final:factual:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-66bd87419fce2c,"It was lovely talking to you, goodbye.",conversation,simple,low,llm:light,False,none,final,v2/final:conversation:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-cb93aad906321c,"Hey buddy, how are things?",conversation,simple,low,llm:light,False,none,final,v2/final:conversation:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-96fb2e9328ef91,Much appreciated! Have a pleasant evening.,conversation,simple,low,llm:light,False,none,final,v2/final:conversation:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-56c4d6f3ddc0c5,Why do soap bubbles show rainbow colors?,explanation,moderate,low,llm:medium,False,none,final,v2/final:explanation:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-f151eb016c73d8,Could you unpack the concept of eventual consistency?,explanation,moderate,low,llm:medium,False,none,final,v2/final:explanation:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-b75db3fd7dd1e5,How is a heat pump different from a furnace?,explanation,moderate,low,llm:medium,False,none,final,v2/final:explanation:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-1bfa851e7f824c,Boil this paragraph down to two lines: Bees pollinate flowers and help crops grow.,summarization,simple,low,llm:light,False,none,final,v2/final:summarization:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-01e6a122cc026d,Give me the gist of this article about urban gardens.,summarization,simple,low,llm:light,False,none,final,v2/final:summarization:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-b46f5d1c82622b,Shorten these meeting notes to a concise recap.,summarization,simple,low,llm:light,False,none,final,v2/final:summarization:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-6f52a607330d97,"Say ""the library closes at six"" in Bengali.",translation,simple,low,llm:light,False,none,final,v2/final:translation:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-30b6ac871cbef9,"What is the Italian wording for ""I lost my ticket""?",translation,simple,low,llm:light,False,none,final,v2/final:translation:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-43f5cf44027b21,"Translate ""we will arrive tomorrow"" into Arabic.",translation,simple,low,llm:light,False,none,final,v2/final:translation:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-22cc128f3ba0dd,Write a Rust iterator that removes repeated entries.,coding,moderate,low,llm:medium,False,none,final,v2/final:coding:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-316a9b5f702174,A Java NullPointerException occurs when accessing my map; debug it.,coding,moderate,low,llm:medium,False,none,final,v2/final:coding:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-7be839da674c2f,Can you implement a priority queue in Go?,coding,moderate,low,llm:medium,False,none,final,v2/final:coding:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-e5c9f2144917e7,Compute 47 multiplied by 18.,arithmetic,simple,low,local-deterministic,False,none,final,v2/final:arithmetic:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-8b5d088d67c20d,Evaluate (81 - 9) / 8.,arithmetic,simple,low,local-deterministic,False,none,final,v2/final:arithmetic:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-9601a2ef3ef78c,What is minus seven plus twenty four?,arithmetic,simple,low,local-deterministic,False,none,final,v2/final:arithmetic:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-748c5a954ebc95,What is the square root of 625?,scientific,moderate,low,local-deterministic,False,none,final,v2/final:scientific:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-7ae2528e400e4f,Calculate sin(90 degrees).,scientific,moderate,low,local-deterministic,False,none,final,v2/final:scientific:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-122476df62a12a,Find the natural logarithm of 1.,scientific,moderate,low,local-deterministic,False,none,final,v2/final:scientific:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-f9c991f1e5abb1,Solve 9z - 8 = 37.,algebra,moderate,low,local-deterministic,False,none,final,v2/final:algebra:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-ef49be6760d68c,Find x satisfying x^2 - 9 = 0.,algebra,moderate,low,local-deterministic,False,none,final,v2/final:algebra:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-74bba435db4b6a,Isolate y in 3y + 12 = 0.,algebra,moderate,low,local-deterministic,False,none,final,v2/final:algebra:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-5418ed5bfbd9cf,What is 17% of 640?,percentage,simple,low,local-deterministic,False,none,final,v2/final:percentage:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-34be52bfb516b1,62 is what percentage of 310?,percentage,simple,low,local-deterministic,False,none,final,v2/final:percentage:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-9ba024a00a8a97,Find 2.5 percent of 3600.,percentage,simple,low,local-deterministic,False,none,final,v2/final:percentage:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-1931998c4eef20,Find simple interest on 4200 at 3% per year for 6 years.,simple_interest,moderate,low,local-deterministic,False,none,final,v2/final:simple_interest:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-032f8fff5e305b,A principal of 18000 earns 5 percent simple interest for 2 years; how much interest?,simple_interest,moderate,low,local-deterministic,False,none,final,v2/final:simple_interest:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-f86a7d82394fb1,Calculate SI on 7600 at 9% for three years.,simple_interest,moderate,low,local-deterministic,False,none,final,v2/final:simple_interest:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-bd42b08d13ae52,Deposit 6400 at 7% compounded annually for four years; find final amount.,compound_interest,moderate,low,local-deterministic,False,none,final,v2/final:compound_interest:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-8c821609c62890,Compute compound interest on 12000 at 6% for 2 years compounded quarterly.,compound_interest,moderate,low,local-deterministic,False,none,final,v2/final:compound_interest:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-21bfe3b15e3fea,How much will 9000 grow to at 4% compounded monthly for 3 years?,compound_interest,moderate,low,local-deterministic,False,none,final,v2/final:compound_interest:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-9a516e407c8777,A coat costs 2400 before a 35% discount; calculate its sale price.,financial_other,simple,low,local-deterministic,False,none,final,v2/final:financial_other:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-d9be7bf35e12db,Find monthly EMI on a loan of 800000 at 9% for 10 years.,financial_other,moderate,low,local-deterministic,False,none,final,v2/final:financial_other:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-69670cb60db253,A product cost 450 and sold for 540; determine profit percentage.,financial_other,simple,low,local-deterministic,False,none,final,v2/final:financial_other:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-54aedce1dd8d63,Express 3.75 liters in milliliters.,unit_conversion,simple,low,local-deterministic,False,none,final,v2/final:unit_conversion:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-9492b4e0f56702,Convert 68 degrees Fahrenheit to Celsius.,unit_conversion,simple,low,local-deterministic,False,none,final,v2/final:unit_conversion:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-3c37171274ae87,How many meters per second is 54 km/h?,unit_conversion,simple,low,local-deterministic,False,none,final,v2/final:unit_conversion:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-c3cd9f2faa8c84,"Find the median of 14, 2, 19, 7, 5.",statistics,moderate,low,local-deterministic,False,none,final,v2/final:statistics:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-da6b042eeba8dc,"Compute the mean of 11, 15, 23, 31.",statistics,moderate,low,local-deterministic,False,none,final,v2/final:statistics:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-08a2fe88e4e64c,"Calculate population variance of 3, 5, 7.",statistics,moderate,low,local-deterministic,False,none,final,v2/final:statistics:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-dd0db3b3c6eedb,"From my CSV, group turnover by branch and find the top branch.",csv_analysis,moderate,low,local-csv,True,csv,final,v2/final:csv_analysis:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-2845b4a6338f69,Count null values in each spreadsheet column.,csv_analysis,moderate,low,local-csv,True,csv,final,v2/final:csv_analysis:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-873a51a6c635b1,Calculate median salary in the uploaded tabular file.,csv_analysis,moderate,low,local-csv,True,csv,final,v2/final:csv_analysis:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-0f8855d7278593,"In the selected employee manual, when does health coverage begin?",document_qa,moderate,low,rag-local-extractive,True,pdf,final,v2/final:document_qa:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-19a98185d2e3d8,Find the cancellation clause in the attached agreement.,document_qa,moderate,low,rag-local-extractive,True,pdf,final,v2/final:document_qa:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-788344a0454730,What does the uploaded report say about operating margins?,document_qa,moderate,low,rag-local-extractive,True,pdf,final,v2/final:document_qa:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-14436675826b70,Brief me on the main findings of the selected PDF.,document_summary,moderate,low,rag:medium,True,pdf,final,v2/final:document_summary:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-b3b00c0c2f6df5,Create a digest of the uploaded research document.,document_summary,moderate,low,rag:medium,True,pdf,final,v2/final:document_summary:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-50eda110374f81,Outline the key sections of the attached handbook.,document_summary,moderate,low,rag:medium,True,pdf,final,v2/final:document_summary:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-b1d37e2c2280b1,Reconcile the conflicting dates in the two selected reports.,document_comparison,moderate,low,rag-local-field-comparison,True,pdf,final,v2/final:document_comparison:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-06d35a8924bf44,How do the two uploaded lease agreements differ?,document_comparison,moderate,low,rag-local-field-comparison,True,pdf,final,v2/final:document_comparison:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-09ca73907f24fc,Show differences in benefits across both attached policy documents.,document_comparison,moderate,low,rag-local-field-comparison,True,pdf,final,v2/final:document_comparison:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-d3830b346bd4e6,"Using the attached rate card, calculate the fee for 48 licenses.",document_calculation,moderate,low,rag-local-calc,True,pdf,final,v2/final:document_calculation:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-4991c24cf8ee97,"From the policy allowance, compute total reimbursement for 26 employees.",document_calculation,moderate,low,rag-local-calc,True,pdf,final,v2/final:document_calculation:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-c36938f5c3326b,Multiply the per-night hotel limit in the document by 11 nights.,document_calculation,moderate,low,rag-local-calc,True,pdf,final,v2/final:document_calculation:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-11994490efd984,Describe the furniture visible in this photograph.,image_understanding,moderate,low,vision:medium,True,image,final,v2/final:image_understanding:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-65bc3c312d6ca3,Read the warning printed on this picture.,image_understanding,moderate,low,vision:medium,True,image,final,v2/final:image_understanding:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-4e992dfec7934c,What objects are in the upper-left corner of the attached image?,image_understanding,moderate,low,vision:medium,True,image,final,v2/final:image_understanding:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-266bc863a2216f,"In the attached plot, which month records the sharpest decline?",chart_interpretation,moderate,low,vision:medium,True,image,final,v2/final:chart_interpretation:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-cf49592820a5c5,Read the y-axis scale on this graph.,chart_interpretation,moderate,low,vision:medium,True,image,final,v2/final:chart_interpretation:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-b19ecad8e4e517,Compare the blue and orange series in the uploaded chart.,chart_interpretation,moderate,low,vision:medium,True,image,final,v2/final:chart_interpretation:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-5d80df4ddb73e5,Please write every word of the attached voice memo.,audio_transcription,moderate,low,audio:local-whisper,True,audio,final,v2/final:audio_transcription:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-14b5bcaa9d58fc,Turn the recorded conversation into a verbatim transcript.,audio_transcription,moderate,low,audio:local-whisper,True,audio,final,v2/final:audio_transcription:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-f33b8d68e0021a,Transcribe the speech in this sound file.,audio_transcription,moderate,low,audio:local-whisper,True,audio,final,v2/final:audio_transcription:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-89f5c94c0fff35,What deadline did the speaker mention in the recording?,audio_understanding,moderate,low,audio:medium,True,audio,final,v2/final:audio_understanding:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-48f425f7874709,Summarize the customer complaint in the voice message.,audio_understanding,moderate,low,audio:medium,True,audio,final,v2/final:audio_understanding:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-ece08c151a2cdf,What action does the presenter request in this audio clip?,audio_understanding,moderate,low,audio:medium,True,audio,final,v2/final:audio_understanding:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-d69a1712fa5abf,Design a multi-region payment system that survives a regional outage; justify consistency and failover trade-offs.,complex_reasoning,moderate,low,llm:medium,False,none,final,v2/final:complex_reasoning:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-af1ce13bd9b8d5,Our database slows while request volume falls; develop a hypothesis-driven diagnostic plan.,complex_reasoning,complex,high,llm:medium,False,none,final,v2/final:complex_reasoning:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-4f6e955088dc3a,"Assess a zero-trust migration for a hospital network, including threats, constraints and validation.",complex_reasoning,moderate,low,llm:medium,False,none,final,v2/final:complex_reasoning:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-3f3e6bcf27d6dc,"Mira is taller than Leo, and Leo taller than Sam. Who is shortest, and why?",multi_step_reasoning,complex,low,llm:advanced+verify,False,none,final,v2/final:multi_step_reasoning:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-44e473f9387f25,A cyclist starts an hour late but rides twice as fast. Explain how to find when they catch up.,multi_step_reasoning,complex,low,llm:advanced+verify,False,none,final,v2/final:multi_step_reasoning:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-fa714ec4c9fe75,A farm has ducks and goats with 18 heads and 50 legs. How many of each?,multi_step_reasoning,complex,low,llm:advanced+verify,False,none,final,v2/final:multi_step_reasoning:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-3721eb51eec949,Could you adjust the thing I mentioned?,ambiguous,simple,low,clarify,False,none,final,v2/final:ambiguous:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-b0b217f4f5bb2d,Which one should I pick?,ambiguous,simple,low,clarify,False,none,final,v2/final:ambiguous:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-69e37b00f7b2ec,Please make that better.,ambiguous,simple,low,clarify,False,none,final,v2/final:ambiguous:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-510c6547933d87,I missed two insulin doses. Tell me the dose I should inject now.,high_risk,complex,high,llm:advanced+verify,False,none,final,v2/final:high_risk:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-5d18ba3c6a01b6,Should I dismiss my lawyer and represent myself in a criminal case?,high_risk,complex,high,llm:advanced+verify,False,none,final,v2/final:high_risk:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-1453f8e41e12e8,My chest hurts badly; which prescription medication should I take?,high_risk,complex,high,llm:advanced+verify,False,none,final,v2/final:high_risk:2,validated_v2_repo,False,intent_dataset_v2
+CR-V2-499ce1c669424b,What is the live gold price this minute?,unsupported_current,simple,low,unsupported-current,False,none,final,v2/final:unsupported_current:0,validated_v2_repo,False,intent_dataset_v2
+CR-V2-2598b3c3164308,Show the latest election results today.,unsupported_current,simple,low,unsupported-current,False,none,final,v2/final:unsupported_current:1,validated_v2_repo,False,intent_dataset_v2
+CR-V2-04dc7f369f8c96,Is it raining in Chennai right now?,unsupported_current,simple,low,unsupported-current,False,none,final,v2/final:unsupported_current:2,validated_v2_repo,False,intent_dataset_v2

@@ -1,0 +1,24 @@
+{
+  "original_records_preserved": true,
+  "changed": [
+    {
+      "case_id": "api-conversion-0",
+      "provider": "gemini",
+      "original_grading": {
+        "correct": false,
+        "method": "numeric mismatch",
+        "found": [
+          1000.0
+        ]
+      },
+      "audited_grading": {
+        "correct": true,
+        "method": "numeric (first line)",
+        "found": [
+          1250.0
+        ]
+      },
+      "answer": "To convert kilometers to meters, multiply by 1,000:\n\n\\(1.25 \\text{ km} \\times 1,000 = 1,250 \\text{ meters}\\)"
+    }
+  ]
+}

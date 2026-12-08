@@ -1,0 +1,244 @@
+{
+  "removed_training_duplicates": [
+    {
+      "text": "Who discovered carbon?",
+      "intent": "factual",
+      "family": "factual:1",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "Who discovered iron?",
+      "intent": "factual",
+      "family": "factual:1",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "What is the chemical symbol for carbon",
+      "intent": "factual",
+      "family": "factual:4",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "hi there, how are you",
+      "intent": "conversation",
+      "family": "conversation:0",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "Thanks, that was helpful",
+      "intent": "conversation",
+      "family": "conversation:1",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "Can we chat for a bit",
+      "intent": "conversation",
+      "family": "conversation:3",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "please Can we chat for a bit",
+      "intent": "conversation",
+      "family": "conversation:3",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "Explain the differences between a virus and a bacterium",
+      "intent": "explanation",
+      "family": "explanation:3",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "How many rows are in the CSV file",
+      "intent": "csv_analysis",
+      "family": "csv_analysis:3",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "What is the average units in the uploaded data",
+      "intent": "csv_analysis",
+      "family": "csv_analysis:4",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "Which of the two uploaded contracts has the longer notice period",
+      "intent": "document_comparison",
+      "family": "document_comparison:4",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "What objects can you see in this screenshot",
+      "intent": "image_understanding",
+      "family": "image_understanding:2",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "Is there a person in the attached picture",
+      "intent": "image_understanding",
+      "family": "image_understanding:4",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "Is there a person in the uploaded image",
+      "intent": "image_understanding",
+      "family": "image_understanding:4",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "What trend does the attached chart show",
+      "intent": "chart_interpretation",
+      "family": "chart_interpretation:1",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "What is the difference between the highest and lowest bar in this plot?",
+      "intent": "chart_interpretation",
+      "family": "chart_interpretation:4",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "What is the difference between the highest and lowest bar in the attached chart",
+      "intent": "chart_interpretation",
+      "family": "chart_interpretation:4",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "What words are spoken in the attached audio file?",
+      "intent": "audio_transcription",
+      "family": "audio_transcription:4",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "Who is speaking in the attached audio file and what do they want?",
+      "intent": "audio_understanding",
+      "family": "audio_understanding:1",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "Who is speaking in this audio and what do they want?",
+      "intent": "audio_understanding",
+      "family": "audio_understanding:1",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "What is the main point of the attached audio file",
+      "intent": "audio_understanding",
+      "family": "audio_understanding:4",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "Design an architecture for a payment service that handles 10x growth; justify the trade-offs.",
+      "intent": "complex_reasoning",
+      "family": "complex_reasoning:1",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "Design an architecture for a recommendation system that handles 10x growth; justify the trade-offs.",
+      "intent": "complex_reasoning",
+      "family": "complex_reasoning:1",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "A train leaves at 9:00 at 60 km/h and another at 10:00 at 80 km/h on the same track; when does the second catch up",
+      "intent": "multi_step_reasoning",
+      "family": "multi_step_reasoning:0",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "quick question: A train leaves at 9:00 at 60 km/h and another at 10:00 at 80 km/h on the same track; when does the second catch up",
+      "intent": "multi_step_reasoning",
+      "family": "multi_step_reasoning:0",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "hey, A train leaves at 9:00 at 60 km/h and another at 10:00 at 80 km/h on the same track; when does the second catch up",
+      "intent": "multi_step_reasoning",
+      "family": "multi_step_reasoning:0",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "First find the area of a 12 by 8 rectangle, then how many 2 by 2 tiles cover it",
+      "intent": "multi_step_reasoning",
+      "family": "multi_step_reasoning:3",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "Work through this puzzle step by step: a farmer has chickens and cows, 30 heads and 74 legs; how many of each",
+      "intent": "multi_step_reasoning",
+      "family": "multi_step_reasoning:5",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "Can you fix the other one",
+      "intent": "ambiguous",
+      "family": "ambiguous:0",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "What about the other one",
+      "intent": "ambiguous",
+      "family": "ambiguous:1",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "What about it?",
+      "intent": "ambiguous",
+      "family": "ambiguous:1",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "What about this?",
+      "intent": "ambiguous",
+      "family": "ambiguous:1",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "what is today's weather in delhi?",
+      "intent": "unsupported_current",
+      "family": "unsupported_current:0",
+      "split": "train",
+      "synthetic": true
+    },
+    {
+      "text": "What is current news about elections",
+      "intent": "unsupported_current",
+      "family": "unsupported_current:0",
+      "split": "train",
+      "synthetic": true
+    }
+  ],
+  "final_sha256": "701633d23cd135a3c8c544abeefce5f8636ccdcf4229795e58adfa9fb68175ae",
+  "note": "Legacy test unchanged, validation stays separate; no final examples used for CV or temperature fitting."
+}

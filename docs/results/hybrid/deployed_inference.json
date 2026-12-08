@@ -1,0 +1,4157 @@
+[
+  {
+    "evaluation_only": false,
+    "id": "4c76643bc4bc445f9df49557ae2ea202",
+    "engine_version": "3.0",
+    "client_request_id": null,
+    "mode": "live",
+    "document_ids": [],
+    "attachment_ids": [],
+    "prompt": "Three independent servers each have a 10% probability of failure. What is the probability that at least two fail?",
+    "profile": "auto",
+    "baseline": false,
+    "candidate": null,
+    "budget": {
+      "memory_mb": null,
+      "model_calls": 2,
+      "tool_calls": 12,
+      "escalations": 0,
+      "seconds": 50.0,
+      "output_tokens": 1536,
+      "input_tokens": 60000,
+      "max_cost": null
+    },
+    "optimization_weights": {
+      "quality": 0.55,
+      "cost": 0.15,
+      "latency": 0.15,
+      "risk": 0.15
+    },
+    "threshold": 0.95,
+    "status": "completed",
+    "analysis": {
+      "complexity_prediction": null,
+      "intent": "binomial_probability",
+      "operation": "binomial_probability",
+      "secondary_intents": [],
+      "group": "deterministic",
+      "category": "moderate",
+      "complexity": "moderate",
+      "score": 0.32,
+      "risk": "normal",
+      "capabilities": [
+        "math"
+      ],
+      "tools": [
+        "calculator"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "retrieval": false,
+      "verification": "deterministic",
+      "parameters": {
+        "parsed": true,
+        "params": {
+          "n": 3,
+          "k": 2,
+          "p": "1/10",
+          "lower": 2,
+          "upper": 3
+        }
+      },
+      "confidence": 0.99,
+      "source": "rules",
+      "classifier": {
+        "label": "complex_reasoning",
+        "confidence": 0.1342,
+        "top": [
+          [
+            "complex_reasoning",
+            0.1342
+          ],
+          [
+            "document_qa",
+            0.1055
+          ],
+          [
+            "factual",
+            0.0823
+          ],
+          [
+            "multi_step_reasoning",
+            0.0705
+          ],
+          [
+            "algebra",
+            0.0436
+          ],
+          [
+            "percentage",
+            0.0435
+          ]
+        ]
+      },
+      "needs_llm_classification": false,
+      "current_evidence_missing": false,
+      "rationale": "Deterministic parser matched 'binomial_probability'"
+    },
+    "plans": [
+      {
+        "id": "local-deterministic",
+        "family": "local",
+        "nodes": [
+          {
+            "id": "parse",
+            "component": "calculator",
+            "operation": "parse",
+            "dependencies": [],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {
+              "operation_name": "binomial_probability"
+            },
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.458,
+            "usage": {},
+            "cost": null,
+            "input": {
+              "text": "Three independent servers each have a 10% probability of failure. What is the probability that at least two fail?",
+              "operation": "binomial_probability"
+            },
+            "output": {
+              "recognised_operation": "binomial_probability",
+              "params": {
+                "n": 3,
+                "k": 2,
+                "p": "1/10",
+                "lower": 2,
+                "upper": 3
+              }
+            },
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compute",
+            "component": "calculator",
+            "operation": "compute",
+            "dependencies": [
+              "parse"
+            ],
+            "kind": "tool",
+            "provider": "local",
+            "model": null,
+            "params": {
+              "operation_name": "binomial_probability"
+            },
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.114,
+            "usage": {},
+            "cost": null,
+            "input": {
+              "operation": "binomial_probability",
+              "parameters": {
+                "recognised_operation": "binomial_probability",
+                "params": {
+                  "n": 3,
+                  "k": 2,
+                  "p": "1/10",
+                  "lower": 2,
+                  "upper": 3
+                }
+              }
+            },
+            "output": {
+              "operation": "binomial_probability",
+              "params": {
+                "n": 3,
+                "k": 2,
+                "p": "1/10",
+                "lower": 2,
+                "upper": 3
+              },
+              "value": 0.028,
+              "exact_probability": "7/250",
+              "formatted": "2.8%",
+              "formula": "\\[P(X=j)=\\binom{n}{j}p^j(1-p)^{n-j}\\]",
+              "markdown": "### Given\n\nTrials: 3\n\nEvent probability: 0.1\n\nOther outcome probability: 0.9\n\n### Formula\n\n\\[P(X=j)=\\binom{n}{j}p^j(1-p)^{n-j}\\]\n\n### Calculation\n\n\\[P(X=2)=\\binom{3}{2}(0.1)^{2}(0.9)^{1}=0.027\\]\n\n\\[P(X=3)=\\binom{3}{3}(0.1)^{3}(0.9)^{0}=0.001\\]\n\n\\[P(X\\ge2)=\\sum_{j=2}^{3}\\binom{3}{j}(0.1)^j(0.9)^{3-j}=0.028\\]\n\n**Final answer:** 2.8%",
+              "steps": [
+                "Binomial sum computed using exact rational arithmetic."
+              ]
+            },
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "verify",
+            "component": "deterministic-verifier",
+            "operation": "verify_numeric",
+            "dependencies": [
+              "compute"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {
+              "operation_name": "binomial_probability"
+            },
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.044,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": {
+              "result": {
+                "operation": "binomial_probability",
+                "params": {
+                  "n": 3,
+                  "k": 2,
+                  "p": "1/10",
+                  "lower": 2,
+                  "upper": 3
+                },
+                "value": 0.028,
+                "exact_probability": "7/250",
+                "formatted": "2.8%",
+                "formula": "\\[P(X=j)=\\binom{n}{j}p^j(1-p)^{n-j}\\]",
+                "markdown": "### Given\n\nTrials: 3\n\nEvent probability: 0.1\n\nOther outcome probability: 0.9\n\n### Formula\n\n\\[P(X=j)=\\binom{n}{j}p^j(1-p)^{n-j}\\]\n\n### Calculation\n\n\\[P(X=2)=\\binom{3}{2}(0.1)^{2}(0.9)^{1}=0.027\\]\n\n\\[P(X=3)=\\binom{3}{3}(0.1)^{3}(0.9)^{0}=0.001\\]\n\n\\[P(X\\ge2)=\\sum_{j=2}^{3}\\binom{3}{j}(0.1)^j(0.9)^{3-j}=0.028\\]\n\n**Final answer:** 2.8%",
+                "steps": [
+                  "Binomial sum computed using exact rational arithmetic."
+                ]
+              },
+              "verification": {
+                "passed": true,
+                "method": "Independent exact-rational Bernoulli convolution checked against the binomial sum"
+              }
+            },
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "verify"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.022,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": {
+              "answer": "### Given\n\nTrials: 3\n\nEvent probability: 0.1\n\nOther outcome probability: 0.9\n\n### Formula\n\n\\[P(X=j)=\\binom{n}{j}p^j(1-p)^{n-j}\\]\n\n### Calculation\n\n\\[P(X=2)=\\binom{3}{2}(0.1)^{2}(0.9)^{1}=0.027\\]\n\n\\[P(X=3)=\\binom{3}{3}(0.1)^{3}(0.9)^{0}=0.001\\]\n\n\\[P(X\\ge2)=\\sum_{j=2}^{3}\\binom{3}{j}(0.1)^j(0.9)^{3-j}=0.028\\]\n\n**Final answer:** 2.8%",
+              "steps": [
+                "Binomial sum computed using exact rational arithmetic."
+              ],
+              "verification_status": "deterministically_verified",
+              "checks": [
+                "Independent exact-rational Bernoulli convolution checked against the binomial sum"
+              ]
+            },
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.5371,
+        "predicted_latency_ms": 16.0,
+        "expected_quality": 0.9798,
+        "expected_cost": 0.0,
+        "cost_status": "zero external charge (local tools)",
+        "reliability": 0.9919,
+        "model_calls": 0,
+        "tool_calls": 1,
+        "rationale": "local-deterministic: expected quality 0.98 (learned policy (30 obs)), predicted 0.02s, 0 model / 1 tool calls, cost zero external charge (local tools). Utility 0.537 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+        "rejections": [],
+        "not_selected_reason": null,
+        "independent_verifier": null,
+        "learned_performance": {
+          "estimated_from": "validated historical live execution models",
+          "predictions": {
+            "latency_ms": 4.640991281033703,
+            "tokens": 0.11279062148755098,
+            "route_success": 0.9344445233473091
+          },
+          "note": "Small historical sample; these are predictions, not measured request outcomes."
+        }
+      }
+    ],
+    "alternatives": [],
+    "events": [
+      {
+        "event": "analysis",
+        "request_id": "4c76643bc4bc445f9df49557ae2ea202",
+        "elapsed_ms": 11.2,
+        "analysis": {
+          "complexity_prediction": null,
+          "intent": "binomial_probability",
+          "operation": "binomial_probability",
+          "secondary_intents": [],
+          "group": "deterministic",
+          "category": "moderate",
+          "complexity": "moderate",
+          "score": 0.32,
+          "risk": "normal",
+          "capabilities": [
+            "math"
+          ],
+          "tools": [
+            "calculator"
+          ],
+          "modalities": [
+            "text"
+          ],
+          "retrieval": false,
+          "verification": "deterministic",
+          "parameters": {
+            "parsed": true,
+            "params": {
+              "n": 3,
+              "k": 2,
+              "p": "1/10",
+              "lower": 2,
+              "upper": 3
+            }
+          },
+          "confidence": 0.99,
+          "source": "rules",
+          "classifier": {
+            "label": "complex_reasoning",
+            "confidence": 0.1342,
+            "top": [
+              [
+                "complex_reasoning",
+                0.1342
+              ],
+              [
+                "document_qa",
+                0.1055
+              ],
+              [
+                "factual",
+                0.0823
+              ],
+              [
+                "multi_step_reasoning",
+                0.0705
+              ],
+              [
+                "algebra",
+                0.0436
+              ],
+              [
+                "percentage",
+                0.0435
+              ]
+            ]
+          },
+          "needs_llm_classification": false,
+          "current_evidence_missing": false,
+          "rationale": "Deterministic parser matched 'binomial_probability'"
+        }
+      },
+      {
+        "event": "plan",
+        "request_id": "4c76643bc4bc445f9df49557ae2ea202",
+        "elapsed_ms": 16.55,
+        "plan": {
+          "id": "local-deterministic",
+          "family": "local",
+          "nodes": [
+            {
+              "id": "parse",
+              "component": "calculator",
+              "operation": "parse",
+              "dependencies": [],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {
+                "operation_name": "binomial_probability"
+              },
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compute",
+              "component": "calculator",
+              "operation": "compute",
+              "dependencies": [
+                "parse"
+              ],
+              "kind": "tool",
+              "provider": "local",
+              "model": null,
+              "params": {
+                "operation_name": "binomial_probability"
+              },
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "verify",
+              "component": "deterministic-verifier",
+              "operation": "verify_numeric",
+              "dependencies": [
+                "compute"
+              ],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {
+                "operation_name": "binomial_probability"
+              },
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compose",
+              "component": "composer",
+              "operation": "compose",
+              "dependencies": [
+                "verify"
+              ],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {},
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            }
+          ],
+          "score": 0.5371,
+          "predicted_latency_ms": 16.0,
+          "expected_quality": 0.9798,
+          "expected_cost": 0.0,
+          "cost_status": "zero external charge (local tools)",
+          "reliability": 0.9919,
+          "model_calls": 0,
+          "tool_calls": 1,
+          "rationale": "local-deterministic: expected quality 0.98 (learned policy (30 obs)), predicted 0.02s, 0 model / 1 tool calls, cost zero external charge (local tools). Utility 0.537 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+          "rejections": [],
+          "not_selected_reason": null,
+          "independent_verifier": null,
+          "learned_performance": {
+            "estimated_from": "validated historical live execution models",
+            "predictions": {
+              "latency_ms": 4.640991281033703,
+              "tokens": 0.11279062148755098,
+              "route_success": 0.9344445233473091
+            },
+            "note": "Small historical sample; these are predictions, not measured request outcomes."
+          }
+        },
+        "alternatives": [],
+        "attempt": 0
+      },
+      {
+        "event": "node_started",
+        "request_id": "4c76643bc4bc445f9df49557ae2ea202",
+        "elapsed_ms": 17.94,
+        "node": {
+          "id": "parse",
+          "component": "calculator",
+          "operation": "parse",
+          "dependencies": [],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {
+            "operation_name": "binomial_probability"
+          },
+          "status": "running",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_finished",
+        "request_id": "4c76643bc4bc445f9df49557ae2ea202",
+        "elapsed_ms": 18.24,
+        "node": {
+          "id": "parse",
+          "component": "calculator",
+          "operation": "parse",
+          "dependencies": [],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {
+            "operation_name": "binomial_probability"
+          },
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0.458,
+          "usage": {},
+          "cost": null,
+          "input": {
+            "text": "Three independent servers each have a 10% probability of failure. What is the probability that at least two fail?",
+            "operation": "binomial_probability"
+          },
+          "output": {
+            "recognised_operation": "binomial_probability",
+            "params": {
+              "n": 3,
+              "k": 2,
+              "p": "1/10",
+              "lower": 2,
+              "upper": 3
+            }
+          },
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_started",
+        "request_id": "4c76643bc4bc445f9df49557ae2ea202",
+        "elapsed_ms": 18.7,
+        "node": {
+          "id": "compute",
+          "component": "calculator",
+          "operation": "compute",
+          "dependencies": [
+            "parse"
+          ],
+          "kind": "tool",
+          "provider": "local",
+          "model": null,
+          "params": {
+            "operation_name": "binomial_probability"
+          },
+          "status": "running",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_finished",
+        "request_id": "4c76643bc4bc445f9df49557ae2ea202",
+        "elapsed_ms": 18.82,
+        "node": {
+          "id": "compute",
+          "component": "calculator",
+          "operation": "compute",
+          "dependencies": [
+            "parse"
+          ],
+          "kind": "tool",
+          "provider": "local",
+          "model": null,
+          "params": {
+            "operation_name": "binomial_probability"
+          },
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0.114,
+          "usage": {},
+          "cost": null,
+          "input": {
+            "operation": "binomial_probability",
+            "parameters": {
+              "recognised_operation": "binomial_probability",
+              "params": {
+                "n": 3,
+                "k": 2,
+                "p": "1/10",
+                "lower": 2,
+                "upper": 3
+              }
+            }
+          },
+          "output": {
+            "operation": "binomial_probability",
+            "params": {
+              "n": 3,
+              "k": 2,
+              "p": "1/10",
+              "lower": 2,
+              "upper": 3
+            },
+            "value": 0.028,
+            "exact_probability": "7/250",
+            "formatted": "2.8%",
+            "formula": "\\[P(X=j)=\\binom{n}{j}p^j(1-p)^{n-j}\\]",
+            "markdown": "### Given\n\nTrials: 3\n\nEvent probability: 0.1\n\nOther outcome probability: 0.9\n\n### Formula\n\n\\[P(X=j)=\\binom{n}{j}p^j(1-p)^{n-j}\\]\n\n### Calculation\n\n\\[P(X=2)=\\binom{3}{2}(0.1)^{2}(0.9)^{1}=0.027\\]\n\n\\[P(X=3)=\\binom{3}{3}(0.1)^{3}(0.9)^{0}=0.001\\]\n\n\\[P(X\\ge2)=\\sum_{j=2}^{3}\\binom{3}{j}(0.1)^j(0.9)^{3-j}=0.028\\]\n\n**Final answer:** 2.8%",
+            "steps": [
+              "Binomial sum computed using exact rational arithmetic."
+            ]
+          },
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_started",
+        "request_id": "4c76643bc4bc445f9df49557ae2ea202",
+        "elapsed_ms": 18.92,
+        "node": {
+          "id": "verify",
+          "component": "deterministic-verifier",
+          "operation": "verify_numeric",
+          "dependencies": [
+            "compute"
+          ],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {
+            "operation_name": "binomial_probability"
+          },
+          "status": "running",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_finished",
+        "request_id": "4c76643bc4bc445f9df49557ae2ea202",
+        "elapsed_ms": 18.97,
+        "node": {
+          "id": "verify",
+          "component": "deterministic-verifier",
+          "operation": "verify_numeric",
+          "dependencies": [
+            "compute"
+          ],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {
+            "operation_name": "binomial_probability"
+          },
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0.044,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": {
+            "result": {
+              "operation": "binomial_probability",
+              "params": {
+                "n": 3,
+                "k": 2,
+                "p": "1/10",
+                "lower": 2,
+                "upper": 3
+              },
+              "value": 0.028,
+              "exact_probability": "7/250",
+              "formatted": "2.8%",
+              "formula": "\\[P(X=j)=\\binom{n}{j}p^j(1-p)^{n-j}\\]",
+              "markdown": "### Given\n\nTrials: 3\n\nEvent probability: 0.1\n\nOther outcome probability: 0.9\n\n### Formula\n\n\\[P(X=j)=\\binom{n}{j}p^j(1-p)^{n-j}\\]\n\n### Calculation\n\n\\[P(X=2)=\\binom{3}{2}(0.1)^{2}(0.9)^{1}=0.027\\]\n\n\\[P(X=3)=\\binom{3}{3}(0.1)^{3}(0.9)^{0}=0.001\\]\n\n\\[P(X\\ge2)=\\sum_{j=2}^{3}\\binom{3}{j}(0.1)^j(0.9)^{3-j}=0.028\\]\n\n**Final answer:** 2.8%",
+              "steps": [
+                "Binomial sum computed using exact rational arithmetic."
+              ]
+            },
+            "verification": {
+              "passed": true,
+              "method": "Independent exact-rational Bernoulli convolution checked against the binomial sum"
+            }
+          },
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_started",
+        "request_id": "4c76643bc4bc445f9df49557ae2ea202",
+        "elapsed_ms": 19.06,
+        "node": {
+          "id": "compose",
+          "component": "composer",
+          "operation": "compose",
+          "dependencies": [
+            "verify"
+          ],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {},
+          "status": "running",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_finished",
+        "request_id": "4c76643bc4bc445f9df49557ae2ea202",
+        "elapsed_ms": 19.08,
+        "node": {
+          "id": "compose",
+          "component": "composer",
+          "operation": "compose",
+          "dependencies": [
+            "verify"
+          ],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {},
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0.022,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": {
+            "answer": "### Given\n\nTrials: 3\n\nEvent probability: 0.1\n\nOther outcome probability: 0.9\n\n### Formula\n\n\\[P(X=j)=\\binom{n}{j}p^j(1-p)^{n-j}\\]\n\n### Calculation\n\n\\[P(X=2)=\\binom{3}{2}(0.1)^{2}(0.9)^{1}=0.027\\]\n\n\\[P(X=3)=\\binom{3}{3}(0.1)^{3}(0.9)^{0}=0.001\\]\n\n\\[P(X\\ge2)=\\sum_{j=2}^{3}\\binom{3}{j}(0.1)^j(0.9)^{3-j}=0.028\\]\n\n**Final answer:** 2.8%",
+            "steps": [
+              "Binomial sum computed using exact rational arithmetic."
+            ],
+            "verification_status": "deterministically_verified",
+            "checks": [
+              "Independent exact-rational Bernoulli convolution checked against the binomial sum"
+            ]
+          },
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "done",
+        "request_id": "4c76643bc4bc445f9df49557ae2ea202",
+        "elapsed_ms": 20.12,
+        "trace": {
+          "evaluation_only": false,
+          "id": "4c76643bc4bc445f9df49557ae2ea202",
+          "engine_version": "3.0",
+          "client_request_id": null,
+          "mode": "live",
+          "document_ids": [],
+          "attachment_ids": [],
+          "prompt": "Three independent servers each have a 10% probability of failure. What is the probability that at least two fail?",
+          "profile": "auto",
+          "baseline": false,
+          "candidate": null,
+          "budget": {
+            "memory_mb": null,
+            "model_calls": 2,
+            "tool_calls": 12,
+            "escalations": 0,
+            "seconds": 50.0,
+            "output_tokens": 1536,
+            "input_tokens": 60000,
+            "max_cost": null
+          },
+          "optimization_weights": {
+            "quality": 0.55,
+            "cost": 0.15,
+            "latency": 0.15,
+            "risk": 0.15
+          },
+          "threshold": 0.95,
+          "status": "completed",
+          "analysis": {
+            "complexity_prediction": null,
+            "intent": "binomial_probability",
+            "operation": "binomial_probability",
+            "secondary_intents": [],
+            "group": "deterministic",
+            "category": "moderate",
+            "complexity": "moderate",
+            "score": 0.32,
+            "risk": "normal",
+            "capabilities": [
+              "math"
+            ],
+            "tools": [
+              "calculator"
+            ],
+            "modalities": [
+              "text"
+            ],
+            "retrieval": false,
+            "verification": "deterministic",
+            "parameters": {
+              "parsed": true,
+              "params": {
+                "n": 3,
+                "k": 2,
+                "p": "1/10",
+                "lower": 2,
+                "upper": 3
+              }
+            },
+            "confidence": 0.99,
+            "source": "rules",
+            "classifier": {
+              "label": "complex_reasoning",
+              "confidence": 0.1342,
+              "top": [
+                [
+                  "complex_reasoning",
+                  0.1342
+                ],
+                [
+                  "document_qa",
+                  0.1055
+                ],
+                [
+                  "factual",
+                  0.0823
+                ],
+                [
+                  "multi_step_reasoning",
+                  0.0705
+                ],
+                [
+                  "algebra",
+                  0.0436
+                ],
+                [
+                  "percentage",
+                  0.0435
+                ]
+              ]
+            },
+            "needs_llm_classification": false,
+            "current_evidence_missing": false,
+            "rationale": "Deterministic parser matched 'binomial_probability'"
+          },
+          "plans": [
+            {
+              "id": "local-deterministic",
+              "family": "local",
+              "nodes": [
+                {
+                  "id": "parse",
+                  "component": "calculator",
+                  "operation": "parse",
+                  "dependencies": [],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {
+                    "operation_name": "binomial_probability"
+                  },
+                  "status": "completed",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0.458,
+                  "usage": {},
+                  "cost": null,
+                  "input": {
+                    "text": "Three independent servers each have a 10% probability of failure. What is the probability that at least two fail?",
+                    "operation": "binomial_probability"
+                  },
+                  "output": {
+                    "recognised_operation": "binomial_probability",
+                    "params": {
+                      "n": 3,
+                      "k": 2,
+                      "p": "1/10",
+                      "lower": 2,
+                      "upper": 3
+                    }
+                  },
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compute",
+                  "component": "calculator",
+                  "operation": "compute",
+                  "dependencies": [
+                    "parse"
+                  ],
+                  "kind": "tool",
+                  "provider": "local",
+                  "model": null,
+                  "params": {
+                    "operation_name": "binomial_probability"
+                  },
+                  "status": "completed",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0.114,
+                  "usage": {},
+                  "cost": null,
+                  "input": {
+                    "operation": "binomial_probability",
+                    "parameters": {
+                      "recognised_operation": "binomial_probability",
+                      "params": {
+                        "n": 3,
+                        "k": 2,
+                        "p": "1/10",
+                        "lower": 2,
+                        "upper": 3
+                      }
+                    }
+                  },
+                  "output": {
+                    "operation": "binomial_probability",
+                    "params": {
+                      "n": 3,
+                      "k": 2,
+                      "p": "1/10",
+                      "lower": 2,
+                      "upper": 3
+                    },
+                    "value": 0.028,
+                    "exact_probability": "7/250",
+                    "formatted": "2.8%",
+                    "formula": "\\[P(X=j)=\\binom{n}{j}p^j(1-p)^{n-j}\\]",
+                    "markdown": "### Given\n\nTrials: 3\n\nEvent probability: 0.1\n\nOther outcome probability: 0.9\n\n### Formula\n\n\\[P(X=j)=\\binom{n}{j}p^j(1-p)^{n-j}\\]\n\n### Calculation\n\n\\[P(X=2)=\\binom{3}{2}(0.1)^{2}(0.9)^{1}=0.027\\]\n\n\\[P(X=3)=\\binom{3}{3}(0.1)^{3}(0.9)^{0}=0.001\\]\n\n\\[P(X\\ge2)=\\sum_{j=2}^{3}\\binom{3}{j}(0.1)^j(0.9)^{3-j}=0.028\\]\n\n**Final answer:** 2.8%",
+                    "steps": [
+                      "Binomial sum computed using exact rational arithmetic."
+                    ]
+                  },
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "verify",
+                  "component": "deterministic-verifier",
+                  "operation": "verify_numeric",
+                  "dependencies": [
+                    "compute"
+                  ],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {
+                    "operation_name": "binomial_probability"
+                  },
+                  "status": "completed",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0.044,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": {
+                    "result": {
+                      "operation": "binomial_probability",
+                      "params": {
+                        "n": 3,
+                        "k": 2,
+                        "p": "1/10",
+                        "lower": 2,
+                        "upper": 3
+                      },
+                      "value": 0.028,
+                      "exact_probability": "7/250",
+                      "formatted": "2.8%",
+                      "formula": "\\[P(X=j)=\\binom{n}{j}p^j(1-p)^{n-j}\\]",
+                      "markdown": "### Given\n\nTrials: 3\n\nEvent probability: 0.1\n\nOther outcome probability: 0.9\n\n### Formula\n\n\\[P(X=j)=\\binom{n}{j}p^j(1-p)^{n-j}\\]\n\n### Calculation\n\n\\[P(X=2)=\\binom{3}{2}(0.1)^{2}(0.9)^{1}=0.027\\]\n\n\\[P(X=3)=\\binom{3}{3}(0.1)^{3}(0.9)^{0}=0.001\\]\n\n\\[P(X\\ge2)=\\sum_{j=2}^{3}\\binom{3}{j}(0.1)^j(0.9)^{3-j}=0.028\\]\n\n**Final answer:** 2.8%",
+                      "steps": [
+                        "Binomial sum computed using exact rational arithmetic."
+                      ]
+                    },
+                    "verification": {
+                      "passed": true,
+                      "method": "Independent exact-rational Bernoulli convolution checked against the binomial sum"
+                    }
+                  },
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "verify"
+                  ],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "completed",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0.022,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": {
+                    "answer": "### Given\n\nTrials: 3\n\nEvent probability: 0.1\n\nOther outcome probability: 0.9\n\n### Formula\n\n\\[P(X=j)=\\binom{n}{j}p^j(1-p)^{n-j}\\]\n\n### Calculation\n\n\\[P(X=2)=\\binom{3}{2}(0.1)^{2}(0.9)^{1}=0.027\\]\n\n\\[P(X=3)=\\binom{3}{3}(0.1)^{3}(0.9)^{0}=0.001\\]\n\n\\[P(X\\ge2)=\\sum_{j=2}^{3}\\binom{3}{j}(0.1)^j(0.9)^{3-j}=0.028\\]\n\n**Final answer:** 2.8%",
+                    "steps": [
+                      "Binomial sum computed using exact rational arithmetic."
+                    ],
+                    "verification_status": "deterministically_verified",
+                    "checks": [
+                      "Independent exact-rational Bernoulli convolution checked against the binomial sum"
+                    ]
+                  },
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.5371,
+              "predicted_latency_ms": 16.0,
+              "expected_quality": 0.9798,
+              "expected_cost": 0.0,
+              "cost_status": "zero external charge (local tools)",
+              "reliability": 0.9919,
+              "model_calls": 0,
+              "tool_calls": 1,
+              "rationale": "local-deterministic: expected quality 0.98 (learned policy (30 obs)), predicted 0.02s, 0 model / 1 tool calls, cost zero external charge (local tools). Utility 0.537 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+              "rejections": [],
+              "not_selected_reason": null,
+              "independent_verifier": null,
+              "learned_performance": {
+                "estimated_from": "validated historical live execution models",
+                "predictions": {
+                  "latency_ms": 4.640991281033703,
+                  "tokens": 0.11279062148755098,
+                  "route_success": 0.9344445233473091
+                },
+                "note": "Small historical sample; these are predictions, not measured request outcomes."
+              }
+            }
+          ],
+          "alternatives": [],
+          "answer": "### Given\n\nTrials: 3\n\nEvent probability: 0.1\n\nOther outcome probability: 0.9\n\n### Formula\n\n\\[P(X=j)=\\binom{n}{j}p^j(1-p)^{n-j}\\]\n\n### Calculation\n\n\\[P(X=2)=\\binom{3}{2}(0.1)^{2}(0.9)^{1}=0.027\\]\n\n\\[P(X=3)=\\binom{3}{3}(0.1)^{3}(0.9)^{0}=0.001\\]\n\n\\[P(X\\ge2)=\\sum_{j=2}^{3}\\binom{3}{j}(0.1)^j(0.9)^{3-j}=0.028\\]\n\n**Final answer:** 2.8%",
+          "steps": [
+            "Binomial sum computed using exact rational arithmetic."
+          ],
+          "citations": [],
+          "verification": {
+            "status": "deterministically_verified",
+            "checks": [
+              "Independent exact-rational Bernoulli convolution checked against the binomial sum"
+            ]
+          },
+          "confidence": {
+            "score": 1.0,
+            "raw_route_quality": 0.9798,
+            "features": [
+              0.32,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.9798
+            ],
+            "calibrated_probability": null,
+            "kind": "deterministic proof (not a statistical probability)",
+            "status": "deterministically_verified",
+            "verified": true,
+            "category": "high",
+            "calibrated": false,
+            "threshold": 0.95,
+            "meets_requirement": true,
+            "policy": "Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+            "checks": [
+              "Independent exact-rational Bernoulli convolution checked against the binomial sum"
+            ],
+            "uncertainty": []
+          },
+          "model_calls": 0,
+          "provider_attempts": 0,
+          "tool_calls": 1,
+          "tokens": 0,
+          "token_breakdown": {
+            "input": 0,
+            "output": 0,
+            "thinking": 0
+          },
+          "cost": 0.0,
+          "cost_status": "zero external API charge (local tools only)",
+          "cost_by_model": {},
+          "models_used": [],
+          "tools_used": [
+            "calculator"
+          ],
+          "duration_ms": 20.101,
+          "timing": {
+            "planner_ms": 14.71,
+            "model_ms": 0,
+            "tool_ms": 0.59,
+            "retrieval_ms": 0,
+            "verification_ms": 0.04,
+            "escalation_ms": 0
+          },
+          "escalations": 0,
+          "escalation_log": [],
+          "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+          "error": null,
+          "simulated": false,
+          "provider_mode": "LOCAL_ONLY",
+          "successful": true
+        }
+      }
+    ],
+    "answer": "### Given\n\nTrials: 3\n\nEvent probability: 0.1\n\nOther outcome probability: 0.9\n\n### Formula\n\n\\[P(X=j)=\\binom{n}{j}p^j(1-p)^{n-j}\\]\n\n### Calculation\n\n\\[P(X=2)=\\binom{3}{2}(0.1)^{2}(0.9)^{1}=0.027\\]\n\n\\[P(X=3)=\\binom{3}{3}(0.1)^{3}(0.9)^{0}=0.001\\]\n\n\\[P(X\\ge2)=\\sum_{j=2}^{3}\\binom{3}{j}(0.1)^j(0.9)^{3-j}=0.028\\]\n\n**Final answer:** 2.8%",
+    "steps": [
+      "Binomial sum computed using exact rational arithmetic."
+    ],
+    "citations": [],
+    "verification": {
+      "status": "deterministically_verified",
+      "checks": [
+        "Independent exact-rational Bernoulli convolution checked against the binomial sum"
+      ]
+    },
+    "confidence": {
+      "score": 1.0,
+      "raw_route_quality": 0.9798,
+      "features": [
+        0.32,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.9798
+      ],
+      "calibrated_probability": null,
+      "kind": "deterministic proof (not a statistical probability)",
+      "status": "deterministically_verified",
+      "verified": true,
+      "category": "high",
+      "calibrated": false,
+      "threshold": 0.95,
+      "meets_requirement": true,
+      "policy": "Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+      "checks": [
+        "Independent exact-rational Bernoulli convolution checked against the binomial sum"
+      ],
+      "uncertainty": []
+    },
+    "model_calls": 0,
+    "provider_attempts": 0,
+    "tool_calls": 1,
+    "tokens": 0,
+    "token_breakdown": {
+      "input": 0,
+      "output": 0,
+      "thinking": 0
+    },
+    "cost": 0.0,
+    "cost_status": "zero external API charge (local tools only)",
+    "cost_by_model": {},
+    "models_used": [],
+    "tools_used": [
+      "calculator"
+    ],
+    "duration_ms": 20.101,
+    "timing": {
+      "planner_ms": 14.71,
+      "model_ms": 0,
+      "tool_ms": 0.59,
+      "retrieval_ms": 0,
+      "verification_ms": 0.04,
+      "escalation_ms": 0
+    },
+    "escalations": 0,
+    "escalation_log": [],
+    "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+    "error": null,
+    "simulated": false,
+    "provider_mode": "LOCAL_ONLY",
+    "successful": true,
+    "created": "2026-12-06 10:17:36",
+    "legacy": false
+  },
+  {
+    "evaluation_only": false,
+    "id": "a1a59a1899724c2aab3a892ca1b2d715",
+    "engine_version": "3.0",
+    "client_request_id": null,
+    "mode": "live",
+    "document_ids": [],
+    "attachment_ids": [],
+    "prompt": "Calculate the interest for my investment.",
+    "profile": "auto",
+    "baseline": false,
+    "candidate": null,
+    "budget": {
+      "memory_mb": null,
+      "model_calls": 2,
+      "tool_calls": 12,
+      "escalations": 0,
+      "seconds": 50.0,
+      "output_tokens": 1536,
+      "input_tokens": 60000,
+      "max_cost": null
+    },
+    "optimization_weights": {
+      "quality": 0.55,
+      "cost": 0.15,
+      "latency": 0.15,
+      "risk": 0.15
+    },
+    "threshold": 0.95,
+    "status": "needs_clarification",
+    "analysis": {
+      "complexity_prediction": null,
+      "intent": "ambiguous",
+      "operation": "ambiguous",
+      "secondary_intents": [],
+      "group": "simple_text",
+      "category": "simple",
+      "complexity": "simple",
+      "score": 0.23,
+      "risk": "normal",
+      "capabilities": [
+        "generation"
+      ],
+      "tools": [],
+      "modalities": [
+        "text"
+      ],
+      "retrieval": false,
+      "verification": "proportionate",
+      "parameters": {
+        "missing_parameters": [
+          "principal",
+          "annual interest rate",
+          "duration"
+        ]
+      },
+      "confidence": 0.99,
+      "source": "rules",
+      "classifier": {
+        "label": "simple_interest",
+        "confidence": 0.6843,
+        "top": [
+          [
+            "simple_interest",
+            0.6843
+          ],
+          [
+            "high_risk",
+            0.0627
+          ],
+          [
+            "document_calculation",
+            0.0279
+          ],
+          [
+            "statistics",
+            0.0252
+          ],
+          [
+            "csv_analysis",
+            0.0216
+          ],
+          [
+            "arithmetic",
+            0.0189
+          ]
+        ]
+      },
+      "needs_llm_classification": false,
+      "current_evidence_missing": false,
+      "rationale": "Interest calculation has no essential numeric parameters; ask for values instead of generating them"
+    },
+    "plans": [
+      {
+        "id": "clarify",
+        "family": "local",
+        "nodes": [
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "clarify",
+            "dependencies": [],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.019,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": {
+              "answer": "Please provide the principal, annual interest rate, duration before I calculate the interest.",
+              "steps": [],
+              "verification_status": "unverified",
+              "checks": []
+            },
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.38485,
+        "predicted_latency_ms": 4.0,
+        "expected_quality": 0.7,
+        "expected_cost": 0.0,
+        "cost_status": "zero external charge (local tools)",
+        "reliability": 1.0,
+        "model_calls": 0,
+        "tool_calls": 0,
+        "rationale": "clarify: expected quality 0.70 (prior), predicted 0.00s, 0 model / 0 tool calls, cost zero external charge (local tools). Utility 0.385 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+        "rejections": [],
+        "not_selected_reason": null,
+        "independent_verifier": null,
+        "learned_performance": {
+          "estimated_from": "validated historical live execution models",
+          "predictions": {
+            "latency_ms": 4.63880573955288,
+            "tokens": 0.11344633122645026,
+            "route_success": 0.934371471170572
+          },
+          "note": "Small historical sample; these are predictions, not measured request outcomes."
+        }
+      }
+    ],
+    "alternatives": [],
+    "events": [
+      {
+        "event": "analysis",
+        "request_id": "a1a59a1899724c2aab3a892ca1b2d715",
+        "elapsed_ms": 14.43,
+        "analysis": {
+          "complexity_prediction": null,
+          "intent": "ambiguous",
+          "operation": "ambiguous",
+          "secondary_intents": [],
+          "group": "simple_text",
+          "category": "simple",
+          "complexity": "simple",
+          "score": 0.23,
+          "risk": "normal",
+          "capabilities": [
+            "generation"
+          ],
+          "tools": [],
+          "modalities": [
+            "text"
+          ],
+          "retrieval": false,
+          "verification": "proportionate",
+          "parameters": {
+            "missing_parameters": [
+              "principal",
+              "annual interest rate",
+              "duration"
+            ]
+          },
+          "confidence": 0.99,
+          "source": "rules",
+          "classifier": {
+            "label": "simple_interest",
+            "confidence": 0.6843,
+            "top": [
+              [
+                "simple_interest",
+                0.6843
+              ],
+              [
+                "high_risk",
+                0.0627
+              ],
+              [
+                "document_calculation",
+                0.0279
+              ],
+              [
+                "statistics",
+                0.0252
+              ],
+              [
+                "csv_analysis",
+                0.0216
+              ],
+              [
+                "arithmetic",
+                0.0189
+              ]
+            ]
+          },
+          "needs_llm_classification": false,
+          "current_evidence_missing": false,
+          "rationale": "Interest calculation has no essential numeric parameters; ask for values instead of generating them"
+        }
+      },
+      {
+        "event": "plan",
+        "request_id": "a1a59a1899724c2aab3a892ca1b2d715",
+        "elapsed_ms": 15.41,
+        "plan": {
+          "id": "clarify",
+          "family": "local",
+          "nodes": [
+            {
+              "id": "compose",
+              "component": "composer",
+              "operation": "clarify",
+              "dependencies": [],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {},
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            }
+          ],
+          "score": 0.38485,
+          "predicted_latency_ms": 4.0,
+          "expected_quality": 0.7,
+          "expected_cost": 0.0,
+          "cost_status": "zero external charge (local tools)",
+          "reliability": 1.0,
+          "model_calls": 0,
+          "tool_calls": 0,
+          "rationale": "clarify: expected quality 0.70 (prior), predicted 0.00s, 0 model / 0 tool calls, cost zero external charge (local tools). Utility 0.385 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+          "rejections": [],
+          "not_selected_reason": null,
+          "independent_verifier": null,
+          "learned_performance": {
+            "estimated_from": "validated historical live execution models",
+            "predictions": {
+              "latency_ms": 4.63880573955288,
+              "tokens": 0.11344633122645026,
+              "route_success": 0.934371471170572
+            },
+            "note": "Small historical sample; these are predictions, not measured request outcomes."
+          }
+        },
+        "alternatives": [],
+        "attempt": 0
+      },
+      {
+        "event": "node_started",
+        "request_id": "a1a59a1899724c2aab3a892ca1b2d715",
+        "elapsed_ms": 15.89,
+        "node": {
+          "id": "compose",
+          "component": "composer",
+          "operation": "clarify",
+          "dependencies": [],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {},
+          "status": "running",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_finished",
+        "request_id": "a1a59a1899724c2aab3a892ca1b2d715",
+        "elapsed_ms": 15.9,
+        "node": {
+          "id": "compose",
+          "component": "composer",
+          "operation": "clarify",
+          "dependencies": [],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {},
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0.019,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": {
+            "answer": "Please provide the principal, annual interest rate, duration before I calculate the interest.",
+            "steps": [],
+            "verification_status": "unverified",
+            "checks": []
+          },
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "done",
+        "request_id": "a1a59a1899724c2aab3a892ca1b2d715",
+        "elapsed_ms": 16.35,
+        "trace": {
+          "evaluation_only": false,
+          "id": "a1a59a1899724c2aab3a892ca1b2d715",
+          "engine_version": "3.0",
+          "client_request_id": null,
+          "mode": "live",
+          "document_ids": [],
+          "attachment_ids": [],
+          "prompt": "Calculate the interest for my investment.",
+          "profile": "auto",
+          "baseline": false,
+          "candidate": null,
+          "budget": {
+            "memory_mb": null,
+            "model_calls": 2,
+            "tool_calls": 12,
+            "escalations": 0,
+            "seconds": 50.0,
+            "output_tokens": 1536,
+            "input_tokens": 60000,
+            "max_cost": null
+          },
+          "optimization_weights": {
+            "quality": 0.55,
+            "cost": 0.15,
+            "latency": 0.15,
+            "risk": 0.15
+          },
+          "threshold": 0.95,
+          "status": "needs_clarification",
+          "analysis": {
+            "complexity_prediction": null,
+            "intent": "ambiguous",
+            "operation": "ambiguous",
+            "secondary_intents": [],
+            "group": "simple_text",
+            "category": "simple",
+            "complexity": "simple",
+            "score": 0.23,
+            "risk": "normal",
+            "capabilities": [
+              "generation"
+            ],
+            "tools": [],
+            "modalities": [
+              "text"
+            ],
+            "retrieval": false,
+            "verification": "proportionate",
+            "parameters": {
+              "missing_parameters": [
+                "principal",
+                "annual interest rate",
+                "duration"
+              ]
+            },
+            "confidence": 0.99,
+            "source": "rules",
+            "classifier": {
+              "label": "simple_interest",
+              "confidence": 0.6843,
+              "top": [
+                [
+                  "simple_interest",
+                  0.6843
+                ],
+                [
+                  "high_risk",
+                  0.0627
+                ],
+                [
+                  "document_calculation",
+                  0.0279
+                ],
+                [
+                  "statistics",
+                  0.0252
+                ],
+                [
+                  "csv_analysis",
+                  0.0216
+                ],
+                [
+                  "arithmetic",
+                  0.0189
+                ]
+              ]
+            },
+            "needs_llm_classification": false,
+            "current_evidence_missing": false,
+            "rationale": "Interest calculation has no essential numeric parameters; ask for values instead of generating them"
+          },
+          "plans": [
+            {
+              "id": "clarify",
+              "family": "local",
+              "nodes": [
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "clarify",
+                  "dependencies": [],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "completed",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0.019,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": {
+                    "answer": "Please provide the principal, annual interest rate, duration before I calculate the interest.",
+                    "steps": [],
+                    "verification_status": "unverified",
+                    "checks": []
+                  },
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.38485,
+              "predicted_latency_ms": 4.0,
+              "expected_quality": 0.7,
+              "expected_cost": 0.0,
+              "cost_status": "zero external charge (local tools)",
+              "reliability": 1.0,
+              "model_calls": 0,
+              "tool_calls": 0,
+              "rationale": "clarify: expected quality 0.70 (prior), predicted 0.00s, 0 model / 0 tool calls, cost zero external charge (local tools). Utility 0.385 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+              "rejections": [],
+              "not_selected_reason": null,
+              "independent_verifier": null,
+              "learned_performance": {
+                "estimated_from": "validated historical live execution models",
+                "predictions": {
+                  "latency_ms": 4.63880573955288,
+                  "tokens": 0.11344633122645026,
+                  "route_success": 0.934371471170572
+                },
+                "note": "Small historical sample; these are predictions, not measured request outcomes."
+              }
+            }
+          ],
+          "alternatives": [],
+          "answer": "Please provide the principal, annual interest rate, duration before I calculate the interest.",
+          "steps": [],
+          "citations": [],
+          "verification": {
+            "status": "unverified",
+            "checks": []
+          },
+          "confidence": {
+            "score": null,
+            "raw_route_quality": 0.7,
+            "features": [
+              0.23,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.7
+            ],
+            "calibrated_probability": null,
+            "kind": "uncalibrated; probability unavailable",
+            "status": "unverified",
+            "verified": false,
+            "category": "unavailable",
+            "calibrated": false,
+            "threshold": 0.95,
+            "meets_requirement": false,
+            "policy": "Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+            "checks": [],
+            "uncertainty": [
+              "Insufficient validated calibration data; no numerical correctness probability is claimed"
+            ]
+          },
+          "model_calls": 0,
+          "provider_attempts": 0,
+          "tool_calls": 0,
+          "tokens": 0,
+          "token_breakdown": {
+            "input": 0,
+            "output": 0,
+            "thinking": 0
+          },
+          "cost": 0.0,
+          "cost_status": "zero external API charge (local tools only)",
+          "cost_by_model": {},
+          "models_used": [],
+          "tools_used": [],
+          "duration_ms": 16.346,
+          "timing": {
+            "planner_ms": 14.84,
+            "model_ms": 0,
+            "tool_ms": 0.02,
+            "retrieval_ms": 0,
+            "verification_ms": 0,
+            "escalation_ms": 0
+          },
+          "escalations": 0,
+          "escalation_log": [],
+          "termination": "Essential input parameters are missing",
+          "error": null,
+          "simulated": false,
+          "provider_mode": "LOCAL_ONLY",
+          "successful": false
+        }
+      }
+    ],
+    "answer": "Please provide the principal, annual interest rate, duration before I calculate the interest.",
+    "steps": [],
+    "citations": [],
+    "verification": {
+      "status": "unverified",
+      "checks": []
+    },
+    "confidence": {
+      "score": null,
+      "raw_route_quality": 0.7,
+      "features": [
+        0.23,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.7
+      ],
+      "calibrated_probability": null,
+      "kind": "uncalibrated; probability unavailable",
+      "status": "unverified",
+      "verified": false,
+      "category": "unavailable",
+      "calibrated": false,
+      "threshold": 0.95,
+      "meets_requirement": false,
+      "policy": "Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+      "checks": [],
+      "uncertainty": [
+        "Insufficient validated calibration data; no numerical correctness probability is claimed"
+      ]
+    },
+    "model_calls": 0,
+    "provider_attempts": 0,
+    "tool_calls": 0,
+    "tokens": 0,
+    "token_breakdown": {
+      "input": 0,
+      "output": 0,
+      "thinking": 0
+    },
+    "cost": 0.0,
+    "cost_status": "zero external API charge (local tools only)",
+    "cost_by_model": {},
+    "models_used": [],
+    "tools_used": [],
+    "duration_ms": 16.346,
+    "timing": {
+      "planner_ms": 14.84,
+      "model_ms": 0,
+      "tool_ms": 0.02,
+      "retrieval_ms": 0,
+      "verification_ms": 0,
+      "escalation_ms": 0
+    },
+    "escalations": 0,
+    "escalation_log": [],
+    "termination": "Essential input parameters are missing",
+    "error": null,
+    "simulated": false,
+    "provider_mode": "LOCAL_ONLY",
+    "successful": false,
+    "created": "2026-12-06 10:17:36",
+    "legacy": false
+  },
+  {
+    "evaluation_only": false,
+    "id": "1b79c37e858f43b492e485e1faa9242b",
+    "engine_version": "3.0",
+    "client_request_id": null,
+    "mode": "live",
+    "document_ids": [],
+    "attachment_ids": [],
+    "prompt": "What is the capital of Japan?",
+    "profile": "auto",
+    "baseline": false,
+    "candidate": null,
+    "budget": {
+      "memory_mb": null,
+      "model_calls": 2,
+      "tool_calls": 12,
+      "escalations": 0,
+      "seconds": 50.0,
+      "output_tokens": 1536,
+      "input_tokens": 60000,
+      "max_cost": null
+    },
+    "optimization_weights": {
+      "quality": 0.55,
+      "cost": 0.15,
+      "latency": 0.15,
+      "risk": 0.15
+    },
+    "threshold": 0.95,
+    "status": "uncertain",
+    "analysis": {
+      "complexity_prediction": {
+        "label": "simple",
+        "confidence": 0.6018,
+        "top": [
+          [
+            "simple",
+            0.6018
+          ],
+          [
+            "moderate",
+            0.3952
+          ],
+          [
+            "complex",
+            0.003
+          ]
+        ]
+      },
+      "intent": "factual",
+      "operation": "factual",
+      "secondary_intents": [],
+      "group": "simple_text",
+      "category": "simple",
+      "complexity": "simple",
+      "score": 0.13,
+      "risk": "normal",
+      "capabilities": [
+        "generation"
+      ],
+      "tools": [],
+      "modalities": [
+        "text"
+      ],
+      "retrieval": false,
+      "verification": "proportionate",
+      "parameters": {},
+      "confidence": 0.9994,
+      "source": "classifier",
+      "classifier": {
+        "label": "factual",
+        "confidence": 0.9994,
+        "top": [
+          [
+            "factual",
+            0.9994
+          ],
+          [
+            "translation",
+            0.0
+          ],
+          [
+            "unsupported_current",
+            0.0
+          ],
+          [
+            "document_qa",
+            0.0
+          ],
+          [
+            "statistics",
+            0.0
+          ],
+          [
+            "chart_interpretation",
+            0.0
+          ]
+        ]
+      },
+      "needs_llm_classification": false,
+      "current_evidence_missing": false,
+      "rationale": "Trained classifier: factual (p=1.00)"
+    },
+    "plans": [
+      {
+        "id": "llm:light",
+        "family": "llm:light",
+        "nodes": [
+          {
+            "id": "synthesis",
+            "component": "light",
+            "operation": "synthesize",
+            "dependencies": [],
+            "kind": "model",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "params": {
+              "purpose": "factual"
+            },
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 1,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 851.935,
+            "usage": {
+              "promptTokenCount": 300,
+              "candidatesTokenCount": 7,
+              "totalTokenCount": 307,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 300
+                }
+              ],
+              "serviceTier": "standard"
+            },
+            "cost": 8.55e-05,
+            "input": null,
+            "output": {
+              "text": "The capital of Japan is Tokyo.",
+              "model": "gemini-3.1-flash-lite",
+              "finish_reason": "STOP"
+            },
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "synthesis"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "completed",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0.123,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": {
+              "answer": "The capital of Japan is Tokyo.",
+              "steps": [],
+              "verification_status": "heuristic",
+              "checks": []
+            },
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.42937,
+        "predicted_latency_ms": 1062.9,
+        "expected_quality": 0.86,
+        "expected_cost": 0.00027175,
+        "cost_status": "estimated list price",
+        "reliability": 1.0,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "rationale": "llm:light: expected quality 0.86 (prior), predicted 1.06s, 1 model / 0 tool calls, cost estimated list price. Utility 0.429 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+        "rejections": [],
+        "not_selected_reason": null,
+        "independent_verifier": null,
+        "learned_performance": {
+          "estimated_from": "validated historical live execution models",
+          "predictions": {
+            "latency_ms": 2388.5145963935674,
+            "tokens": 372.6392994038987,
+            "route_success": 0.9536216484366468
+          },
+          "note": "Small historical sample; these are predictions, not measured request outcomes."
+        }
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "llm:medium",
+        "family": "llm:medium",
+        "nodes": [
+          {
+            "id": "synthesis",
+            "component": "medium",
+            "operation": "synthesize",
+            "dependencies": [],
+            "kind": "model",
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "params": {
+              "purpose": "factual"
+            },
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "synthesis"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.41927,
+        "predicted_latency_ms": 2204.0,
+        "expected_quality": 0.89,
+        "expected_cost": 0.0004381,
+        "cost_status": "estimated list price",
+        "reliability": 1.0,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "rationale": "llm:medium: expected quality 0.89 (prior), predicted 2.20s, 1 model / 0 tool calls, cost estimated list price. Utility 0.419 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+        "rejections": [],
+        "not_selected_reason": "lower utility: slower, more expensive",
+        "independent_verifier": null,
+        "learned_performance": {
+          "estimated_from": "validated historical live execution models",
+          "predictions": {
+            "latency_ms": 4431.94193581908,
+            "tokens": 364.6739589990939,
+            "route_success": 0.9560102012120719
+          },
+          "note": "Small historical sample; these are predictions, not measured request outcomes."
+        }
+      },
+      {
+        "id": "llm:advanced",
+        "family": "llm:advanced",
+        "nodes": [
+          {
+            "id": "synthesis",
+            "component": "advanced",
+            "operation": "synthesize",
+            "dependencies": [],
+            "kind": "model",
+            "provider": "gemini",
+            "model": "gemini-3.6-flash",
+            "params": {
+              "purpose": "factual"
+            },
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "synthesis"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.35289,
+        "predicted_latency_ms": 1385.1,
+        "expected_quality": 0.92,
+        "expected_cost": 0.0013905,
+        "cost_status": "estimated list price",
+        "reliability": 0.7778,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "rationale": "llm:advanced: expected quality 0.92 (prior), predicted 1.39s, 1 model / 0 tool calls, cost estimated list price. Utility 0.353 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+        "rejections": [],
+        "not_selected_reason": "lower utility: slower, more expensive, less reliable",
+        "independent_verifier": null,
+        "learned_performance": {}
+      },
+      {
+        "id": "llm:advanced+verify",
+        "family": "llm:advanced+v",
+        "nodes": [
+          {
+            "id": "synthesis",
+            "component": "advanced",
+            "operation": "synthesize",
+            "dependencies": [],
+            "kind": "model",
+            "provider": "gemini",
+            "model": "gemini-3.6-flash",
+            "params": {
+              "purpose": "factual"
+            },
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "verification",
+            "component": "verifier",
+            "operation": "verify_model",
+            "dependencies": [
+              "synthesis"
+            ],
+            "kind": "model",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "params": {},
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "verification"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.33795,
+        "predicted_latency_ms": 2444.0,
+        "expected_quality": 0.96,
+        "expected_cost": 0.00176225,
+        "cost_status": "estimated list price",
+        "reliability": 0.7778,
+        "model_calls": 2,
+        "tool_calls": 0,
+        "rationale": "llm:advanced+verify: expected quality 0.96 (prior), predicted 2.44s, 2 model / 0 tool calls, cost estimated list price. Utility 0.338 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: configured verifier.",
+        "rejections": [],
+        "not_selected_reason": "lower utility: slower, more expensive, less reliable",
+        "independent_verifier": true,
+        "learned_performance": {}
+      },
+      {
+        "id": "llm:light+verify",
+        "family": "llm:light+v",
+        "nodes": [
+          {
+            "id": "synthesis",
+            "component": "light",
+            "operation": "synthesize",
+            "dependencies": [],
+            "kind": "model",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "params": {
+              "purpose": "factual"
+            },
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "verification",
+            "component": "verifier",
+            "operation": "verify_model",
+            "dependencies": [
+              "synthesis"
+            ],
+            "kind": "model",
+            "provider": "gemini",
+            "model": "gemini-3.6-flash",
+            "params": {},
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "verification"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.27708,
+        "predicted_latency_ms": 2444.0,
+        "expected_quality": 0.9,
+        "expected_cost": 0.00220225,
+        "cost_status": "estimated list price",
+        "reliability": 0.7778,
+        "model_calls": 2,
+        "tool_calls": 0,
+        "rationale": "llm:light+verify: expected quality 0.90 (prior), predicted 2.44s, 2 model / 0 tool calls, cost estimated list price. Utility 0.277 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: configured verifier.",
+        "rejections": [],
+        "not_selected_reason": "lower utility: slower, more expensive, less reliable",
+        "independent_verifier": true,
+        "learned_performance": {
+          "estimated_from": "validated historical live execution models",
+          "predictions": {
+            "latency_ms": 5464.549413755121,
+            "tokens": 513.4636484584636,
+            "route_success": 0.9536216484366468
+          },
+          "note": "Small historical sample; these are predictions, not measured request outcomes."
+        }
+      },
+      {
+        "id": "llm:medium+verify",
+        "family": "llm:medium+v",
+        "nodes": [
+          {
+            "id": "synthesis",
+            "component": "medium",
+            "operation": "synthesize",
+            "dependencies": [],
+            "kind": "model",
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "params": {
+              "purpose": "factual"
+            },
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "verification",
+            "component": "verifier",
+            "operation": "verify_model",
+            "dependencies": [
+              "synthesis"
+            ],
+            "kind": "model",
+            "provider": "gemini",
+            "model": "gemini-3.6-flash",
+            "params": {},
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "verification"
+            ],
+            "kind": "internal",
+            "provider": "internal",
+            "model": null,
+            "params": {},
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.2726,
+        "predicted_latency_ms": 3585.1,
+        "expected_quality": 0.93,
+        "expected_cost": 0.0023686,
+        "cost_status": "estimated list price",
+        "reliability": 0.7778,
+        "model_calls": 2,
+        "tool_calls": 0,
+        "rationale": "llm:medium+verify: expected quality 0.93 (prior), predicted 3.59s, 2 model / 0 tool calls, cost estimated list price. Utility 0.273 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: configured verifier.",
+        "rejections": [],
+        "not_selected_reason": "lower utility: slower, more expensive, less reliable",
+        "independent_verifier": true,
+        "learned_performance": {
+          "estimated_from": "validated historical live execution models",
+          "predictions": {
+            "latency_ms": 5414.222961849179,
+            "tokens": 489.80359262582806,
+            "route_success": 0.9560102012120719
+          },
+          "note": "Small historical sample; these are predictions, not measured request outcomes."
+        }
+      }
+    ],
+    "events": [
+      {
+        "event": "analysis",
+        "request_id": "1b79c37e858f43b492e485e1faa9242b",
+        "elapsed_ms": 8.04,
+        "analysis": {
+          "complexity_prediction": {
+            "label": "simple",
+            "confidence": 0.6018,
+            "top": [
+              [
+                "simple",
+                0.6018
+              ],
+              [
+                "moderate",
+                0.3952
+              ],
+              [
+                "complex",
+                0.003
+              ]
+            ]
+          },
+          "intent": "factual",
+          "operation": "factual",
+          "secondary_intents": [],
+          "group": "simple_text",
+          "category": "simple",
+          "complexity": "simple",
+          "score": 0.13,
+          "risk": "normal",
+          "capabilities": [
+            "generation"
+          ],
+          "tools": [],
+          "modalities": [
+            "text"
+          ],
+          "retrieval": false,
+          "verification": "proportionate",
+          "parameters": {},
+          "confidence": 0.9994,
+          "source": "classifier",
+          "classifier": {
+            "label": "factual",
+            "confidence": 0.9994,
+            "top": [
+              [
+                "factual",
+                0.9994
+              ],
+              [
+                "translation",
+                0.0
+              ],
+              [
+                "unsupported_current",
+                0.0
+              ],
+              [
+                "document_qa",
+                0.0
+              ],
+              [
+                "statistics",
+                0.0
+              ],
+              [
+                "chart_interpretation",
+                0.0
+              ]
+            ]
+          },
+          "needs_llm_classification": false,
+          "current_evidence_missing": false,
+          "rationale": "Trained classifier: factual (p=1.00)"
+        }
+      },
+      {
+        "event": "plan",
+        "request_id": "1b79c37e858f43b492e485e1faa9242b",
+        "elapsed_ms": 36.08,
+        "plan": {
+          "id": "llm:light",
+          "family": "llm:light",
+          "nodes": [
+            {
+              "id": "synthesis",
+              "component": "light",
+              "operation": "synthesize",
+              "dependencies": [],
+              "kind": "model",
+              "provider": "gemini",
+              "model": "gemini-3.1-flash-lite",
+              "params": {
+                "purpose": "factual"
+              },
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compose",
+              "component": "composer",
+              "operation": "compose",
+              "dependencies": [
+                "synthesis"
+              ],
+              "kind": "internal",
+              "provider": "internal",
+              "model": null,
+              "params": {},
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            }
+          ],
+          "score": 0.42937,
+          "predicted_latency_ms": 1062.9,
+          "expected_quality": 0.86,
+          "expected_cost": 0.00027175,
+          "cost_status": "estimated list price",
+          "reliability": 1.0,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "rationale": "llm:light: expected quality 0.86 (prior), predicted 1.06s, 1 model / 0 tool calls, cost estimated list price. Utility 0.429 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+          "rejections": [],
+          "not_selected_reason": null,
+          "independent_verifier": null,
+          "learned_performance": {
+            "estimated_from": "validated historical live execution models",
+            "predictions": {
+              "latency_ms": 2388.5145963935674,
+              "tokens": 372.6392994038987,
+              "route_success": 0.9536216484366468
+            },
+            "note": "Small historical sample; these are predictions, not measured request outcomes."
+          }
+        },
+        "alternatives": [
+          {
+            "id": "llm:medium",
+            "family": "llm:medium",
+            "nodes": [
+              {
+                "id": "synthesis",
+                "component": "medium",
+                "operation": "synthesize",
+                "dependencies": [],
+                "kind": "model",
+                "provider": "gemini",
+                "model": "gemini-3.5-flash-lite",
+                "params": {
+                  "purpose": "factual"
+                },
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "synthesis"
+                ],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.41927,
+            "predicted_latency_ms": 2204.0,
+            "expected_quality": 0.89,
+            "expected_cost": 0.0004381,
+            "cost_status": "estimated list price",
+            "reliability": 1.0,
+            "model_calls": 1,
+            "tool_calls": 0,
+            "rationale": "llm:medium: expected quality 0.89 (prior), predicted 2.20s, 1 model / 0 tool calls, cost estimated list price. Utility 0.419 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+            "rejections": [],
+            "not_selected_reason": "lower utility: slower, more expensive",
+            "independent_verifier": null,
+            "learned_performance": {
+              "estimated_from": "validated historical live execution models",
+              "predictions": {
+                "latency_ms": 4431.94193581908,
+                "tokens": 364.6739589990939,
+                "route_success": 0.9560102012120719
+              },
+              "note": "Small historical sample; these are predictions, not measured request outcomes."
+            }
+          },
+          {
+            "id": "llm:advanced",
+            "family": "llm:advanced",
+            "nodes": [
+              {
+                "id": "synthesis",
+                "component": "advanced",
+                "operation": "synthesize",
+                "dependencies": [],
+                "kind": "model",
+                "provider": "gemini",
+                "model": "gemini-3.6-flash",
+                "params": {
+                  "purpose": "factual"
+                },
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "synthesis"
+                ],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.35289,
+            "predicted_latency_ms": 1385.1,
+            "expected_quality": 0.92,
+            "expected_cost": 0.0013905,
+            "cost_status": "estimated list price",
+            "reliability": 0.7778,
+            "model_calls": 1,
+            "tool_calls": 0,
+            "rationale": "llm:advanced: expected quality 0.92 (prior), predicted 1.39s, 1 model / 0 tool calls, cost estimated list price. Utility 0.353 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+            "rejections": [],
+            "not_selected_reason": "lower utility: slower, more expensive, less reliable",
+            "independent_verifier": null,
+            "learned_performance": {}
+          },
+          {
+            "id": "llm:advanced+verify",
+            "family": "llm:advanced+v",
+            "nodes": [
+              {
+                "id": "synthesis",
+                "component": "advanced",
+                "operation": "synthesize",
+                "dependencies": [],
+                "kind": "model",
+                "provider": "gemini",
+                "model": "gemini-3.6-flash",
+                "params": {
+                  "purpose": "factual"
+                },
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "verification",
+                "component": "verifier",
+                "operation": "verify_model",
+                "dependencies": [
+                  "synthesis"
+                ],
+                "kind": "model",
+                "provider": "gemini",
+                "model": "gemini-3.1-flash-lite",
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "verification"
+                ],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.33795,
+            "predicted_latency_ms": 2444.0,
+            "expected_quality": 0.96,
+            "expected_cost": 0.00176225,
+            "cost_status": "estimated list price",
+            "reliability": 0.7778,
+            "model_calls": 2,
+            "tool_calls": 0,
+            "rationale": "llm:advanced+verify: expected quality 0.96 (prior), predicted 2.44s, 2 model / 0 tool calls, cost estimated list price. Utility 0.338 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: configured verifier.",
+            "rejections": [],
+            "not_selected_reason": "lower utility: slower, more expensive, less reliable",
+            "independent_verifier": true,
+            "learned_performance": {}
+          },
+          {
+            "id": "llm:light+verify",
+            "family": "llm:light+v",
+            "nodes": [
+              {
+                "id": "synthesis",
+                "component": "light",
+                "operation": "synthesize",
+                "dependencies": [],
+                "kind": "model",
+                "provider": "gemini",
+                "model": "gemini-3.1-flash-lite",
+                "params": {
+                  "purpose": "factual"
+                },
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "verification",
+                "component": "verifier",
+                "operation": "verify_model",
+                "dependencies": [
+                  "synthesis"
+                ],
+                "kind": "model",
+                "provider": "gemini",
+                "model": "gemini-3.6-flash",
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "verification"
+                ],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.27708,
+            "predicted_latency_ms": 2444.0,
+            "expected_quality": 0.9,
+            "expected_cost": 0.00220225,
+            "cost_status": "estimated list price",
+            "reliability": 0.7778,
+            "model_calls": 2,
+            "tool_calls": 0,
+            "rationale": "llm:light+verify: expected quality 0.90 (prior), predicted 2.44s, 2 model / 0 tool calls, cost estimated list price. Utility 0.277 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: configured verifier.",
+            "rejections": [],
+            "not_selected_reason": "lower utility: slower, more expensive, less reliable",
+            "independent_verifier": true,
+            "learned_performance": {
+              "estimated_from": "validated historical live execution models",
+              "predictions": {
+                "latency_ms": 5464.549413755121,
+                "tokens": 513.4636484584636,
+                "route_success": 0.9536216484366468
+              },
+              "note": "Small historical sample; these are predictions, not measured request outcomes."
+            }
+          },
+          {
+            "id": "llm:medium+verify",
+            "family": "llm:medium+v",
+            "nodes": [
+              {
+                "id": "synthesis",
+                "component": "medium",
+                "operation": "synthesize",
+                "dependencies": [],
+                "kind": "model",
+                "provider": "gemini",
+                "model": "gemini-3.5-flash-lite",
+                "params": {
+                  "purpose": "factual"
+                },
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "verification",
+                "component": "verifier",
+                "operation": "verify_model",
+                "dependencies": [
+                  "synthesis"
+                ],
+                "kind": "model",
+                "provider": "gemini",
+                "model": "gemini-3.6-flash",
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "verification"
+                ],
+                "kind": "internal",
+                "provider": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.2726,
+            "predicted_latency_ms": 3585.1,
+            "expected_quality": 0.93,
+            "expected_cost": 0.0023686,
+            "cost_status": "estimated list price",
+            "reliability": 0.7778,
+            "model_calls": 2,
+            "tool_calls": 0,
+            "rationale": "llm:medium+verify: expected quality 0.93 (prior), predicted 3.59s, 2 model / 0 tool calls, cost estimated list price. Utility 0.273 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: configured verifier.",
+            "rejections": [],
+            "not_selected_reason": "lower utility: slower, more expensive, less reliable",
+            "independent_verifier": true,
+            "learned_performance": {
+              "estimated_from": "validated historical live execution models",
+              "predictions": {
+                "latency_ms": 5414.222961849179,
+                "tokens": 489.80359262582806,
+                "route_success": 0.9560102012120719
+              },
+              "note": "Small historical sample; these are predictions, not measured request outcomes."
+            }
+          }
+        ],
+        "attempt": 0
+      },
+      {
+        "event": "node_started",
+        "request_id": "1b79c37e858f43b492e485e1faa9242b",
+        "elapsed_ms": 36.99,
+        "node": {
+          "id": "synthesis",
+          "component": "light",
+          "operation": "synthesize",
+          "dependencies": [],
+          "kind": "model",
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "params": {
+            "purpose": "factual"
+          },
+          "status": "running",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_finished",
+        "request_id": "1b79c37e858f43b492e485e1faa9242b",
+        "elapsed_ms": 889.03,
+        "node": {
+          "id": "synthesis",
+          "component": "light",
+          "operation": "synthesize",
+          "dependencies": [],
+          "kind": "model",
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "params": {
+            "purpose": "factual"
+          },
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 1,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 851.935,
+          "usage": {
+            "promptTokenCount": 300,
+            "candidatesTokenCount": 7,
+            "totalTokenCount": 307,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 300
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "cost": 8.55e-05,
+          "input": null,
+          "output": {
+            "text": "The capital of Japan is Tokyo.",
+            "model": "gemini-3.1-flash-lite",
+            "finish_reason": "STOP"
+          },
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_started",
+        "request_id": "1b79c37e858f43b492e485e1faa9242b",
+        "elapsed_ms": 889.35,
+        "node": {
+          "id": "compose",
+          "component": "composer",
+          "operation": "compose",
+          "dependencies": [
+            "synthesis"
+          ],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {},
+          "status": "running",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "node_finished",
+        "request_id": "1b79c37e858f43b492e485e1faa9242b",
+        "elapsed_ms": 889.47,
+        "node": {
+          "id": "compose",
+          "component": "composer",
+          "operation": "compose",
+          "dependencies": [
+            "synthesis"
+          ],
+          "kind": "internal",
+          "provider": "internal",
+          "model": null,
+          "params": {},
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0.123,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": {
+            "answer": "The capital of Japan is Tokyo.",
+            "steps": [],
+            "verification_status": "heuristic",
+            "checks": []
+          },
+          "error": null,
+          "failure_category": null
+        }
+      },
+      {
+        "event": "done",
+        "request_id": "1b79c37e858f43b492e485e1faa9242b",
+        "elapsed_ms": 891.89,
+        "trace": {
+          "evaluation_only": false,
+          "id": "1b79c37e858f43b492e485e1faa9242b",
+          "engine_version": "3.0",
+          "client_request_id": null,
+          "mode": "live",
+          "document_ids": [],
+          "attachment_ids": [],
+          "prompt": "What is the capital of Japan?",
+          "profile": "auto",
+          "baseline": false,
+          "candidate": null,
+          "budget": {
+            "memory_mb": null,
+            "model_calls": 2,
+            "tool_calls": 12,
+            "escalations": 0,
+            "seconds": 50.0,
+            "output_tokens": 1536,
+            "input_tokens": 60000,
+            "max_cost": null
+          },
+          "optimization_weights": {
+            "quality": 0.55,
+            "cost": 0.15,
+            "latency": 0.15,
+            "risk": 0.15
+          },
+          "threshold": 0.95,
+          "status": "uncertain",
+          "analysis": {
+            "complexity_prediction": {
+              "label": "simple",
+              "confidence": 0.6018,
+              "top": [
+                [
+                  "simple",
+                  0.6018
+                ],
+                [
+                  "moderate",
+                  0.3952
+                ],
+                [
+                  "complex",
+                  0.003
+                ]
+              ]
+            },
+            "intent": "factual",
+            "operation": "factual",
+            "secondary_intents": [],
+            "group": "simple_text",
+            "category": "simple",
+            "complexity": "simple",
+            "score": 0.13,
+            "risk": "normal",
+            "capabilities": [
+              "generation"
+            ],
+            "tools": [],
+            "modalities": [
+              "text"
+            ],
+            "retrieval": false,
+            "verification": "proportionate",
+            "parameters": {},
+            "confidence": 0.9994,
+            "source": "classifier",
+            "classifier": {
+              "label": "factual",
+              "confidence": 0.9994,
+              "top": [
+                [
+                  "factual",
+                  0.9994
+                ],
+                [
+                  "translation",
+                  0.0
+                ],
+                [
+                  "unsupported_current",
+                  0.0
+                ],
+                [
+                  "document_qa",
+                  0.0
+                ],
+                [
+                  "statistics",
+                  0.0
+                ],
+                [
+                  "chart_interpretation",
+                  0.0
+                ]
+              ]
+            },
+            "needs_llm_classification": false,
+            "current_evidence_missing": false,
+            "rationale": "Trained classifier: factual (p=1.00)"
+          },
+          "plans": [
+            {
+              "id": "llm:light",
+              "family": "llm:light",
+              "nodes": [
+                {
+                  "id": "synthesis",
+                  "component": "light",
+                  "operation": "synthesize",
+                  "dependencies": [],
+                  "kind": "model",
+                  "provider": "gemini",
+                  "model": "gemini-3.1-flash-lite",
+                  "params": {
+                    "purpose": "factual"
+                  },
+                  "status": "completed",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 1,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 851.935,
+                  "usage": {
+                    "promptTokenCount": 300,
+                    "candidatesTokenCount": 7,
+                    "totalTokenCount": 307,
+                    "promptTokensDetails": [
+                      {
+                        "modality": "TEXT",
+                        "tokenCount": 300
+                      }
+                    ],
+                    "serviceTier": "standard"
+                  },
+                  "cost": 8.55e-05,
+                  "input": null,
+                  "output": {
+                    "text": "The capital of Japan is Tokyo.",
+                    "model": "gemini-3.1-flash-lite",
+                    "finish_reason": "STOP"
+                  },
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "synthesis"
+                  ],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "completed",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0.123,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": {
+                    "answer": "The capital of Japan is Tokyo.",
+                    "steps": [],
+                    "verification_status": "heuristic",
+                    "checks": []
+                  },
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.42937,
+              "predicted_latency_ms": 1062.9,
+              "expected_quality": 0.86,
+              "expected_cost": 0.00027175,
+              "cost_status": "estimated list price",
+              "reliability": 1.0,
+              "model_calls": 1,
+              "tool_calls": 0,
+              "rationale": "llm:light: expected quality 0.86 (prior), predicted 1.06s, 1 model / 0 tool calls, cost estimated list price. Utility 0.429 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+              "rejections": [],
+              "not_selected_reason": null,
+              "independent_verifier": null,
+              "learned_performance": {
+                "estimated_from": "validated historical live execution models",
+                "predictions": {
+                  "latency_ms": 2388.5145963935674,
+                  "tokens": 372.6392994038987,
+                  "route_success": 0.9536216484366468
+                },
+                "note": "Small historical sample; these are predictions, not measured request outcomes."
+              }
+            }
+          ],
+          "alternatives": [
+            {
+              "id": "llm:medium",
+              "family": "llm:medium",
+              "nodes": [
+                {
+                  "id": "synthesis",
+                  "component": "medium",
+                  "operation": "synthesize",
+                  "dependencies": [],
+                  "kind": "model",
+                  "provider": "gemini",
+                  "model": "gemini-3.5-flash-lite",
+                  "params": {
+                    "purpose": "factual"
+                  },
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "synthesis"
+                  ],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.41927,
+              "predicted_latency_ms": 2204.0,
+              "expected_quality": 0.89,
+              "expected_cost": 0.0004381,
+              "cost_status": "estimated list price",
+              "reliability": 1.0,
+              "model_calls": 1,
+              "tool_calls": 0,
+              "rationale": "llm:medium: expected quality 0.89 (prior), predicted 2.20s, 1 model / 0 tool calls, cost estimated list price. Utility 0.419 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+              "rejections": [],
+              "not_selected_reason": "lower utility: slower, more expensive",
+              "independent_verifier": null,
+              "learned_performance": {
+                "estimated_from": "validated historical live execution models",
+                "predictions": {
+                  "latency_ms": 4431.94193581908,
+                  "tokens": 364.6739589990939,
+                  "route_success": 0.9560102012120719
+                },
+                "note": "Small historical sample; these are predictions, not measured request outcomes."
+              }
+            },
+            {
+              "id": "llm:advanced",
+              "family": "llm:advanced",
+              "nodes": [
+                {
+                  "id": "synthesis",
+                  "component": "advanced",
+                  "operation": "synthesize",
+                  "dependencies": [],
+                  "kind": "model",
+                  "provider": "gemini",
+                  "model": "gemini-3.6-flash",
+                  "params": {
+                    "purpose": "factual"
+                  },
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "synthesis"
+                  ],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.35289,
+              "predicted_latency_ms": 1385.1,
+              "expected_quality": 0.92,
+              "expected_cost": 0.0013905,
+              "cost_status": "estimated list price",
+              "reliability": 0.7778,
+              "model_calls": 1,
+              "tool_calls": 0,
+              "rationale": "llm:advanced: expected quality 0.92 (prior), predicted 1.39s, 1 model / 0 tool calls, cost estimated list price. Utility 0.353 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+              "rejections": [],
+              "not_selected_reason": "lower utility: slower, more expensive, less reliable",
+              "independent_verifier": null,
+              "learned_performance": {}
+            },
+            {
+              "id": "llm:advanced+verify",
+              "family": "llm:advanced+v",
+              "nodes": [
+                {
+                  "id": "synthesis",
+                  "component": "advanced",
+                  "operation": "synthesize",
+                  "dependencies": [],
+                  "kind": "model",
+                  "provider": "gemini",
+                  "model": "gemini-3.6-flash",
+                  "params": {
+                    "purpose": "factual"
+                  },
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "verification",
+                  "component": "verifier",
+                  "operation": "verify_model",
+                  "dependencies": [
+                    "synthesis"
+                  ],
+                  "kind": "model",
+                  "provider": "gemini",
+                  "model": "gemini-3.1-flash-lite",
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "verification"
+                  ],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.33795,
+              "predicted_latency_ms": 2444.0,
+              "expected_quality": 0.96,
+              "expected_cost": 0.00176225,
+              "cost_status": "estimated list price",
+              "reliability": 0.7778,
+              "model_calls": 2,
+              "tool_calls": 0,
+              "rationale": "llm:advanced+verify: expected quality 0.96 (prior), predicted 2.44s, 2 model / 0 tool calls, cost estimated list price. Utility 0.338 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: configured verifier.",
+              "rejections": [],
+              "not_selected_reason": "lower utility: slower, more expensive, less reliable",
+              "independent_verifier": true,
+              "learned_performance": {}
+            },
+            {
+              "id": "llm:light+verify",
+              "family": "llm:light+v",
+              "nodes": [
+                {
+                  "id": "synthesis",
+                  "component": "light",
+                  "operation": "synthesize",
+                  "dependencies": [],
+                  "kind": "model",
+                  "provider": "gemini",
+                  "model": "gemini-3.1-flash-lite",
+                  "params": {
+                    "purpose": "factual"
+                  },
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "verification",
+                  "component": "verifier",
+                  "operation": "verify_model",
+                  "dependencies": [
+                    "synthesis"
+                  ],
+                  "kind": "model",
+                  "provider": "gemini",
+                  "model": "gemini-3.6-flash",
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "verification"
+                  ],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.27708,
+              "predicted_latency_ms": 2444.0,
+              "expected_quality": 0.9,
+              "expected_cost": 0.00220225,
+              "cost_status": "estimated list price",
+              "reliability": 0.7778,
+              "model_calls": 2,
+              "tool_calls": 0,
+              "rationale": "llm:light+verify: expected quality 0.90 (prior), predicted 2.44s, 2 model / 0 tool calls, cost estimated list price. Utility 0.277 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: configured verifier.",
+              "rejections": [],
+              "not_selected_reason": "lower utility: slower, more expensive, less reliable",
+              "independent_verifier": true,
+              "learned_performance": {
+                "estimated_from": "validated historical live execution models",
+                "predictions": {
+                  "latency_ms": 5464.549413755121,
+                  "tokens": 513.4636484584636,
+                  "route_success": 0.9536216484366468
+                },
+                "note": "Small historical sample; these are predictions, not measured request outcomes."
+              }
+            },
+            {
+              "id": "llm:medium+verify",
+              "family": "llm:medium+v",
+              "nodes": [
+                {
+                  "id": "synthesis",
+                  "component": "medium",
+                  "operation": "synthesize",
+                  "dependencies": [],
+                  "kind": "model",
+                  "provider": "gemini",
+                  "model": "gemini-3.5-flash-lite",
+                  "params": {
+                    "purpose": "factual"
+                  },
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "verification",
+                  "component": "verifier",
+                  "operation": "verify_model",
+                  "dependencies": [
+                    "synthesis"
+                  ],
+                  "kind": "model",
+                  "provider": "gemini",
+                  "model": "gemini-3.6-flash",
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                },
+                {
+                  "id": "compose",
+                  "component": "composer",
+                  "operation": "compose",
+                  "dependencies": [
+                    "verification"
+                  ],
+                  "kind": "internal",
+                  "provider": "internal",
+                  "model": null,
+                  "params": {},
+                  "status": "pending",
+                  "timeout": 45.0,
+                  "retries": 0,
+                  "attempts": 0,
+                  "max_tokens": 1536,
+                  "expected_cost": null,
+                  "duration_ms": 0,
+                  "usage": {},
+                  "cost": null,
+                  "input": null,
+                  "output": null,
+                  "error": null,
+                  "failure_category": null
+                }
+              ],
+              "score": 0.2726,
+              "predicted_latency_ms": 3585.1,
+              "expected_quality": 0.93,
+              "expected_cost": 0.0023686,
+              "cost_status": "estimated list price",
+              "reliability": 0.7778,
+              "model_calls": 2,
+              "tool_calls": 0,
+              "rationale": "llm:medium+verify: expected quality 0.93 (prior), predicted 3.59s, 2 model / 0 tool calls, cost estimated list price. Utility 0.273 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15). Verifier: configured verifier.",
+              "rejections": [],
+              "not_selected_reason": "lower utility: slower, more expensive, less reliable",
+              "independent_verifier": true,
+              "learned_performance": {
+                "estimated_from": "validated historical live execution models",
+                "predictions": {
+                  "latency_ms": 5414.222961849179,
+                  "tokens": 489.80359262582806,
+                  "route_success": 0.9560102012120719
+                },
+                "note": "Small historical sample; these are predictions, not measured request outcomes."
+              }
+            }
+          ],
+          "answer": "The capital of Japan is Tokyo.",
+          "steps": [],
+          "citations": [],
+          "verification": {
+            "status": "heuristic",
+            "checks": []
+          },
+          "confidence": {
+            "score": null,
+            "raw_route_quality": 0.86,
+            "features": [
+              0.13,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.86
+            ],
+            "calibrated_probability": null,
+            "kind": "uncalibrated; probability unavailable",
+            "status": "heuristic",
+            "verified": false,
+            "category": "unavailable",
+            "calibrated": false,
+            "threshold": 0.95,
+            "meets_requirement": false,
+            "policy": "Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+            "checks": [],
+            "uncertainty": [
+              "Insufficient validated calibration data; no numerical correctness probability is claimed"
+            ]
+          },
+          "model_calls": 1,
+          "provider_attempts": 1,
+          "tool_calls": 0,
+          "tokens": 307,
+          "token_breakdown": {
+            "input": 300,
+            "output": 7,
+            "thinking": 0
+          },
+          "cost": 8.55e-05,
+          "cost_status": "estimated list price from provider-reported tokens (free-tier usage is not billed)",
+          "cost_by_model": {
+            "gemini-3.1-flash-lite": 8.55e-05
+          },
+          "models_used": [
+            "gemini-3.1-flash-lite"
+          ],
+          "tools_used": [],
+          "duration_ms": 891.813,
+          "timing": {
+            "planner_ms": 35.54,
+            "model_ms": 850.61,
+            "tool_ms": 0.12,
+            "retrieval_ms": 0,
+            "verification_ms": 0,
+            "escalation_ms": 0
+          },
+          "escalations": 0,
+          "escalation_log": [],
+          "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached",
+          "error": {
+            "category": "low_confidence",
+            "message": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+            "node": null
+          },
+          "simulated": false,
+          "provider_mode": "HYBRID_FREE",
+          "provider_executions": [
+            {
+              "model": "gemini-3.1-flash-lite",
+              "provider": "gemini",
+              "load_duration_ms": null,
+              "latency_ms": 848.37,
+              "usage": {
+                "promptTokenCount": 300,
+                "candidatesTokenCount": 7,
+                "totalTokenCount": 307,
+                "promptTokensDetails": [
+                  {
+                    "modality": "TEXT",
+                    "tokenCount": 300
+                  }
+                ],
+                "serviceTier": "standard"
+              },
+              "estimated_api_cost": 8.55e-05,
+              "actual_external_expenditure": null
+            }
+          ],
+          "successful": false
+        }
+      }
+    ],
+    "answer": "The capital of Japan is Tokyo.",
+    "steps": [],
+    "citations": [],
+    "verification": {
+      "status": "heuristic",
+      "checks": []
+    },
+    "confidence": {
+      "score": null,
+      "raw_route_quality": 0.86,
+      "features": [
+        0.13,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.86
+      ],
+      "calibrated_probability": null,
+      "kind": "uncalibrated; probability unavailable",
+      "status": "heuristic",
+      "verified": false,
+      "category": "unavailable",
+      "calibrated": false,
+      "threshold": 0.95,
+      "meets_requirement": false,
+      "policy": "Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration",
+      "checks": [],
+      "uncertainty": [
+        "Insufficient validated calibration data; no numerical correctness probability is claimed"
+      ]
+    },
+    "model_calls": 1,
+    "provider_attempts": 1,
+    "tool_calls": 0,
+    "tokens": 307,
+    "token_breakdown": {
+      "input": 300,
+      "output": 7,
+      "thinking": 0
+    },
+    "cost": 8.55e-05,
+    "cost_status": "estimated list price from provider-reported tokens (free-tier usage is not billed)",
+    "cost_by_model": {
+      "gemini-3.1-flash-lite": 8.55e-05
+    },
+    "models_used": [
+      "gemini-3.1-flash-lite"
+    ],
+    "tools_used": [],
+    "duration_ms": 891.813,
+    "timing": {
+      "planner_ms": 35.54,
+      "model_ms": 850.61,
+      "tool_ms": 0.12,
+      "retrieval_ms": 0,
+      "verification_ms": 0,
+      "escalation_ms": 0
+    },
+    "escalations": 0,
+    "escalation_log": [],
+    "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached",
+    "error": {
+      "category": "low_confidence",
+      "message": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "node": null
+    },
+    "simulated": false,
+    "provider_mode": "HYBRID_FREE",
+    "provider_executions": [
+      {
+        "model": "gemini-3.1-flash-lite",
+        "provider": "gemini",
+        "load_duration_ms": null,
+        "latency_ms": 848.37,
+        "usage": {
+          "promptTokenCount": 300,
+          "candidatesTokenCount": 7,
+          "totalTokenCount": 307,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 300
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "estimated_api_cost": 8.55e-05,
+        "actual_external_expenditure": null
+      }
+    ],
+    "successful": false,
+    "created": "2026-12-06 10:17:37",
+    "legacy": false
+  }
+]

@@ -1,0 +1,105 @@
+{
+  "candidate": {
+    "version": 3,
+    "mode": "live",
+    "kind": "smoothed_route_table",
+    "dataset_version": "hybrid-family-disjoint-v2",
+    "trained": "2026-12-06T09:06:45Z",
+    "training_samples": 90,
+    "validated_feedback_samples": 0,
+    "validation_samples": 30,
+    "provider_mode": "LOCAL_ONLY",
+    "min_samples": 5,
+    "table": [
+      {
+        "intent_group": "deterministic",
+        "route_family": "baseline:fixed_light",
+        "samples": 30,
+        "successes": 18,
+        "smoothed_success": 0.6061,
+        "reliability": 0.9839,
+        "success_latency_ms": 1583.8,
+        "mean_model_calls": 1.0
+      },
+      {
+        "intent_group": "deterministic",
+        "route_family": "baseline:fixed_medium",
+        "samples": 30,
+        "successes": 6,
+        "smoothed_success": 0.2424,
+        "reliability": 0.9839,
+        "success_latency_ms": 7038.3,
+        "mean_model_calls": 1.0
+      },
+      {
+        "intent_group": "deterministic",
+        "route_family": "local",
+        "samples": 30,
+        "successes": 30,
+        "smoothed_success": 0.9697,
+        "reliability": 0.9839,
+        "success_latency_ms": 3.0,
+        "mean_model_calls": 0.0
+      }
+    ],
+    "supervised": {
+      "weights": [
+        0.28484,
+        0.03759,
+        -0.14632,
+        -1.66718,
+        0.28484,
+        2.09834
+      ],
+      "vocab": [
+        "baseline:fixed_light",
+        "baseline:fixed_medium",
+        "deterministic",
+        "local"
+      ],
+      "algorithm": "L2 logistic regression (batch GD, 400 epochs, lr 0.3, l2 0.01)"
+    },
+    "validation": {
+      "samples": 30,
+      "brier_prior": 0.1734,
+      "brier_table": 0.0959,
+      "brier_supervised": 0.098
+    },
+    "validated": true,
+    "status": "validated",
+    "llm_route_families_observed": [
+      "baseline:fixed_light",
+      "baseline:fixed_medium"
+    ],
+    "limitations": [],
+    "feature_schema": [
+      "bias",
+      "complexity",
+      "baseline:fixed_light",
+      "baseline:fixed_medium",
+      "deterministic",
+      "local"
+    ]
+  },
+  "evaluation": {
+    "purpose": "held_out_counterfactual_route_evaluation",
+    "mode": "live",
+    "cases": 12,
+    "results": {
+      "policy": {
+        "routing_accuracy": 1.0,
+        "mean_model_calls": 0.0,
+        "mean_latency_ms": 8.8
+      },
+      "heuristic": {
+        "routing_accuracy": 1.0,
+        "mean_model_calls": 0.0,
+        "mean_latency_ms": 8.8
+      }
+    },
+    "oracle_accuracy": 1.0,
+    "policy_not_worse": true,
+    "limitations": "Small dataset; one execution per route; expected-answer grading proxy."
+  },
+  "activated": true
+}

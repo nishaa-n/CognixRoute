@@ -1,0 +1,241 @@
+unique_id,image_path,question,intent,expected_execution_pathway,split,leakage_group
+CR-V26-3c78b1295fcc,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-fbf3345f5321,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-fb94de94d269,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-ecf38f125971,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-153a3e270ed0,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-2b3ac67af196,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-5ec6b584763d,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-abe09cc96af9,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-ac54b4af73b0,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-7668fa6bfe78,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-4011dd61a95d,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-cbee589f4e31,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-90cd7dc17869,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-985c192bfed3,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-44a1eafc90a8,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-bbf30cfd8b6f,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-ca7fa60df181,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-22e2335cf2d7,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-8984add29587,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-adfa6629718d,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-1a395cb2e294,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-388d75f9b1cc,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-89ca5bbf93f1,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-7acee0181c20,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-84d3aa16cac3,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-dff0f8379fdc,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-be8db59ab09e,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-7410f0ed73f9,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-c5530511c920,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-5c9dc3f1df49,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-e506fa4e6478,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-e6a0887cc1b2,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-4f76c7fda64d,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-6609753358e8,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-9358a78a7f6a,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-eae629c6a662,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-a3181b8ad29c,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-d2fa6cc6b3e5,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-cb9bab05432f,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-0d31078aa5e3,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-b672bcd76e63,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-a4b5de6e1d20,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-cec6b55e245b,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-ccd6e7127535,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-a75bef4a8414,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-e995bdcb7581,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-387ca21ecdab,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-c78e7a06aca9,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-43120850371c,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-310a15c92460,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-1d8a48b570be,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-a6d771bf2988,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-eb0f4483e702,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-303a4ed1989c,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-d2f349016b93,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-f8643a8f773b,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-7fae99d4c467,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-ba4c8cbbaa22,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-3de5c1206ecf,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-29dc3051d158,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-1acfa50ec075,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-5082c26b22cc,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-5e409317db28,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-b2c6c8f1f1fd,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-92b4cc6b7605,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-9f7aa978fdec,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-b2b3cb5d8a70,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-5a26e6ac4d72,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-82376f6e7737,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-9d82f198c78f,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-c557804e107f,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-7e3f2046d7b7,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-748a3c19082f,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-fb8eb3ca782d,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-ff5551b183a4,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-68274afb1c61,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-5850404324be,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-0ac711d47d35,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-e5ac2faf774b,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-47fa3f518251,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-b970dc808d00,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-77c07377efb5,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-f90641c0f2ef,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-f93fb06437c6,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-133cda72d762,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-3eb09103c797,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-9887a1445f65,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-28512c9c0c37,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-71a831de230a,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-2e48e5d52be4,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-5b4ae4666851,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-f99f641dc102,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-c8bb96c24647,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-4cfcfb484a6d,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-151e04bce9da,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-6690c28ed431,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-b75a0e60794f,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-3bdd5d16115d,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-4ddd38c394d3,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-65ec8e294e4f,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-47e029142591,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-de388ca46c19,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-f687e14f342d,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-629d75fbe1e4,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-baf821d0a1b4,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-eae61e382d24,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-dd818804b513,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-ba569829bc28,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-1e35c78d69ba,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-f76adb1fcfbf,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-302b48ede1f8,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-c8003be8c370,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-a8f82cb5de9f,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-b86ed23da3be,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-acd989e846dd,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-07a31257ed11,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-bd5362324103,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-13d4e71f2e0b,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-c3d685ada66e,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-a2cf5807818a,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-a85ac91be31d,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-496c755cf1f9,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-dbbcf851cf62,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-ef78238a8641,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-07543629a64c,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-338606ef6337,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-5c06b75f5cab,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-eb2b88bc4467,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-fae500259e70,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-bb23b4fccb3c,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-b03a9db579bf,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-195237c50dce,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-fddbba11ab91,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-bec76b5fe27b,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-b8ce4bf5f737,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-3acf90559ca7,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-10f663775fb0,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-e54b05139ded,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-989c37680b0e,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-2babb95fd6e1,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-716beb5f878e,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-1a557fb47513,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-fda9ea57acf0,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-c8d076ad96d0,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-41dcc89cd89f,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-880a0463c2df,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-9149cf6dbeb5,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-762e617afc18,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-1cfb583644c7,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-99cf563d37c4,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-d74745fb7e9d,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-aefae1958a53,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-833c6452b9a7,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-3ded1e6ce801,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-b4d1a74e79ec,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-a9c66bc1be97,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-b7d7467a2649,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-532d06c204bc,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-e275fce6594a,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-98355618685f,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-68763a24a85c,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-05b222e7855a,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-1acc039ae235,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-09c65994ae4a,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-d658a08c25a4,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-53e430dd3ac6,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-eaed7feab9d1,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-45fcdf8f14a9,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-bcf0cd7c30b3,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-ceb35150da09,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-90e41cac2e67,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-5d9f9735b4d0,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-bf68fff0f29a,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-3fd10e078ff6,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-3fe88edeb32e,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-8218650ec8e4,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-1f6a21741b9d,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-09a4301333b0,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-130efe627d4b,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-7377f0f22e81,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-27b9a374307e,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-89451fb0febd,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-54fb11f6feec,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-0f75c3501920,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-31118889c93d,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-96dc79a45dd3,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-90dab62875f0,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-faf94880683c,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-a0267e1e8358,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-cc8853b145d2,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-fb4576d52280,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-3330a4b6991d,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-850fc3271426,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-461ff369dd3d,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-b524c097ac74,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-1e7ff146669e,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-81c8cf4c47cb,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-1a811354b2f3,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-0452adf2c645,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-1b7f6e6b4128,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-de3489120051,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-a76fe007c8dd,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-a1123721bf99,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-15f1bddb342f,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-a53cd46c9dcf,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-e02a0d201b3d,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-ddd60325d372,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-8f42f39af2e1,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-d4415145cacc,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-cbc65c687086,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-5385a3f29857,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-276dee76671b,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-c05905ef6d43,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-ea1c1ba1d29f,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-45c30f33a5bb,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-8f85a9042ef4,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-6ca4806a3f2b,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-adfec20c7dc6,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-8f1cef2447dd,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-a97443c50768,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-e5692aeb8077,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-c057a2001e05,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-ff183f05eaa0,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-c83ee3a850de,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-b017ecffe70f,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-dfb35245b9da,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-278a84ef554c,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-2665ef5146f1,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-31628c80eb99,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-54514f1eceb3,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-77e11130c30a,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-1d9b3c988c83,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-5d2b4954abe4,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Identify the items shown in this picture.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-4c0f8965b251,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Count how many people appear here.,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-59f962684628,datasets/samples/sample_chart.png,Read the printed text on this document.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-d36ce674b869,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Describe what is happening in this street scene.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning
+CR-V26-cf056b73eebe,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,List visible objects in the frame.,object_detection,vision:local-yolo,training,v26/training/object_detection
+CR-V26-9e80ac39b297,docs/results/phase23_visual_optimization/fixtures/bus.jpg,How many vehicles are present?,object_counting,vision:local-yolo,training,v26/training/object_counting
+CR-V26-8779ae980444,datasets/samples/sample_chart.png,Transcribe all visible characters.,image_ocr,vision:local-ocr,training,v26/training/image_ocr
+CR-V26-77d1c63a5adf,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Summarize the overall visual context.,visual_reasoning,vision:vlm,training,v26/training/visual_reasoning

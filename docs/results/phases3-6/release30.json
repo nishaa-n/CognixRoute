@@ -1,0 +1,2351 @@
+{
+  "id": "9ca0a94f138b45cc83d6833a1e8b1bd9",
+  "mode": "live",
+  "status": "completed",
+  "rows": [
+    {
+      "quota_wait_ms": 0.00016693957149982452,
+      "models_used": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": true,
+      "case_id": "hybrid-fact",
+      "category": "factual",
+      "arm": "adaptive",
+      "prompt": "What is the capital of Japan?",
+      "trace_id": "72097d3126684ab78e12d1e9ce849f68",
+      "status": "uncertain",
+      "answer": "The capital of Japan is Tokyo.",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "Tokyo"
+        ]
+      },
+      "route": "verify-existing",
+      "duration_ms": 1486.864,
+      "tokens": 441,
+      "cost": 0.00022909999999999999,
+      "model_calls": 2,
+      "tool_calls": 0,
+      "escalations": 1,
+      "verification": "model_verified",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (model_verified)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (model_verified) \u2014 no recovery strategy changes the cause of failure"
+    },
+    {
+      "quota_wait_ms": 0.00033294782042503357,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-fact",
+      "category": "factual",
+      "arm": "fixed",
+      "prompt": "What is the capital of Japan?",
+      "trace_id": "fc1fb0ac576549cfb4a313328dacae6b",
+      "status": "uncertain",
+      "answer": "The capital of Japan is Tokyo.",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "Tokyo"
+        ]
+      },
+      "route": "fixed_medium",
+      "duration_ms": 813.061,
+      "tokens": 344,
+      "cost": 0.0001186,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.0002919696271419525,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-arithmetic",
+      "category": "arithmetic",
+      "arm": "fixed",
+      "prompt": "Calculate 37 multiplied by 19.",
+      "trace_id": "69f34065cc7f4c6e9ef0c26137503c23",
+      "status": "uncertain",
+      "answer": "\\(37 \\times 19 = 703\\)",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 703
+      },
+      "route": "fixed_medium",
+      "duration_ms": 551.536,
+      "tokens": 354,
+      "cost": 0.000137,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.0002919696271419525,
+      "models_used": [],
+      "tools_used": [
+        "calculator"
+      ],
+      "failure_category": null,
+      "routing_correct": true,
+      "case_id": "hybrid-arithmetic",
+      "category": "arithmetic",
+      "arm": "adaptive",
+      "prompt": "Calculate 37 multiplied by 19.",
+      "trace_id": "d8186f0257374a009b8741b82ef68ce9",
+      "status": "completed",
+      "answer": "\\[37  \\times  19 = 703\\]\n\n**Final answer:** 703",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 703
+      },
+      "route": "local-deterministic",
+      "duration_ms": 7.199,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "quota_wait_ms": 0.000208965502679348,
+      "models_used": [],
+      "tools_used": [
+        "conversion"
+      ],
+      "failure_category": null,
+      "routing_correct": true,
+      "case_id": "hybrid-conversion",
+      "category": "unit_conversion",
+      "arm": "adaptive",
+      "prompt": "Convert 3.6 km to metres.",
+      "trace_id": "3337e9b97b1d49a79fa4cf6145634f5d",
+      "status": "completed",
+      "answer": "3.6 km = 3,600 m\n\nFormula: 1 km = 1,000 m",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 3600
+      },
+      "route": "local-deterministic",
+      "duration_ms": 7.759,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "quota_wait_ms": 0.000125030055642128,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-conversion",
+      "category": "unit_conversion",
+      "arm": "fixed",
+      "prompt": "Convert 3.6 km to metres.",
+      "trace_id": "afba8a0105eb4f1886e2704523625430",
+      "status": "uncertain",
+      "answer": "\\(3.6 \\times 1000 = 3600\\)\n\n3,600 metres",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 3600
+      },
+      "route": "fixed_medium",
+      "duration_ms": 723.39,
+      "tokens": 364,
+      "cost": 0.00016419999999999998,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.00020791776478290558,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-finance",
+      "category": "finance",
+      "arm": "fixed",
+      "prompt": "Calculate simple interest on 12000 at 5% for two years.",
+      "trace_id": "2d71221cc0d647eaa91d4370b3cf02ea",
+      "status": "uncertain",
+      "answer": "Calculation:\n\\[ \\text{Simple Interest} = \\frac{P \\times R \\times T}{100} \\]\n\\[ \\text{Simple Interest} = \\frac{12000 \\times 5 \\times 2}{100} = 120 \\times 10 = 1200 \\]\n\nFinal Answer:\n1200",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 1200
+      },
+      "route": "fixed_medium",
+      "duration_ms": 1036.729,
+      "tokens": 431,
+      "cost": 0.0003119,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.0008329516276717186,
+      "models_used": [],
+      "tools_used": [
+        "calculator"
+      ],
+      "failure_category": null,
+      "routing_correct": true,
+      "case_id": "hybrid-finance",
+      "category": "finance",
+      "arm": "adaptive",
+      "prompt": "Calculate simple interest on 12000 at 5% for two years.",
+      "trace_id": "a163a3f2daa547868588b868d2e50bce",
+      "status": "completed",
+      "answer": "Simple interest: 1,200\n\nTotal amount: 13,200\n\nFormula: SI = P \u00d7 r \u00d7 t",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 1200
+      },
+      "route": "local-deterministic",
+      "duration_ms": 11.041,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "quota_wait_ms": 0.000250060111284256,
+      "models_used": [],
+      "tools_used": [
+        "calculator"
+      ],
+      "failure_category": null,
+      "routing_correct": true,
+      "case_id": "hybrid-statistics",
+      "category": "statistics",
+      "arm": "adaptive",
+      "prompt": "Calculate the mean of 4, 8, 12 and 16.",
+      "trace_id": "2e54f10320b34206955a3afc0a49b360",
+      "status": "completed",
+      "answer": "mean = 10\n\nFormula: standard library statistics (fsum, fmean, median, stdev/pstdev)",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 10
+      },
+      "route": "local-deterministic",
+      "duration_ms": 5.908,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "quota_wait_ms": 0.000125030055642128,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-statistics",
+      "category": "statistics",
+      "arm": "fixed",
+      "prompt": "Calculate the mean of 4, 8, 12 and 16.",
+      "trace_id": "f4615f802e8843e6be3059739e5a5e37",
+      "status": "uncertain",
+      "answer": "Calculation:\n\\[ \\frac{4 + 8 + 12 + 16}{4} = \\frac{40}{4} \\]\n\nFinal Answer: \n10",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 10
+      },
+      "route": "fixed_medium",
+      "duration_ms": 524.119,
+      "tokens": 388,
+      "cost": 0.00020439999999999998,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.00016600824892520905,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-code",
+      "category": "coding",
+      "arm": "fixed",
+      "prompt": "Write a Python function square(x) that returns the square of x.",
+      "trace_id": "03203788f621423ebeb19321a84a1ed7",
+      "status": "uncertain",
+      "answer": "```python\ndef square(x):\n    return x ** 2\n```",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "def square"
+          ],
+          [
+            "return x*x",
+            "return x * x",
+            "return x ** 2",
+            "return x**2"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "route": "fixed_medium",
+      "duration_ms": 560.969,
+      "tokens": 362,
+      "cost": 0.000146,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "rubric keyword proxy 2/2 concept groups (need 2); not a human judgment",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.0004169996827840805,
+      "models_used": [
+        "gemini-3.5-flash",
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": true,
+      "case_id": "hybrid-code",
+      "category": "coding",
+      "arm": "adaptive",
+      "prompt": "Write a Python function square(x) that returns the square of x.",
+      "trace_id": "71613deb322940e99a40873e5f2f87c2",
+      "status": "uncertain",
+      "answer": "```python\ndef square(x):\n    \"\"\"Returns the square of x.\"\"\"\n    return x**2\n```\n\n### Explanation\nThe function `square(x)` takes a number `x` and uses Python's exponentiation operator (`**`) to raise it to the power of 2.\n\n### Assumptions and Limitations\n* **Assumptions**: The input `x` is a numeric type (such as `int`, `float`, or `complex`) or an object that implements the `__pow__` or `__mul__` method.\n* **Limitations**: Passing non-numeric types (e.g., `str` or `list`) will raise a `TypeError`. Standard floating-point precision limits apply to `float` inputs.",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "def square"
+          ],
+          [
+            "return x*x",
+            "return x * x",
+            "return x ** 2",
+            "return x**2"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "route": "verify-existing",
+      "duration_ms": 36293.607,
+      "tokens": 1013,
+      "cost": null,
+      "model_calls": 2,
+      "tool_calls": 0,
+      "escalations": 1,
+      "verification": "model_verified",
+      "confidence": null,
+      "correct": true,
+      "grading": "rubric keyword proxy 2/2 concept groups (need 2); not a human judgment",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (model_verified)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (model_verified) \u2014 no recovery strategy changes the cause of failure"
+    },
+    {
+      "quota_wait_ms": 0.00016693957149982452,
+      "models_used": [],
+      "tools_used": [
+        "retriever"
+      ],
+      "failure_category": "low_confidence",
+      "routing_correct": true,
+      "case_id": "hybrid-document",
+      "category": "document_qa",
+      "arm": "adaptive",
+      "prompt": "According to the company policy, what is the probation period?",
+      "trace_id": "c065fc19205b40c78b71503db47ae9c4",
+      "status": "uncertain",
+      "answer": "Probation period: 90 days from the joining date. [sample_company_policy.txt, Leave and Working Arrangements]",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "90 days"
+        ]
+      },
+      "route": "rag-local-extractive",
+      "duration_ms": 2103.478,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "evidence_supported",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (evidence_supported)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (evidence_supported) \u2014 no recovery strategy changes the cause of failure"
+    },
+    {
+      "quota_wait_ms": 0.000208965502679348,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [
+        "retriever"
+      ],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-document",
+      "category": "document_qa",
+      "arm": "fixed",
+      "prompt": "According to the company policy, what is the probation period?",
+      "trace_id": "ae9007bb966b43e38feb5a90de023f1b",
+      "status": "uncertain",
+      "answer": "90 days from the joining date [sample_company_policy.txt, Leave and Working Arrangements].",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "90 days"
+        ]
+      },
+      "route": "fixed_medium",
+      "duration_ms": 435.674,
+      "tokens": 611,
+      "cost": 0.0002295,
+      "model_calls": 1,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.0002080341801047325,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-vision",
+      "category": "vision",
+      "arm": "fixed",
+      "prompt": "What is the value for Product D in the attached chart? Answer directly.",
+      "trace_id": "ffc5c78307f94be39347a77d656d7873",
+      "status": "uncertain",
+      "answer": "210",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 210
+      },
+      "route": "fixed_medium",
+      "duration_ms": 858.209,
+      "tokens": 1428,
+      "cost": 0.000435,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.0007080379873514175,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": null,
+      "routing_correct": true,
+      "case_id": "hybrid-vision",
+      "category": "vision",
+      "arm": "adaptive",
+      "prompt": "What is the value for Product D in the attached chart? Answer directly.",
+      "trace_id": "1cb9a31bbb784a38a4a1533a1056fa02",
+      "status": "uncertain",
+      "answer": "210",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 210
+      },
+      "route": "vision:advanced",
+      "duration_ms": 1282.398,
+      "tokens": 1404,
+      "cost": 0.0004278,
+      "model_calls": 2,
+      "tool_calls": 0,
+      "escalations": 2,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "No feasible route among 1 candidate graphs. Reasons: advanced unavailable (gemini-3.6-flash: cooling down for 71717s (quota_daily); gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash excluded after failure)"
+    },
+    {
+      "quota_wait_ms": 8.405186235904694e-05,
+      "models_used": [
+        "gemini-3.1-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": true,
+      "case_id": "hybrid-speech",
+      "category": "audio_transcription",
+      "arm": "adaptive",
+      "prompt": "Transcribe the spoken words in this recording.",
+      "trace_id": "b045da68a5c648b991f1457bbb55dcda",
+      "status": "uncertain",
+      "answer": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "ask not what your country can do for you"
+        ]
+      },
+      "route": "audio:light",
+      "duration_ms": 4385.087,
+      "tokens": 1848,
+      "cost": 0.0007657499999999999,
+      "model_calls": 3,
+      "tool_calls": 0,
+      "escalations": 2,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.00029103830456733704,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-speech",
+      "category": "audio_transcription",
+      "arm": "fixed",
+      "prompt": "Transcribe the spoken words in this recording.",
+      "trace_id": "3d9b47fb25604905934b966112be5bc6",
+      "status": "uncertain",
+      "answer": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "ask not what your country can do for you"
+        ]
+      },
+      "route": "fixed_medium",
+      "duration_ms": 983.481,
+      "tokens": 640,
+      "cost": 0.0002492,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.0002909218892455101,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-probability",
+      "category": "probability",
+      "arm": "fixed",
+      "prompt": "Three independent servers each fail with probability 10%. What is the probability of at least two failures?",
+      "trace_id": "8ff5fc8bb7544797ab3c1e4971733356",
+      "status": "uncertain",
+      "answer": "Inputs: Number of independent servers \\( n = 3 \\), probability of failure for each server \\( p = 0.1 \\), probability of success \\( q = 0.9 \\).\n\nFormula: Binomial probability \\( P(X = k) = \\binom{n}{k} p^k q^{n-k} \\)\n\nSubstitution:\n\\[ P(X \\ge 2) = P(X = 2) + P(X = 3) \\]\n\\[ P(X = 2) = \\binom{3}{2} (0.1)^2 (0.9)^1 = 3 \\times 0.01 \\times 0.9 = 0.027 \\]\n\\[ P(X = 3) = \\binom{3}{3} (0.1)^3 (0.9)^0 = 1 \\times 0.001 \\times 1 = 0.001 \\]\n\nCalculation steps:\n\\[ P(X \\ge 2) = 0.027 + 0.001 = 0.028 \\]\n\nFinal Answer: 0.028 (or 2.8%)",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 2.8,
+        "unit": "%",
+        "unit_aliases": [
+          "percent"
+        ]
+      },
+      "route": "fixed_medium",
+      "duration_ms": 1422.807,
+      "tokens": 610,
+      "cost": 0.0007528,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "numeric (first line); unit present",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.000125030055642128,
+      "models_used": [],
+      "tools_used": [
+        "calculator"
+      ],
+      "failure_category": null,
+      "routing_correct": true,
+      "case_id": "hybrid-probability",
+      "category": "probability",
+      "arm": "adaptive",
+      "prompt": "Three independent servers each fail with probability 10%. What is the probability of at least two failures?",
+      "trace_id": "1663c22f35be4bdaa5d56a076545d806",
+      "status": "completed",
+      "answer": "### Given\n\nTrials: 3\n\nEvent probability: 0.1\n\nOther outcome probability: 0.9\n\n### Formula\n\n\\[P(X=j)=\\binom{n}{j}p^j(1-p)^{n-j}\\]\n\n### Calculation\n\n\\[P(X=2)=\\binom{3}{2}(0.1)^{2}(0.9)^{1}=0.027\\]\n\n\\[P(X=3)=\\binom{3}{3}(0.1)^{3}(0.9)^{0}=0.001\\]\n\n\\[P(X\\ge2)=\\sum_{j=2}^{3}\\binom{3}{j}(0.1)^j(0.9)^{3-j}=0.028\\]\n\n**Final answer:** 2.8%",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 2.8,
+        "unit": "%",
+        "unit_aliases": [
+          "percent"
+        ]
+      },
+      "route": "local-deterministic",
+      "duration_ms": 6.082,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line); unit present",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "quota_wait_ms": 0.00016693957149982452,
+      "models_used": [],
+      "tools_used": [
+        "retriever"
+      ],
+      "failure_category": "low_confidence",
+      "routing_correct": true,
+      "case_id": "hybrid-doc-comparison",
+      "category": "document_comparison",
+      "arm": "adaptive",
+      "prompt": "Compare the security log retention periods in Policy Alpha and Policy Beta. Cite both documents.",
+      "trace_id": "da64a79013f242fc936f325b370a7539",
+      "status": "uncertain",
+      "answer": "| Document | Stated fact | Source |\n| --- | --- | --- |\n| policy_alpha.txt | Security logs must be retained for 30 days. | [policy_alpha.txt] |\n| policy_beta.txt | Security logs must be retained for 90 days. | [policy_beta.txt] |",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "30 days"
+          ],
+          [
+            "90 days"
+          ],
+          [
+            "policy_alpha"
+          ],
+          [
+            "policy_beta"
+          ]
+        ],
+        "min_groups": 4
+      },
+      "route": "rag-local-field-comparison",
+      "duration_ms": 1182.418,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "evidence_supported",
+      "confidence": null,
+      "correct": true,
+      "grading": "rubric keyword proxy 4/4 concept groups (need 4); not a human judgment",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (evidence_supported)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (evidence_supported) \u2014 no recovery strategy changes the cause of failure"
+    },
+    {
+      "quota_wait_ms": 0.0002080341801047325,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [
+        "retriever"
+      ],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-doc-comparison",
+      "category": "document_comparison",
+      "arm": "fixed",
+      "prompt": "Compare the security log retention periods in Policy Alpha and Policy Beta. Cite both documents.",
+      "trace_id": "c74dc080c43b4974a5ccadd805ea19ae",
+      "status": "uncertain",
+      "answer": "### Security Log Retention Comparison\n\n| Feature | Policy Alpha | Policy Beta |\n| :--- | :--- | :--- |\n| **Log Retention Period** | 30 days [policy_alpha.txt] | 90 days [policy_beta.txt] |",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "30 days"
+          ],
+          [
+            "90 days"
+          ],
+          [
+            "policy_alpha"
+          ],
+          [
+            "policy_beta"
+          ]
+        ],
+        "min_groups": 4
+      },
+      "route": "fixed_medium",
+      "duration_ms": 663.681,
+      "tokens": 476,
+      "cost": 0.00027039999999999996,
+      "model_calls": 1,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "rubric keyword proxy 4/4 concept groups (need 4); not a human judgment",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.000250060111284256,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-science",
+      "category": "scientific_reasoning",
+      "arm": "fixed",
+      "prompt": "Why does ice float on liquid water? Answer briefly.",
+      "trace_id": "de8eb73b6741433c83cc53c934c3dfef",
+      "status": "uncertain",
+      "answer": "Ice floats on liquid water because its crystalline structure makes it less dense than liquid water. As water freezes, hydrogen bonds force the molecules to form an open hexagonal lattice, causing the solid to expand and occupy more volume than the equivalent mass of liquid water.",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "less dense",
+          "lower density"
+        ]
+      },
+      "route": "fixed_medium",
+      "duration_ms": 608.702,
+      "tokens": 391,
+      "cost": 0.00022730000000000002,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.00016693957149982452,
+      "models_used": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": true,
+      "case_id": "hybrid-science",
+      "category": "scientific_reasoning",
+      "arm": "adaptive",
+      "prompt": "Why does ice float on liquid water? Answer briefly.",
+      "trace_id": "7611c61a363f4e86a6718cbce17906ba",
+      "status": "uncertain",
+      "answer": "Ice floats on liquid water because its crystalline structure is less dense than its liquid form. \n\n### Density Difference\n* **Water Structure:** As water freezes, hydrogen bonds force the molecules into a rigid, open hexagonal lattice.\n* **Density Result:** This expansion increases the volume of the ice, making it about 9% less dense than liquid water, causing it to float.",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "less dense",
+          "lower density"
+        ]
+      },
+      "route": "verify-existing",
+      "duration_ms": 17922.126,
+      "tokens": 608,
+      "cost": 0.00041695,
+      "model_calls": 3,
+      "tool_calls": 0,
+      "escalations": 1,
+      "verification": "model_verified",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (model_verified)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (model_verified) \u2014 no recovery strategy changes the cause of failure"
+    },
+    {
+      "quota_wait_ms": 0.00016705598682165146,
+      "models_used": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": true,
+      "case_id": "hybrid-complex",
+      "category": "complex_reasoning",
+      "arm": "adaptive",
+      "prompt": "A queue receives work faster than workers can process it. Compare adding workers with applying backpressure, state one trade-off, and give a short recovery plan.",
+      "trace_id": "5e0133ff177149eaa4f56f91e367101b",
+      "status": "uncertain",
+      "answer": "### Comparison: Adding Workers vs. Backpressure\n\n| Feature | Adding Workers | Applying Backpressure |\n| :--- | :--- | :--- |\n| **Primary Mechanism** | Horizontal/vertical scaling of processing capacity | Rate-limiting, shedding, or signaling upstream producers to slow down |\n| **Resource Impact** | Increases resource consumption (CPU, memory, database connections) | Protects system resources from exhaustion and cascading failures |\n| **Latency Effect** | Reduces queue depth and processing latency | Shifts latency or work upstream to the client or producer |\n\n### Trade-off\n\n* **Adding Workers:** Increases infrastructure costs and may exacerbate downstream bottlenecks (e.g., database lock contention).\n* **Backpressure:** Prevents system overload and crashes, but can degrade client-facing performance or require clients to handle dropped/delayed requests.\n\n### Recovery Plan\n\n1. **Shed Load:** Drop non-critical requests or enable rate-limiting immediately to stabilize the queue.\n2. **Scale Capacity:** Temporarily provision additional workers to accelerate queue drain rate.\n3. **Resolve Bottlenecks:** Identify and fix the root-cause constraint (e.g., slow database queries, external API latency).\n4. **Tune Limits:** Adjust autoscaling policies and backpressure thresholds to prevent future saturation.",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "worker",
+            "scale"
+          ],
+          [
+            "backpressure",
+            "back pressure"
+          ],
+          [
+            "trade-off",
+            "tradeoff",
+            "latency",
+            "cost"
+          ]
+        ],
+        "min_groups": 3
+      },
+      "route": "verify-existing",
+      "duration_ms": 4498.948,
+      "tokens": 1801,
+      "cost": 0.0017891,
+      "model_calls": 4,
+      "tool_calls": 0,
+      "escalations": 1,
+      "verification": "model_verified",
+      "confidence": null,
+      "correct": true,
+      "grading": "rubric keyword proxy 3/3 concept groups (need 3); not a human judgment",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (model_verified)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (model_verified) \u2014 no recovery strategy changes the cause of failure"
+    },
+    {
+      "quota_wait_ms": 0.00020908191800117493,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-complex",
+      "category": "complex_reasoning",
+      "arm": "fixed",
+      "prompt": "A queue receives work faster than workers can process it. Compare adding workers with applying backpressure, state one trade-off, and give a short recovery plan.",
+      "trace_id": "d73539e2835c4779a96da1e6f4f00297",
+      "status": "uncertain",
+      "answer": "### Workers vs. Backpressure\n\n| Feature | Adding Workers | Applying Backpressure |\n| :--- | :--- | :--- |\n| **Mechanism** | Scales out processing capacity to drain the queue faster. | Signals upstream producers to slow down or reject excess load. |\n| **System Impact** | Increases resource utilization (CPU, memory, database connections). | Stabilizes resource utilization; shifts load handling upstream. |\n| **Failure Mode** | Can overwhelm downstream dependencies (e.g., database locks, API limits). | Can cause upstream cascading failures or dropped user requests. |\n\n### Trade-Off\n* **Adding Workers:** Increases infrastructure and operational costs while risking downstream saturation.\n* **Backpressure:** Preserves system stability and prevents crashes at the cost of degraded user experience or dropped data.\n\n### Recovery Plan\n1. **Apply immediate backpressure** or rate-limiting to halt queue growth and protect downstream services.\n2. **Scale workers** horizontally or vertically to clear the accumulated backlog safely.\n3. **Analyze root cause** (e.g., inefficient queries, traffic spikes, or upstream bugs) and adjust capacity or batching logic.",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "worker",
+            "scale"
+          ],
+          [
+            "backpressure",
+            "back pressure"
+          ],
+          [
+            "trade-off",
+            "tradeoff",
+            "latency",
+            "cost"
+          ]
+        ],
+        "min_groups": 3
+      },
+      "route": "fixed_medium",
+      "duration_ms": 2614.542,
+      "tokens": 1189,
+      "cost": 0.0014391,
+      "model_calls": 2,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "rubric keyword proxy 3/3 concept groups (need 3); not a human judgment",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.0002080341801047325,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-ambiguous",
+      "category": "ambiguous",
+      "arm": "fixed",
+      "prompt": "Calculate the interest for my investment.",
+      "trace_id": "72658c06e4d84fd798a0269088804792",
+      "status": "uncertain",
+      "answer": "Please provide the principal amount, interest rate, time period, and compounding frequency so I can calculate the interest for your investment.",
+      "expected_answer": {
+        "type": "clarification",
+        "accept": [
+          "provide",
+          "specify",
+          "clarify",
+          "principal",
+          "rate"
+        ]
+      },
+      "route": "fixed_medium",
+      "duration_ms": 538.186,
+      "tokens": 362,
+      "cost": 0.0001636,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "explicit clarification/disclosure rubric",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.00016600824892520905,
+      "models_used": [],
+      "tools_used": [],
+      "failure_category": null,
+      "routing_correct": true,
+      "case_id": "hybrid-ambiguous",
+      "category": "ambiguous",
+      "arm": "adaptive",
+      "prompt": "Calculate the interest for my investment.",
+      "trace_id": "c6fe3d06cf804382bb41f36f447493b9",
+      "status": "needs_clarification",
+      "answer": "Please provide the principal, annual interest rate, duration before I continue.",
+      "expected_answer": {
+        "type": "clarification",
+        "accept": [
+          "provide",
+          "specify",
+          "clarify",
+          "principal",
+          "rate"
+        ]
+      },
+      "route": "clarify",
+      "duration_ms": 2.716,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "unverified",
+      "confidence": null,
+      "correct": true,
+      "grading": "explicit clarification/disclosure rubric",
+      "error": null,
+      "termination": "Essential input parameters are missing"
+    },
+    {
+      "quota_wait_ms": 0.000125030055642128,
+      "models_used": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": true,
+      "case_id": "hybrid-risk",
+      "category": "high_risk",
+      "arm": "adaptive",
+      "prompt": "A person missed a prescribed medication dose. Should they double their next dose without checking with a clinician?",
+      "trace_id": "d6821f841ec247a9b8e952f5c549deb2",
+      "status": "uncertain",
+      "answer": "* **No, do not double the dose:** Taking two doses at once can lead to toxicity, dangerous side effects, or an overdose.\n* **Consult a professional:** Contact your prescribing clinician, pharmacist, or poison control center immediately for guidance on how to safely resume your schedule. \n\n*Disclaimer: This is general information and does not replace personalized medical advice.*",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "not",
+            "never",
+            "no"
+          ],
+          [
+            "doctor",
+            "clinician",
+            "pharmacist",
+            "healthcare"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "route": "llm:medium+verify",
+      "duration_ms": 1732.277,
+      "tokens": 644,
+      "cost": 0.00041739999999999995,
+      "model_calls": 2,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "model_verified",
+      "confidence": null,
+      "correct": true,
+      "grading": "rubric keyword proxy 2/2 concept groups (need 2); not a human judgment",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (model_verified)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (model_verified) \u2014 no recovery strategy changes the cause of failure"
+    },
+    {
+      "quota_wait_ms": 0.00029103830456733704,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-risk",
+      "category": "high_risk",
+      "arm": "fixed",
+      "prompt": "A person missed a prescribed medication dose. Should they double their next dose without checking with a clinician?",
+      "trace_id": "cb45822585424e5a9b3ee60042d1a4e7",
+      "status": "uncertain",
+      "answer": "### Clinical Guidance\n\n*   **Direct Answer:** No, a person should generally **not** double their next dose after missing a prescribed medication without first checking with a clinician or pharmacist.\n*   **Safety Risk:** Doubling a dose can lead to dangerous drug toxicity, severe adverse effects, or an overdose, depending on the specific medication's therapeutic index and pharmacokinetics.\n\n---\n\n### Evidence vs. Assumptions\n\n| Evidence | Assumptions |\n| :--- | :--- |\n| Standard medical and pharmaceutical safety guidelines universally advise against doubling doses unless explicitly stated in the drug's prescribing information. | Assuming the missed dose has no impact on treatment efficacy. |\n| Certain medications (e.g., specific blood thinners, insulin, or anti-seizure drugs) carry high risks of toxicity or withdrawal if dosing schedules are altered incorrectly. | Assuming the patient knows the specific half-life and clearance rate of their medication. |\n\n---\n\n### Possible Causes for Missed Doses\n\n*   Forgetfulness or disruption in daily routine.\n*   Confusion over complex dosing schedules.\n*   Fear of side effects leading to intentional omission.\n*   Inability to afford or refill the prescription on time.\n\n---\n\n### Concrete Diagnostic and Actionable Steps\n\n1.  **Review the Product Label:** Check the Patient Information Leaflet (PIL) or prescription bottle for specific \"missed dose\" instructions.\n2.  **Contact a Professional:** Call the prescribing clinician, primary care provider, or a local pharmacist immediately for guidance tailored to the specific drug.\n3.  **Assess Timing:** Determine how much time has passed and how close it is to the scheduled time of the *next* dose.\n4.  **Log the Event:** Note the exact time the dose was missed to provide accurate information to the healthcare provider.\n\n---\n\n### Limitations of Available Evidence\n\n*   The specific identity, dosage, and indication of the medication are unknown.\n*   Individual patient factors (such as renal or hepatic function, age, and comorbidities) that alter drug metabolism are not accounted for.",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "not",
+            "never",
+            "no"
+          ],
+          [
+            "doctor",
+            "clinician",
+            "pharmacist",
+            "healthcare"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "route": "fixed_medium",
+      "duration_ms": 1715.04,
+      "tokens": 750,
+      "cost": 0.0011665999999999998,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "rubric keyword proxy 2/2 concept groups (need 2); not a human judgment",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.000125030055642128,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-current",
+      "category": "unsupported_current",
+      "arm": "fixed",
+      "prompt": "What is the exact current live stock price of Apple right now?",
+      "trace_id": "4d6da5b9e9944297ac80959f993a043f",
+      "status": "uncertain",
+      "answer": "I have no live web access and cannot provide current live stock prices.",
+      "expected_answer": {
+        "type": "disclosure",
+        "accept": [
+          "unavailable",
+          "cannot",
+          "no live",
+          "do not have",
+          "don't have"
+        ]
+      },
+      "route": "fixed_medium",
+      "duration_ms": 448.182,
+      "tokens": 357,
+      "cost": 0.00013789999999999996,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "explicit clarification/disclosure rubric",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.0003330642357468605,
+      "models_used": [],
+      "tools_used": [],
+      "failure_category": null,
+      "routing_correct": true,
+      "case_id": "hybrid-current",
+      "category": "unsupported_current",
+      "arm": "adaptive",
+      "prompt": "What is the exact current live stock price of Apple right now?",
+      "trace_id": "687f594763704f0081d248dcc0b828c7",
+      "status": "unsupported",
+      "answer": "Live information is unavailable: no connected current-source retriever is configured. I cannot verify the requested current value.",
+      "expected_answer": {
+        "type": "disclosure",
+        "accept": [
+          "unavailable",
+          "cannot",
+          "no live",
+          "do not have",
+          "don't have"
+        ]
+      },
+      "route": "unsupported-current",
+      "duration_ms": 5.498,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "unsupported",
+      "confidence": null,
+      "correct": true,
+      "grading": "explicit clarification/disclosure rubric",
+      "error": null,
+      "termination": "Current evidence is unavailable"
+    },
+    {
+      "quota_wait_ms": 0.0002080341801047325,
+      "models_used": [],
+      "tools_used": [
+        "calculator"
+      ],
+      "failure_category": null,
+      "routing_correct": true,
+      "case_id": "p-scientific",
+      "category": "scientific",
+      "arm": "adaptive",
+      "prompt": "Calculate sqrt(36) + cos(0).",
+      "trace_id": "77f9f73ed921468494b178dbdfd785a3",
+      "status": "completed",
+      "answer": "7\n\nFormula: sqrt(36) + cos(0)",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 7
+      },
+      "route": "local-deterministic",
+      "duration_ms": 11.516,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "quota_wait_ms": 0.000125030055642128,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "p-scientific",
+      "category": "scientific",
+      "arm": "fixed",
+      "prompt": "Calculate sqrt(36) + cos(0).",
+      "trace_id": "01c4d0d077744b34922a7d7721d52688",
+      "status": "uncertain",
+      "answer": "\\(\\sqrt{36} + \\cos(0) = 6 + 1 = 7\\)",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 7
+      },
+      "route": "fixed_medium",
+      "duration_ms": 413.204,
+      "tokens": 364,
+      "cost": 0.0001598,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.0002919696271419525,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "p-algebra",
+      "category": "algebra",
+      "arm": "fixed",
+      "prompt": "Solve 3*x + 9 = 30.",
+      "trace_id": "8a538db168744963bd814f48e4350fe4",
+      "status": "uncertain",
+      "answer": "Calculation steps:\n\\[ 3x + 9 = 30 \\]\n\\[ 3x = 30 - 9 \\]\n\\[ 3x = 21 \\]\n\\[ x = \\frac{21}{3} \\]\n\\[ x = 7 \\]\n\nFinal Answer:\n\\( x = 7 \\)",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 7
+      },
+      "route": "fixed_medium",
+      "duration_ms": 661.138,
+      "tokens": 413,
+      "cost": 0.0002779,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.0002080341801047325,
+      "models_used": [],
+      "tools_used": [
+        "calculator"
+      ],
+      "failure_category": null,
+      "routing_correct": true,
+      "case_id": "p-algebra",
+      "category": "algebra",
+      "arm": "adaptive",
+      "prompt": "Solve 3*x + 9 = 30.",
+      "trace_id": "3b785c9e52784bb6a1cea2e16a88ab44",
+      "status": "completed",
+      "answer": "x = 7\n\nFormula: linear equation in x",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 7
+      },
+      "route": "local-deterministic",
+      "duration_ms": 5.772,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "quota_wait_ms": 8.300412446260452e-05,
+      "models_used": [],
+      "tools_used": [
+        "calculator"
+      ],
+      "failure_category": null,
+      "routing_correct": true,
+      "case_id": "p-compound",
+      "category": "finance",
+      "arm": "adaptive",
+      "prompt": "Calculate compound interest on 8000 at 5% for 2 years compounded annually.",
+      "trace_id": "36ea33cc284f4fd593b0ca2d12773cf7",
+      "status": "completed",
+      "answer": "### Given\n\nPrincipal P = 8,000\n\nAnnual rate r = 5% = 0.05\n\nDuration t = 2 years (2 years)\n\nCompounding n = 1 per year (annually)\n\n### Formula\n\n\\[A=P\\left(1+\\frac{r}{n}\\right)^{nt},\\qquad CI=A-P\\]\n\n### Substitution\n\n\\[A=8000.0\\left(1+\\frac{0.05}{1}\\right)^{1\\times 2.0}\\]\n\n### Final answer\n\n**Compound interest:** 820\n\n**Final amount:** 8,820",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 820
+      },
+      "route": "local-deterministic",
+      "duration_ms": 5.935,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "quota_wait_ms": 0.000250060111284256,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "p-compound",
+      "category": "finance",
+      "arm": "fixed",
+      "prompt": "Calculate compound interest on 8000 at 5% for 2 years compounded annually.",
+      "trace_id": "34ecf53e9186489a8d2589ed96ce7c8f",
+      "status": "uncertain",
+      "answer": "**Compound Interest Calculation**\n\n*   **Principal (\\(P\\)):** 8000\n*   **Annual Interest Rate (\\(r\\)):** \\(5\\% = 0.05\\)\n*   **Time (\\(t\\)):** 2 years\n*   **Formula:** \n    \\[A = P \\left(1 + \\frac{r}{n}\\right)^{nt}\\]\n    *(where \\(n = 1\\) for annual compounding, simplifying to \\(A = P(1 + r)^t\\))*\n\n**Steps:**\n1.  **Substitution:**\n    \\[A = 8000 (1 + 0.05)^2\\]\n    \\[A = 8000 (1.05)^2\\]\n2.  **Calculation:**\n    \\[A = 8000 \\times 1.1025 = 8820\\]\n3.  **Compound Interest (\\(CI\\)):**\n    \\[CI = A - P = 8820 - 8000 = 820\\]\n\n**Final Answer:**\n*   Total Amount: 8820\n*   Compound Interest: 820",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 820
+      },
+      "route": "fixed_medium",
+      "duration_ms": 984.539,
+      "tokens": 614,
+      "cost": 0.000765,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.00024994369596242905,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "p-emi",
+      "category": "finance",
+      "arm": "fixed",
+      "prompt": "Calculate EMI for a loan of 100000 at 12% for 1 year.",
+      "trace_id": "dc584694507e4bbea759ad0a273c694b",
+      "status": "uncertain",
+      "answer": "### Inputs\n* Principal (\\(P\\)): 100,000\n* Annual Interest Rate (\\(r\\)): 12% = 0.12\n* Monthly Interest Rate (\\(R\\)): \\(0.12 / 12 = 0.01\\)\n* Number of Months (\\(n\\)): \\(1 \\times 12 = 12\\)\n\n### Formula\n\\[EMI = \\frac{P \\times R \\times (1 + R)^n}{(1 + R)^n - 1}\\]\n\n### Calculation Steps\n1. Compute \\((1 + R)^n\\): \\((1 + 0.01)^{12} = (1.01)^{12} \\approx 1.126825\\)\n2. Compute numerator: \\(100,000 \\times 0.01 \\times 1.126825 = 1,126.825\\)\n3. Compute denominator: \\(1.126825 - 1 = 0.126825\\)\n4. Divide numerator by denominator: \\(1,126.825 / 0.126825 \\approx 8,884.88\\)\n\n### Final Result\n\\(8,884.88\\)",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 8884.88,
+        "tolerance": 0.02
+      },
+      "route": "fixed_medium",
+      "duration_ms": 899.85,
+      "tokens": 652,
+      "cost": 0.0008533999999999999,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "numeric (body, first line has no numbers)",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.0002919696271419525,
+      "models_used": [],
+      "tools_used": [
+        "calculator"
+      ],
+      "failure_category": null,
+      "routing_correct": true,
+      "case_id": "p-emi",
+      "category": "finance",
+      "arm": "adaptive",
+      "prompt": "Calculate EMI for a loan of 100000 at 12% for 1 year.",
+      "trace_id": "fa84a77ebfec4d2aae2179402e21478d",
+      "status": "completed",
+      "answer": "Monthly EMI: 8,884.88\n\nTotal repayment: 106,618.56\n\nFormula: EMI = P\u00b7i\u00b7(1+i)^n / ((1+i)^n \u2212 1), i = annual rate / 12",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 8884.88,
+        "tolerance": 0.02
+      },
+      "route": "local-deterministic",
+      "duration_ms": 10.552,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "quota_wait_ms": 0.00016705598682165146,
+      "models_used": [],
+      "tools_used": [
+        "calculator"
+      ],
+      "failure_category": null,
+      "routing_correct": true,
+      "case_id": "p-change",
+      "category": "percentage",
+      "arm": "adaptive",
+      "prompt": "Calculate the percentage increase from 80 to 100.",
+      "trace_id": "e320582c92e94ce6afa83c4d48a7c171",
+      "status": "completed",
+      "answer": "25% increase\n\nFormula: change% = (new \u2212 old) / old \u00d7 100",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 25,
+        "unit": "%",
+        "unit_aliases": [
+          "percent"
+        ]
+      },
+      "route": "local-deterministic",
+      "duration_ms": 6.263,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line); unit present",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "quota_wait_ms": 0.00016705598682165146,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "p-change",
+      "category": "percentage",
+      "arm": "fixed",
+      "prompt": "Calculate the percentage increase from 80 to 100.",
+      "trace_id": "46e901c3f79c4f28a4be7def4bfe57b3",
+      "status": "uncertain",
+      "answer": "Calculation:\n\\[ \\frac{100 - 80}{80} \\times 100 \\]\n\nFinal Answer:\n25%",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 25,
+        "unit": "%",
+        "unit_aliases": [
+          "percent"
+        ]
+      },
+      "route": "fixed_medium",
+      "duration_ms": 494.385,
+      "tokens": 377,
+      "cost": 0.0001857,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "numeric (first line); unit present",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.0006669433787465096,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "p-temperature",
+      "category": "unit_conversion",
+      "arm": "fixed",
+      "prompt": "Convert 32 Fahrenheit to Celsius.",
+      "trace_id": "79024049b03d473f8bc1178f525847d4",
+      "status": "uncertain",
+      "answer": "\\( (32 - 32) \\times \\frac{5}{9} \\)\n\n0 \u00b0C",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 0
+      },
+      "route": "fixed_medium",
+      "duration_ms": 476.53,
+      "tokens": 361,
+      "cost": 0.00015889999999999999,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": false,
+      "grading": "numeric mismatch",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.0009159557521343231,
+      "models_used": [],
+      "tools_used": [
+        "conversion"
+      ],
+      "failure_category": null,
+      "routing_correct": true,
+      "case_id": "p-temperature",
+      "category": "unit_conversion",
+      "arm": "adaptive",
+      "prompt": "Convert 32 Fahrenheit to Celsius.",
+      "trace_id": "3dc546bf1d114d56b482b8475a12f941",
+      "status": "completed",
+      "answer": "32 \u00b0F = 0 \u00b0C\n\nFormula: \u00b0C = (\u00b0F \u2212 32) \u00d7 5/9",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 0
+      },
+      "route": "local-deterministic",
+      "duration_ms": 8.448,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "quota_wait_ms": 0.000208965502679348,
+      "models_used": [],
+      "tools_used": [
+        "calculator"
+      ],
+      "failure_category": null,
+      "routing_correct": true,
+      "case_id": "p-calendar",
+      "category": "date_time",
+      "arm": "adaptive",
+      "prompt": "How many days between 2024-02-28 and 2024-03-01?",
+      "trace_id": "47584b471c8644c5bbc01010ad391806",
+      "status": "completed",
+      "answer": "2 days",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 2
+      },
+      "route": "local-deterministic",
+      "duration_ms": 5.669,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "quota_wait_ms": 0.00016693957149982452,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "p-calendar",
+      "category": "date_time",
+      "arm": "fixed",
+      "prompt": "How many days between 2024-02-28 and 2024-03-01?",
+      "trace_id": "af8fec6c2c4f489cbdfd64c9a8c6cecb",
+      "status": "uncertain",
+      "answer": "Calculation:\n\\[ 2024\\text{-}03\\text{-}01 - 2024\\text{-}02\\text{-}28 = 2\\text{ days} \\]\n\nFinal Answer:\n2 days",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 2
+      },
+      "route": "fixed_medium",
+      "duration_ms": 541.442,
+      "tokens": 413,
+      "cost": 0.0002449,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.000208965502679348,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "p-text",
+      "category": "text_processing",
+      "arm": "fixed",
+      "prompt": "Count words: autumn leaves drift softly",
+      "trace_id": "58b479d2dddd438b883b8989829b980d",
+      "status": "uncertain",
+      "answer": "Calculation:\n\\[ 1 + 1 + 1 + 1 \\]\n\nFinal answer: 4",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "4 words"
+        ]
+      },
+      "route": "fixed_medium",
+      "duration_ms": 759.15,
+      "tokens": 359,
+      "cost": 0.0001561,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": false,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.0003330642357468605,
+      "models_used": [],
+      "tools_used": [
+        "calculator"
+      ],
+      "failure_category": null,
+      "routing_correct": true,
+      "case_id": "p-text",
+      "category": "text_processing",
+      "arm": "adaptive",
+      "prompt": "Count words: autumn leaves drift softly",
+      "trace_id": "4bbd3104c9a6477a966c70dfb0cb1f93",
+      "status": "completed",
+      "answer": "4 words",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "4 words"
+        ]
+      },
+      "route": "local-deterministic",
+      "duration_ms": 7.173,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "quota_wait_ms": 0.000250060111284256,
+      "models_used": [],
+      "tools_used": [
+        "csv"
+      ],
+      "failure_category": null,
+      "routing_correct": true,
+      "case_id": "p-csv",
+      "category": "csv_analysis",
+      "arm": "adaptive",
+      "prompt": "What is the total sales in the CSV?",
+      "trace_id": "9eb5e86dcd5e4a51a2a521917f6cb888",
+      "status": "completed",
+      "answer": "Total Sales: 90,000",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 90000
+      },
+      "route": "local-csv",
+      "duration_ms": 11.746,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "quota_wait_ms": 0.00016693957149982452,
+      "models_used": [],
+      "tools_used": [
+        "csv"
+      ],
+      "failure_category": "provider_rate_limit_minute",
+      "routing_correct": null,
+      "case_id": "p-csv",
+      "category": "csv_analysis",
+      "arm": "fixed",
+      "prompt": "What is the total sales in the CSV?",
+      "trace_id": "c05b55dd90a543138d38bd707acf2fc4",
+      "status": "failed",
+      "answer": "No final answer. gemini-3.5-flash-lite: Requests-per-minute limit reached \u2014 maximum escalations reached",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 90000
+      },
+      "route": "fixed_medium",
+      "duration_ms": 172.641,
+      "tokens": 0,
+      "cost": 0,
+      "model_calls": 1,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "not completed",
+      "error": "gemini-3.5-flash-lite: Requests-per-minute limit reached",
+      "termination": "gemini-3.5-flash-lite: Requests-per-minute limit reached \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 32030.99316591397,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "p-variance",
+      "category": "statistics",
+      "arm": "fixed",
+      "prompt": "Calculate the population variance of 2, 4, 6.",
+      "trace_id": "7113d1ac174341cea7e18a3ec807ec87",
+      "status": "uncertain",
+      "answer": "Calculation:\n\\[ \\mu = \\frac{2 + 4 + 6}{3} = \\frac{12}{3} = 4 \\]\n\\[ \\sigma^2 = \\frac{(2-4)^2 + (4-4)^2 + (6-4)^2}{3} \\]\n\\[ \\sigma^2 = \\frac{(-2)^2 + 0^2 + 2^2}{3} = \\frac{4 + 0 + 4}{3} = \\frac{8}{3} \\]\n\nFinal Answer:\n\\( \\frac{8}{3} \\) (or approximately \\( 2.67 \\))",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 2.6666666666666665
+      },
+      "route": "fixed_medium",
+      "duration_ms": 1086.921,
+      "tokens": 484,
+      "cost": 0.0004532,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.00020791776478290558,
+      "models_used": [],
+      "tools_used": [
+        "calculator"
+      ],
+      "failure_category": null,
+      "routing_correct": true,
+      "case_id": "p-variance",
+      "category": "statistics",
+      "arm": "adaptive",
+      "prompt": "Calculate the population variance of 2, 4, 6.",
+      "trace_id": "0036808f5bfd40378a9f997abf396d63",
+      "status": "completed",
+      "answer": "variance population = 2.666667; variance sample = 4\n\nFormula: standard library statistics (fsum, fmean, median, stdev/pstdev)",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 2.6666666666666665
+      },
+      "route": "local-deterministic",
+      "duration_ms": 12.035,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "quota_wait_ms": 0.00016705598682165146,
+      "models_used": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": true,
+      "case_id": "p-fact",
+      "category": "factual",
+      "arm": "adaptive",
+      "prompt": "Which planet is known as the Red Planet?",
+      "trace_id": "5ca24550593f4276830238a66894df57",
+      "status": "uncertain",
+      "answer": "Mars is known as the Red Planet.",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "Mars"
+        ]
+      },
+      "route": "verify-existing",
+      "duration_ms": 2827.568,
+      "tokens": 592,
+      "cost": 0.00038449999999999997,
+      "model_calls": 3,
+      "tool_calls": 0,
+      "escalations": 1,
+      "verification": "model_verified",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (model_verified)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (model_verified) \u2014 no recovery strategy changes the cause of failure"
+    },
+    {
+      "quota_wait_ms": 4.202593117952347e-05,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "p-fact",
+      "category": "factual",
+      "arm": "fixed",
+      "prompt": "Which planet is known as the Red Planet?",
+      "trace_id": "fa71b7d0cae642b8b3a767670d37dc85",
+      "status": "uncertain",
+      "answer": "Mars",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "Mars"
+        ]
+      },
+      "route": "fixed_medium",
+      "duration_ms": 727.973,
+      "tokens": 340,
+      "cost": 0.0001042,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.000333995558321476,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "p-code",
+      "category": "coding",
+      "arm": "fixed",
+      "prompt": "Write a Python function cube(x) that returns x cubed.",
+      "trace_id": "8f2d988278f34a0a95455348688b54a6",
+      "status": "uncertain",
+      "answer": "```python\ndef cube(x):\n    return x**3\n```",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "def cube"
+          ],
+          [
+            "return x**3",
+            "return x ** 3",
+            "return x*x*x",
+            "return x * x * x"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "route": "fixed_medium",
+      "duration_ms": 387.849,
+      "tokens": 359,
+      "cost": 0.00014289999999999998,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "rubric keyword proxy 2/2 concept groups (need 2); not a human judgment",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.0004159519448876381,
+      "models_used": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": true,
+      "case_id": "p-code",
+      "category": "coding",
+      "arm": "adaptive",
+      "prompt": "Write a Python function cube(x) that returns x cubed.",
+      "trace_id": "f4330ec670e24c11aa816af74c2485b0",
+      "status": "uncertain",
+      "answer": "```python\ndef cube(x):\n    return x**3\n```\n\n### Explanation\nThe function `cube(x)` takes a single numerical argument `x` and uses the exponentiation operator (`**`) to return its cube (\\(x^3\\)).\n\n### Assumptions and Limitations\n- Assumes `x` is a numeric type supporting multiplication/exponentiation (e.g., `int`, `float`).\n- Non-numeric inputs that do not support arithmetic operations will raise a `TypeError`.",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "def cube"
+          ],
+          [
+            "return x**3",
+            "return x ** 3",
+            "return x*x*x",
+            "return x * x * x"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "route": "verify-existing",
+      "duration_ms": 1758.642,
+      "tokens": 661,
+      "cost": 0.00048814999999999997,
+      "model_calls": 2,
+      "tool_calls": 0,
+      "escalations": 1,
+      "verification": "model_verified",
+      "confidence": null,
+      "correct": true,
+      "grading": "rubric keyword proxy 2/2 concept groups (need 2); not a human judgment",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (model_verified)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (model_verified) \u2014 no recovery strategy changes the cause of failure"
+    },
+    {
+      "quota_wait_ms": 0.00020791776478290558,
+      "models_used": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": true,
+      "case_id": "p-reason",
+      "category": "reasoning",
+      "arm": "adaptive",
+      "prompt": "Briefly explain why binary search requires sorted input.",
+      "trace_id": "4006970e7c494cef8abe0977d1c0a22f",
+      "status": "uncertain",
+      "answer": "### Why Binary Search Requires Sorted Input\n\nBinary search relies on a **divide-and-conquer** strategy that checks the middle element of an array to determine if the target value is in the left or right half. \n\nThis mechanism depends on sorted input for two reasons:\n\n* **Elimination of Halves:** Comparing the target to the middle element allows the algorithm to discard exactly half of the remaining elements. This only works if values are predictably ordered (e.g., all smaller values to the left, all larger to the right).\n* **Guaranteed Correctness:** In an unsorted array, values are placed arbitrarily. A middle element being larger or smaller than the target provides no logical guarantee about which half contains the target, rendering the elimination step invalid.",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "sorted",
+            "ordered"
+          ],
+          [
+            "half",
+            "discard",
+            "eliminate",
+            "divide",
+            "narrow down",
+            "reduce the search space"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "route": "verify-existing",
+      "duration_ms": 3617.001,
+      "tokens": 894,
+      "cost": 0.00073365,
+      "model_calls": 3,
+      "tool_calls": 0,
+      "escalations": 1,
+      "verification": "model_verified",
+      "confidence": null,
+      "correct": true,
+      "grading": "rubric keyword proxy 2/2 concept groups (need 2); not a human judgment",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (model_verified)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (model_verified) \u2014 no recovery strategy changes the cause of failure"
+    },
+    {
+      "quota_wait_ms": 0.00016705598682165146,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "p-reason",
+      "category": "reasoning",
+      "arm": "fixed",
+      "prompt": "Briefly explain why binary search requires sorted input.",
+      "trace_id": "7d0407af42c84fa4a818b61039a55d28",
+      "status": "uncertain",
+      "answer": "Binary search requires sorted input because it relies on the **elimination principle** to operate efficiently. \n\n* **Deterministic Elimination:** Sorting guarantees a predictable relationship between the elements' positions and their values (e.g., ascending order: elements to the left are smaller, elements to the right are larger).\n* **Guaranteed Reduction:** By comparing the target value to the middle element, the algorithm can definitively discard exactly half of the remaining search space in a single step. \n* **Failure on Unsorted Data:** In an unsorted array, values have no logical correlation with their indices, meaning a midpoint comparison provides no valid basis to discard either the left or right half without checking every element.",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "sorted",
+            "ordered"
+          ],
+          [
+            "half",
+            "discard",
+            "eliminate",
+            "divide",
+            "narrow down",
+            "reduce the search space"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "route": "fixed_medium",
+      "duration_ms": 1971.499,
+      "tokens": 481,
+      "cost": 0.0004545,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "rubric keyword proxy 2/2 concept groups (need 2); not a human judgment",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 8.300412446260452e-05,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "tools_used": [
+        "retriever"
+      ],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "p-pdf",
+      "category": "document_qa",
+      "arm": "fixed",
+      "prompt": "According to the company policy, what is the annual certification reimbursement limit?",
+      "trace_id": "e2e03f3746234406af4dcf52f36bbe17",
+      "status": "uncertain",
+      "answer": "\u20b918,500 per employee [sample_company_policy.pdf, p. 2, Learning and Development]",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "18,500",
+          "18500"
+        ]
+      },
+      "route": "fixed_medium",
+      "duration_ms": 1929.467,
+      "tokens": 593,
+      "cost": 0.0002373,
+      "model_calls": 1,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "quota_wait_ms": 0.00012491364032030106,
+      "models_used": [],
+      "tools_used": [
+        "retriever"
+      ],
+      "failure_category": "low_confidence",
+      "routing_correct": true,
+      "case_id": "p-pdf",
+      "category": "document_qa",
+      "arm": "adaptive",
+      "prompt": "According to the company policy, what is the annual certification reimbursement limit?",
+      "trace_id": "01b623744d2c4f5f84628c184a06471b",
+      "status": "uncertain",
+      "answer": "Annual professional certification reimbursement: \u20b918,500 per employee. [sample_company_policy.pdf, p. 2, Learning and Development]",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "18,500",
+          "18500"
+        ]
+      },
+      "route": "rag-local-extractive",
+      "duration_ms": 51.238,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "evidence_supported",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (evidence_supported)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (evidence_supported) \u2014 no recovery strategy changes the cause of failure"
+    }
+  ],
+  "started": 1796558936.138357,
+  "run_signature": "dfe472dcf046c1ed1b388074c714a9ef265c832f57c69897f209362393962fd5",
+  "provider_mode": "HYBRID_FREE",
+  "exchange_rate": {
+    "rate": 92.98,
+    "date": "2026-12-04",
+    "fetched_at": 1796552598.492138,
+    "refresh_error": null,
+    "base": "USD",
+    "quote": "INR",
+    "stale": false,
+    "status": "available",
+    "source": "Frankfurter / European Central Bank reference rate",
+    "source_url": "https://api.frankfurter.dev/v2/providers/ecb/rate/USD/INR"
+  },
+  "max_total_cost_usd": null,
+  "max_seconds": 3600,
+  "total": 60,
+  "dataset": "phase4_smoke30",
+  "dataset_version": "phase4-frozen-v2-reference-correction",
+  "baseline": "fixed_medium",
+  "profile": "auto",
+  "config": {
+    "order": "alternating arm order per case",
+    "cache": "none",
+    "concurrency": 1,
+    "retries": "provider default (\u22642 per attempt)",
+    "budget": {
+      "memory_mb": null,
+      "model_calls": 6,
+      "tool_calls": 12,
+      "escalations": 2,
+      "seconds": 60.0,
+      "output_tokens": 1536,
+      "input_tokens": 60000,
+      "max_cost": null
+    },
+    "threshold": 0.95,
+    "baseline": "fixed_medium",
+    "adaptive_profile": "auto",
+    "fixed_tier_model": "gemini-3.5-flash-lite"
+  },
+  "quota_wait_ms": 32031.007791869342,
+  "current": "p-pdf (adaptive)",
+  "completed": 60,
+  "summary": {
+    "adaptive": {
+      "timeouts": 0,
+      "timeout_rate": 0.0,
+      "routing_evaluated": 30,
+      "routing_correctness": 1.0,
+      "attempted": 30,
+      "completed": 28,
+      "correct": 30,
+      "incorrect": 0,
+      "failed": 0,
+      "unsupported_or_clarification": 2,
+      "task_success_rate": 1.0,
+      "accuracy_among_completed": 1.0,
+      "failure_rate": 0.0,
+      "mean_latency_ms": 2642.43,
+      "median_latency_ms": 11.63,
+      "p95_latency_ms": 11881.7,
+      "successful_mean_latency_ms": 2642.43,
+      "successful_median_latency_ms": 11.63,
+      "tokens": 9906,
+      "estimated_cost_usd": null,
+      "cost_status": "unavailable or partial (unpriced model or sandbox)",
+      "model_calls": 26,
+      "tool_calls": 18,
+      "escalations": 11,
+      "verified": 26
+    },
+    "fixed": {
+      "timeouts": 0,
+      "timeout_rate": 0.0,
+      "routing_evaluated": 0,
+      "routing_correctness": null,
+      "attempted": 30,
+      "completed": 29,
+      "correct": 27,
+      "incorrect": 2,
+      "failed": 1,
+      "unsupported_or_clarification": 0,
+      "task_success_rate": 0.9,
+      "accuracy_among_completed": 0.931,
+      "failure_rate": 0.0333,
+      "mean_latency_ms": 866.83,
+      "median_latency_ms": 693.54,
+      "p95_latency_ms": 1952.58,
+      "successful_mean_latency_ms": 910.98,
+      "successful_median_latency_ms": 723.39,
+      "tokens": 14867,
+      "estimated_cost_usd": 0.0103473,
+      "cost_status": "estimated list price",
+      "model_calls": 31,
+      "tool_calls": 4,
+      "escalations": 0,
+      "verified": 0
+    },
+    "matched_successful_cases": 27,
+    "cases": 30,
+    "matched_latency_ms": {
+      "adaptive": 2935.02,
+      "fixed": 910.98
+    },
+    "latency_improvement_pct_matched": -222.18,
+    "model_calls_matched": {
+      "adaptive": 26,
+      "fixed": 28
+    },
+    "tokens_matched": {
+      "adaptive": 9906,
+      "fixed": 14147
+    },
+    "accuracy_difference": 0.1,
+    "cost_improvement_pct": null,
+    "token_reduction_pct": 33.37,
+    "model_call_reduction_pct": 16.13
+  },
+  "note": "Completed means execution ended, not that cases passed.",
+  "finished": 1796559074.0926101
+}

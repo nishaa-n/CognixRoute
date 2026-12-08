@@ -1,0 +1,477 @@
+{
+  "method": "Real connection refusal to deliberately unavailable loopback Ollama endpoint in isolated process; no mocked provider response; direct engine integration, not browser",
+  "request": {
+    "prompt": "What is the capital of Japan?",
+    "mode": "live",
+    "provider_mode": "LOCAL_ONLY",
+    "threshold": 0.99,
+    "budget": {
+      "model_calls": 1,
+      "escalations": 1,
+      "seconds": 5
+    }
+  },
+  "provider_health": "ConnectError",
+  "trace": {
+    "routing_mode": "production",
+    "evaluation_only": false,
+    "id": "9412af3d81d14970ae8b27af3f63c8c1",
+    "engine_version": "3.0",
+    "client_request_id": null,
+    "mode": "live",
+    "document_ids": [],
+    "attachment_ids": [],
+    "prompt": "What is the capital of Japan?",
+    "profile": "auto",
+    "baseline": false,
+    "candidate": null,
+    "budget": {
+      "memory_mb": null,
+      "model_calls": 1,
+      "tool_calls": 12,
+      "escalations": 1,
+      "seconds": 5.0,
+      "output_tokens": 1536,
+      "input_tokens": 60000,
+      "max_cost": null
+    },
+    "optimization_weights": {
+      "quality": 0.55,
+      "cost": 0.15,
+      "latency": 0.15,
+      "risk": 0.15
+    },
+    "threshold": 0.99,
+    "status": "no_feasible_route",
+    "analysis": {
+      "complexity_prediction": {
+        "label": "simple",
+        "confidence": 0.6018,
+        "top": [
+          [
+            "simple",
+            0.6018
+          ],
+          [
+            "moderate",
+            0.3952
+          ],
+          [
+            "complex",
+            0.003
+          ]
+        ]
+      },
+      "intent": "factual",
+      "operation": "factual",
+      "secondary_intents": [],
+      "group": "simple_text",
+      "category": "simple",
+      "complexity": "simple",
+      "score": 0.13,
+      "risk": "normal",
+      "capabilities": [
+        "generation"
+      ],
+      "tools": [],
+      "modalities": [
+        "text"
+      ],
+      "retrieval": false,
+      "verification": "proportionate",
+      "parameters": {},
+      "confidence": 0.9994,
+      "source": "classifier",
+      "classifier": {
+        "label": "factual",
+        "confidence": 0.9994,
+        "top": [
+          [
+            "factual",
+            0.9994
+          ],
+          [
+            "translation",
+            0.0
+          ],
+          [
+            "unsupported_current",
+            0.0
+          ],
+          [
+            "document_qa",
+            0.0
+          ],
+          [
+            "statistics",
+            0.0
+          ],
+          [
+            "chart_interpretation",
+            0.0
+          ]
+        ]
+      },
+      "needs_llm_classification": false,
+      "current_evidence_missing": false,
+      "rationale": "Trained classifier: factual (p=1.00)"
+    },
+    "plans": [],
+    "alternatives": [],
+    "events": [
+      {
+        "event": "analysis",
+        "request_id": "9412af3d81d14970ae8b27af3f63c8c1",
+        "elapsed_ms": 179.01,
+        "analysis": {
+          "complexity_prediction": {
+            "label": "simple",
+            "confidence": 0.6018,
+            "top": [
+              [
+                "simple",
+                0.6018
+              ],
+              [
+                "moderate",
+                0.3952
+              ],
+              [
+                "complex",
+                0.003
+              ]
+            ]
+          },
+          "intent": "factual",
+          "operation": "factual",
+          "secondary_intents": [],
+          "group": "simple_text",
+          "category": "simple",
+          "complexity": "simple",
+          "score": 0.13,
+          "risk": "normal",
+          "capabilities": [
+            "generation"
+          ],
+          "tools": [],
+          "modalities": [
+            "text"
+          ],
+          "retrieval": false,
+          "verification": "proportionate",
+          "parameters": {},
+          "confidence": 0.9994,
+          "source": "classifier",
+          "classifier": {
+            "label": "factual",
+            "confidence": 0.9994,
+            "top": [
+              [
+                "factual",
+                0.9994
+              ],
+              [
+                "translation",
+                0.0
+              ],
+              [
+                "unsupported_current",
+                0.0
+              ],
+              [
+                "document_qa",
+                0.0
+              ],
+              [
+                "statistics",
+                0.0
+              ],
+              [
+                "chart_interpretation",
+                0.0
+              ]
+            ]
+          },
+          "needs_llm_classification": false,
+          "current_evidence_missing": false,
+          "rationale": "Trained classifier: factual (p=1.00)"
+        },
+        "duration_ms": 179.002
+      },
+      {
+        "event": "done",
+        "request_id": "9412af3d81d14970ae8b27af3f63c8c1",
+        "elapsed_ms": 204.33,
+        "trace": {
+          "routing_mode": "production",
+          "evaluation_only": false,
+          "id": "9412af3d81d14970ae8b27af3f63c8c1",
+          "engine_version": "3.0",
+          "client_request_id": null,
+          "mode": "live",
+          "document_ids": [],
+          "attachment_ids": [],
+          "prompt": "What is the capital of Japan?",
+          "profile": "auto",
+          "baseline": false,
+          "candidate": null,
+          "budget": {
+            "memory_mb": null,
+            "model_calls": 1,
+            "tool_calls": 12,
+            "escalations": 1,
+            "seconds": 5.0,
+            "output_tokens": 1536,
+            "input_tokens": 60000,
+            "max_cost": null
+          },
+          "optimization_weights": {
+            "quality": 0.55,
+            "cost": 0.15,
+            "latency": 0.15,
+            "risk": 0.15
+          },
+          "threshold": 0.99,
+          "status": "no_feasible_route",
+          "analysis": {
+            "complexity_prediction": {
+              "label": "simple",
+              "confidence": 0.6018,
+              "top": [
+                [
+                  "simple",
+                  0.6018
+                ],
+                [
+                  "moderate",
+                  0.3952
+                ],
+                [
+                  "complex",
+                  0.003
+                ]
+              ]
+            },
+            "intent": "factual",
+            "operation": "factual",
+            "secondary_intents": [],
+            "group": "simple_text",
+            "category": "simple",
+            "complexity": "simple",
+            "score": 0.13,
+            "risk": "normal",
+            "capabilities": [
+              "generation"
+            ],
+            "tools": [],
+            "modalities": [
+              "text"
+            ],
+            "retrieval": false,
+            "verification": "proportionate",
+            "parameters": {},
+            "confidence": 0.9994,
+            "source": "classifier",
+            "classifier": {
+              "label": "factual",
+              "confidence": 0.9994,
+              "top": [
+                [
+                  "factual",
+                  0.9994
+                ],
+                [
+                  "translation",
+                  0.0
+                ],
+                [
+                  "unsupported_current",
+                  0.0
+                ],
+                [
+                  "document_qa",
+                  0.0
+                ],
+                [
+                  "statistics",
+                  0.0
+                ],
+                [
+                  "chart_interpretation",
+                  0.0
+                ]
+              ]
+            },
+            "needs_llm_classification": false,
+            "current_evidence_missing": false,
+            "rationale": "Trained classifier: factual (p=1.00)"
+          },
+          "plans": [],
+          "alternatives": [],
+          "answer": "No final answer. No feasible route among 6 candidate graphs. Reasons: light unavailable (gemini-3.1-flash-lite: quota_daily \u2014 gemini-3.1-flash-lite: Daily request quota exhausted (GenerateRequestsPerDayPerProjectPerModel-FreeTier); recovery probe pending; groq:openai/gpt-oss-20b: Provider excluded by selected mode; openrouter:liquid/lfm-3-1.7b:free: Provider excluded by selected mode); verifier: no available model (no available verifier model); needs 2 model calls > budget 1; medium unavailable (gemini-3.5-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; groq:openai/gpt-oss-20b: Provider excluded by selected mode; openrouter:nvidia/nemotron-3.5-lightning:free: Provider excluded by selected mode); advanced unavailable (gemini-3.6-flash: Cloud provider excluded by LOCAL_ONLY mode; gemini-3.8-flash: Cloud provider excluded by LOCAL_ONLY mode; groq:openai/gpt-oss-120b: Provider excluded by selected mode; openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: Provider excluded by selected mode); predicted 5.0s exceeds 5s deadline",
+          "steps": [],
+          "citations": [],
+          "verification": null,
+          "confidence": null,
+          "model_calls": 0,
+          "provider_attempts": 0,
+          "tool_calls": 0,
+          "tokens": 0,
+          "token_breakdown": {
+            "input": 0,
+            "output": 0,
+            "thinking": 0
+          },
+          "cost": 0.0,
+          "cost_status": "zero external API charge (local tools only)",
+          "cost_by_model": {},
+          "models_used": [],
+          "tools_used": [],
+          "duration_ms": 204.313,
+          "timing": {
+            "planner_ms": 201.41,
+            "model_ms": 0,
+            "tool_ms": 0,
+            "retrieval_ms": 0,
+            "verification_ms": 0,
+            "escalation_ms": 0
+          },
+          "escalations": 0,
+          "escalation_log": [],
+          "termination": "No feasible route among 6 candidate graphs. Reasons: light unavailable (gemini-3.1-flash-lite: quota_daily \u2014 gemini-3.1-flash-lite: Daily request quota exhausted (GenerateRequestsPerDayPerProjectPerModel-FreeTier); recovery probe pending; groq:openai/gpt-oss-20b: Provider excluded by selected mode; openrouter:liquid/lfm-3-1.7b:free: Provider excluded by selected mode); verifier: no available model (no available verifier model); needs 2 model calls > budget 1; medium unavailable (gemini-3.5-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; groq:openai/gpt-oss-20b: Provider excluded by selected mode; openrouter:nvidia/nemotron-3.5-lightning:free: Provider excluded by selected mode); advanced unavailable (gemini-3.6-flash: Cloud provider excluded by LOCAL_ONLY mode; gemini-3.8-flash: Cloud provider excluded by LOCAL_ONLY mode; groq:openai/gpt-oss-120b: Provider excluded by selected mode; openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: Provider excluded by selected mode); predicted 5.0s exceeds 5s deadline",
+          "error": null,
+          "simulated": false,
+          "provider_mode": "LOCAL_ONLY",
+          "rejected_routes": [
+            {
+              "id": "llm:light",
+              "rejections": [
+                "light unavailable (gemini-3.1-flash-lite: quota_daily \u2014 gemini-3.1-flash-lite: Daily request quota exhausted (GenerateRequestsPerDayPerProjectPerModel-FreeTier); recovery probe pending; groq:openai/gpt-oss-20b: Provider excluded by selected mode; openrouter:liquid/lfm-3-1.7b:free: Provider excluded by selected mode)"
+              ]
+            },
+            {
+              "id": "llm:light+verify",
+              "rejections": [
+                "light unavailable (gemini-3.1-flash-lite: quota_daily \u2014 gemini-3.1-flash-lite: Daily request quota exhausted (GenerateRequestsPerDayPerProjectPerModel-FreeTier); recovery probe pending; groq:openai/gpt-oss-20b: Provider excluded by selected mode; openrouter:liquid/lfm-3-1.7b:free: Provider excluded by selected mode)",
+                "verifier: no available model (no available verifier model)",
+                "needs 2 model calls > budget 1"
+              ]
+            },
+            {
+              "id": "llm:medium",
+              "rejections": [
+                "medium unavailable (gemini-3.5-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; groq:openai/gpt-oss-20b: Provider excluded by selected mode; openrouter:nvidia/nemotron-3.5-lightning:free: Provider excluded by selected mode)"
+              ]
+            },
+            {
+              "id": "llm:medium+verify",
+              "rejections": [
+                "medium unavailable (gemini-3.5-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; groq:openai/gpt-oss-20b: Provider excluded by selected mode; openrouter:nvidia/nemotron-3.5-lightning:free: Provider excluded by selected mode)",
+                "verifier: no available model (no available verifier model)",
+                "needs 2 model calls > budget 1"
+              ]
+            },
+            {
+              "id": "llm:advanced",
+              "rejections": [
+                "advanced unavailable (gemini-3.6-flash: Cloud provider excluded by LOCAL_ONLY mode; gemini-3.8-flash: Cloud provider excluded by LOCAL_ONLY mode; groq:openai/gpt-oss-120b: Provider excluded by selected mode; openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: Provider excluded by selected mode)",
+                "predicted 5.0s exceeds 5s deadline"
+              ]
+            },
+            {
+              "id": "llm:advanced+verify",
+              "rejections": [
+                "advanced unavailable (gemini-3.6-flash: Cloud provider excluded by LOCAL_ONLY mode; gemini-3.8-flash: Cloud provider excluded by LOCAL_ONLY mode; groq:openai/gpt-oss-120b: Provider excluded by selected mode; openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: Provider excluded by selected mode)",
+                "verifier: no available model (no available verifier model)",
+                "needs 2 model calls > budget 1",
+                "predicted 7.2s exceeds 5s deadline"
+              ]
+            }
+          ],
+          "successful": false
+        }
+      }
+    ],
+    "answer": "No final answer. No feasible route among 6 candidate graphs. Reasons: light unavailable (gemini-3.1-flash-lite: quota_daily \u2014 gemini-3.1-flash-lite: Daily request quota exhausted (GenerateRequestsPerDayPerProjectPerModel-FreeTier); recovery probe pending; groq:openai/gpt-oss-20b: Provider excluded by selected mode; openrouter:liquid/lfm-3-1.7b:free: Provider excluded by selected mode); verifier: no available model (no available verifier model); needs 2 model calls > budget 1; medium unavailable (gemini-3.5-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; groq:openai/gpt-oss-20b: Provider excluded by selected mode; openrouter:nvidia/nemotron-3.5-lightning:free: Provider excluded by selected mode); advanced unavailable (gemini-3.6-flash: Cloud provider excluded by LOCAL_ONLY mode; gemini-3.8-flash: Cloud provider excluded by LOCAL_ONLY mode; groq:openai/gpt-oss-120b: Provider excluded by selected mode; openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: Provider excluded by selected mode); predicted 5.0s exceeds 5s deadline",
+    "steps": [],
+    "citations": [],
+    "verification": null,
+    "confidence": null,
+    "model_calls": 0,
+    "provider_attempts": 0,
+    "tool_calls": 0,
+    "tokens": 0,
+    "token_breakdown": {
+      "input": 0,
+      "output": 0,
+      "thinking": 0
+    },
+    "cost": 0.0,
+    "cost_status": "zero external API charge (local tools only)",
+    "cost_by_model": {},
+    "models_used": [],
+    "tools_used": [],
+    "duration_ms": 204.313,
+    "timing": {
+      "planner_ms": 201.41,
+      "model_ms": 0,
+      "tool_ms": 0,
+      "retrieval_ms": 0,
+      "verification_ms": 0,
+      "escalation_ms": 0
+    },
+    "escalations": 0,
+    "escalation_log": [],
+    "termination": "No feasible route among 6 candidate graphs. Reasons: light unavailable (gemini-3.1-flash-lite: quota_daily \u2014 gemini-3.1-flash-lite: Daily request quota exhausted (GenerateRequestsPerDayPerProjectPerModel-FreeTier); recovery probe pending; groq:openai/gpt-oss-20b: Provider excluded by selected mode; openrouter:liquid/lfm-3-1.7b:free: Provider excluded by selected mode); verifier: no available model (no available verifier model); needs 2 model calls > budget 1; medium unavailable (gemini-3.5-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; groq:openai/gpt-oss-20b: Provider excluded by selected mode; openrouter:nvidia/nemotron-3.5-lightning:free: Provider excluded by selected mode); advanced unavailable (gemini-3.6-flash: Cloud provider excluded by LOCAL_ONLY mode; gemini-3.8-flash: Cloud provider excluded by LOCAL_ONLY mode; groq:openai/gpt-oss-120b: Provider excluded by selected mode; openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: Provider excluded by selected mode); predicted 5.0s exceeds 5s deadline",
+    "error": null,
+    "simulated": false,
+    "provider_mode": "LOCAL_ONLY",
+    "rejected_routes": [
+      {
+        "id": "llm:light",
+        "rejections": [
+          "light unavailable (gemini-3.1-flash-lite: quota_daily \u2014 gemini-3.1-flash-lite: Daily request quota exhausted (GenerateRequestsPerDayPerProjectPerModel-FreeTier); recovery probe pending; groq:openai/gpt-oss-20b: Provider excluded by selected mode; openrouter:liquid/lfm-3-1.7b:free: Provider excluded by selected mode)"
+        ]
+      },
+      {
+        "id": "llm:light+verify",
+        "rejections": [
+          "light unavailable (gemini-3.1-flash-lite: quota_daily \u2014 gemini-3.1-flash-lite: Daily request quota exhausted (GenerateRequestsPerDayPerProjectPerModel-FreeTier); recovery probe pending; groq:openai/gpt-oss-20b: Provider excluded by selected mode; openrouter:liquid/lfm-3-1.7b:free: Provider excluded by selected mode)",
+          "verifier: no available model (no available verifier model)",
+          "needs 2 model calls > budget 1"
+        ]
+      },
+      {
+        "id": "llm:medium",
+        "rejections": [
+          "medium unavailable (gemini-3.5-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; groq:openai/gpt-oss-20b: Provider excluded by selected mode; openrouter:nvidia/nemotron-3.5-lightning:free: Provider excluded by selected mode)"
+        ]
+      },
+      {
+        "id": "llm:medium+verify",
+        "rejections": [
+          "medium unavailable (gemini-3.5-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; groq:openai/gpt-oss-20b: Provider excluded by selected mode; openrouter:nvidia/nemotron-3.5-lightning:free: Provider excluded by selected mode)",
+          "verifier: no available model (no available verifier model)",
+          "needs 2 model calls > budget 1"
+        ]
+      },
+      {
+        "id": "llm:advanced",
+        "rejections": [
+          "advanced unavailable (gemini-3.6-flash: Cloud provider excluded by LOCAL_ONLY mode; gemini-3.8-flash: Cloud provider excluded by LOCAL_ONLY mode; groq:openai/gpt-oss-120b: Provider excluded by selected mode; openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: Provider excluded by selected mode)",
+          "predicted 5.0s exceeds 5s deadline"
+        ]
+      },
+      {
+        "id": "llm:advanced+verify",
+        "rejections": [
+          "advanced unavailable (gemini-3.6-flash: Cloud provider excluded by LOCAL_ONLY mode; gemini-3.8-flash: Cloud provider excluded by LOCAL_ONLY mode; groq:openai/gpt-oss-120b: Provider excluded by selected mode; openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: Provider excluded by selected mode)",
+          "verifier: no available model (no available verifier model)",
+          "needs 2 model calls > budget 1",
+          "predicted 7.2s exceeds 5s deadline"
+        ]
+      }
+    ],
+    "successful": false
+  }
+}

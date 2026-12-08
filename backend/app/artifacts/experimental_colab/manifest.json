@@ -1,0 +1,21 @@
+{
+  "archive_sha256": "22a54c777bcd8c4359ede6a1e5955953e4f60acfef9b040c3b6eaf0ae13089de",
+  "files": {
+    "answer_calibration_candidate_status.json": "be918dcf51946324f6a02e6f39cb9972a308f350d9d621f298580d894116ac01",
+    "api_performance_candidates.json": "b4cd6e6050d661a6aa74a1dd4335f921627f815798ffce1d58a772e385d232bf",
+    "api_performance_e2e_report.json": "f32dfa7f354ccaf918b4a272da8e119804ffebb62dc75a3330221a3cd37d26be",
+    "api_performance_training_report.json": "b9c155a19686603a1948b691356cacf6ce87f50c954dd5d1f66a04835936b3f3",
+    "audited_api_execution_report.json": "8963efbde1db15e81dabcad3aa4b5b7b670c0ac871d5ea5faca4b2139bf751ed",
+    "compatibility_audit.json": "6ff2ff6d3f69748c95d4d78ddfe64cfbcadf71fe5e4844e4aa2595b6699ef57c",
+    "followup_e2e_report.json": "534c44a74477d5946ee8fba718eae7e154a13df2abc0fb7130ed09b0835d4e1a",
+    "independent_e2e_report.json": "7c708c31055fded1f0a8606525608a79b392317a79dd857fd702d0eecf357308",
+    "measured_training_report.json": "d2f611b8fac93e156c9527b4f91215442ede4759c6a9675401ba02e1877255ad",
+    "models.json": "0eae738133b81fc29bf5051d5d68405baec2d71d8718866bdb59fdb8d4aac04e",
+    "pending_answer_review_report.json": "a5cfdd81f758eb6cb4c903b6270632a0e8525fd8847c9951c4bc76ff67b69393",
+    "reference_manifest.json": "4cea4bd6961bc004dc067bd680f097777867f1ccfdd296be14d8edcca8aaf9b8",
+    "review_audit_summary.json": "ceb45fbe521fa18df56e6dc3ae7534e76be91245e6db3a62ca3e68978405dbff",
+    "validated_prompt_examples.json": "8bfcb0feacedb930ddcc582e56e8d30583afb408055591ec6e5fe58a26f72c64",
+    "validated_rag_references.json": "5e7a7af685bc261e75ed8a9adbdf219637894bf4f0805858791bbb58432bc80a"
+  },
+  "production_activated": false
+}

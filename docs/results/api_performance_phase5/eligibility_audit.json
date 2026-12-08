@@ -1,0 +1,107 @@
+{
+  "audit_policy": "Independent per-component production eligibility verification; unrelated experimental blockers do not block independent components, and failing gates strictly block activation.",
+  "components": {
+    "answer_calibration_local": {
+      "artifact": "backend/app/artifacts/answer_calibration_local.json",
+      "scope": ["deterministic"],
+      "production_eligible": true,
+      "active": true,
+      "samples": {"train": 90, "validation": 30, "test": 24},
+      "reason": "Bounded solely to local deterministic calculations via strict supported_intent_groups allowlist."
+    },
+    "answer_calibration_hybrid_free_graph_9f": {
+      "artifact": "backend/app/artifacts/answer_calibration_hybrid_free.json",
+      "candidate_report": "docs/results/graph_calibration_v7/graph_calibration_report_hybrid_free.json",
+      "scope": ["document", "reasoning", "simple_text", "text"],
+      "selected_method": "logreg_C2.0_isotonic",
+      "samples": {"train": 180, "validation": 135, "test": 80},
+      "validation_oof": {"brier": 0.03575, "prior_brier": 0.15617, "ece_10_bins": 0.01062},
+      "untouched_test": {"brier": 0.06955, "prior_brier": 0.21944, "ece_10_bins": 0.03988},
+      "production_eligible": true,
+      "active": true,
+      "reason": "All 10 deployment gates passed on post-fix v7 cohort (untouched test ECE 0.03988 < 0.05; Brier improved -68.3% over prior)."
+    },
+    "experimental_colab_routing_models": {
+      "artifact": "backend/app/artifacts/experimental_colab/models.json",
+      "production_eligible": false,
+      "active": false,
+      "blocking_gates": [
+        "labels_reviewed=false (4,050 pending labels retain human_approved=False under existing approval rules)",
+        "classification_quality=false (requires >=95% acc and >=90% F1 across all targets)",
+        "high_risk_training_and_test_coverage=false",
+        "independent_e2e=false"
+      ]
+    },
+    "api_duration_ms_estimator": {
+      "report": "docs/results/api_performance_phase4/api_training_report.json",
+      "validation_mae_ms": 640.85,
+      "constant_prior_validation_mae_ms": 720.79,
+      "test_mae_ms": 365.66,
+      "production_eligible": false,
+      "active": false,
+      "status": "provisional_shadow_only; offline provider selection did not beat fixed baseline latency (1475.65ms vs 698.09ms)"
+    },
+    "api_tokens_estimator": {
+      "report": "docs/results/api_performance_phase4/api_training_report.json",
+      "completed_usage_counts": {"train": 50, "validation": 32, "test": 29},
+      "missing_usage_imputed_zero": 0,
+      "validation_mae": 101.12,
+      "constant_prior_validation_mae": 176.97,
+      "test_mae": 100.73,
+      "constant_prior_test_mae": 163.12,
+      "production_eligible": false,
+      "active": false,
+      "status": "provisional_telemetry_only; genuine usage modeling resolved without zero imputation; isolated from unapproved experimental routing"
+    },
+    "api_selection_correctness_estimator": {
+      "report": "docs/results/api_performance_phase4/api_training_report.json",
+      "validation_brier": 0.08425,
+      "prior_validation_brier": 0.08434,
+      "test_brier": 0.065,
+      "prior_test_brier": 0.0665,
+      "production_eligible": false,
+      "active": false,
+      "status": "provisional_offline_only; beats prior Brier marginally yet offline held-out validation adaptive accuracy (0.8333) trailed fixed baseline (1.0)"
+    },
+    "provisional_intent_v2": {
+      "report": "docs/results/phase2_supervised_routing/supervised_routing_report.json",
+      "validation_accuracy": 0.9808,
+      "test_accuracy": 0.9767,
+      "final_accuracy": 0.977,
+      "high_risk_recall": 1.0,
+      "production_eligible": false,
+      "active": false,
+      "status": "preserved offline provisional benchmark; runtime intent.py handles deterministic safety/intent cleanly"
+    },
+    "provisional_expected_execution_pathway_7500": {
+      "report": "docs/results/phase2_supervised_routing/supervised_routing_report.json",
+      "validation_accuracy": 0.996,
+      "validation_macro_f1": 0.992,
+      "testing_accuracy": 0.9,
+      "testing_macro_f1": 0.8618,
+      "independent_high_risk_14_accuracy": 0.9286,
+      "production_eligible": false,
+      "active": false,
+      "blocking_gate": "Below 95% Colab promotion threshold and 4,050 pending labels retain human_approved=False under existing approval rules"
+    },
+    "provisional_complexity_and_risk_7500": {
+      "report": "docs/results/phase2_supervised_routing/supervised_routing_report.json",
+      "complexity_testing_accuracy": 0.86,
+      "complexity_testing_macro_f1": 0.591,
+      "risk_testing_accuracy": 1.0,
+      "runtime_safety_planner_14": 1.0,
+      "production_eligible": false,
+      "active": false,
+      "blocking_gate": "complexity macro_f1 0.591 and 4,050 unreviewed pending labels; deterministic runtime safety guard handles 14/14 (100%)"
+    },
+    "human_review_queues_4050": {
+      "manifest": "docs/results/api_performance_phase5/human_review_queues/human_review_manifest.json",
+      "total_pending": 4050,
+      "tier_1_machine_verified": 1050,
+      "tier_2_safety_high_risk": 100,
+      "tier_3_subjective_multimodal": 2900,
+      "automatic_approvals": 0,
+      "human_approved_count": 0
+    }
+  }
+}

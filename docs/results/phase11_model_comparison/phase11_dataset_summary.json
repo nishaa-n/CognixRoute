@@ -1,0 +1,54 @@
+{
+  "before_comparison_saved": "docs/results/phase11_model_comparison/before_comparison_nomic_vs_bge.json",
+  "track_a_reconciled": {
+    "name": "Track_A_Reconciled",
+    "total_rows": 6840,
+    "dropped_train_eval_text_overlap": 0,
+    "split_counts": {
+      "training": 4639,
+      "validation": 1011,
+      "testing": 1103,
+      "final": 87
+    },
+    "shared_leakage_groups_train_test": 0,
+    "shared_leakage_groups_train_final": 0,
+    "intent_classes": 31,
+    "pathway_classes": 16,
+    "complexity_classes": {
+      "moderate": 3894,
+      "simple": 2805,
+      "complex": 141
+    },
+    "risk_classes": {
+      "low": 6753,
+      "high": 87
+    }
+  },
+  "track_b_phase11": {
+    "name": "Track_B_Phase11",
+    "total_rows": 7553,
+    "dropped_train_eval_text_overlap": 0,
+    "split_counts": {
+      "training": 5083,
+      "validation": 1143,
+      "testing": 1240,
+      "final": 87
+    },
+    "shared_leakage_groups_train_test": 0,
+    "shared_leakage_groups_train_final": 0,
+    "intent_classes": 31,
+    "pathway_classes": 16,
+    "complexity_classes": {
+      "moderate": 4111,
+      "simple": 3049,
+      "complex": 393
+    },
+    "risk_classes": {
+      "low": 7214,
+      "high": 339
+    }
+  },
+  "phase11_expansion_rows_added": 362,
+  "independent_48_rows": 48,
+  "independent_48_overlap_with_train_val": 0
+}

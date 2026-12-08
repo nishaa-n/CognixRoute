@@ -1,0 +1,154 @@
+{
+  "status": "rejected_promotion_gate_failed",
+  "provider_mode": "HYBRID_FREE",
+  "feature_names": [
+    "complexity",
+    "deterministic",
+    "source",
+    "independent_model",
+    "model_check",
+    "failure",
+    "missing_evidence",
+    "ambiguous",
+    "route_quality"
+  ],
+  "coef": [
+    -0.4120812870053249,
+    0.0,
+    0.5290024598901938,
+    0.6621484681445747,
+    0.6621484681445747,
+    -3.5569811352301106,
+    -1.4565830790308099,
+    0.1132039998469024,
+    0.18878475695964497
+  ],
+  "intercept": 2.134176928503585,
+  "feature_min": [
+    0.128,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "feature_max": [
+    0.813,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.94
+  ],
+  "supported_intent_groups": [
+    "document",
+    "reasoning",
+    "simple_text",
+    "text"
+  ],
+  "selected_method": "grouped_isotonic_C1.0",
+  "isotonic_x": [
+    0.15193522582661845,
+    0.6506648422752646,
+    0.6755012499221299,
+    0.8995867184711478,
+    0.904842538686084,
+    0.9727102038434743,
+    0.9727211404367253
+  ],
+  "isotonic_y": [
+    0.02,
+    0.02,
+    0.8942307692307693,
+    0.8942307692307693,
+    0.9534883720930233,
+    0.9534883720930233,
+    0.98
+  ],
+  "deployment_eligible": false,
+  "gates": {
+    "min_train_50": true,
+    "min_val_15": true,
+    "min_test_15": true,
+    "both_classes_all_splits": true,
+    "zero_leakage": true,
+    "val_ece_below_0_05": true,
+    "test_ece_below_0_05": true,
+    "val_beats_prior_brier": true,
+    "test_beats_prior_brier": true,
+    "ece_not_worse_than_champion": false,
+    "completed_answer_ece_below_0_05": false,
+    "new_independent_evaluation_available": false
+  },
+  "training_samples": 236,
+  "validation_samples": 176,
+  "test_samples": 80,
+  "validation": {
+    "samples": 176,
+    "positive": 140,
+    "negative": 36,
+    "brier": 0.0681,
+    "nll": 0.25973,
+    "ece_10_bins": 0.03223,
+    "reliability_bins": [
+      {
+        "low": 0.0,
+        "high": 0.1,
+        "count": 23,
+        "accuracy": 0.0,
+        "confidence": 0.0203
+      },
+      {
+        "low": 0.8,
+        "high": 0.9,
+        "count": 67,
+        "accuracy": 0.9254,
+        "confidence": 0.8864
+      },
+      {
+        "low": 0.9,
+        "high": 1.0,
+        "count": 86,
+        "accuracy": 0.907,
+        "confidence": 0.9372
+      }
+    ]
+  },
+  "test": {
+    "samples": 80,
+    "positive": 57,
+    "negative": 23,
+    "brier": 0.06481,
+    "nll": 0.22895,
+    "ece_10_bins": 0.04826,
+    "reliability_bins": [
+      {
+        "low": 0.0,
+        "high": 0.1,
+        "count": 17,
+        "accuracy": 0.0,
+        "confidence": 0.02
+      },
+      {
+        "low": 0.8,
+        "high": 0.9,
+        "count": 35,
+        "accuracy": 0.8286,
+        "confidence": 0.8942
+      },
+      {
+        "low": 0.9,
+        "high": 1.0,
+        "count": 28,
+        "accuracy": 1.0,
+        "confidence": 0.9563
+      }
+    ]
+  }
+}

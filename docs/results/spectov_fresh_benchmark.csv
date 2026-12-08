@@ -1,0 +1,5 @@
+question,expected_answer
+"Compute (195 + 205) * 3.",1200
+"Convert 7.5 kilometers to meters.",7500
+"What does HTTP stand for in web networking?",Hypertext Transfer Protocol
+"All Quibs are Quabs and no Quabs are Qebs. Can any Quib be a Qeb? Answer yes or no.",no

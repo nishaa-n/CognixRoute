@@ -1,0 +1,55 @@
+{
+  "automatic_discovery": {
+    "ok": true,
+    "at": 1796534204.90633,
+    "checked": [
+      {
+        "tier": "advanced",
+        "model": "gemini-3.8-flash",
+        "ok": true,
+        "result": {
+          "model": "gemini-3.8-flash",
+          "component": "advanced",
+          "at": 1796534199.0299368,
+          "test": "role-specific functional input/output check",
+          "ok": true,
+          "output": {
+            "full_packets": 39,
+            "leftover_pens": 0
+          },
+          "expected": {
+            "full_packets": 39,
+            "leftover_pens": 0
+          },
+          "usage": {
+            "promptTokenCount": 113,
+            "candidatesTokenCount": 24,
+            "totalTokenCount": 365,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 113
+              }
+            ],
+            "thoughtsTokenCount": 228,
+            "serviceTier": "standard"
+          },
+          "estimated_api_cost_usd": 0.0020595,
+          "attempts": 1,
+          "latency_ms": 5874.08,
+          "fallback_active": true,
+          "primary_failures": []
+        }
+      }
+    ],
+    "note": "Successful execution establishes availability now, not a remaining provider quota balance"
+  },
+  "health_probe_log": [
+    1796534199.0295548
+  ],
+  "operational_models": {
+    "advanced": [
+      "gemini-3.8-flash"
+    ]
+  }
+}

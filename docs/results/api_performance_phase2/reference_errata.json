@@ -1,0 +1,12 @@
+{
+  "original_records_preserved": true,
+  "cases_corrected": [
+    "independent-v2-20",
+    "independent-v2-21"
+  ],
+  "basis": "Independent rational addition and explicit percent unit; no model answers used to set target",
+  "after_audit_accuracy": {
+    "experimental": 0.9333333333333333,
+    "fixed": 0.36666666666666664
+  }
+}

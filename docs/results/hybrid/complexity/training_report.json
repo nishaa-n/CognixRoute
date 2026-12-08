@@ -1,0 +1,87 @@
+{
+  "active": false,
+  "training_samples": 75,
+  "validation_samples": 30,
+  "test_samples": 30,
+  "grouped_cv_trials": [
+    {
+      "C": 0.25,
+      "fold_macro_f1": [
+        0.8222222222222223,
+        1.0,
+        0.35555555555555557
+      ],
+      "mean": 0.725925925925926
+    },
+    {
+      "C": 1,
+      "fold_macro_f1": [
+        0.8222222222222223,
+        1.0,
+        0.35555555555555557
+      ],
+      "mean": 0.725925925925926
+    },
+    {
+      "C": 4,
+      "fold_macro_f1": [
+        0.8222222222222223,
+        1.0,
+        0.35555555555555557
+      ],
+      "mean": 0.725925925925926
+    }
+  ],
+  "validation_macro_f1": 1.0,
+  "test": {
+    "complex": {
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1-score": 0.8,
+      "support": 10.0
+    },
+    "moderate": {
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1-score": 0.5,
+      "support": 10.0
+    },
+    "simple": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1-score": 0.6666666666666666,
+      "support": 10.0
+    },
+    "accuracy": 0.6666666666666666,
+    "macro avg": {
+      "precision": 0.7222222222222222,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.6555555555555556,
+      "support": 30.0
+    },
+    "weighted avg": {
+      "precision": 0.7222222222222221,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.6555555555555554,
+      "support": 30.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      10,
+      0,
+      0
+    ],
+    [
+      5,
+      5,
+      0
+    ],
+    [
+      0,
+      5,
+      5
+    ]
+  ],
+  "limitations": "Small authored task-difficulty dataset with lexical/domain shift. Numeric variants share one group and are not independent examples. Not a universal complexity benchmark. Never labels exclusively by intent."
+}

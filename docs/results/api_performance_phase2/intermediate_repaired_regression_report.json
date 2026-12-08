@@ -1,0 +1,35 @@
+{
+  "kind": "Development regression on previously observed failures, not independent unseen accuracy",
+  "cases": 16,
+  "summary": {
+    "experimental": {
+      "attempted": 16,
+      "answer_accuracy": 0.9375,
+      "mean_latency_ms": 1075.2158125,
+      "median_latency_ms": 8.4895,
+      "tokens": 383,
+      "model_calls": 3,
+      "tool_calls": 14,
+      "estimated_cost_usd": null,
+      "cost_complete": false,
+      "failure_rate": 0.0625,
+      "timeout_rate": 0.0625,
+      "verification_success_rate": 0.875
+    },
+    "fixed": {
+      "attempted": 16,
+      "answer_accuracy": 0.4375,
+      "mean_latency_ms": 996.77275,
+      "median_latency_ms": 683.233,
+      "tokens": 2228,
+      "model_calls": 16,
+      "tool_calls": 2,
+      "estimated_cost_usd": 0.0,
+      "cost_complete": true,
+      "failure_rate": 0.0,
+      "timeout_rate": 0.0,
+      "verification_success_rate": 0.0
+    }
+  },
+  "production_activated": false
+}

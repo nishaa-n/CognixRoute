@@ -1,0 +1,21 @@
+NeuroRoute Technologies — Employee Operations Policy
+Policy ID: NR-2026-47
+Classification: Original fictional demonstration document. Not a real company policy.
+
+Leave and Working Arrangements:
+Annual paid leave: 24 days per employee per calendar year.
+Remote work allowance: 12 days per month.
+Probation period: 90 days from the joining date.
+
+Learning and Development:
+Annual professional certification reimbursement: ₹18,500 per employee.
+Annual employee training allowance: ₹25,000 per employee.
+Reimbursement claims must be submitted within 30 days of course completion.
+
+Security Requirements:
+Multi-factor authentication is mandatory for all company systems.
+Passwords must never be shared, including with managers or IT staff.
+
+Projects:
+Internal demonstration project codename: SilverOrbit-729.
+The codename must not be used in external communication.

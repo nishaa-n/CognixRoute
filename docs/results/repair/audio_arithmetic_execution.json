@@ -1,0 +1,1940 @@
+{
+  "evaluation_only": false,
+  "id": "6193e518a39f4163861dd6611594fc58",
+  "engine_version": "3.0",
+  "client_request_id": null,
+  "mode": "live",
+  "document_ids": [],
+  "attachment_ids": [
+    "eb6285bc5c9248248ba789a62f632ca2"
+  ],
+  "prompt": "Transcribe the audio, count occurrences of the word 'country', and multiply that count by 3.",
+  "profile": "auto",
+  "baseline": false,
+  "candidate": null,
+  "budget": {
+    "model_calls": 2,
+    "tool_calls": 12,
+    "escalations": 2,
+    "seconds": 60.0,
+    "output_tokens": 1536,
+    "input_tokens": 60000,
+    "max_cost": 0.02
+  },
+  "optimization_weights": {
+    "quality": 0.55,
+    "cost": 0.15,
+    "latency": 0.15,
+    "risk": 0.15
+  },
+  "threshold": 0.85,
+  "status": "uncertain",
+  "analysis": {
+    "complexity_prediction": null,
+    "intent": "audio_transcription",
+    "operation": "audio_transcription",
+    "secondary_intents": [
+      "arithmetic"
+    ],
+    "group": "audio",
+    "category": "complex",
+    "complexity": "complex",
+    "score": 0.655,
+    "risk": "normal",
+    "capabilities": [
+      "audio",
+      "math",
+      "generation"
+    ],
+    "tools": [
+      "calculator"
+    ],
+    "modalities": [
+      "text",
+      "audio"
+    ],
+    "retrieval": false,
+    "verification": "model_recommended",
+    "parameters": {},
+    "confidence": 0.95,
+    "source": "rules",
+    "classifier": {
+      "label": "audio_transcription",
+      "confidence": 0.4467,
+      "top": [
+        [
+          "audio_transcription",
+          0.4467
+        ],
+        [
+          "arithmetic",
+          0.1435
+        ],
+        [
+          "audio_understanding",
+          0.04
+        ],
+        [
+          "conversation",
+          0.0287
+        ],
+        [
+          "multi_step_reasoning",
+          0.0282
+        ],
+        [
+          "compound_interest",
+          0.0277
+        ]
+      ]
+    },
+    "needs_llm_classification": false,
+    "current_evidence_missing": false,
+    "rationale": "Audio attachment \u2192 audio-capable model required"
+  },
+  "plans": [
+    {
+      "id": "audio:light",
+      "family": "audio:light",
+      "nodes": [
+        {
+          "id": "audio",
+          "component": "light",
+          "operation": "audio_extract",
+          "dependencies": [],
+          "kind": "model",
+          "model": "gemini-3.1-flash-lite",
+          "params": {
+            "logical_capability": "audio_transcription"
+          },
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 1,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 1608.936,
+          "usage": {
+            "promptTokenCount": 375,
+            "candidatesTokenCount": 45,
+            "totalTokenCount": 420,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 100
+              },
+              {
+                "modality": "AUDIO",
+                "tokenCount": 275
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "cost": 0.00023,
+          "input": {
+            "media_estimates": [
+              {
+                "input_tokens": 504,
+                "audio_tokens": 504,
+                "basis": "duration \u00d7 32 audio tokens/s with 25% headroom + overhead"
+              }
+            ],
+            "estimated_input_tokens": 1183
+          },
+          "output": {
+            "transcript": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+            "expression": "2 * 3"
+          },
+          "error": null,
+          "failure_category": null
+        },
+        {
+          "id": "compute",
+          "component": "calculator",
+          "operation": "audio_compute",
+          "dependencies": [
+            "audio"
+          ],
+          "kind": "tool",
+          "model": null,
+          "params": {},
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 1.371,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": {
+            "operation": "audio_calculation",
+            "expression": "2*3",
+            "degrees": false,
+            "value": 6,
+            "formatted": "6",
+            "steps": [
+              "Interpreted expression: 2*3",
+              "Result: 6"
+            ],
+            "formula": "2*3",
+            "verification": {
+              "passed": true,
+              "method": "exact rational re-evaluation"
+            },
+            "transcript": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+            "markdown": "### Transcript\n\nAnd so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n\n### Calculation\n\n\\[2\\times3 = 6\\]\n\nArithmetic checked independently. Audio transcription and operation interpretation are model-based and not independently verified."
+          },
+          "error": null,
+          "failure_category": null
+        },
+        {
+          "id": "verify",
+          "component": "deterministic-verifier",
+          "operation": "verify_numeric",
+          "dependencies": [
+            "compute"
+          ],
+          "kind": "internal",
+          "model": null,
+          "params": {
+            "operation_name": "audio"
+          },
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0.108,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": {
+            "result": {
+              "operation": "audio_calculation",
+              "expression": "2*3",
+              "degrees": false,
+              "value": 6,
+              "formatted": "6",
+              "steps": [
+                "Interpreted expression: 2*3",
+                "Result: 6"
+              ],
+              "formula": "2*3",
+              "verification": {
+                "passed": true,
+                "method": "exact rational re-evaluation"
+              },
+              "transcript": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+              "markdown": "### Transcript\n\nAnd so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n\n### Calculation\n\n\\[2\\times3 = 6\\]\n\nArithmetic checked independently. Audio transcription and operation interpretation are model-based and not independently verified."
+            },
+            "verification": {
+              "passed": true,
+              "method": "Independent arithmetic recomputation over extracted transcript; speech recognition is not independently verified"
+            }
+          },
+          "error": null,
+          "failure_category": null
+        },
+        {
+          "id": "compose",
+          "component": "composer",
+          "operation": "compose",
+          "dependencies": [
+            "verify"
+          ],
+          "kind": "internal",
+          "model": null,
+          "params": {},
+          "status": "completed",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0.036,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": {
+            "answer": "### Transcript\n\nAnd so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n\n### Calculation\n\n\\[2\\times3 = 6\\]\n\nArithmetic checked independently. Audio transcription and operation interpretation are model-based and not independently verified.",
+            "steps": [
+              "Interpreted expression: 2*3",
+              "Result: 6"
+            ],
+            "verification_status": "arithmetic_verified",
+            "checks": [
+              "Independent arithmetic recomputation over extracted transcript; speech recognition is not independently verified"
+            ]
+          },
+          "error": null,
+          "failure_category": null
+        }
+      ],
+      "score": 0.27075,
+      "predicted_latency_ms": 1525.8,
+      "expected_quality": 0.72,
+      "expected_cost": 0.00063575,
+      "cost_status": "estimated list price",
+      "reliability": 1.0,
+      "model_calls": 1,
+      "tool_calls": 1,
+      "rationale": "audio:light: expected quality 0.72 (prior), predicted 1.53s, 1 model / 1 tool calls, cost estimated list price. Utility 0.271 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+      "rejections": [],
+      "not_selected_reason": null,
+      "independent_verifier": null
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "audio:medium",
+      "family": "audio:medium",
+      "nodes": [
+        {
+          "id": "audio",
+          "component": "medium",
+          "operation": "audio_extract",
+          "dependencies": [],
+          "kind": "model",
+          "model": "gemini-3.5-flash-lite",
+          "params": {
+            "logical_capability": "audio_transcription"
+          },
+          "status": "pending",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": null,
+          "error": null,
+          "failure_category": null
+        },
+        {
+          "id": "compute",
+          "component": "calculator",
+          "operation": "audio_compute",
+          "dependencies": [
+            "audio"
+          ],
+          "kind": "tool",
+          "model": null,
+          "params": {},
+          "status": "pending",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": null,
+          "error": null,
+          "failure_category": null
+        },
+        {
+          "id": "verify",
+          "component": "deterministic-verifier",
+          "operation": "verify_numeric",
+          "dependencies": [
+            "compute"
+          ],
+          "kind": "internal",
+          "model": null,
+          "params": {
+            "operation_name": "audio"
+          },
+          "status": "pending",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": null,
+          "error": null,
+          "failure_category": null
+        },
+        {
+          "id": "compose",
+          "component": "composer",
+          "operation": "compose",
+          "dependencies": [
+            "verify"
+          ],
+          "kind": "internal",
+          "model": null,
+          "params": {},
+          "status": "pending",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": null,
+          "error": null,
+          "failure_category": null
+        }
+      ],
+      "score": 0.23446,
+      "predicted_latency_ms": 3581.9,
+      "expected_quality": 0.8,
+      "expected_cost": 0.0010429,
+      "cost_status": "estimated list price",
+      "reliability": 1.0,
+      "model_calls": 1,
+      "tool_calls": 1,
+      "rationale": "audio:medium: expected quality 0.80 (prior), predicted 3.58s, 1 model / 1 tool calls, cost estimated list price. Utility 0.234 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+      "rejections": [],
+      "not_selected_reason": "lower utility: slower, more expensive",
+      "independent_verifier": null
+    },
+    {
+      "id": "audio:advanced",
+      "family": "audio:advanced",
+      "nodes": [
+        {
+          "id": "audio",
+          "component": "advanced",
+          "operation": "audio_extract",
+          "dependencies": [],
+          "kind": "model",
+          "model": null,
+          "params": {
+            "logical_capability": "audio_transcription"
+          },
+          "status": "pending",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": null,
+          "error": null,
+          "failure_category": null
+        },
+        {
+          "id": "compute",
+          "component": "calculator",
+          "operation": "audio_compute",
+          "dependencies": [
+            "audio"
+          ],
+          "kind": "tool",
+          "model": null,
+          "params": {},
+          "status": "pending",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": null,
+          "error": null,
+          "failure_category": null
+        },
+        {
+          "id": "verify",
+          "component": "deterministic-verifier",
+          "operation": "verify_numeric",
+          "dependencies": [
+            "compute"
+          ],
+          "kind": "internal",
+          "model": null,
+          "params": {
+            "operation_name": "audio"
+          },
+          "status": "pending",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": null,
+          "error": null,
+          "failure_category": null
+        },
+        {
+          "id": "compose",
+          "component": "composer",
+          "operation": "compose",
+          "dependencies": [
+            "verify"
+          ],
+          "kind": "internal",
+          "model": null,
+          "params": {},
+          "status": "pending",
+          "timeout": 45.0,
+          "retries": 0,
+          "attempts": 0,
+          "max_tokens": 1536,
+          "expected_cost": null,
+          "duration_ms": 0,
+          "usage": {},
+          "cost": null,
+          "input": null,
+          "output": null,
+          "error": null,
+          "failure_category": null
+        }
+      ],
+      "score": 0.33255,
+      "predicted_latency_ms": 5012.0,
+      "expected_quality": 0.86,
+      "expected_cost": null,
+      "cost_status": "unavailable: no sourced price for a model in this route",
+      "reliability": 1.0,
+      "model_calls": 1,
+      "tool_calls": 1,
+      "rationale": "audio:advanced: expected quality 0.86 (prior), predicted 5.01s, 1 model / 1 tool calls, cost unavailable: no sourced price for a model in this route. Utility 0.333 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+      "rejections": [
+        "advanced unavailable (cooling down for 39333s (quota_daily))",
+        "advanced model does not declare audio support",
+        "monetary cap set but route cost cannot be estimated from sourced pricing"
+      ],
+      "not_selected_reason": "rejected: advanced unavailable (cooling down for 39333s (quota_daily)); advanced model does not declare audio support; monetary cap set but route cost cannot be estimated from sourced pricing",
+      "independent_verifier": null
+    }
+  ],
+  "events": [
+    {
+      "event": "analysis",
+      "request_id": "6193e518a39f4163861dd6611594fc58",
+      "elapsed_ms": 2.44,
+      "analysis": {
+        "complexity_prediction": null,
+        "intent": "audio_transcription",
+        "operation": "audio_transcription",
+        "secondary_intents": [
+          "arithmetic"
+        ],
+        "group": "audio",
+        "category": "complex",
+        "complexity": "complex",
+        "score": 0.655,
+        "risk": "normal",
+        "capabilities": [
+          "audio",
+          "math",
+          "generation"
+        ],
+        "tools": [
+          "calculator"
+        ],
+        "modalities": [
+          "text",
+          "audio"
+        ],
+        "retrieval": false,
+        "verification": "model_recommended",
+        "parameters": {},
+        "confidence": 0.95,
+        "source": "rules",
+        "classifier": {
+          "label": "audio_transcription",
+          "confidence": 0.4467,
+          "top": [
+            [
+              "audio_transcription",
+              0.4467
+            ],
+            [
+              "arithmetic",
+              0.1435
+            ],
+            [
+              "audio_understanding",
+              0.04
+            ],
+            [
+              "conversation",
+              0.0287
+            ],
+            [
+              "multi_step_reasoning",
+              0.0282
+            ],
+            [
+              "compound_interest",
+              0.0277
+            ]
+          ]
+        },
+        "needs_llm_classification": false,
+        "current_evidence_missing": false,
+        "rationale": "Audio attachment \u2192 audio-capable model required"
+      }
+    },
+    {
+      "event": "plan",
+      "request_id": "6193e518a39f4163861dd6611594fc58",
+      "elapsed_ms": 5.05,
+      "plan": {
+        "id": "audio:light",
+        "family": "audio:light",
+        "nodes": [
+          {
+            "id": "audio",
+            "component": "light",
+            "operation": "audio_extract",
+            "dependencies": [],
+            "kind": "model",
+            "model": "gemini-3.1-flash-lite",
+            "params": {
+              "logical_capability": "audio_transcription"
+            },
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compute",
+            "component": "calculator",
+            "operation": "audio_compute",
+            "dependencies": [
+              "audio"
+            ],
+            "kind": "tool",
+            "model": null,
+            "params": {},
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "verify",
+            "component": "deterministic-verifier",
+            "operation": "verify_numeric",
+            "dependencies": [
+              "compute"
+            ],
+            "kind": "internal",
+            "model": null,
+            "params": {
+              "operation_name": "audio"
+            },
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          },
+          {
+            "id": "compose",
+            "component": "composer",
+            "operation": "compose",
+            "dependencies": [
+              "verify"
+            ],
+            "kind": "internal",
+            "model": null,
+            "params": {},
+            "status": "pending",
+            "timeout": 45.0,
+            "retries": 0,
+            "attempts": 0,
+            "max_tokens": 1536,
+            "expected_cost": null,
+            "duration_ms": 0,
+            "usage": {},
+            "cost": null,
+            "input": null,
+            "output": null,
+            "error": null,
+            "failure_category": null
+          }
+        ],
+        "score": 0.27075,
+        "predicted_latency_ms": 1525.8,
+        "expected_quality": 0.72,
+        "expected_cost": 0.00063575,
+        "cost_status": "estimated list price",
+        "reliability": 1.0,
+        "model_calls": 1,
+        "tool_calls": 1,
+        "rationale": "audio:light: expected quality 0.72 (prior), predicted 1.53s, 1 model / 1 tool calls, cost estimated list price. Utility 0.271 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+        "rejections": [],
+        "not_selected_reason": null,
+        "independent_verifier": null
+      },
+      "alternatives": [
+        {
+          "id": "audio:medium",
+          "family": "audio:medium",
+          "nodes": [
+            {
+              "id": "audio",
+              "component": "medium",
+              "operation": "audio_extract",
+              "dependencies": [],
+              "kind": "model",
+              "model": "gemini-3.5-flash-lite",
+              "params": {
+                "logical_capability": "audio_transcription"
+              },
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compute",
+              "component": "calculator",
+              "operation": "audio_compute",
+              "dependencies": [
+                "audio"
+              ],
+              "kind": "tool",
+              "model": null,
+              "params": {},
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "verify",
+              "component": "deterministic-verifier",
+              "operation": "verify_numeric",
+              "dependencies": [
+                "compute"
+              ],
+              "kind": "internal",
+              "model": null,
+              "params": {
+                "operation_name": "audio"
+              },
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compose",
+              "component": "composer",
+              "operation": "compose",
+              "dependencies": [
+                "verify"
+              ],
+              "kind": "internal",
+              "model": null,
+              "params": {},
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            }
+          ],
+          "score": 0.23446,
+          "predicted_latency_ms": 3581.9,
+          "expected_quality": 0.8,
+          "expected_cost": 0.0010429,
+          "cost_status": "estimated list price",
+          "reliability": 1.0,
+          "model_calls": 1,
+          "tool_calls": 1,
+          "rationale": "audio:medium: expected quality 0.80 (prior), predicted 3.58s, 1 model / 1 tool calls, cost estimated list price. Utility 0.234 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+          "rejections": [],
+          "not_selected_reason": "lower utility: slower, more expensive",
+          "independent_verifier": null
+        },
+        {
+          "id": "audio:advanced",
+          "family": "audio:advanced",
+          "nodes": [
+            {
+              "id": "audio",
+              "component": "advanced",
+              "operation": "audio_extract",
+              "dependencies": [],
+              "kind": "model",
+              "model": null,
+              "params": {
+                "logical_capability": "audio_transcription"
+              },
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compute",
+              "component": "calculator",
+              "operation": "audio_compute",
+              "dependencies": [
+                "audio"
+              ],
+              "kind": "tool",
+              "model": null,
+              "params": {},
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "verify",
+              "component": "deterministic-verifier",
+              "operation": "verify_numeric",
+              "dependencies": [
+                "compute"
+              ],
+              "kind": "internal",
+              "model": null,
+              "params": {
+                "operation_name": "audio"
+              },
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            },
+            {
+              "id": "compose",
+              "component": "composer",
+              "operation": "compose",
+              "dependencies": [
+                "verify"
+              ],
+              "kind": "internal",
+              "model": null,
+              "params": {},
+              "status": "pending",
+              "timeout": 45.0,
+              "retries": 0,
+              "attempts": 0,
+              "max_tokens": 1536,
+              "expected_cost": null,
+              "duration_ms": 0,
+              "usage": {},
+              "cost": null,
+              "input": null,
+              "output": null,
+              "error": null,
+              "failure_category": null
+            }
+          ],
+          "score": 0.33255,
+          "predicted_latency_ms": 5012.0,
+          "expected_quality": 0.86,
+          "expected_cost": null,
+          "cost_status": "unavailable: no sourced price for a model in this route",
+          "reliability": 1.0,
+          "model_calls": 1,
+          "tool_calls": 1,
+          "rationale": "audio:advanced: expected quality 0.86 (prior), predicted 5.01s, 1 model / 1 tool calls, cost unavailable: no sourced price for a model in this route. Utility 0.333 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+          "rejections": [
+            "advanced unavailable (cooling down for 39333s (quota_daily))",
+            "advanced model does not declare audio support",
+            "monetary cap set but route cost cannot be estimated from sourced pricing"
+          ],
+          "not_selected_reason": "rejected: advanced unavailable (cooling down for 39333s (quota_daily)); advanced model does not declare audio support; monetary cap set but route cost cannot be estimated from sourced pricing",
+          "independent_verifier": null
+        }
+      ],
+      "attempt": 0
+    },
+    {
+      "event": "node_started",
+      "request_id": "6193e518a39f4163861dd6611594fc58",
+      "elapsed_ms": 5.64,
+      "node": {
+        "id": "audio",
+        "component": "light",
+        "operation": "audio_extract",
+        "dependencies": [],
+        "kind": "model",
+        "model": "gemini-3.1-flash-lite",
+        "params": {
+          "logical_capability": "audio_transcription"
+        },
+        "status": "running",
+        "timeout": 45.0,
+        "retries": 0,
+        "attempts": 0,
+        "max_tokens": 1536,
+        "expected_cost": null,
+        "duration_ms": 0,
+        "usage": {},
+        "cost": null,
+        "input": null,
+        "error": null,
+        "failure_category": null
+      }
+    },
+    {
+      "event": "node_finished",
+      "request_id": "6193e518a39f4163861dd6611594fc58",
+      "elapsed_ms": 1614.64,
+      "node": {
+        "id": "audio",
+        "component": "light",
+        "operation": "audio_extract",
+        "dependencies": [],
+        "kind": "model",
+        "model": "gemini-3.1-flash-lite",
+        "params": {
+          "logical_capability": "audio_transcription"
+        },
+        "status": "completed",
+        "timeout": 45.0,
+        "retries": 0,
+        "attempts": 1,
+        "max_tokens": 1536,
+        "expected_cost": null,
+        "duration_ms": 1608.936,
+        "usage": {
+          "promptTokenCount": 375,
+          "candidatesTokenCount": 45,
+          "totalTokenCount": 420,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 100
+            },
+            {
+              "modality": "AUDIO",
+              "tokenCount": 275
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "cost": 0.00023,
+        "input": {
+          "media_estimates": [
+            {
+              "input_tokens": 504,
+              "audio_tokens": 504,
+              "basis": "duration \u00d7 32 audio tokens/s with 25% headroom + overhead"
+            }
+          ],
+          "estimated_input_tokens": 1183
+        },
+        "output": {
+          "transcript": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+          "expression": "2 * 3"
+        },
+        "error": null,
+        "failure_category": null
+      }
+    },
+    {
+      "event": "node_started",
+      "request_id": "6193e518a39f4163861dd6611594fc58",
+      "elapsed_ms": 1614.99,
+      "node": {
+        "id": "compute",
+        "component": "calculator",
+        "operation": "audio_compute",
+        "dependencies": [
+          "audio"
+        ],
+        "kind": "tool",
+        "model": null,
+        "params": {},
+        "status": "running",
+        "timeout": 45.0,
+        "retries": 0,
+        "attempts": 0,
+        "max_tokens": 1536,
+        "expected_cost": null,
+        "duration_ms": 0,
+        "usage": {},
+        "cost": null,
+        "input": null,
+        "error": null,
+        "failure_category": null
+      }
+    },
+    {
+      "event": "node_finished",
+      "request_id": "6193e518a39f4163861dd6611594fc58",
+      "elapsed_ms": 1616.41,
+      "node": {
+        "id": "compute",
+        "component": "calculator",
+        "operation": "audio_compute",
+        "dependencies": [
+          "audio"
+        ],
+        "kind": "tool",
+        "model": null,
+        "params": {},
+        "status": "completed",
+        "timeout": 45.0,
+        "retries": 0,
+        "attempts": 0,
+        "max_tokens": 1536,
+        "expected_cost": null,
+        "duration_ms": 1.371,
+        "usage": {},
+        "cost": null,
+        "input": null,
+        "output": {
+          "operation": "audio_calculation",
+          "expression": "2*3",
+          "degrees": false,
+          "value": 6,
+          "formatted": "6",
+          "steps": [
+            "Interpreted expression: 2*3",
+            "Result: 6"
+          ],
+          "formula": "2*3",
+          "verification": {
+            "passed": true,
+            "method": "exact rational re-evaluation"
+          },
+          "transcript": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+          "markdown": "### Transcript\n\nAnd so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n\n### Calculation\n\n\\[2\\times3 = 6\\]\n\nArithmetic checked independently. Audio transcription and operation interpretation are model-based and not independently verified."
+        },
+        "error": null,
+        "failure_category": null
+      }
+    },
+    {
+      "event": "node_started",
+      "request_id": "6193e518a39f4163861dd6611594fc58",
+      "elapsed_ms": 1617.23,
+      "node": {
+        "id": "verify",
+        "component": "deterministic-verifier",
+        "operation": "verify_numeric",
+        "dependencies": [
+          "compute"
+        ],
+        "kind": "internal",
+        "model": null,
+        "params": {
+          "operation_name": "audio"
+        },
+        "status": "running",
+        "timeout": 45.0,
+        "retries": 0,
+        "attempts": 0,
+        "max_tokens": 1536,
+        "expected_cost": null,
+        "duration_ms": 0,
+        "usage": {},
+        "cost": null,
+        "input": null,
+        "error": null,
+        "failure_category": null
+      }
+    },
+    {
+      "event": "node_finished",
+      "request_id": "6193e518a39f4163861dd6611594fc58",
+      "elapsed_ms": 1617.34,
+      "node": {
+        "id": "verify",
+        "component": "deterministic-verifier",
+        "operation": "verify_numeric",
+        "dependencies": [
+          "compute"
+        ],
+        "kind": "internal",
+        "model": null,
+        "params": {
+          "operation_name": "audio"
+        },
+        "status": "completed",
+        "timeout": 45.0,
+        "retries": 0,
+        "attempts": 0,
+        "max_tokens": 1536,
+        "expected_cost": null,
+        "duration_ms": 0.108,
+        "usage": {},
+        "cost": null,
+        "input": null,
+        "output": {
+          "result": {
+            "operation": "audio_calculation",
+            "expression": "2*3",
+            "degrees": false,
+            "value": 6,
+            "formatted": "6",
+            "steps": [
+              "Interpreted expression: 2*3",
+              "Result: 6"
+            ],
+            "formula": "2*3",
+            "verification": {
+              "passed": true,
+              "method": "exact rational re-evaluation"
+            },
+            "transcript": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+            "markdown": "### Transcript\n\nAnd so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n\n### Calculation\n\n\\[2\\times3 = 6\\]\n\nArithmetic checked independently. Audio transcription and operation interpretation are model-based and not independently verified."
+          },
+          "verification": {
+            "passed": true,
+            "method": "Independent arithmetic recomputation over extracted transcript; speech recognition is not independently verified"
+          }
+        },
+        "error": null,
+        "failure_category": null
+      }
+    },
+    {
+      "event": "node_started",
+      "request_id": "6193e518a39f4163861dd6611594fc58",
+      "elapsed_ms": 1617.86,
+      "node": {
+        "id": "compose",
+        "component": "composer",
+        "operation": "compose",
+        "dependencies": [
+          "verify"
+        ],
+        "kind": "internal",
+        "model": null,
+        "params": {},
+        "status": "running",
+        "timeout": 45.0,
+        "retries": 0,
+        "attempts": 0,
+        "max_tokens": 1536,
+        "expected_cost": null,
+        "duration_ms": 0,
+        "usage": {},
+        "cost": null,
+        "input": null,
+        "error": null,
+        "failure_category": null
+      }
+    },
+    {
+      "event": "node_finished",
+      "request_id": "6193e518a39f4163861dd6611594fc58",
+      "elapsed_ms": 1617.9,
+      "node": {
+        "id": "compose",
+        "component": "composer",
+        "operation": "compose",
+        "dependencies": [
+          "verify"
+        ],
+        "kind": "internal",
+        "model": null,
+        "params": {},
+        "status": "completed",
+        "timeout": 45.0,
+        "retries": 0,
+        "attempts": 0,
+        "max_tokens": 1536,
+        "expected_cost": null,
+        "duration_ms": 0.036,
+        "usage": {},
+        "cost": null,
+        "input": null,
+        "output": {
+          "answer": "### Transcript\n\nAnd so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n\n### Calculation\n\n\\[2\\times3 = 6\\]\n\nArithmetic checked independently. Audio transcription and operation interpretation are model-based and not independently verified.",
+          "steps": [
+            "Interpreted expression: 2*3",
+            "Result: 6"
+          ],
+          "verification_status": "arithmetic_verified",
+          "checks": [
+            "Independent arithmetic recomputation over extracted transcript; speech recognition is not independently verified"
+          ]
+        },
+        "error": null,
+        "failure_category": null
+      }
+    },
+    {
+      "event": "done",
+      "request_id": "6193e518a39f4163861dd6611594fc58",
+      "elapsed_ms": 1620.06,
+      "trace": {
+        "evaluation_only": false,
+        "id": "6193e518a39f4163861dd6611594fc58",
+        "engine_version": "3.0",
+        "client_request_id": null,
+        "mode": "live",
+        "document_ids": [],
+        "attachment_ids": [
+          "eb6285bc5c9248248ba789a62f632ca2"
+        ],
+        "prompt": "Transcribe the audio, count occurrences of the word 'country', and multiply that count by 3.",
+        "profile": "auto",
+        "baseline": false,
+        "candidate": null,
+        "budget": {
+          "model_calls": 2,
+          "tool_calls": 12,
+          "escalations": 2,
+          "seconds": 60.0,
+          "output_tokens": 1536,
+          "input_tokens": 60000,
+          "max_cost": 0.02
+        },
+        "optimization_weights": {
+          "quality": 0.55,
+          "cost": 0.15,
+          "latency": 0.15,
+          "risk": 0.15
+        },
+        "threshold": 0.85,
+        "status": "uncertain",
+        "analysis": {
+          "complexity_prediction": null,
+          "intent": "audio_transcription",
+          "operation": "audio_transcription",
+          "secondary_intents": [
+            "arithmetic"
+          ],
+          "group": "audio",
+          "category": "complex",
+          "complexity": "complex",
+          "score": 0.655,
+          "risk": "normal",
+          "capabilities": [
+            "audio",
+            "math",
+            "generation"
+          ],
+          "tools": [
+            "calculator"
+          ],
+          "modalities": [
+            "text",
+            "audio"
+          ],
+          "retrieval": false,
+          "verification": "model_recommended",
+          "parameters": {},
+          "confidence": 0.95,
+          "source": "rules",
+          "classifier": {
+            "label": "audio_transcription",
+            "confidence": 0.4467,
+            "top": [
+              [
+                "audio_transcription",
+                0.4467
+              ],
+              [
+                "arithmetic",
+                0.1435
+              ],
+              [
+                "audio_understanding",
+                0.04
+              ],
+              [
+                "conversation",
+                0.0287
+              ],
+              [
+                "multi_step_reasoning",
+                0.0282
+              ],
+              [
+                "compound_interest",
+                0.0277
+              ]
+            ]
+          },
+          "needs_llm_classification": false,
+          "current_evidence_missing": false,
+          "rationale": "Audio attachment \u2192 audio-capable model required"
+        },
+        "plans": [
+          {
+            "id": "audio:light",
+            "family": "audio:light",
+            "nodes": [
+              {
+                "id": "audio",
+                "component": "light",
+                "operation": "audio_extract",
+                "dependencies": [],
+                "kind": "model",
+                "model": "gemini-3.1-flash-lite",
+                "params": {
+                  "logical_capability": "audio_transcription"
+                },
+                "status": "completed",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 1,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 1608.936,
+                "usage": {
+                  "promptTokenCount": 375,
+                  "candidatesTokenCount": 45,
+                  "totalTokenCount": 420,
+                  "promptTokensDetails": [
+                    {
+                      "modality": "TEXT",
+                      "tokenCount": 100
+                    },
+                    {
+                      "modality": "AUDIO",
+                      "tokenCount": 275
+                    }
+                  ],
+                  "serviceTier": "standard"
+                },
+                "cost": 0.00023,
+                "input": {
+                  "media_estimates": [
+                    {
+                      "input_tokens": 504,
+                      "audio_tokens": 504,
+                      "basis": "duration \u00d7 32 audio tokens/s with 25% headroom + overhead"
+                    }
+                  ],
+                  "estimated_input_tokens": 1183
+                },
+                "output": {
+                  "transcript": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+                  "expression": "2 * 3"
+                },
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compute",
+                "component": "calculator",
+                "operation": "audio_compute",
+                "dependencies": [
+                  "audio"
+                ],
+                "kind": "tool",
+                "model": null,
+                "params": {},
+                "status": "completed",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 1.371,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": {
+                  "operation": "audio_calculation",
+                  "expression": "2*3",
+                  "degrees": false,
+                  "value": 6,
+                  "formatted": "6",
+                  "steps": [
+                    "Interpreted expression: 2*3",
+                    "Result: 6"
+                  ],
+                  "formula": "2*3",
+                  "verification": {
+                    "passed": true,
+                    "method": "exact rational re-evaluation"
+                  },
+                  "transcript": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+                  "markdown": "### Transcript\n\nAnd so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n\n### Calculation\n\n\\[2\\times3 = 6\\]\n\nArithmetic checked independently. Audio transcription and operation interpretation are model-based and not independently verified."
+                },
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "verify",
+                "component": "deterministic-verifier",
+                "operation": "verify_numeric",
+                "dependencies": [
+                  "compute"
+                ],
+                "kind": "internal",
+                "model": null,
+                "params": {
+                  "operation_name": "audio"
+                },
+                "status": "completed",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0.108,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": {
+                  "result": {
+                    "operation": "audio_calculation",
+                    "expression": "2*3",
+                    "degrees": false,
+                    "value": 6,
+                    "formatted": "6",
+                    "steps": [
+                      "Interpreted expression: 2*3",
+                      "Result: 6"
+                    ],
+                    "formula": "2*3",
+                    "verification": {
+                      "passed": true,
+                      "method": "exact rational re-evaluation"
+                    },
+                    "transcript": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+                    "markdown": "### Transcript\n\nAnd so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n\n### Calculation\n\n\\[2\\times3 = 6\\]\n\nArithmetic checked independently. Audio transcription and operation interpretation are model-based and not independently verified."
+                  },
+                  "verification": {
+                    "passed": true,
+                    "method": "Independent arithmetic recomputation over extracted transcript; speech recognition is not independently verified"
+                  }
+                },
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "verify"
+                ],
+                "kind": "internal",
+                "model": null,
+                "params": {},
+                "status": "completed",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0.036,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": {
+                  "answer": "### Transcript\n\nAnd so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n\n### Calculation\n\n\\[2\\times3 = 6\\]\n\nArithmetic checked independently. Audio transcription and operation interpretation are model-based and not independently verified.",
+                  "steps": [
+                    "Interpreted expression: 2*3",
+                    "Result: 6"
+                  ],
+                  "verification_status": "arithmetic_verified",
+                  "checks": [
+                    "Independent arithmetic recomputation over extracted transcript; speech recognition is not independently verified"
+                  ]
+                },
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.27075,
+            "predicted_latency_ms": 1525.8,
+            "expected_quality": 0.72,
+            "expected_cost": 0.00063575,
+            "cost_status": "estimated list price",
+            "reliability": 1.0,
+            "model_calls": 1,
+            "tool_calls": 1,
+            "rationale": "audio:light: expected quality 0.72 (prior), predicted 1.53s, 1 model / 1 tool calls, cost estimated list price. Utility 0.271 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+            "rejections": [],
+            "not_selected_reason": null,
+            "independent_verifier": null
+          }
+        ],
+        "alternatives": [
+          {
+            "id": "audio:medium",
+            "family": "audio:medium",
+            "nodes": [
+              {
+                "id": "audio",
+                "component": "medium",
+                "operation": "audio_extract",
+                "dependencies": [],
+                "kind": "model",
+                "model": "gemini-3.5-flash-lite",
+                "params": {
+                  "logical_capability": "audio_transcription"
+                },
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compute",
+                "component": "calculator",
+                "operation": "audio_compute",
+                "dependencies": [
+                  "audio"
+                ],
+                "kind": "tool",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "verify",
+                "component": "deterministic-verifier",
+                "operation": "verify_numeric",
+                "dependencies": [
+                  "compute"
+                ],
+                "kind": "internal",
+                "model": null,
+                "params": {
+                  "operation_name": "audio"
+                },
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "verify"
+                ],
+                "kind": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.23446,
+            "predicted_latency_ms": 3581.9,
+            "expected_quality": 0.8,
+            "expected_cost": 0.0010429,
+            "cost_status": "estimated list price",
+            "reliability": 1.0,
+            "model_calls": 1,
+            "tool_calls": 1,
+            "rationale": "audio:medium: expected quality 0.80 (prior), predicted 3.58s, 1 model / 1 tool calls, cost estimated list price. Utility 0.234 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+            "rejections": [],
+            "not_selected_reason": "lower utility: slower, more expensive",
+            "independent_verifier": null
+          },
+          {
+            "id": "audio:advanced",
+            "family": "audio:advanced",
+            "nodes": [
+              {
+                "id": "audio",
+                "component": "advanced",
+                "operation": "audio_extract",
+                "dependencies": [],
+                "kind": "model",
+                "model": null,
+                "params": {
+                  "logical_capability": "audio_transcription"
+                },
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compute",
+                "component": "calculator",
+                "operation": "audio_compute",
+                "dependencies": [
+                  "audio"
+                ],
+                "kind": "tool",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "verify",
+                "component": "deterministic-verifier",
+                "operation": "verify_numeric",
+                "dependencies": [
+                  "compute"
+                ],
+                "kind": "internal",
+                "model": null,
+                "params": {
+                  "operation_name": "audio"
+                },
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              },
+              {
+                "id": "compose",
+                "component": "composer",
+                "operation": "compose",
+                "dependencies": [
+                  "verify"
+                ],
+                "kind": "internal",
+                "model": null,
+                "params": {},
+                "status": "pending",
+                "timeout": 45.0,
+                "retries": 0,
+                "attempts": 0,
+                "max_tokens": 1536,
+                "expected_cost": null,
+                "duration_ms": 0,
+                "usage": {},
+                "cost": null,
+                "input": null,
+                "output": null,
+                "error": null,
+                "failure_category": null
+              }
+            ],
+            "score": 0.33255,
+            "predicted_latency_ms": 5012.0,
+            "expected_quality": 0.86,
+            "expected_cost": null,
+            "cost_status": "unavailable: no sourced price for a model in this route",
+            "reliability": 1.0,
+            "model_calls": 1,
+            "tool_calls": 1,
+            "rationale": "audio:advanced: expected quality 0.86 (prior), predicted 5.01s, 1 model / 1 tool calls, cost unavailable: no sourced price for a model in this route. Utility 0.333 under auto weights (q=0.55, c=0.15, l=0.15, r=0.15).",
+            "rejections": [
+              "advanced unavailable (cooling down for 39333s (quota_daily))",
+              "advanced model does not declare audio support",
+              "monetary cap set but route cost cannot be estimated from sourced pricing"
+            ],
+            "not_selected_reason": "rejected: advanced unavailable (cooling down for 39333s (quota_daily)); advanced model does not declare audio support; monetary cap set but route cost cannot be estimated from sourced pricing",
+            "independent_verifier": null
+          }
+        ],
+        "answer": "### Transcript\n\nAnd so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n\n### Calculation\n\n\\[2\\times3 = 6\\]\n\nArithmetic checked independently. Audio transcription and operation interpretation are model-based and not independently verified.",
+        "steps": [
+          "Interpreted expression: 2*3",
+          "Result: 6"
+        ],
+        "citations": [],
+        "verification": {
+          "status": "arithmetic_verified",
+          "checks": [
+            "Independent arithmetic recomputation over extracted transcript; speech recognition is not independently verified"
+          ]
+        },
+        "confidence": {
+          "score": 0.7,
+          "calibrated_probability": null,
+          "kind": "mixed visual extraction and deterministic arithmetic",
+          "status": "arithmetic_verified",
+          "verified": false,
+          "category": "moderate",
+          "calibrated": false,
+          "threshold": 0.85,
+          "meets_requirement": false,
+          "policy": "threshold 0.85 applies",
+          "checks": [
+            "Independent arithmetic recomputation over extracted transcript; speech recognition is not independently verified"
+          ],
+          "uncertainty": [
+            "Arithmetic passed; media extraction came from a model and was not independently verified"
+          ]
+        },
+        "model_calls": 1,
+        "provider_attempts": 1,
+        "tool_calls": 1,
+        "tokens": 420,
+        "token_breakdown": {
+          "input": 375,
+          "output": 45,
+          "thinking": 0
+        },
+        "cost": 0.00023,
+        "cost_status": "estimated list price from provider-reported tokens (free-tier usage is not billed)",
+        "cost_by_model": {
+          "gemini-3.1-flash-lite": 0.00023
+        },
+        "models_used": [
+          "gemini-3.1-flash-lite"
+        ],
+        "tools_used": [
+          "calculator"
+        ],
+        "duration_ms": 1620.04,
+        "timing": {
+          "planner_ms": 4.67,
+          "model_ms": 1608.69,
+          "tool_ms": 1.41,
+          "retrieval_ms": 0,
+          "verification_ms": 0.11,
+          "escalation_ms": 0
+        },
+        "escalations": 0,
+        "escalation_log": [],
+        "termination": "Confidence 0.7 below threshold 0.85 (arithmetic_verified) \u2014 no recovery strategy changes the cause of failure",
+        "error": {
+          "category": "low_confidence",
+          "message": "Confidence 0.7 below threshold 0.85 (arithmetic_verified)",
+          "node": null
+        },
+        "simulated": false,
+        "successful": false
+      }
+    }
+  ],
+  "answer": "### Transcript\n\nAnd so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n\n### Calculation\n\n\\[2\\times3 = 6\\]\n\nArithmetic checked independently. Audio transcription and operation interpretation are model-based and not independently verified.",
+  "steps": [
+    "Interpreted expression: 2*3",
+    "Result: 6"
+  ],
+  "citations": [],
+  "verification": {
+    "status": "arithmetic_verified",
+    "checks": [
+      "Independent arithmetic recomputation over extracted transcript; speech recognition is not independently verified"
+    ]
+  },
+  "confidence": {
+    "score": 0.7,
+    "calibrated_probability": null,
+    "kind": "mixed visual extraction and deterministic arithmetic",
+    "status": "arithmetic_verified",
+    "verified": false,
+    "category": "moderate",
+    "calibrated": false,
+    "threshold": 0.85,
+    "meets_requirement": false,
+    "policy": "threshold 0.85 applies",
+    "checks": [
+      "Independent arithmetic recomputation over extracted transcript; speech recognition is not independently verified"
+    ],
+    "uncertainty": [
+      "Arithmetic passed; media extraction came from a model and was not independently verified"
+    ]
+  },
+  "model_calls": 1,
+  "provider_attempts": 1,
+  "tool_calls": 1,
+  "tokens": 420,
+  "token_breakdown": {
+    "input": 375,
+    "output": 45,
+    "thinking": 0
+  },
+  "cost": 0.00023,
+  "cost_status": "estimated list price from provider-reported tokens (free-tier usage is not billed)",
+  "cost_by_model": {
+    "gemini-3.1-flash-lite": 0.00023
+  },
+  "models_used": [
+    "gemini-3.1-flash-lite"
+  ],
+  "tools_used": [
+    "calculator"
+  ],
+  "duration_ms": 1620.04,
+  "timing": {
+    "planner_ms": 4.67,
+    "model_ms": 1608.69,
+    "tool_ms": 1.41,
+    "retrieval_ms": 0,
+    "verification_ms": 0.11,
+    "escalation_ms": 0
+  },
+  "escalations": 0,
+  "escalation_log": [],
+  "termination": "Confidence 0.7 below threshold 0.85 (arithmetic_verified) \u2014 no recovery strategy changes the cause of failure",
+  "error": {
+    "category": "low_confidence",
+    "message": "Confidence 0.7 below threshold 0.85 (arithmetic_verified)",
+    "node": null
+  },
+  "simulated": false,
+  "successful": false,
+  "created": "2026-12-05 21:09:27",
+  "legacy": false
+}

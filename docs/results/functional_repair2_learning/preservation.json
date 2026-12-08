@@ -1,0 +1,154 @@
+{
+  "artifacts": {
+    "backend/app/artifacts/performance_models_local.json": {
+      "before": "550fe1744b7f1be70a91a6b7ecf5f86ff369caf73bc044a62bee6686035b5a21",
+      "after": "550fe1744b7f1be70a91a6b7ecf5f86ff369caf73bc044a62bee6686035b5a21"
+    },
+    "backend/app/artifacts/performance_models.json": {
+      "before": "2313c928b0afbe16129833e7b080c69128534cd9d363ac79f81bd9b23e5511dd",
+      "after": "2313c928b0afbe16129833e7b080c69128534cd9d363ac79f81bd9b23e5511dd"
+    },
+    "backend/app/artifacts/answer_calibration_vision_hybrid_free.json": {
+      "before": "8cd843364346f166da792d30d44506717cdae6a42148c0b925f3ecf7758b26e0",
+      "after": "8cd843364346f166da792d30d44506717cdae6a42148c0b925f3ecf7758b26e0"
+    },
+    "backend/app/artifacts/answer_calibration_local.json": {
+      "before": "3408fdc0078cf9c61b1558b1ca7231f9499133ef45f5863227f969a5bef89449",
+      "after": "3408fdc0078cf9c61b1558b1ca7231f9499133ef45f5863227f969a5bef89449"
+    },
+    "backend/app/artifacts/answer_calibration_hybrid_free.json": {
+      "before": "ff47cc614cf5d8a798c69a49a6f6786ce04935181a5ab90faca5510959404ea8",
+      "after": "ff47cc614cf5d8a798c69a49a6f6786ce04935181a5ab90faca5510959404ea8"
+    },
+    "backend/app/artifacts/answer_calibration_audio_hybrid_free.json": {
+      "before": "20a8420c4bd7a7f9fb1d8325ca966c30aca81dd1b0710ecdca35369f8134e5db",
+      "after": "20a8420c4bd7a7f9fb1d8325ca966c30aca81dd1b0710ecdca35369f8134e5db"
+    },
+    "backend/app/artifacts/complexity_model.json": {
+      "before": "b147fbcd03c21a6ae3fb39ad683e0e5bfe6a9be4e222cd8bc68dd7f00a4fbbfb",
+      "after": "b147fbcd03c21a6ae3fb39ad683e0e5bfe6a9be4e222cd8bc68dd7f00a4fbbfb"
+    },
+    "backend/app/artifacts/intent_model.json": {
+      "before": "e8c4fdbd18310e0963955bec8b927aaaad03ae787ded90a7713c01112ff36187",
+      "after": "e8c4fdbd18310e0963955bec8b927aaaad03ae787ded90a7713c01112ff36187"
+    },
+    "backend/app/artifacts/local_routing_policy.json": {
+      "before": "6e5ea3f8be11c8bc4f601b940d4dab416e23c97c743034bc953f908fc4bcc590",
+      "after": "6e5ea3f8be11c8bc4f601b940d4dab416e23c97c743034bc953f908fc4bcc590"
+    },
+    "backend/app/artifacts/hybrid_routing_policy.json": {
+      "before": "99470fb0c9ae3ffc81556257b5180c1b5c787aa88036f81ea16625d10b4db359",
+      "after": "99470fb0c9ae3ffc81556257b5180c1b5c787aa88036f81ea16625d10b4db359"
+    },
+    "backend/app/artifacts/experimental_phase11/measured_phase11_report.json": {
+      "before": "cee4d2e9e2d7b46955a76e219315af5c8856194b33eadbd959908bdc1c9901db",
+      "after": "cee4d2e9e2d7b46955a76e219315af5c8856194b33eadbd959908bdc1c9901db"
+    },
+    "backend/app/artifacts/experimental_phase10/measured_phase10_report.json": {
+      "before": "63d18fbe7b8a006d74b106629bdd91430178fd2699fcee375e9d866ce0cfdcd8",
+      "after": "63d18fbe7b8a006d74b106629bdd91430178fd2699fcee375e9d866ce0cfdcd8"
+    },
+    "backend/app/artifacts/experimental_colab/api_performance_e2e_report.json": {
+      "before": "f32dfa7f354ccaf918b4a272da8e119804ffebb62dc75a3330221a3cd37d26be",
+      "after": "f32dfa7f354ccaf918b4a272da8e119804ffebb62dc75a3330221a3cd37d26be"
+    },
+    "backend/app/artifacts/experimental_colab/models.json": {
+      "before": "0eae738133b81fc29bf5051d5d68405baec2d71d8718866bdb59fdb8d4aac04e",
+      "after": "0eae738133b81fc29bf5051d5d68405baec2d71d8718866bdb59fdb8d4aac04e"
+    },
+    "backend/app/artifacts/experimental_colab/independent_e2e_report.json": {
+      "before": "7c708c31055fded1f0a8606525608a79b392317a79dd857fd702d0eecf357308",
+      "after": "7c708c31055fded1f0a8606525608a79b392317a79dd857fd702d0eecf357308"
+    },
+    "backend/app/artifacts/experimental_colab/followup_e2e_report.json": {
+      "before": "534c44a74477d5946ee8fba718eae7e154a13df2abc0fb7130ed09b0835d4e1a",
+      "after": "534c44a74477d5946ee8fba718eae7e154a13df2abc0fb7130ed09b0835d4e1a"
+    },
+    "backend/app/artifacts/experimental_colab/compatibility_audit.json": {
+      "before": "6ff2ff6d3f69748c95d4d78ddfe64cfbcadf71fe5e4844e4aa2595b6699ef57c",
+      "after": "6ff2ff6d3f69748c95d4d78ddfe64cfbcadf71fe5e4844e4aa2595b6699ef57c"
+    },
+    "backend/app/artifacts/experimental_colab/reference_manifest.json": {
+      "before": "4cea4bd6961bc004dc067bd680f097777867f1ccfdd296be14d8edcca8aaf9b8",
+      "after": "4cea4bd6961bc004dc067bd680f097777867f1ccfdd296be14d8edcca8aaf9b8"
+    },
+    "backend/app/artifacts/experimental_colab/pending_answer_review_report.json": {
+      "before": "a5cfdd81f758eb6cb4c903b6270632a0e8525fd8847c9951c4bc76ff67b69393",
+      "after": "a5cfdd81f758eb6cb4c903b6270632a0e8525fd8847c9951c4bc76ff67b69393"
+    },
+    "backend/app/artifacts/experimental_colab/measured_training_report.json": {
+      "before": "d2f611b8fac93e156c9527b4f91215442ede4759c6a9675401ba02e1877255ad",
+      "after": "d2f611b8fac93e156c9527b4f91215442ede4759c6a9675401ba02e1877255ad"
+    },
+    "backend/app/artifacts/experimental_colab/validated_prompt_examples.json": {
+      "before": "8bfcb0feacedb930ddcc582e56e8d30583afb408055591ec6e5fe58a26f72c64",
+      "after": "8bfcb0feacedb930ddcc582e56e8d30583afb408055591ec6e5fe58a26f72c64"
+    },
+    "backend/app/artifacts/experimental_colab/api_performance_training_report.json": {
+      "before": "b9c155a19686603a1948b691356cacf6ce87f50c954dd5d1f66a04835936b3f3",
+      "after": "b9c155a19686603a1948b691356cacf6ce87f50c954dd5d1f66a04835936b3f3"
+    },
+    "backend/app/artifacts/experimental_colab/manifest.json": {
+      "before": "af99e38cd8a84c5f0c401a2a7b89f527cb1d25cc81103f3e0a708b21b9ec68c4",
+      "after": "af99e38cd8a84c5f0c401a2a7b89f527cb1d25cc81103f3e0a708b21b9ec68c4"
+    },
+    "backend/app/artifacts/experimental_colab/validated_rag_references.json": {
+      "before": "5e7a7af685bc261e75ed8a9adbdf219637894bf4f0805858791bbb58432bc80a",
+      "after": "5e7a7af685bc261e75ed8a9adbdf219637894bf4f0805858791bbb58432bc80a"
+    },
+    "backend/app/artifacts/experimental_colab/answer_calibration_candidate_status.json": {
+      "before": "be918dcf51946324f6a02e6f39cb9972a308f350d9d621f298580d894116ac01",
+      "after": "be918dcf51946324f6a02e6f39cb9972a308f350d9d621f298580d894116ac01"
+    },
+    "backend/app/artifacts/experimental_colab/audited_api_execution_report.json": {
+      "before": "8963efbde1db15e81dabcad3aa4b5b7b670c0ac871d5ea5faca4b2139bf751ed",
+      "after": "8963efbde1db15e81dabcad3aa4b5b7b670c0ac871d5ea5faca4b2139bf751ed"
+    },
+    "backend/app/artifacts/experimental_colab/api_performance_candidates.json": {
+      "before": "b4cd6e6050d661a6aa74a1dd4335f921627f815798ffce1d58a772e385d232bf",
+      "after": "b4cd6e6050d661a6aa74a1dd4335f921627f815798ffce1d58a772e385d232bf"
+    },
+    "backend/app/artifacts/experimental_colab/review_audit_summary.json": {
+      "before": "ceb45fbe521fa18df56e6dc3ae7534e76be91245e6db3a62ca3e68978405dbff",
+      "after": "ceb45fbe521fa18df56e6dc3ae7534e76be91245e6db3a62ca3e68978405dbff"
+    },
+    "backend/app/artifacts/experimental_colab/api_performance_colab/api_training_report.json": {
+      "before": "7adf3c9bb806db5df530b68c45016a8e3b4571753ab4ca5bbb72abf39e5cb548",
+      "after": "7adf3c9bb806db5df530b68c45016a8e3b4571753ab4ca5bbb72abf39e5cb548"
+    },
+    "backend/app/artifacts/experimental_colab/api_performance_colab/api_execution_report.json": {
+      "before": "5cdddaf3076cd4509c01d98a04945ddbf640b815d5af3e91047676d7557d43f1",
+      "after": "5cdddaf3076cd4509c01d98a04945ddbf640b815d5af3e91047676d7557d43f1"
+    },
+    "backend/app/artifacts/experimental_colab/api_performance_colab/audited_api_execution_report.json": {
+      "before": "907d35da8f2ffaddf4a9b4f420a08837da3f90ab39089a387bd0fac527828b40",
+      "after": "907d35da8f2ffaddf4a9b4f420a08837da3f90ab39089a387bd0fac527828b40"
+    },
+    "backend/app/artifacts/experimental_colab/api_performance_colab/api_performance_candidates.json": {
+      "before": "e5316a44436ed9873ecdd3756b5e92dbb7f0832983af5e78dd206db4e47ca8b9",
+      "after": "e5316a44436ed9873ecdd3756b5e92dbb7f0832983af5e78dd206db4e47ca8b9"
+    },
+    "backend/app/artifacts/experimental_colab/api_performance_colab/provider_selection.json": {
+      "before": "b48bfa0dcf2d5e3b7fe5137f48088d70e66ac9033545adc4d2dcd3efe96f07e3",
+      "after": "b48bfa0dcf2d5e3b7fe5137f48088d70e66ac9033545adc4d2dcd3efe96f07e3"
+    },
+    "backend/app/artifacts/experimental_colab/api_performance_colab/api_validated_cases.json": {
+      "before": "e46ff7f1e3ee803dd6eed3679d73b8e953e4523767fa4471160c98c45eed2844",
+      "after": "e46ff7f1e3ee803dd6eed3679d73b8e953e4523767fa4471160c98c45eed2844"
+    }
+  },
+  "production_learning_configs_unchanged": true,
+  "changed_source_files": [
+    "backend/app/learning.py",
+    "backend/app/learning_monitor.py",
+    "backend/app/main.py",
+    "frontend/src/LearningEvaluation.tsx",
+    "frontend/src/main.tsx",
+    "tests/test_learning_monitor.py",
+    "backend/app/learning_calibration.py",
+    "tests/test_learning_repair2.py",
+    "frontend/src/LearningEvaluation.test.tsx",
+    "docs/FINAL_FUNCTIONAL_REPAIR_REPORT.md",
+    "docs/REQUIREMENTS_TRACEABILITY.md"
+  ]
+}

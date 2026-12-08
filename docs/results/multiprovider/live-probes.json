@@ -1,0 +1,38 @@
+[
+  {
+    "model": "groq:openai/gpt-oss-20b",
+    "ok": true,
+    "answer": "Tokyo",
+    "latency_ms": 481.26,
+    "usage": {
+      "promptTokenCount": 149,
+      "candidatesTokenCount": 45,
+      "totalTokenCount": 194
+    },
+    "estimated_cost": 4.1530000000000004e-05
+  },
+  {
+    "model": "groq:openai/gpt-oss-120b",
+    "ok": true,
+    "answer": "Tokyo",
+    "latency_ms": 434.37,
+    "usage": {
+      "promptTokenCount": 149,
+      "candidatesTokenCount": 42,
+      "totalTokenCount": 191
+    },
+    "estimated_cost": 7.899000000000001e-05
+  },
+  {
+    "model": "openrouter:liquid/lfm-3-1.7b:free",
+    "ok": true,
+    "answer": "Tokyo",
+    "latency_ms": 1310.21,
+    "usage": {
+      "promptTokenCount": 90,
+      "candidatesTokenCount": 56,
+      "totalTokenCount": 146
+    },
+    "estimated_cost": 0.0
+  }
+]

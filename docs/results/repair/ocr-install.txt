@@ -1,0 +1,64 @@
+WARNING: The directory '/Users/nisha/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Collecting rapidocr_onnxruntime
+  Downloading rapidocr_onnxruntime-1.4.4-py3-none-any.whl.metadata (1.3 kB)
+Collecting pymupdf
+  Downloading pymupdf-2.2-cp311-abi3-macosx_11_0_arm64.whl.metadata (26 kB)
+Collecting pyclipper>=1.2.0 (from rapidocr_onnxruntime)
+  Downloading pyclipper-1.4.0-cp312-cp312-macosx_10_13_universal2.whl.metadata (8.6 kB)
+Collecting opencv-python>=4.5.1.48 (from rapidocr_onnxruntime)
+  Downloading opencv_python-5.1.0.95-cp37-abi3-macosx_15_0_arm64.whl.metadata (20 kB)
+Requirement already satisfied: numpy<3.0.0,>=1.19.5 in /Users/nisha/Documents/Codex/2026-12-05/g/work/test-env/lib/python3.12/site-packages (from rapidocr_onnxruntime) (2.5.5)
+Collecting six>=1.15.0 (from rapidocr_onnxruntime)
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting Shapely!=2.0.4,>=1.7.1 (from rapidocr_onnxruntime)
+  Downloading shapely-2.2.0-cp312-cp312-macosx_11_0_arm64.whl.metadata (6.7 kB)
+Collecting PyYAML (from rapidocr_onnxruntime)
+  Downloading pyyaml-6.0.4-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.3 kB)
+Requirement already satisfied: Pillow in /Users/nisha/Documents/Codex/2026-12-05/g/work/test-env/lib/python3.12/site-packages (from rapidocr_onnxruntime) (13.0.0)
+Collecting onnxruntime>=1.7.0 (from rapidocr_onnxruntime)
+  Downloading onnxruntime-1.32.0-cp312-cp312-macosx_14_0_arm64.whl.metadata (5.8 kB)
+Collecting tqdm (from rapidocr_onnxruntime)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting networkx (from pymupdf)
+  Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting pymupdf-layout==2.2 (from pymupdf)
+  Downloading pymupdf_layout-2.2-py3-none-any.whl.metadata (657 bytes)
+Collecting psutil (from pymupdf)
+  Downloading psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl.metadata (22 kB)
+Collecting tabulate (from pymupdf)
+  Downloading tabulate-0.10.0-py3-none-any.whl.metadata (40 kB)
+Collecting pymupdf4llm==2.2 (from pymupdf)
+  Downloading pymupdf4llm-2.2-py3-none-any.whl.metadata (648 bytes)
+Collecting flatbuffers (from onnxruntime>=1.7.0->rapidocr_onnxruntime)
+  Downloading flatbuffers-25.12.19-py2.py3-none-any.whl.metadata (1.0 kB)
+Requirement already satisfied: packaging in /Users/nisha/Documents/Codex/2026-12-05/g/work/test-env/lib/python3.12/site-packages (from onnxruntime>=1.7.0->rapidocr_onnxruntime) (26.4)
+Collecting protobuf>=4.25.8 (from onnxruntime>=1.7.0->rapidocr_onnxruntime)
+  Downloading protobuf-7.36.2-cp310-abi3-macosx_10_9_universal2.whl.metadata (595 bytes)
+Downloading rapidocr_onnxruntime-1.4.4-py3-none-any.whl (14.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.9/14.9 MB 51.1 MB/s  0:00:00
+Downloading pymupdf-2.2-cp311-abi3-macosx_11_0_arm64.whl (67.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.2/67.2 MB 38.6 MB/s  0:00:01
+Downloading pymupdf_layout-2.2-py3-none-any.whl (1.0 kB)
+Downloading pymupdf4llm-2.2-py3-none-any.whl (1.0 kB)
+Downloading onnxruntime-1.32.0-cp312-cp312-macosx_14_0_arm64.whl (22.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 22.5/22.5 MB 35.1 MB/s  0:00:00
+Downloading opencv_python-5.1.0.95-cp37-abi3-macosx_15_0_arm64.whl (25.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 25.8/25.8 MB 42.4 MB/s  0:00:00
+Downloading protobuf-7.36.2-cp310-abi3-macosx_10_9_universal2.whl (456 kB)
+Downloading pyclipper-1.4.0-cp312-cp312-macosx_10_13_universal2.whl (265 kB)
+Downloading shapely-2.2.0-cp312-cp312-macosx_11_0_arm64.whl (1.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 44.8 MB/s  0:00:00
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading flatbuffers-25.12.19-py2.py3-none-any.whl (26 kB)
+Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 43.0 MB/s  0:00:00
+Downloading psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl (129 kB)
+Downloading pyyaml-6.0.4-cp312-cp312-macosx_11_0_arm64.whl (179 kB)
+Downloading tabulate-0.10.0-py3-none-any.whl (39 kB)
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Installing collected packages: flatbuffers, tqdm, tabulate, six, Shapely, PyYAML, pyclipper, psutil, protobuf, opencv-python, networkx, onnxruntime, rapidocr_onnxruntime, pymupdf4llm, pymupdf-layout, pymupdf
+
+Successfully installed PyYAML-6.0.4 Shapely-2.2.0 flatbuffers-25.12.19 networkx-3.7 onnxruntime-1.32.0 opencv-python-5.1.0.95 protobuf-7.36.2 psutil-7.2.2 pyclipper-1.4.0 pymupdf-2.2 pymupdf-layout-2.2 pymupdf4llm-2.2 rapidocr_onnxruntime-1.4.4 six-1.17.0 tabulate-0.10.0 tqdm-4.70.1
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /Users/nisha/Documents/Codex/2026-12-05/g/work/test-env/bin/python -m pip install --upgrade pip

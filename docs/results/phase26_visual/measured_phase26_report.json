@@ -1,0 +1,51 @@
+{
+  "phase": 26,
+  "dataset_integrity": {
+    "splits": {
+      "training": 240,
+      "validation": 80,
+      "testing": 80
+    },
+    "train_val_overlap": 0,
+    "train_test_overlap": 0,
+    "val_test_overlap": 0
+  },
+  "visual_routing_retraining": {
+    "metrics": {
+      "intent": {
+        "val_accuracy": 0.625,
+        "val_macro_f1": 0.625,
+        "test_accuracy": 0.75,
+        "test_macro_f1": 0.75,
+        "test_weighted_f1": 0.75
+      },
+      "expected_execution_pathway": {
+        "val_accuracy": 0.5,
+        "val_macro_f1": 0.2222,
+        "test_accuracy": 0.625,
+        "test_macro_f1": 0.4646,
+        "test_weighted_f1": 0.5303
+      }
+    },
+    "production_active": false,
+    "deployment_eligible": false
+  },
+  "calibration_validation": {
+    "present": true,
+    "keys": [
+      "object_detection_calibrator",
+      "ocr_calibrator",
+      "production_active"
+    ],
+    "production_active": false,
+    "note": "Validated artifact integrity; kept inactive pending physical camera & multi-image independence."
+  },
+  "physical_camera_testing": {
+    "status": "pending_manual_browser_verification",
+    "reason": "Physical webcam hardware permission and live scene capture require interactive user execution."
+  },
+  "deployment_eligibility": {
+    "visual_routing_active": false,
+    "visual_calibration_active": false
+  }
+}

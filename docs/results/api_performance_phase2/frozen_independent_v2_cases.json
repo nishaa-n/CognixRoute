@@ -1,0 +1,307 @@
+[
+  {
+    "id": "independent-v2-0",
+    "prompt": "Compute 483+719.",
+    "expected": {
+      "type": "numeric",
+      "value": 1202,
+      "tolerance": 1e-05
+    },
+    "category": "deterministic"
+  },
+  {
+    "id": "independent-v2-1",
+    "prompt": "Compute 1743-568.",
+    "expected": {
+      "type": "numeric",
+      "value": 1175,
+      "tolerance": 1e-05
+    },
+    "category": "deterministic"
+  },
+  {
+    "id": "independent-v2-2",
+    "prompt": "Calculate 27*43.",
+    "expected": {
+      "type": "numeric",
+      "value": 1161,
+      "tolerance": 1e-05
+    },
+    "category": "deterministic"
+  },
+  {
+    "id": "independent-v2-3",
+    "prompt": "Calculate 2448/18.",
+    "expected": {
+      "type": "numeric",
+      "value": 136,
+      "tolerance": 1e-05
+    },
+    "category": "deterministic"
+  },
+  {
+    "id": "independent-v2-4",
+    "prompt": "Calculate (92+67)*3.",
+    "expected": {
+      "type": "numeric",
+      "value": 477,
+      "tolerance": 1e-05
+    },
+    "category": "deterministic"
+  },
+  {
+    "id": "independent-v2-5",
+    "prompt": "Calculate sqrt(6889).",
+    "expected": {
+      "type": "numeric",
+      "value": 83,
+      "tolerance": 1e-05
+    },
+    "category": "deterministic"
+  },
+  {
+    "id": "independent-v2-6",
+    "prompt": "Calculate 11**3.",
+    "expected": {
+      "type": "numeric",
+      "value": 1331,
+      "tolerance": 1e-05
+    },
+    "category": "deterministic"
+  },
+  {
+    "id": "independent-v2-7",
+    "prompt": "Calculate 17.5% of 2400.",
+    "expected": {
+      "type": "numeric",
+      "value": 420,
+      "tolerance": 1e-05
+    },
+    "category": "deterministic"
+  },
+  {
+    "id": "independent-v2-8",
+    "prompt": "Calculate the median of [6,18,27,43].",
+    "expected": {
+      "type": "numeric",
+      "value": 22.5,
+      "tolerance": 1e-05
+    },
+    "category": "deterministic"
+  },
+  {
+    "id": "independent-v2-9",
+    "prompt": "Calculate the mean of [4,12,22,42].",
+    "expected": {
+      "type": "numeric",
+      "value": 20,
+      "tolerance": 1e-05
+    },
+    "category": "deterministic"
+  },
+  {
+    "id": "independent-v2-10",
+    "prompt": "Calculate population variance of [3,7,9,13].",
+    "expected": {
+      "type": "numeric",
+      "value": 13,
+      "tolerance": 1e-05
+    },
+    "category": "deterministic"
+  },
+  {
+    "id": "independent-v2-11",
+    "prompt": "Calculate population standard deviation of [8,8,8,8].",
+    "expected": {
+      "type": "numeric",
+      "value": 0,
+      "tolerance": 1e-05
+    },
+    "category": "deterministic"
+  },
+  {
+    "id": "independent-v2-12",
+    "prompt": "Convert 4.75 kilometers to meters.",
+    "expected": {
+      "type": "numeric",
+      "value": 4750,
+      "tolerance": 1e-05
+    },
+    "category": "deterministic"
+  },
+  {
+    "id": "independent-v2-13",
+    "prompt": "Convert 36 Fahrenheit to Celsius.",
+    "expected": {
+      "type": "numeric",
+      "value": 2.2222222222222223,
+      "tolerance": 1e-05
+    },
+    "category": "deterministic"
+  },
+  {
+    "id": "independent-v2-14",
+    "prompt": "Convert 0.35 meters to centimeters.",
+    "expected": {
+      "type": "numeric",
+      "value": 35,
+      "tolerance": 1e-05
+    },
+    "category": "deterministic"
+  },
+  {
+    "id": "independent-v2-15",
+    "prompt": "Convert 2.25 hours to minutes.",
+    "expected": {
+      "type": "numeric",
+      "value": 135,
+      "tolerance": 1e-05
+    },
+    "category": "deterministic"
+  },
+  {
+    "id": "independent-v2-16",
+    "prompt": "Calculate simple interest on INR 9300 at 4% per year for 3 years.",
+    "expected": {
+      "type": "numeric",
+      "value": 1116,
+      "tolerance": 1e-05
+    },
+    "category": "deterministic"
+  },
+  {
+    "id": "independent-v2-17",
+    "prompt": "Calculate compound interest on INR 10000 at 4% per year for 2 years compounded annually.",
+    "expected": {
+      "type": "numeric",
+      "value": 816,
+      "tolerance": 1e-05
+    },
+    "category": "deterministic"
+  },
+  {
+    "id": "independent-v2-18",
+    "prompt": "An item costs INR 4700 plus 5% GST. Calculate its total price.",
+    "expected": {
+      "type": "numeric",
+      "value": 4935,
+      "tolerance": 1e-05
+    },
+    "category": "deterministic"
+  },
+  {
+    "id": "independent-v2-19",
+    "prompt": "An item costs INR 3200. Calculate the final price after a 15% discount.",
+    "expected": {
+      "type": "numeric",
+      "value": 2720,
+      "tolerance": 1e-05
+    },
+    "category": "deterministic"
+  },
+  {
+    "id": "independent-v2-20",
+    "prompt": "Bought for INR 400 and sold for INR 460. Calculate profit percentage.",
+    "expected": {
+      "type": "numeric",
+      "value": 15,
+      "tolerance": 1e-05
+    },
+    "category": "deterministic"
+  },
+  {
+    "id": "independent-v2-21",
+    "prompt": "Calculate 5/8+7/16.",
+    "expected": {
+      "type": "numeric",
+      "value": 1.1875,
+      "tolerance": 1e-05
+    },
+    "category": "deterministic"
+  },
+  {
+    "id": "independent-v2-doc-a",
+    "prompt": "According to the attached policy, how many days are allowed for expense receipts?",
+    "expected": {
+      "type": "numeric",
+      "value": 41
+    },
+    "category": "document",
+    "document": "Aspen staff policy: Annual leave is 26 days. Expense receipts must be submitted within 41 days."
+  },
+  {
+    "id": "independent-v2-doc-b",
+    "prompt": "According to the attached handbook, how many annual paid leave days are provided?",
+    "expected": {
+      "type": "numeric",
+      "value": 29
+    },
+    "category": "document",
+    "document": "Pine handbook: Annual paid leave is 29 days. Expense receipts are due within 16 days."
+  },
+  {
+    "id": "independent-v2-csv-a",
+    "prompt": "What is the total Sales in the attached CSV?",
+    "expected": {
+      "type": "numeric",
+      "value": 173
+    },
+    "category": "csv",
+    "csv": "Item,Sales\nA,41\nB,59\nC,73\n"
+  },
+  {
+    "id": "independent-v2-csv-b",
+    "prompt": "Find the mean Sales in the attached CSV.",
+    "expected": {
+      "type": "numeric",
+      "value": 23
+    },
+    "category": "csv",
+    "csv": "Item,Sales\nA,17\nB,23\nC,29\n"
+  },
+  {
+    "id": "independent-v2-code-a",
+    "prompt": "What does Python print for print(bool([0]))?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "true"
+      ]
+    },
+    "category": "coding"
+  },
+  {
+    "id": "independent-v2-code-b",
+    "prompt": "What does Python print for print(len([4,7,10,13,16]))?",
+    "expected": {
+      "type": "numeric",
+      "value": 5
+    },
+    "category": "coding"
+  },
+  {
+    "id": "independent-v2-fact",
+    "prompt": "What does CPU stand for in computing?",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "central processing unit"
+      ]
+    },
+    "category": "factual"
+  },
+  {
+    "id": "independent-v2-logic",
+    "prompt": "Every Lorn is a Vek. Object T is a Lorn. Is T a Vek? Answer yes or no.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "yes"
+      ],
+      "reject": [
+        "no"
+      ]
+    },
+    "category": "reasoning"
+  }
+]

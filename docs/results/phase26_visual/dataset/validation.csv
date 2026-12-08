@@ -1,0 +1,81 @@
+unique_id,image_path,question,intent,expected_execution_pathway,split,leakage_group
+CR-V26-b102e404eded,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Detect every recognizable object.,object_detection,vision:local-yolo,validation,v26/validation/object_detection
+CR-V26-d1b9c3eb3b4e,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Tally the number of people.,object_counting,vision:local-yolo,validation,v26/validation/object_counting
+CR-V26-caf72d5f8ac3,datasets/samples/sample_chart.png,Extract the written label text.,image_ocr,vision:local-ocr,validation,v26/validation/image_ocr
+CR-V26-f356d09e17af,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Explain the interaction between subjects.,visual_reasoning,vision:vlm,validation,v26/validation/visual_reasoning
+CR-V26-0cad1adce483,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Name the objects captured here.,object_detection,vision:local-yolo,validation,v26/validation/object_detection
+CR-V26-89dc84d2cefb,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Give the exact object count by category.,object_counting,vision:local-yolo,validation,v26/validation/object_counting
+CR-V26-7ff01d574e58,datasets/samples/sample_chart.png,What words are printed in this image?,image_ocr,vision:local-ocr,validation,v26/validation/image_ocr
+CR-V26-1f013e16eccd,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Provide a one-sentence scene overview.,visual_reasoning,vision:vlm,validation,v26/validation/visual_reasoning
+CR-V26-5c2a73a12003,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Detect every recognizable object.,object_detection,vision:local-yolo,validation,v26/validation/object_detection
+CR-V26-45b69e7d2706,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Tally the number of people.,object_counting,vision:local-yolo,validation,v26/validation/object_counting
+CR-V26-6f4fd4a6f427,datasets/samples/sample_chart.png,Extract the written label text.,image_ocr,vision:local-ocr,validation,v26/validation/image_ocr
+CR-V26-0c48124fae86,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Explain the interaction between subjects.,visual_reasoning,vision:vlm,validation,v26/validation/visual_reasoning
+CR-V26-2068d0008a44,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Name the objects captured here.,object_detection,vision:local-yolo,validation,v26/validation/object_detection
+CR-V26-17e027f981f9,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Give the exact object count by category.,object_counting,vision:local-yolo,validation,v26/validation/object_counting
+CR-V26-6e13a699d819,datasets/samples/sample_chart.png,What words are printed in this image?,image_ocr,vision:local-ocr,validation,v26/validation/image_ocr
+CR-V26-11f350932ce9,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Provide a one-sentence scene overview.,visual_reasoning,vision:vlm,validation,v26/validation/visual_reasoning
+CR-V26-b68ed4d3c709,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Detect every recognizable object.,object_detection,vision:local-yolo,validation,v26/validation/object_detection
+CR-V26-83fa87dd213e,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Tally the number of people.,object_counting,vision:local-yolo,validation,v26/validation/object_counting
+CR-V26-337252738b91,datasets/samples/sample_chart.png,Extract the written label text.,image_ocr,vision:local-ocr,validation,v26/validation/image_ocr
+CR-V26-f683af2853c1,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Explain the interaction between subjects.,visual_reasoning,vision:vlm,validation,v26/validation/visual_reasoning
+CR-V26-0db3ee52ceb3,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Name the objects captured here.,object_detection,vision:local-yolo,validation,v26/validation/object_detection
+CR-V26-1db1c07bcc59,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Give the exact object count by category.,object_counting,vision:local-yolo,validation,v26/validation/object_counting
+CR-V26-d169d63c4c18,datasets/samples/sample_chart.png,What words are printed in this image?,image_ocr,vision:local-ocr,validation,v26/validation/image_ocr
+CR-V26-ba748a84c510,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Provide a one-sentence scene overview.,visual_reasoning,vision:vlm,validation,v26/validation/visual_reasoning
+CR-V26-46fa67ee67c5,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Detect every recognizable object.,object_detection,vision:local-yolo,validation,v26/validation/object_detection
+CR-V26-5a0e0b678f51,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Tally the number of people.,object_counting,vision:local-yolo,validation,v26/validation/object_counting
+CR-V26-39f38f487388,datasets/samples/sample_chart.png,Extract the written label text.,image_ocr,vision:local-ocr,validation,v26/validation/image_ocr
+CR-V26-e93871eb9db5,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Explain the interaction between subjects.,visual_reasoning,vision:vlm,validation,v26/validation/visual_reasoning
+CR-V26-34ac322e1385,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Name the objects captured here.,object_detection,vision:local-yolo,validation,v26/validation/object_detection
+CR-V26-f67c8cce3d4c,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Give the exact object count by category.,object_counting,vision:local-yolo,validation,v26/validation/object_counting
+CR-V26-1cfb67c9ddc7,datasets/samples/sample_chart.png,What words are printed in this image?,image_ocr,vision:local-ocr,validation,v26/validation/image_ocr
+CR-V26-387aabf72e07,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Provide a one-sentence scene overview.,visual_reasoning,vision:vlm,validation,v26/validation/visual_reasoning
+CR-V26-74767966cc11,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Detect every recognizable object.,object_detection,vision:local-yolo,validation,v26/validation/object_detection
+CR-V26-ebd802dbfb19,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Tally the number of people.,object_counting,vision:local-yolo,validation,v26/validation/object_counting
+CR-V26-f00a15a7350b,datasets/samples/sample_chart.png,Extract the written label text.,image_ocr,vision:local-ocr,validation,v26/validation/image_ocr
+CR-V26-ebf2ebccb12f,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Explain the interaction between subjects.,visual_reasoning,vision:vlm,validation,v26/validation/visual_reasoning
+CR-V26-57e41b755508,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Name the objects captured here.,object_detection,vision:local-yolo,validation,v26/validation/object_detection
+CR-V26-c48361a80717,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Give the exact object count by category.,object_counting,vision:local-yolo,validation,v26/validation/object_counting
+CR-V26-04d74fead8e9,datasets/samples/sample_chart.png,What words are printed in this image?,image_ocr,vision:local-ocr,validation,v26/validation/image_ocr
+CR-V26-77d6db4a9f56,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Provide a one-sentence scene overview.,visual_reasoning,vision:vlm,validation,v26/validation/visual_reasoning
+CR-V26-6143116de17f,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Detect every recognizable object.,object_detection,vision:local-yolo,validation,v26/validation/object_detection
+CR-V26-f900a04c60c9,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Tally the number of people.,object_counting,vision:local-yolo,validation,v26/validation/object_counting
+CR-V26-06a02ebf15f7,datasets/samples/sample_chart.png,Extract the written label text.,image_ocr,vision:local-ocr,validation,v26/validation/image_ocr
+CR-V26-de5ccc7f538e,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Explain the interaction between subjects.,visual_reasoning,vision:vlm,validation,v26/validation/visual_reasoning
+CR-V26-d3692964188f,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Name the objects captured here.,object_detection,vision:local-yolo,validation,v26/validation/object_detection
+CR-V26-fa22218191e6,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Give the exact object count by category.,object_counting,vision:local-yolo,validation,v26/validation/object_counting
+CR-V26-8e3a74a56b84,datasets/samples/sample_chart.png,What words are printed in this image?,image_ocr,vision:local-ocr,validation,v26/validation/image_ocr
+CR-V26-b6624e4f53a0,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Provide a one-sentence scene overview.,visual_reasoning,vision:vlm,validation,v26/validation/visual_reasoning
+CR-V26-eec5dee72277,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Detect every recognizable object.,object_detection,vision:local-yolo,validation,v26/validation/object_detection
+CR-V26-de6c803958fb,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Tally the number of people.,object_counting,vision:local-yolo,validation,v26/validation/object_counting
+CR-V26-e3c6df3a4c7c,datasets/samples/sample_chart.png,Extract the written label text.,image_ocr,vision:local-ocr,validation,v26/validation/image_ocr
+CR-V26-4a76513751cf,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Explain the interaction between subjects.,visual_reasoning,vision:vlm,validation,v26/validation/visual_reasoning
+CR-V26-7f82cc177660,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Name the objects captured here.,object_detection,vision:local-yolo,validation,v26/validation/object_detection
+CR-V26-466485786180,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Give the exact object count by category.,object_counting,vision:local-yolo,validation,v26/validation/object_counting
+CR-V26-49af16a5598e,datasets/samples/sample_chart.png,What words are printed in this image?,image_ocr,vision:local-ocr,validation,v26/validation/image_ocr
+CR-V26-d75b784dbfe8,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Provide a one-sentence scene overview.,visual_reasoning,vision:vlm,validation,v26/validation/visual_reasoning
+CR-V26-7348146f7e6a,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Detect every recognizable object.,object_detection,vision:local-yolo,validation,v26/validation/object_detection
+CR-V26-74f28a574864,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Tally the number of people.,object_counting,vision:local-yolo,validation,v26/validation/object_counting
+CR-V26-1681e0774463,datasets/samples/sample_chart.png,Extract the written label text.,image_ocr,vision:local-ocr,validation,v26/validation/image_ocr
+CR-V26-e414412e443a,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Explain the interaction between subjects.,visual_reasoning,vision:vlm,validation,v26/validation/visual_reasoning
+CR-V26-55b1bb1c02af,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Name the objects captured here.,object_detection,vision:local-yolo,validation,v26/validation/object_detection
+CR-V26-61f4f830deaa,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Give the exact object count by category.,object_counting,vision:local-yolo,validation,v26/validation/object_counting
+CR-V26-3ad1716d57e6,datasets/samples/sample_chart.png,What words are printed in this image?,image_ocr,vision:local-ocr,validation,v26/validation/image_ocr
+CR-V26-ba83d11968d2,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Provide a one-sentence scene overview.,visual_reasoning,vision:vlm,validation,v26/validation/visual_reasoning
+CR-V26-2d182216d003,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Detect every recognizable object.,object_detection,vision:local-yolo,validation,v26/validation/object_detection
+CR-V26-9d49d31e2864,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Tally the number of people.,object_counting,vision:local-yolo,validation,v26/validation/object_counting
+CR-V26-a211ed7af9d4,datasets/samples/sample_chart.png,Extract the written label text.,image_ocr,vision:local-ocr,validation,v26/validation/image_ocr
+CR-V26-e92f21c97206,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Explain the interaction between subjects.,visual_reasoning,vision:vlm,validation,v26/validation/visual_reasoning
+CR-V26-e6bfdab11eb6,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Name the objects captured here.,object_detection,vision:local-yolo,validation,v26/validation/object_detection
+CR-V26-b006946c3df1,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Give the exact object count by category.,object_counting,vision:local-yolo,validation,v26/validation/object_counting
+CR-V26-306d6ab88920,datasets/samples/sample_chart.png,What words are printed in this image?,image_ocr,vision:local-ocr,validation,v26/validation/image_ocr
+CR-V26-928166fc7a89,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Provide a one-sentence scene overview.,visual_reasoning,vision:vlm,validation,v26/validation/visual_reasoning
+CR-V26-9aff0ead8269,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Detect every recognizable object.,object_detection,vision:local-yolo,validation,v26/validation/object_detection
+CR-V26-48a08abbc324,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Tally the number of people.,object_counting,vision:local-yolo,validation,v26/validation/object_counting
+CR-V26-6d8944aac8bb,datasets/samples/sample_chart.png,Extract the written label text.,image_ocr,vision:local-ocr,validation,v26/validation/image_ocr
+CR-V26-b753b2993e1a,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Explain the interaction between subjects.,visual_reasoning,vision:vlm,validation,v26/validation/visual_reasoning
+CR-V26-edf7580c1c10,docs/results/phase23_visual_optimization/fixtures/zidane.jpg,Name the objects captured here.,object_detection,vision:local-yolo,validation,v26/validation/object_detection
+CR-V26-75bf8318b90f,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Give the exact object count by category.,object_counting,vision:local-yolo,validation,v26/validation/object_counting
+CR-V26-f6a7b6751495,datasets/samples/sample_chart.png,What words are printed in this image?,image_ocr,vision:local-ocr,validation,v26/validation/image_ocr
+CR-V26-2871ae7ccd35,docs/results/phase23_visual_optimization/fixtures/bus.jpg,Provide a one-sentence scene overview.,visual_reasoning,vision:vlm,validation,v26/validation/visual_reasoning

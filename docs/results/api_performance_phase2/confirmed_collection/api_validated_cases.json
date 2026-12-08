@@ -1,0 +1,1826 @@
+[
+  {
+    "id": "api-addition-0",
+    "family": "addition",
+    "split": "train",
+    "prompt": "What is 137 plus 286?",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 423,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-multiply-0",
+    "family": "multiply",
+    "split": "validation",
+    "prompt": "What is 17 multiplied by 23?",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 391,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-subtraction-0",
+    "family": "subtraction",
+    "split": "test",
+    "prompt": "Calculate 971 minus 359.",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 612,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-rectangle-0",
+    "family": "rectangle",
+    "split": "train",
+    "prompt": "A rectangle measures 12 m by 7 m. Give its area in square meters.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 84,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-conversion-0",
+    "family": "conversion",
+    "split": "validation",
+    "prompt": "Convert 1.25 kilometers to meters.",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 1250.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-percentage-0",
+    "family": "percentage",
+    "split": "test",
+    "prompt": "What is 12% of 1500?",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 180.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-interest-0",
+    "family": "interest",
+    "split": "train",
+    "prompt": "Give simple interest only on INR 2000 at 5% yearly for 2 years.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 200.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-median-0",
+    "family": "median",
+    "split": "validation",
+    "prompt": "Find the median of [3,8,14,29].",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 11,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-tax-0",
+    "family": "tax",
+    "split": "test",
+    "prompt": "Give the total of INR 3000 plus 18% GST.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 3540.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-evidence_receipts-0",
+    "family": "evidence_receipts",
+    "split": "train",
+    "prompt": "QUESTION: How many days are allowed for receipts?\nEVIDENCE:\n[policy.txt] Receipts are due within 17 days.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 17,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-evidence_leave-0",
+    "family": "evidence_leave",
+    "split": "validation",
+    "prompt": "QUESTION: How many annual leave days?\nEVIDENCE:\n[handbook.txt] Staff receive 21 annual leave days.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 21,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-evidence_retention-0",
+    "family": "evidence_retention",
+    "split": "test",
+    "prompt": "QUESTION: How many months are records retained?\nEVIDENCE:\n[records.txt] Records are retained for 15 months.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 15,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-addition-1",
+    "family": "addition",
+    "split": "train",
+    "prompt": "What is 138 plus 289?",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 427,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-multiply-1",
+    "family": "multiply",
+    "split": "validation",
+    "prompt": "What is 18 multiplied by 24?",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 432,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-subtraction-1",
+    "family": "subtraction",
+    "split": "test",
+    "prompt": "Calculate 974 minus 360.",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 614,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-rectangle-1",
+    "family": "rectangle",
+    "split": "train",
+    "prompt": "A rectangle measures 13 m by 8 m. Give its area in square meters.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 104,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-conversion-1",
+    "family": "conversion",
+    "split": "validation",
+    "prompt": "Convert 1.5 kilometers to meters.",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 1500.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-percentage-1",
+    "family": "percentage",
+    "split": "test",
+    "prompt": "What is 12% of 1600?",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 192.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-interest-1",
+    "family": "interest",
+    "split": "train",
+    "prompt": "Give simple interest only on INR 2100 at 5% yearly for 2 years.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 210.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-median-1",
+    "family": "median",
+    "split": "validation",
+    "prompt": "Find the median of [4,9,15,30].",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 12,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-tax-1",
+    "family": "tax",
+    "split": "test",
+    "prompt": "Give the total of INR 3100 plus 18% GST.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 3658.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-evidence_receipts-1",
+    "family": "evidence_receipts",
+    "split": "train",
+    "prompt": "QUESTION: How many days are allowed for receipts?\nEVIDENCE:\n[policy.txt] Receipts are due within 18 days.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 18,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-evidence_leave-1",
+    "family": "evidence_leave",
+    "split": "validation",
+    "prompt": "QUESTION: How many annual leave days?\nEVIDENCE:\n[handbook.txt] Staff receive 22 annual leave days.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 22,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-evidence_retention-1",
+    "family": "evidence_retention",
+    "split": "test",
+    "prompt": "QUESTION: How many months are records retained?\nEVIDENCE:\n[records.txt] Records are retained for 16 months.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 16,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-addition-2",
+    "family": "addition",
+    "split": "train",
+    "prompt": "What is 139 plus 292?",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 431,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-multiply-2",
+    "family": "multiply",
+    "split": "validation",
+    "prompt": "What is 19 multiplied by 25?",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 475,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-subtraction-2",
+    "family": "subtraction",
+    "split": "test",
+    "prompt": "Calculate 977 minus 361.",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 616,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-rectangle-2",
+    "family": "rectangle",
+    "split": "train",
+    "prompt": "A rectangle measures 14 m by 9 m. Give its area in square meters.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 126,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-conversion-2",
+    "family": "conversion",
+    "split": "validation",
+    "prompt": "Convert 1.75 kilometers to meters.",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 1750.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-percentage-2",
+    "family": "percentage",
+    "split": "test",
+    "prompt": "What is 12% of 1700?",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 204.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-interest-2",
+    "family": "interest",
+    "split": "train",
+    "prompt": "Give simple interest only on INR 2200 at 5% yearly for 2 years.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 220.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-median-2",
+    "family": "median",
+    "split": "validation",
+    "prompt": "Find the median of [5,10,16,31].",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 13,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-tax-2",
+    "family": "tax",
+    "split": "test",
+    "prompt": "Give the total of INR 3200 plus 18% GST.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 3776.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-evidence_receipts-2",
+    "family": "evidence_receipts",
+    "split": "train",
+    "prompt": "QUESTION: How many days are allowed for receipts?\nEVIDENCE:\n[policy.txt] Receipts are due within 19 days.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 19,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-evidence_leave-2",
+    "family": "evidence_leave",
+    "split": "validation",
+    "prompt": "QUESTION: How many annual leave days?\nEVIDENCE:\n[handbook.txt] Staff receive 23 annual leave days.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 23,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-evidence_retention-2",
+    "family": "evidence_retention",
+    "split": "test",
+    "prompt": "QUESTION: How many months are records retained?\nEVIDENCE:\n[records.txt] Records are retained for 17 months.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 17,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-addition-3",
+    "family": "addition",
+    "split": "train",
+    "prompt": "What is 140 plus 295?",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 435,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-multiply-3",
+    "family": "multiply",
+    "split": "validation",
+    "prompt": "What is 20 multiplied by 26?",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 520,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-subtraction-3",
+    "family": "subtraction",
+    "split": "test",
+    "prompt": "Calculate 980 minus 362.",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 618,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-rectangle-3",
+    "family": "rectangle",
+    "split": "train",
+    "prompt": "A rectangle measures 15 m by 10 m. Give its area in square meters.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 150,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-conversion-3",
+    "family": "conversion",
+    "split": "validation",
+    "prompt": "Convert 2.0 kilometers to meters.",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 2000.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-percentage-3",
+    "family": "percentage",
+    "split": "test",
+    "prompt": "What is 12% of 1800?",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 216.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-interest-3",
+    "family": "interest",
+    "split": "train",
+    "prompt": "Give simple interest only on INR 2300 at 5% yearly for 2 years.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 230.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-median-3",
+    "family": "median",
+    "split": "validation",
+    "prompt": "Find the median of [6,11,17,32].",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 14,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-tax-3",
+    "family": "tax",
+    "split": "test",
+    "prompt": "Give the total of INR 3300 plus 18% GST.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 3894.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-evidence_receipts-3",
+    "family": "evidence_receipts",
+    "split": "train",
+    "prompt": "QUESTION: How many days are allowed for receipts?\nEVIDENCE:\n[policy.txt] Receipts are due within 20 days.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 20,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-evidence_leave-3",
+    "family": "evidence_leave",
+    "split": "validation",
+    "prompt": "QUESTION: How many annual leave days?\nEVIDENCE:\n[handbook.txt] Staff receive 24 annual leave days.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 24,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-evidence_retention-3",
+    "family": "evidence_retention",
+    "split": "test",
+    "prompt": "QUESTION: How many months are records retained?\nEVIDENCE:\n[records.txt] Records are retained for 18 months.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 18,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-addition-4",
+    "family": "addition",
+    "split": "train",
+    "prompt": "What is 141 plus 298?",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 439,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-multiply-4",
+    "family": "multiply",
+    "split": "validation",
+    "prompt": "What is 21 multiplied by 27?",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 567,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-subtraction-4",
+    "family": "subtraction",
+    "split": "test",
+    "prompt": "Calculate 983 minus 363.",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 620,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-rectangle-4",
+    "family": "rectangle",
+    "split": "train",
+    "prompt": "A rectangle measures 16 m by 11 m. Give its area in square meters.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 176,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-conversion-4",
+    "family": "conversion",
+    "split": "validation",
+    "prompt": "Convert 2.25 kilometers to meters.",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 2250.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-percentage-4",
+    "family": "percentage",
+    "split": "test",
+    "prompt": "What is 12% of 1900?",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 228.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-interest-4",
+    "family": "interest",
+    "split": "train",
+    "prompt": "Give simple interest only on INR 2400 at 5% yearly for 2 years.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 240.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-median-4",
+    "family": "median",
+    "split": "validation",
+    "prompt": "Find the median of [7,12,18,33].",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 15,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-tax-4",
+    "family": "tax",
+    "split": "test",
+    "prompt": "Give the total of INR 3400 plus 18% GST.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 4012.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-evidence_receipts-4",
+    "family": "evidence_receipts",
+    "split": "train",
+    "prompt": "QUESTION: How many days are allowed for receipts?\nEVIDENCE:\n[policy.txt] Receipts are due within 21 days.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 21,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-evidence_leave-4",
+    "family": "evidence_leave",
+    "split": "validation",
+    "prompt": "QUESTION: How many annual leave days?\nEVIDENCE:\n[handbook.txt] Staff receive 25 annual leave days.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 25,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-evidence_retention-4",
+    "family": "evidence_retention",
+    "split": "test",
+    "prompt": "QUESTION: How many months are records retained?\nEVIDENCE:\n[records.txt] Records are retained for 19 months.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 19,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-addition-5",
+    "family": "addition",
+    "split": "train",
+    "prompt": "What is 142 plus 301?",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 443,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-multiply-5",
+    "family": "multiply",
+    "split": "validation",
+    "prompt": "What is 22 multiplied by 28?",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 616,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-subtraction-5",
+    "family": "subtraction",
+    "split": "test",
+    "prompt": "Calculate 986 minus 364.",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 622,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-rectangle-5",
+    "family": "rectangle",
+    "split": "train",
+    "prompt": "A rectangle measures 17 m by 12 m. Give its area in square meters.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 204,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-conversion-5",
+    "family": "conversion",
+    "split": "validation",
+    "prompt": "Convert 2.5 kilometers to meters.",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 2500.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-percentage-5",
+    "family": "percentage",
+    "split": "test",
+    "prompt": "What is 12% of 2000?",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 240.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-interest-5",
+    "family": "interest",
+    "split": "train",
+    "prompt": "Give simple interest only on INR 2500 at 5% yearly for 2 years.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 250.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-median-5",
+    "family": "median",
+    "split": "validation",
+    "prompt": "Find the median of [8,13,19,34].",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 16,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-tax-5",
+    "family": "tax",
+    "split": "test",
+    "prompt": "Give the total of INR 3500 plus 18% GST.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 4130.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-evidence_receipts-5",
+    "family": "evidence_receipts",
+    "split": "train",
+    "prompt": "QUESTION: How many days are allowed for receipts?\nEVIDENCE:\n[policy.txt] Receipts are due within 22 days.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 22,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-evidence_leave-5",
+    "family": "evidence_leave",
+    "split": "validation",
+    "prompt": "QUESTION: How many annual leave days?\nEVIDENCE:\n[handbook.txt] Staff receive 26 annual leave days.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 26,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-evidence_retention-5",
+    "family": "evidence_retention",
+    "split": "test",
+    "prompt": "QUESTION: How many months are records retained?\nEVIDENCE:\n[records.txt] Records are retained for 20 months.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 20,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-addition-6",
+    "family": "addition",
+    "split": "train",
+    "prompt": "What is 143 plus 304?",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 447,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-multiply-6",
+    "family": "multiply",
+    "split": "validation",
+    "prompt": "What is 23 multiplied by 29?",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 667,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-subtraction-6",
+    "family": "subtraction",
+    "split": "test",
+    "prompt": "Calculate 989 minus 365.",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 624,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-rectangle-6",
+    "family": "rectangle",
+    "split": "train",
+    "prompt": "A rectangle measures 18 m by 13 m. Give its area in square meters.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 234,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-conversion-6",
+    "family": "conversion",
+    "split": "validation",
+    "prompt": "Convert 2.75 kilometers to meters.",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 2750.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-percentage-6",
+    "family": "percentage",
+    "split": "test",
+    "prompt": "What is 12% of 2100?",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 252.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-interest-6",
+    "family": "interest",
+    "split": "train",
+    "prompt": "Give simple interest only on INR 2600 at 5% yearly for 2 years.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 260.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-median-6",
+    "family": "median",
+    "split": "validation",
+    "prompt": "Find the median of [9,14,20,35].",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 17,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-tax-6",
+    "family": "tax",
+    "split": "test",
+    "prompt": "Give the total of INR 3600 plus 18% GST.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 4248.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-evidence_receipts-6",
+    "family": "evidence_receipts",
+    "split": "train",
+    "prompt": "QUESTION: How many days are allowed for receipts?\nEVIDENCE:\n[policy.txt] Receipts are due within 23 days.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 23,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-evidence_leave-6",
+    "family": "evidence_leave",
+    "split": "validation",
+    "prompt": "QUESTION: How many annual leave days?\nEVIDENCE:\n[handbook.txt] Staff receive 27 annual leave days.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 27,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-evidence_retention-6",
+    "family": "evidence_retention",
+    "split": "test",
+    "prompt": "QUESTION: How many months are records retained?\nEVIDENCE:\n[records.txt] Records are retained for 21 months.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 21,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-addition-7",
+    "family": "addition",
+    "split": "train",
+    "prompt": "What is 144 plus 307?",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 451,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-multiply-7",
+    "family": "multiply",
+    "split": "validation",
+    "prompt": "What is 24 multiplied by 30?",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 720,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-subtraction-7",
+    "family": "subtraction",
+    "split": "test",
+    "prompt": "Calculate 992 minus 366.",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 626,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-rectangle-7",
+    "family": "rectangle",
+    "split": "train",
+    "prompt": "A rectangle measures 19 m by 14 m. Give its area in square meters.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 266,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-conversion-7",
+    "family": "conversion",
+    "split": "validation",
+    "prompt": "Convert 3.0 kilometers to meters.",
+    "purpose": "factual",
+    "expected": {
+      "type": "numeric",
+      "value": 3000.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-percentage-7",
+    "family": "percentage",
+    "split": "test",
+    "prompt": "What is 12% of 2200?",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 264.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-interest-7",
+    "family": "interest",
+    "split": "train",
+    "prompt": "Give simple interest only on INR 2700 at 5% yearly for 2 years.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 270.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-median-7",
+    "family": "median",
+    "split": "validation",
+    "prompt": "Find the median of [10,15,21,36].",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 18,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-tax-7",
+    "family": "tax",
+    "split": "test",
+    "prompt": "Give the total of INR 3700 plus 18% GST.",
+    "purpose": "reasoning",
+    "expected": {
+      "type": "numeric",
+      "value": 4366.0,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "generation"
+    ],
+    "risk": "low",
+    "complexity": "moderate"
+  },
+  {
+    "id": "api-evidence_receipts-7",
+    "family": "evidence_receipts",
+    "split": "train",
+    "prompt": "QUESTION: How many days are allowed for receipts?\nEVIDENCE:\n[policy.txt] Receipts are due within 24 days.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 24,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-evidence_leave-7",
+    "family": "evidence_leave",
+    "split": "validation",
+    "prompt": "QUESTION: How many annual leave days?\nEVIDENCE:\n[handbook.txt] Staff receive 28 annual leave days.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 28,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  },
+  {
+    "id": "api-evidence_retention-7",
+    "family": "evidence_retention",
+    "split": "test",
+    "prompt": "QUESTION: How many months are records retained?\nEVIDENCE:\n[records.txt] Records are retained for 22 months.",
+    "purpose": "document",
+    "expected": {
+      "type": "numeric",
+      "value": 22,
+      "tolerance": 1e-07
+    },
+    "validated": true,
+    "validation_basis": "Independent integer/rational reference or literal constructed document field",
+    "required_capabilities": [
+      "retrieval"
+    ],
+    "risk": "low",
+    "complexity": "simple"
+  }
+]

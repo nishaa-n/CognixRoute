@@ -1,0 +1,328 @@
+[
+  {
+    "id": "learn-train-0",
+    "split": "train",
+    "prompt": "Calculate 43 * 7.",
+    "expected": {
+      "type": "numeric",
+      "value": 301
+    },
+    "arms": [
+      "local",
+      "fixed_light"
+    ]
+  },
+  {
+    "id": "learn-train-1",
+    "split": "train",
+    "prompt": "Calculate 29 + 64.",
+    "expected": {
+      "type": "numeric",
+      "value": 93
+    },
+    "arms": [
+      "local",
+      "fixed_light"
+    ]
+  },
+  {
+    "id": "learn-train-2",
+    "split": "train",
+    "prompt": "What is 13% of 700?",
+    "expected": {
+      "type": "numeric",
+      "value": 91
+    },
+    "arms": [
+      "local",
+      "fixed_light"
+    ]
+  },
+  {
+    "id": "learn-train-3",
+    "split": "train",
+    "prompt": "Calculate 57 * 8.",
+    "expected": {
+      "type": "numeric",
+      "value": 456
+    },
+    "arms": [
+      "local",
+      "fixed_light"
+    ]
+  },
+  {
+    "id": "learn-train-4",
+    "split": "train",
+    "prompt": "Calculate 81 + 46.",
+    "expected": {
+      "type": "numeric",
+      "value": 127
+    },
+    "arms": [
+      "local",
+      "fixed_light"
+    ]
+  },
+  {
+    "id": "learn-train-5",
+    "split": "train",
+    "prompt": "What is 17% of 900?",
+    "expected": {
+      "type": "numeric",
+      "value": 153
+    },
+    "arms": [
+      "local",
+      "fixed_light"
+    ]
+  },
+  {
+    "id": "learn-val-0",
+    "split": "validation",
+    "prompt": "Convert 2.7 km to metres.",
+    "expected": {
+      "type": "numeric",
+      "value": 2700
+    },
+    "arms": [
+      "local",
+      "fixed_light"
+    ]
+  },
+  {
+    "id": "learn-val-1",
+    "split": "validation",
+    "prompt": "Convert 4.3 kg to grams.",
+    "expected": {
+      "type": "numeric",
+      "value": 4300
+    },
+    "arms": [
+      "local",
+      "fixed_light"
+    ]
+  },
+  {
+    "id": "learn-val-2",
+    "split": "validation",
+    "prompt": "Convert 6.5 hours to minutes.",
+    "expected": {
+      "type": "numeric",
+      "value": 390
+    },
+    "arms": [
+      "local",
+      "fixed_light"
+    ]
+  },
+  {
+    "id": "learn-test-0",
+    "split": "test",
+    "prompt": "Calculate the median of 11, 17, 29.",
+    "expected": {
+      "type": "numeric",
+      "value": 17
+    },
+    "arms": [
+      "local",
+      "fixed_light"
+    ]
+  },
+  {
+    "id": "learn-test-1",
+    "split": "test",
+    "prompt": "Calculate the mean of 21, 27, 33.",
+    "expected": {
+      "type": "numeric",
+      "value": 27
+    },
+    "arms": [
+      "local",
+      "fixed_light"
+    ]
+  },
+  {
+    "id": "learn-test-2",
+    "split": "test",
+    "prompt": "Calculate the median of 32, 41, 58.",
+    "expected": {
+      "type": "numeric",
+      "value": 41
+    },
+    "arms": [
+      "local",
+      "fixed_light"
+    ]
+  },
+  {
+    "id": "learn-fact-train-0",
+    "split": "train",
+    "prompt": "What is the capital of Italy? Answer briefly.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "Rome"
+      ]
+    },
+    "arms": [
+      "light"
+    ]
+  },
+  {
+    "id": "learn-fact-train-1",
+    "split": "train",
+    "prompt": "What is the capital of Spain? Answer briefly.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "Madrid"
+      ]
+    },
+    "arms": [
+      "light"
+    ]
+  },
+  {
+    "id": "learn-fact-train-2",
+    "split": "train",
+    "prompt": "What is the capital of Portugal? Answer briefly.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "Lisbon"
+      ]
+    },
+    "arms": [
+      "light"
+    ]
+  },
+  {
+    "id": "learn-fact-train-3",
+    "split": "train",
+    "prompt": "What is the capital of Canada? Answer briefly.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "Ottawa"
+      ]
+    },
+    "arms": [
+      "light"
+    ]
+  },
+  {
+    "id": "learn-fact-train-4",
+    "split": "train",
+    "prompt": "What is the capital of Egypt? Answer briefly.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "Cairo"
+      ]
+    },
+    "arms": [
+      "light"
+    ]
+  },
+  {
+    "id": "learn-fact-train-5",
+    "split": "train",
+    "prompt": "What is the capital of Kenya? Answer briefly.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "Nairobi"
+      ]
+    },
+    "arms": [
+      "light"
+    ]
+  },
+  {
+    "id": "learn-fact-validation-0",
+    "split": "validation",
+    "prompt": "What is Earth's natural satellite? Answer briefly.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "Moon"
+      ]
+    },
+    "arms": [
+      "light"
+    ]
+  },
+  {
+    "id": "learn-fact-validation-1",
+    "split": "validation",
+    "prompt": "What is the element with symbol He? Answer briefly.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "helium"
+      ]
+    },
+    "arms": [
+      "light"
+    ]
+  },
+  {
+    "id": "learn-fact-validation-2",
+    "split": "validation",
+    "prompt": "What is the SI unit of force? Answer briefly.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "newton"
+      ]
+    },
+    "arms": [
+      "light"
+    ]
+  },
+  {
+    "id": "learn-fact-test-0",
+    "split": "test",
+    "prompt": "What is the full form of CPU? Answer briefly.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "central processing unit"
+      ]
+    },
+    "arms": [
+      "light"
+    ]
+  },
+  {
+    "id": "learn-fact-test-1",
+    "split": "test",
+    "prompt": "What is the meaning of HTTP status 404? Answer briefly.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "not found",
+        "cannot find the requested resource",
+        "cannot find requested resource"
+      ]
+    },
+    "arms": [
+      "light"
+    ]
+  },
+  {
+    "id": "learn-fact-test-2",
+    "split": "test",
+    "prompt": "What is the full form of FIFO? Answer briefly.",
+    "expected": {
+      "type": "text",
+      "accept": [
+        "first in first out"
+      ]
+    },
+    "arms": [
+      "light"
+    ]
+  }
+]

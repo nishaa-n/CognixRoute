@@ -1,0 +1,15 @@
+{
+  "sync": {
+    "inserted": 3606,
+    "duplicates_prevented": 0
+  },
+  "progress": {
+    "total_records": 3606,
+    "by_status": {
+      "PENDING": 3606
+    },
+    "mandatory_high_risk_pending": 50,
+    "audit_log_entries": 0
+  },
+  "automatic_approvals": 0
+}

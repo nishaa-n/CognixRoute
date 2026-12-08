@@ -1,0 +1,123 @@
+{
+  "production_activated": false,
+  "status": "Trained provisional estimators; production deployment remains blocked",
+  "split_counts": {
+    "train": 13,
+    "validation": 6,
+    "test": 6
+  },
+  "models": {
+    "duration_ms": {
+      "validation_mae": 735.9183715594072,
+      "test_mae": 193.95009945239738,
+      "constant_prior_validation_mae": 669.4783333333332,
+      "validation_improved": false,
+      "active": false
+    },
+    "tokens": {
+      "status": "Blocked: provider usage incomplete; unknown values were not imputed as zero"
+    },
+    "selection_correctness": {
+      "validation_brier": 0.0526930193790612,
+      "prior_validation_brier": 0.023668639053254444,
+      "test_brier": 0.06450551441061994,
+      "active": false
+    }
+  },
+  "answer_calibration": {
+    "status": "Blocked: require >=50 training, >=15 validation, >=15 test and both correctness classes in training/validation"
+  },
+  "data_basis": "Actual provider calls only; failed and timed-out attempts remain included",
+  "artifacts_provisional": true,
+  "heldout_selection_comparison": {
+    "source": "Offline selection over matching actual provider executions; no simulated responses or timing; no new inference",
+    "fixed_baseline_selection": "Fastest median training latency among models with >=3 training observations and at least one completed response; held-out results not used for choosing baseline. All failures remain in provider reports.",
+    "selection_rule": "Highest predicted correctness, predicted latency breaks ties; no answer confidence claimed",
+    "results": {
+      "validation": {
+        "cases": 3,
+        "adaptive_accuracy": 1.0,
+        "fixed_accuracy": 1.0,
+        "adaptive_mean_latency_ms": 1912.9276666666665,
+        "fixed_mean_latency_ms": 575.1636666666667,
+        "decisions": [
+          {
+            "case_id": "api-multiply-0",
+            "selected_model": "gemini-3.1-flash-lite",
+            "fixed_model": "groq:openai/gpt-oss-20b",
+            "adaptive_correct": true,
+            "fixed_correct": true,
+            "adaptive_latency_ms": 3796.323,
+            "fixed_latency_ms": 516.14,
+            "adaptive_status": "completed",
+            "fixed_status": "completed"
+          },
+          {
+            "case_id": "api-conversion-0",
+            "selected_model": "gemini-3.1-flash-lite",
+            "fixed_model": "groq:openai/gpt-oss-20b",
+            "adaptive_correct": true,
+            "fixed_correct": true,
+            "adaptive_latency_ms": 722.303,
+            "fixed_latency_ms": 540.447,
+            "adaptive_status": "completed",
+            "fixed_status": "completed"
+          },
+          {
+            "case_id": "api-median-0",
+            "selected_model": "gemini-3.1-flash-lite",
+            "fixed_model": "groq:openai/gpt-oss-20b",
+            "adaptive_correct": true,
+            "fixed_correct": true,
+            "adaptive_latency_ms": 1220.157,
+            "fixed_latency_ms": 668.904,
+            "adaptive_status": "completed",
+            "fixed_status": "completed"
+          }
+        ]
+      },
+      "test": {
+        "cases": 3,
+        "adaptive_accuracy": 1.0,
+        "fixed_accuracy": 1.0,
+        "adaptive_mean_latency_ms": 823.3866666666667,
+        "fixed_mean_latency_ms": 443.74766666666665,
+        "decisions": [
+          {
+            "case_id": "api-subtraction-0",
+            "selected_model": "gemini-3.1-flash-lite",
+            "fixed_model": "groq:openai/gpt-oss-20b",
+            "adaptive_correct": true,
+            "fixed_correct": true,
+            "adaptive_latency_ms": 755.947,
+            "fixed_latency_ms": 525.317,
+            "adaptive_status": "completed",
+            "fixed_status": "completed"
+          },
+          {
+            "case_id": "api-percentage-0",
+            "selected_model": "gemini-3.1-flash-lite",
+            "fixed_model": "groq:openai/gpt-oss-20b",
+            "adaptive_correct": true,
+            "fixed_correct": true,
+            "adaptive_latency_ms": 584.032,
+            "fixed_latency_ms": 419.611,
+            "adaptive_status": "completed",
+            "fixed_status": "completed"
+          },
+          {
+            "case_id": "api-tax-0",
+            "selected_model": "gemini-3.1-flash-lite",
+            "fixed_model": "groq:openai/gpt-oss-20b",
+            "adaptive_correct": true,
+            "fixed_correct": true,
+            "adaptive_latency_ms": 1130.181,
+            "fixed_latency_ms": 386.315,
+            "adaptive_status": "completed",
+            "fixed_status": "completed"
+          }
+        ]
+      }
+    }
+  }
+}

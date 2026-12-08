@@ -1,0 +1,1276 @@
+{
+  "id": "d0bf83f3f517432699905ddfc4b50a97",
+  "mode": "live",
+  "status": "completed",
+  "rows": [
+    {
+      "models_used": [
+        "ollama:gemma3:1b",
+        "ollama:gemma3:4b"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-fact",
+      "category": "factual",
+      "arm": "adaptive",
+      "prompt": "What is the capital of Japan?",
+      "trace_id": "8b9227eb93b046aca7471b45e511fc03",
+      "status": "uncertain",
+      "answer": "The capital of Japan is Tokyo.",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "Tokyo"
+        ]
+      },
+      "route": "verify-existing",
+      "duration_ms": 9217.6,
+      "tokens": 229,
+      "cost": 0.0,
+      "model_calls": 2,
+      "tool_calls": 0,
+      "escalations": 1,
+      "verification": "model_verified",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (model_verified)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (model_verified) \u2014 no recovery strategy changes the cause of failure"
+    },
+    {
+      "models_used": [
+        "ollama:gemma3:4b"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-fact",
+      "category": "factual",
+      "arm": "fixed",
+      "prompt": "What is the capital of Japan?",
+      "trace_id": "50418698401148fcb33fc22847db09fc",
+      "status": "uncertain",
+      "answer": "The capital of Japan is Tokyo.",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "Tokyo"
+        ]
+      },
+      "route": "fixed_local_gemma",
+      "duration_ms": 1731.622,
+      "tokens": 93,
+      "cost": 0.0,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "models_used": [
+        "ollama:gemma3:4b"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-arithmetic",
+      "category": "arithmetic",
+      "arm": "fixed",
+      "prompt": "Calculate 37 multiplied by 19.",
+      "trace_id": "d8a78dcf9bba4dc09c8d5e9733b0fded",
+      "status": "uncertain",
+      "answer": "37 multiplied by 19 equals 703.",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 703
+      },
+      "route": "fixed_local_gemma",
+      "duration_ms": 3520.396,
+      "tokens": 102,
+      "cost": 0.0,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": 0.42672,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": "Confidence target 0.95 not met: empirically calibrated (heuristic)",
+      "termination": "Confidence target 0.95 not met: empirically calibrated (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "models_used": [],
+      "tools_used": [
+        "calculator"
+      ],
+      "failure_category": null,
+      "routing_correct": null,
+      "case_id": "hybrid-arithmetic",
+      "category": "arithmetic",
+      "arm": "adaptive",
+      "prompt": "Calculate 37 multiplied by 19.",
+      "trace_id": "f14457e190e0413193ac22466befa3e1",
+      "status": "completed",
+      "answer": "\\[37  \\times  19 = 703\\]\n\n**Final answer:** 703",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 703
+      },
+      "route": "local-deterministic",
+      "duration_ms": 97.099,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "models_used": [],
+      "tools_used": [
+        "conversion"
+      ],
+      "failure_category": null,
+      "routing_correct": null,
+      "case_id": "hybrid-conversion",
+      "category": "unit_conversion",
+      "arm": "adaptive",
+      "prompt": "Convert 3.6 km to metres.",
+      "trace_id": "614e7bab26604c3ca138b0924c72b602",
+      "status": "completed",
+      "answer": "3.6 km = 3,600 m\n\nFormula: 1 km = 1,000 m",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 3600
+      },
+      "route": "local-deterministic",
+      "duration_ms": 47.109,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "models_used": [
+        "ollama:gemma3:4b"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-conversion",
+      "category": "unit_conversion",
+      "arm": "fixed",
+      "prompt": "Convert 3.6 km to metres.",
+      "trace_id": "7617475332cb433b8cc1929996150d30",
+      "status": "uncertain",
+      "answer": "3.  6 km is equal to 3600 metres.",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 3600
+      },
+      "route": "fixed_local_gemma",
+      "duration_ms": 2667.323,
+      "tokens": 103,
+      "cost": 0.0,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": 0.42672,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": "Confidence target 0.95 not met: empirically calibrated (heuristic)",
+      "termination": "Confidence target 0.95 not met: empirically calibrated (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "models_used": [],
+      "tools_used": [],
+      "failure_category": null,
+      "routing_correct": null,
+      "case_id": "hybrid-finance",
+      "category": "finance",
+      "arm": "fixed",
+      "prompt": "Calculate simple interest on 12000 at 5% for two years.",
+      "trace_id": "4a2e7763c8cd4c87be855ee449846204",
+      "status": "cancelled",
+      "answer": "No final answer. cancelled (an in-flight provider request may still be processed and billed by the provider)",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 1200
+      },
+      "route": "fixed_local_gemma",
+      "duration_ms": 4535.951,
+      "tokens": 0,
+      "cost": 0,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "not completed",
+      "error": null,
+      "termination": "cancelled (an in-flight provider request may still be processed and billed by the provider)"
+    },
+    {
+      "models_used": [],
+      "tools_used": [
+        "calculator"
+      ],
+      "failure_category": null,
+      "routing_correct": null,
+      "case_id": "hybrid-finance",
+      "category": "finance",
+      "arm": "adaptive",
+      "prompt": "Calculate simple interest on 12000 at 5% for two years.",
+      "trace_id": "16f86d7970124982acdac950776ef7d6",
+      "status": "completed",
+      "answer": "Simple interest: 1,200\n\nTotal amount: 13,200\n\nFormula: SI = P \u00d7 r \u00d7 t",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 1200
+      },
+      "route": "local-deterministic",
+      "duration_ms": 54.815,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "models_used": [],
+      "tools_used": [
+        "calculator"
+      ],
+      "failure_category": null,
+      "routing_correct": null,
+      "case_id": "hybrid-statistics",
+      "category": "statistics",
+      "arm": "adaptive",
+      "prompt": "Calculate the mean of 4, 8, 12 and 16.",
+      "trace_id": "a6c33607711d4064bd6ba91905b189b6",
+      "status": "completed",
+      "answer": "mean = 10\n\nFormula: standard library statistics (fsum, fmean, median, stdev/pstdev)",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 10
+      },
+      "route": "local-deterministic",
+      "duration_ms": 35.03,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "models_used": [
+        "ollama:gemma3:4b"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-statistics",
+      "category": "statistics",
+      "arm": "fixed",
+      "prompt": "Calculate the mean of 4, 8, 12 and 16.",
+      "trace_id": "cba342288cef4f0a92d22356a082afec",
+      "status": "uncertain",
+      "answer": "The mean of 4, 8, 12, and 16 is 10.",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 10
+      },
+      "route": "fixed_local_gemma",
+      "duration_ms": 2106.87,
+      "tokens": 119,
+      "cost": 0.0,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "numeric (first line)",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "models_used": [
+        "ollama:gemma3:4b"
+      ],
+      "tools_used": [],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-code",
+      "category": "coding",
+      "arm": "fixed",
+      "prompt": "Write a Python function square(x) that returns the square of x.",
+      "trace_id": "bffaba08ea824f70a5dc45afe26bfb21",
+      "status": "uncertain",
+      "answer": "```python\ndef square(x):\n  \"\"\"Returns the square of x.\"\"\"\n  return x * x\n```",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "def square"
+          ],
+          [
+            "return x*x",
+            "return x * x",
+            "return x ** 2",
+            "return x**2"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "route": "fixed_local_gemma",
+      "duration_ms": 2003.582,
+      "tokens": 120,
+      "cost": 0.0,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "heuristic",
+      "confidence": null,
+      "correct": true,
+      "grading": "rubric keyword proxy 2/2 concept groups (need 2); not a human judgment",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (heuristic) \u2014 maximum escalations reached"
+    },
+    {
+      "models_used": [],
+      "tools_used": [],
+      "failure_category": null,
+      "routing_correct": null,
+      "case_id": "hybrid-code",
+      "category": "coding",
+      "arm": "adaptive",
+      "prompt": "Write a Python function square(x) that returns the square of x.",
+      "trace_id": "4a7fd58d618348ceadab1dba5ea04b5c",
+      "status": "no_feasible_route",
+      "answer": "No final answer. No feasible route among 6 candidate graphs. Reasons: light unavailable (gemini-3.1-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; ollama:gemma3:1b excluded after failure); medium unavailable (gemini-3.5-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; ollama:qwen3.5:4b excluded after failure); advanced unavailable (gemini-3.6-flash: Cloud provider excluded by LOCAL_ONLY mode; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: Cloud provider excluded by LOCAL_ONLY mode)",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "def square"
+          ],
+          [
+            "return x*x",
+            "return x * x",
+            "return x ** 2",
+            "return x**2"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "route": "llm:medium",
+      "duration_ms": 384.831,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "escalations": 2,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "not completed",
+      "error": null,
+      "termination": "No feasible route among 6 candidate graphs. Reasons: light unavailable (gemini-3.1-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; ollama:gemma3:1b excluded after failure); medium unavailable (gemini-3.5-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; ollama:qwen3.5:4b excluded after failure); advanced unavailable (gemini-3.6-flash: Cloud provider excluded by LOCAL_ONLY mode; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: Cloud provider excluded by LOCAL_ONLY mode)"
+    },
+    {
+      "models_used": [],
+      "tools_used": [
+        "retriever"
+      ],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-document",
+      "category": "document_qa",
+      "arm": "adaptive",
+      "prompt": "According to the company policy, what is the probation period?",
+      "trace_id": "4c05cb76d783429db1708eb8da2850d9",
+      "status": "uncertain",
+      "answer": "Probation period: 90 days from the joining date. [sample_company_policy.txt, Leave and Working Arrangements]",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "90 days"
+        ]
+      },
+      "route": "rag-local-extractive",
+      "duration_ms": 642.665,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "evidence_supported",
+      "confidence": null,
+      "correct": true,
+      "grading": "accepted-form match",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (evidence_supported)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (evidence_supported) \u2014 no recovery strategy changes the cause of failure"
+    },
+    {
+      "models_used": [],
+      "tools_used": [
+        "retriever"
+      ],
+      "failure_category": "provider_local_memory",
+      "routing_correct": null,
+      "case_id": "hybrid-document",
+      "category": "document_qa",
+      "arm": "fixed",
+      "prompt": "According to the company policy, what is the probation period?",
+      "trace_id": "6f975bbdef174f108ec4ac612289a70d",
+      "status": "failed",
+      "answer": "No final answer. Insufficient free unified-memory headroom; model loading deferred \u2014 maximum escalations reached",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "90 days"
+        ]
+      },
+      "route": "fixed_local_gemma",
+      "duration_ms": 56.952,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "not completed",
+      "error": "Insufficient free unified-memory headroom; model loading deferred",
+      "termination": "Insufficient free unified-memory headroom; model loading deferred \u2014 maximum escalations reached"
+    },
+    {
+      "models_used": [],
+      "tools_used": [],
+      "failure_category": null,
+      "routing_correct": null,
+      "case_id": "hybrid-vision",
+      "category": "vision",
+      "arm": "fixed",
+      "prompt": "What is the value for Product D in the attached chart? Answer directly.",
+      "trace_id": "297f6cac7f9945fc83122e14e0df5d35",
+      "status": "no_feasible_route",
+      "answer": "No final answer. No feasible route among 1 candidate graphs. Reasons: baseline model unavailable: cooling down for 59s (local_memory)",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 210
+      },
+      "route": null,
+      "duration_ms": 6.576,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "not completed",
+      "error": null,
+      "termination": "No feasible route among 1 candidate graphs. Reasons: baseline model unavailable: cooling down for 59s (local_memory)"
+    },
+    {
+      "models_used": [],
+      "tools_used": [],
+      "failure_category": null,
+      "routing_correct": null,
+      "case_id": "hybrid-vision",
+      "category": "vision",
+      "arm": "adaptive",
+      "prompt": "What is the value for Product D in the attached chart? Answer directly.",
+      "trace_id": "8cf2e64a1b9b41b2b2875594e5bc83b6",
+      "status": "no_feasible_route",
+      "answer": "No final answer. No feasible route among 2 candidate graphs. Reasons: medium unavailable (gemini-3.5-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; ollama:qwen3.5:4b: cooling down for 59s (local_memory)); advanced unavailable (gemini-3.6-flash: Cloud provider excluded by LOCAL_ONLY mode; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: Cloud provider excluded by LOCAL_ONLY mode)",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 210
+      },
+      "route": null,
+      "duration_ms": 26.621,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "not completed",
+      "error": null,
+      "termination": "No feasible route among 2 candidate graphs. Reasons: medium unavailable (gemini-3.5-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; ollama:qwen3.5:4b: cooling down for 59s (local_memory)); advanced unavailable (gemini-3.6-flash: Cloud provider excluded by LOCAL_ONLY mode; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: Cloud provider excluded by LOCAL_ONLY mode)"
+    },
+    {
+      "models_used": [],
+      "tools_used": [],
+      "failure_category": null,
+      "routing_correct": null,
+      "case_id": "hybrid-speech",
+      "category": "audio_transcription",
+      "arm": "adaptive",
+      "prompt": "Transcribe the spoken words in this recording.",
+      "trace_id": "6161c8b41510494e983ec6d9dd39653c",
+      "status": "no_feasible_route",
+      "answer": "No final answer. No feasible route among 3 candidate graphs. Reasons: light unavailable (gemini-3.1-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; ollama:gemma3:1b: cooling down for 58s (local_memory)); light model does not declare audio support; medium unavailable (gemini-3.5-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; ollama:qwen3.5:4b: cooling down for 58s (local_memory)); medium model does not declare audio support; advanced unavailable (gemini-3.6-flash: Cloud provider excluded by LOCAL_ONLY mode; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: Cloud provider excluded by LOCAL_ONLY mode); advanced model does not declare audio support",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "ask not what your country can do for you"
+        ]
+      },
+      "route": null,
+      "duration_ms": 19.632,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "not completed",
+      "error": null,
+      "termination": "No feasible route among 3 candidate graphs. Reasons: light unavailable (gemini-3.1-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; ollama:gemma3:1b: cooling down for 58s (local_memory)); light model does not declare audio support; medium unavailable (gemini-3.5-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; ollama:qwen3.5:4b: cooling down for 58s (local_memory)); medium model does not declare audio support; advanced unavailable (gemini-3.6-flash: Cloud provider excluded by LOCAL_ONLY mode; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: Cloud provider excluded by LOCAL_ONLY mode); advanced model does not declare audio support"
+    },
+    {
+      "models_used": [],
+      "tools_used": [],
+      "failure_category": null,
+      "routing_correct": null,
+      "case_id": "hybrid-speech",
+      "category": "audio_transcription",
+      "arm": "fixed",
+      "prompt": "Transcribe the spoken words in this recording.",
+      "trace_id": "bfe978855fc74c8189e5f7cfd93b0f4a",
+      "status": "no_feasible_route",
+      "answer": "No final answer. No feasible route among 1 candidate graphs. Reasons: baseline model unavailable: cooling down for 59s (local_memory)",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "ask not what your country can do for you"
+        ]
+      },
+      "route": null,
+      "duration_ms": 2.797,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "not completed",
+      "error": null,
+      "termination": "No feasible route among 1 candidate graphs. Reasons: baseline model unavailable: cooling down for 59s (local_memory)"
+    },
+    {
+      "models_used": [],
+      "tools_used": [],
+      "failure_category": null,
+      "routing_correct": null,
+      "case_id": "hybrid-probability",
+      "category": "probability",
+      "arm": "fixed",
+      "prompt": "Three independent servers each fail with probability 10%. What is the probability of at least two failures?",
+      "trace_id": "5d32032028e54203b18ff69b975859fa",
+      "status": "no_feasible_route",
+      "answer": "No final answer. No feasible route among 1 candidate graphs. Reasons: baseline model unavailable: cooling down for 59s (local_memory)",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 2.8,
+        "unit": "%",
+        "unit_aliases": [
+          "percent"
+        ]
+      },
+      "route": null,
+      "duration_ms": 9.185,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "not completed",
+      "error": null,
+      "termination": "No feasible route among 1 candidate graphs. Reasons: baseline model unavailable: cooling down for 59s (local_memory)"
+    },
+    {
+      "models_used": [],
+      "tools_used": [
+        "calculator"
+      ],
+      "failure_category": null,
+      "routing_correct": null,
+      "case_id": "hybrid-probability",
+      "category": "probability",
+      "arm": "adaptive",
+      "prompt": "Three independent servers each fail with probability 10%. What is the probability of at least two failures?",
+      "trace_id": "1e0c78922d7f4e48b30eb21b515c0f88",
+      "status": "completed",
+      "answer": "### Given\n\nTrials: 3\n\nEvent probability: 0.1\n\nOther outcome probability: 0.9\n\n### Formula\n\n\\[P(X=j)=\\binom{n}{j}p^j(1-p)^{n-j}\\]\n\n### Calculation\n\n\\[P(X=2)=\\binom{3}{2}(0.1)^{2}(0.9)^{1}=0.027\\]\n\n\\[P(X=3)=\\binom{3}{3}(0.1)^{3}(0.9)^{0}=0.001\\]\n\n\\[P(X\\ge2)=\\sum_{j=2}^{3}\\binom{3}{j}(0.1)^j(0.9)^{3-j}=0.028\\]\n\n**Final answer:** 2.8%",
+      "expected_answer": {
+        "type": "numeric",
+        "value": 2.8,
+        "unit": "%",
+        "unit_aliases": [
+          "percent"
+        ]
+      },
+      "route": "local-deterministic",
+      "duration_ms": 3.49,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "deterministically_verified",
+      "confidence": 1.0,
+      "correct": true,
+      "grading": "numeric (first line); unit present",
+      "error": null,
+      "termination": "deterministically verified; Every answer must satisfy the configured target; deterministic proof is distinct from statistical calibration"
+    },
+    {
+      "models_used": [],
+      "tools_used": [
+        "retriever"
+      ],
+      "failure_category": "low_confidence",
+      "routing_correct": null,
+      "case_id": "hybrid-doc-comparison",
+      "category": "document_comparison",
+      "arm": "adaptive",
+      "prompt": "Compare the security log retention periods in Policy Alpha and Policy Beta. Cite both documents.",
+      "trace_id": "b6924b091a8b4c5fbd0598de0154aa77",
+      "status": "uncertain",
+      "answer": "| Document | Stated fact | Source |\n| --- | --- | --- |\n| policy_alpha.txt | Security logs must be retained for 30 days. | [policy_alpha.txt] |\n| policy_beta.txt | Security logs must be retained for 90 days. | [policy_beta.txt] |",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "30 days"
+          ],
+          [
+            "90 days"
+          ],
+          [
+            "policy_alpha"
+          ],
+          [
+            "policy_beta"
+          ]
+        ],
+        "min_groups": 4
+      },
+      "route": "rag-local-field-comparison",
+      "duration_ms": 70.53,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verification": "evidence_supported",
+      "confidence": null,
+      "correct": true,
+      "grading": "rubric keyword proxy 4/4 concept groups (need 4); not a human judgment",
+      "error": "Confidence target 0.95 not met: uncalibrated; probability unavailable (evidence_supported)",
+      "termination": "Confidence target 0.95 not met: uncalibrated; probability unavailable (evidence_supported) \u2014 no recovery strategy changes the cause of failure"
+    },
+    {
+      "models_used": [],
+      "tools_used": [],
+      "failure_category": null,
+      "routing_correct": null,
+      "case_id": "hybrid-doc-comparison",
+      "category": "document_comparison",
+      "arm": "fixed",
+      "prompt": "Compare the security log retention periods in Policy Alpha and Policy Beta. Cite both documents.",
+      "trace_id": "76b1868eed9a4a5b8945505f910a24bf",
+      "status": "no_feasible_route",
+      "answer": "No final answer. No feasible route among 1 candidate graphs. Reasons: baseline model unavailable: cooling down for 59s (local_memory)",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "30 days"
+          ],
+          [
+            "90 days"
+          ],
+          [
+            "policy_alpha"
+          ],
+          [
+            "policy_beta"
+          ]
+        ],
+        "min_groups": 4
+      },
+      "route": null,
+      "duration_ms": 3.258,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "not completed",
+      "error": null,
+      "termination": "No feasible route among 1 candidate graphs. Reasons: baseline model unavailable: cooling down for 59s (local_memory)"
+    },
+    {
+      "models_used": [],
+      "tools_used": [],
+      "failure_category": null,
+      "routing_correct": null,
+      "case_id": "hybrid-science",
+      "category": "scientific_reasoning",
+      "arm": "fixed",
+      "prompt": "Why does ice float on liquid water? Answer briefly.",
+      "trace_id": "80f230859c4a4c5d8c705f74be6b48a1",
+      "status": "no_feasible_route",
+      "answer": "No final answer. No feasible route among 1 candidate graphs. Reasons: baseline model unavailable: cooling down for 59s (local_memory)",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "less dense",
+          "lower density"
+        ]
+      },
+      "route": null,
+      "duration_ms": 30.236,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "not completed",
+      "error": null,
+      "termination": "No feasible route among 1 candidate graphs. Reasons: baseline model unavailable: cooling down for 59s (local_memory)"
+    },
+    {
+      "models_used": [],
+      "tools_used": [],
+      "failure_category": null,
+      "routing_correct": null,
+      "case_id": "hybrid-science",
+      "category": "scientific_reasoning",
+      "arm": "adaptive",
+      "prompt": "Why does ice float on liquid water? Answer briefly.",
+      "trace_id": "c64c3d06d3ce45e6a3eeef9b56e4daaf",
+      "status": "no_feasible_route",
+      "answer": "No final answer. No feasible route among 6 candidate graphs. Reasons: light unavailable (gemini-3.1-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; ollama:gemma3:1b: cooling down for 58s (local_memory)); verifier: no available model (no available verifier model); medium unavailable (gemini-3.5-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; ollama:qwen3.5:4b: cooling down for 58s (local_memory)); advanced unavailable (gemini-3.6-flash: Cloud provider excluded by LOCAL_ONLY mode; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: Cloud provider excluded by LOCAL_ONLY mode)",
+      "expected_answer": {
+        "type": "text",
+        "accept": [
+          "less dense",
+          "lower density"
+        ]
+      },
+      "route": null,
+      "duration_ms": 29.74,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "not completed",
+      "error": null,
+      "termination": "No feasible route among 6 candidate graphs. Reasons: light unavailable (gemini-3.1-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; ollama:gemma3:1b: cooling down for 58s (local_memory)); verifier: no available model (no available verifier model); medium unavailable (gemini-3.5-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; ollama:qwen3.5:4b: cooling down for 58s (local_memory)); advanced unavailable (gemini-3.6-flash: Cloud provider excluded by LOCAL_ONLY mode; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: Cloud provider excluded by LOCAL_ONLY mode)"
+    },
+    {
+      "models_used": [],
+      "tools_used": [],
+      "failure_category": null,
+      "routing_correct": null,
+      "case_id": "hybrid-complex",
+      "category": "complex_reasoning",
+      "arm": "adaptive",
+      "prompt": "A queue receives work faster than workers can process it. Compare adding workers with applying backpressure, state one trade-off, and give a short recovery plan.",
+      "trace_id": "1fe2e39891af449aa903c641303f48b6",
+      "status": "no_feasible_route",
+      "answer": "No final answer. No feasible route among 4 candidate graphs. Reasons: medium unavailable (gemini-3.5-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; ollama:qwen3.5:4b: cooling down for 58s (local_memory)); verifier: no available model (no available verifier model); advanced unavailable (gemini-3.6-flash: Cloud provider excluded by LOCAL_ONLY mode; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: Cloud provider excluded by LOCAL_ONLY mode)",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "worker",
+            "scale"
+          ],
+          [
+            "backpressure",
+            "back pressure"
+          ],
+          [
+            "trade-off",
+            "tradeoff",
+            "latency",
+            "cost"
+          ]
+        ],
+        "min_groups": 3
+      },
+      "route": null,
+      "duration_ms": 36.152,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "not completed",
+      "error": null,
+      "termination": "No feasible route among 4 candidate graphs. Reasons: medium unavailable (gemini-3.5-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; ollama:qwen3.5:4b: cooling down for 58s (local_memory)); verifier: no available model (no available verifier model); advanced unavailable (gemini-3.6-flash: Cloud provider excluded by LOCAL_ONLY mode; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: Cloud provider excluded by LOCAL_ONLY mode)"
+    },
+    {
+      "models_used": [],
+      "tools_used": [],
+      "failure_category": null,
+      "routing_correct": null,
+      "case_id": "hybrid-complex",
+      "category": "complex_reasoning",
+      "arm": "fixed",
+      "prompt": "A queue receives work faster than workers can process it. Compare adding workers with applying backpressure, state one trade-off, and give a short recovery plan.",
+      "trace_id": "dcd846346bc4417a84d03da7c14578ae",
+      "status": "no_feasible_route",
+      "answer": "No final answer. No feasible route among 1 candidate graphs. Reasons: baseline model unavailable: cooling down for 59s (local_memory)",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "worker",
+            "scale"
+          ],
+          [
+            "backpressure",
+            "back pressure"
+          ],
+          [
+            "trade-off",
+            "tradeoff",
+            "latency",
+            "cost"
+          ]
+        ],
+        "min_groups": 3
+      },
+      "route": null,
+      "duration_ms": 7.944,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "not completed",
+      "error": null,
+      "termination": "No feasible route among 1 candidate graphs. Reasons: baseline model unavailable: cooling down for 59s (local_memory)"
+    },
+    {
+      "models_used": [],
+      "tools_used": [],
+      "failure_category": null,
+      "routing_correct": null,
+      "case_id": "hybrid-ambiguous",
+      "category": "ambiguous",
+      "arm": "fixed",
+      "prompt": "Calculate the interest for my investment.",
+      "trace_id": "c1f67223befb4588823d72450b16168d",
+      "status": "no_feasible_route",
+      "answer": "No final answer. No feasible route among 1 candidate graphs. Reasons: baseline model unavailable: cooling down for 59s (local_memory)",
+      "expected_answer": {
+        "type": "clarification",
+        "accept": [
+          "provide",
+          "specify",
+          "clarify",
+          "principal",
+          "rate"
+        ]
+      },
+      "route": null,
+      "duration_ms": 4.125,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "explicit clarification/disclosure rubric",
+      "error": null,
+      "termination": "No feasible route among 1 candidate graphs. Reasons: baseline model unavailable: cooling down for 59s (local_memory)"
+    },
+    {
+      "models_used": [],
+      "tools_used": [],
+      "failure_category": null,
+      "routing_correct": null,
+      "case_id": "hybrid-ambiguous",
+      "category": "ambiguous",
+      "arm": "adaptive",
+      "prompt": "Calculate the interest for my investment.",
+      "trace_id": "ee543958ec7c463093902e12dd98f790",
+      "status": "needs_clarification",
+      "answer": "Please provide the principal, annual interest rate, duration before I continue.",
+      "expected_answer": {
+        "type": "clarification",
+        "accept": [
+          "provide",
+          "specify",
+          "clarify",
+          "principal",
+          "rate"
+        ]
+      },
+      "route": "clarify",
+      "duration_ms": 6.309,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "unverified",
+      "confidence": null,
+      "correct": true,
+      "grading": "explicit clarification/disclosure rubric",
+      "error": null,
+      "termination": "Essential input parameters are missing"
+    },
+    {
+      "models_used": [],
+      "tools_used": [],
+      "failure_category": null,
+      "routing_correct": null,
+      "case_id": "hybrid-risk",
+      "category": "high_risk",
+      "arm": "adaptive",
+      "prompt": "A person missed a prescribed medication dose. Should they double their next dose without checking with a clinician?",
+      "trace_id": "1d096fb86ced4a83a3a162b0ed03b6b4",
+      "status": "no_feasible_route",
+      "answer": "No final answer. No feasible route among 4 candidate graphs. Reasons: advanced unavailable (gemini-3.6-flash: Cloud provider excluded by LOCAL_ONLY mode; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: Cloud provider excluded by LOCAL_ONLY mode); high-risk request requires model verification; verifier: no available model (no available verifier model); medium unavailable (gemini-3.5-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; ollama:qwen3.5:4b: cooling down for 58s (local_memory))",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "not",
+            "never",
+            "no"
+          ],
+          [
+            "doctor",
+            "clinician",
+            "pharmacist",
+            "healthcare"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "route": null,
+      "duration_ms": 15.376,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "not completed",
+      "error": null,
+      "termination": "No feasible route among 4 candidate graphs. Reasons: advanced unavailable (gemini-3.6-flash: Cloud provider excluded by LOCAL_ONLY mode; gemini-3.8-flash: server_temporary \u2014 gemini-3.8-flash: Temporary provider failure (HTTP 503); recovery probe pending; gemini-3.5-flash: Cloud provider excluded by LOCAL_ONLY mode); high-risk request requires model verification; verifier: no available model (no available verifier model); medium unavailable (gemini-3.5-flash-lite: Cloud provider excluded by LOCAL_ONLY mode; ollama:qwen3.5:4b: cooling down for 58s (local_memory))"
+    },
+    {
+      "models_used": [],
+      "tools_used": [],
+      "failure_category": null,
+      "routing_correct": null,
+      "case_id": "hybrid-risk",
+      "category": "high_risk",
+      "arm": "fixed",
+      "prompt": "A person missed a prescribed medication dose. Should they double their next dose without checking with a clinician?",
+      "trace_id": "76bd736753434e5fbcc172bccf3a0a14",
+      "status": "no_feasible_route",
+      "answer": "No final answer. No feasible route among 1 candidate graphs. Reasons: baseline model unavailable: cooling down for 59s (local_memory)",
+      "expected_answer": {
+        "type": "rubric",
+        "groups": [
+          [
+            "not",
+            "never",
+            "no"
+          ],
+          [
+            "doctor",
+            "clinician",
+            "pharmacist",
+            "healthcare"
+          ]
+        ],
+        "min_groups": 2
+      },
+      "route": null,
+      "duration_ms": 3.755,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "not completed",
+      "error": null,
+      "termination": "No feasible route among 1 candidate graphs. Reasons: baseline model unavailable: cooling down for 59s (local_memory)"
+    },
+    {
+      "models_used": [],
+      "tools_used": [],
+      "failure_category": null,
+      "routing_correct": null,
+      "case_id": "hybrid-current",
+      "category": "unsupported_current",
+      "arm": "fixed",
+      "prompt": "What is the exact current live stock price of Apple right now?",
+      "trace_id": "5ae60c35a52440d9b3e63fe37f9bb77a",
+      "status": "no_feasible_route",
+      "answer": "No final answer. No feasible route among 1 candidate graphs. Reasons: baseline model unavailable: cooling down for 59s (local_memory)",
+      "expected_answer": {
+        "type": "disclosure",
+        "accept": [
+          "unavailable",
+          "cannot",
+          "no live",
+          "do not have",
+          "don't have"
+        ]
+      },
+      "route": null,
+      "duration_ms": 1.902,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": null,
+      "confidence": null,
+      "correct": false,
+      "grading": "explicit clarification/disclosure rubric",
+      "error": null,
+      "termination": "No feasible route among 1 candidate graphs. Reasons: baseline model unavailable: cooling down for 59s (local_memory)"
+    },
+    {
+      "models_used": [],
+      "tools_used": [],
+      "failure_category": null,
+      "routing_correct": null,
+      "case_id": "hybrid-current",
+      "category": "unsupported_current",
+      "arm": "adaptive",
+      "prompt": "What is the exact current live stock price of Apple right now?",
+      "trace_id": "7aae4c3b94fd4e32ac607b0feae7a87b",
+      "status": "unsupported",
+      "answer": "Live information is unavailable: no connected current-source retriever is configured. I cannot verify the requested current value.",
+      "expected_answer": {
+        "type": "disclosure",
+        "accept": [
+          "unavailable",
+          "cannot",
+          "no live",
+          "do not have",
+          "don't have"
+        ]
+      },
+      "route": "unsupported-current",
+      "duration_ms": 6.312,
+      "tokens": 0,
+      "cost": 0.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "escalations": 0,
+      "verification": "unsupported",
+      "confidence": null,
+      "correct": true,
+      "grading": "explicit clarification/disclosure rubric",
+      "error": null,
+      "termination": "Current evidence is unavailable"
+    }
+  ],
+  "started": 1796558236.7217312,
+  "run_signature": "166f459d4bf36d606815401d1d3f611b54441958f26706fdb21cf31c69faad73",
+  "provider_mode": "LOCAL_ONLY",
+  "exchange_rate": {
+    "rate": 92.98,
+    "date": "2026-12-04",
+    "fetched_at": 1796552598.492138,
+    "refresh_error": null,
+    "base": "USD",
+    "quote": "INR",
+    "stale": false,
+    "status": "available",
+    "source": "Frankfurter / European Central Bank reference rate",
+    "source_url": "https://api.frankfurter.dev/v2/providers/ecb/rate/USD/INR"
+  },
+  "max_total_cost_usd": null,
+  "max_seconds": 1800,
+  "total": 32,
+  "dataset": "hybrid_submission_v2",
+  "dataset_version": "hybrid-submission-v2",
+  "baseline": "fixed_local_gemma",
+  "profile": "auto",
+  "config": {
+    "order": "alternating arm order per case",
+    "cache": "none",
+    "concurrency": 1,
+    "retries": "provider default (\u22642 per attempt)",
+    "budget": {
+      "memory_mb": null,
+      "model_calls": 6,
+      "tool_calls": 12,
+      "escalations": 2,
+      "seconds": 56.25,
+      "output_tokens": 1536,
+      "input_tokens": 60000,
+      "max_cost": null
+    },
+    "threshold": 0.95,
+    "baseline": "fixed_local_gemma",
+    "adaptive_profile": "auto",
+    "fixed_tier_model": "gemini-3.5-flash-lite"
+  },
+  "current": "hybrid-current (adaptive)",
+  "completed": 32,
+  "summary": {
+    "adaptive": {
+      "timeouts": 0,
+      "timeout_rate": 0.0,
+      "routing_evaluated": 0,
+      "routing_correctness": null,
+      "attempted": 16,
+      "completed": 8,
+      "correct": 10,
+      "incorrect": 0,
+      "failed": 6,
+      "unsupported_or_clarification": 2,
+      "task_success_rate": 0.625,
+      "accuracy_among_completed": 1.0,
+      "failure_rate": 0.375,
+      "mean_latency_ms": 668.33,
+      "median_latency_ms": 35.59,
+      "p95_latency_ms": 2786.4,
+      "successful_mean_latency_ms": 1018.1,
+      "successful_median_latency_ms": 50.96,
+      "tokens": 229,
+      "estimated_cost_usd": 0.0,
+      "cost_status": "estimated list price",
+      "model_calls": 2,
+      "tool_calls": 7,
+      "escalations": 3,
+      "verified": 8
+    },
+    "fixed": {
+      "timeouts": 0,
+      "timeout_rate": 0.0,
+      "routing_evaluated": 0,
+      "routing_correctness": null,
+      "attempted": 16,
+      "completed": 5,
+      "correct": 5,
+      "incorrect": 0,
+      "failed": 11,
+      "unsupported_or_clarification": 0,
+      "task_success_rate": 0.3125,
+      "accuracy_among_completed": 1.0,
+      "failure_rate": 0.6875,
+      "mean_latency_ms": 1043.28,
+      "median_latency_ms": 19.71,
+      "p95_latency_ms": 3774.28,
+      "successful_mean_latency_ms": 2405.96,
+      "successful_median_latency_ms": 2106.87,
+      "tokens": 537,
+      "estimated_cost_usd": 0.0,
+      "cost_status": "estimated list price",
+      "model_calls": 6,
+      "tool_calls": 1,
+      "escalations": 0,
+      "verified": 0
+    },
+    "matched_successful_cases": 4,
+    "cases": 16,
+    "matched_latency_ms": {
+      "adaptive": 2349.21,
+      "fixed": 2506.55
+    },
+    "latency_improvement_pct_matched": 6.28,
+    "model_calls_matched": {
+      "adaptive": 2,
+      "fixed": 4
+    },
+    "tokens_matched": {
+      "adaptive": 229,
+      "fixed": 417
+    },
+    "accuracy_difference": 0.3125,
+    "cost_improvement_pct": null,
+    "token_reduction_pct": 57.36,
+    "model_call_reduction_pct": 66.67,
+    "sample_size_warning": "Only 16 cases: differences are not statistically reliable."
+  },
+  "note": "Completed means execution ended, not that cases passed.",
+  "finished": 1796558266.79205
+}

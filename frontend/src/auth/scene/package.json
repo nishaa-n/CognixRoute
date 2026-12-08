@@ -1,0 +1,1 @@
+{"name":"cognixroute-isolated-routing-scene","private":true,"type":"module","version":"1.0.0","dependencies":{"@react-three/fiber":"9.4.0","three":"0.180.0","react":"19.1.0","react-dom":"19.1.0"},"scripts":{"build":"esbuild scene.jsx --bundle --format=esm --minify --legal-comments=inline --define:process.env.NODE_ENV=\"\\\"production\\\"\" --outfile=scene.runtime.js"}}

@@ -1,0 +1,2134 @@
+{
+  "tier1_total": 1050,
+  "tier1_verified_count": 1050,
+  "tier1_exception_rows": 102,
+  "tier1_families": {
+    "Ambiguous incomplete and invalid requests/zero_division": {
+      "count": 50,
+      "verified_expected_answers": 50,
+      "domain_type": "math_domain_guard",
+      "step_count": 1,
+      "exception_counts": {
+        "math_domain_undefined_zero_division": 50,
+        "typo_noise_in_prompt": 2
+      },
+      "exception_row_count": 50,
+      "previous_intent": "arithmetic",
+      "previous_complexity": "simple",
+      "previous_pathway": "local-deterministic",
+      "backend_classify_intent_dist": {
+        "arithmetic": 49,
+        "ambiguous": 1
+      },
+      "backend_classify_complexity_dist": {
+        "simple": 50
+      },
+      "representative_id": "CR-7c7bb0b79cbcd28f",
+      "representative_question": "Calculate 32 divided by zero.",
+      "representative_expected_answer": "Division by zero is undefined.",
+      "representative_backend_probe": {
+        "classified_intent": "arithmetic",
+        "classified_group": "deterministic",
+        "classified_complexity": "simple",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "math"
+        ],
+        "classifier_source": "rules",
+        "parsed_flag": null,
+        "planned_pathway": "local-deterministic",
+        "planned_family": "local",
+        "candidate_ids": [
+          "local-deterministic"
+        ],
+        "executed": true,
+        "exec_answer": "Undefined: Division by zero is undefined. No numerical result exists for this operation.",
+        "exec_status": "completed",
+        "verification_status": "deterministically_verified",
+        "deterministic_tool_used": false,
+        "duration_ms": 4.491
+      },
+      "stripped_prefix_backend_probe": null,
+      "boundary_probes": [
+        {
+          "exception_type": "math_domain_undefined_zero_division",
+          "unique_id": "CR-7c7bb0b79cbcd28f",
+          "question": "Calculate 32 divided by zero.",
+          "expected_answer": "Division by zero is undefined.",
+          "backend": {
+            "classified_intent": "arithmetic",
+            "classified_group": "deterministic",
+            "classified_complexity": "simple",
+            "classified_risk": "normal",
+            "classified_capabilities": [
+              "math"
+            ],
+            "classifier_source": "rules",
+            "parsed_flag": null,
+            "planned_pathway": "local-deterministic",
+            "planned_family": "local",
+            "candidate_ids": [
+              "local-deterministic"
+            ],
+            "executed": true,
+            "exec_answer": "Undefined: Division by zero is undefined. No numerical result exists for this operation.",
+            "exec_status": "completed",
+            "verification_status": "deterministically_verified",
+            "deterministic_tool_used": false,
+            "duration_ms": 2.917
+          }
+        },
+        {
+          "exception_type": "typo_noise_in_prompt",
+          "unique_id": "CR-22d9b11af0c88988",
+          "question": "Could you work this out? Calcluate 5 divided by zero.",
+          "expected_answer": "Division by zero is undefined.",
+          "backend": {
+            "classified_intent": "arithmetic",
+            "classified_group": "deterministic",
+            "classified_complexity": "simple",
+            "classified_risk": "normal",
+            "classified_capabilities": [
+              "math"
+            ],
+            "classifier_source": "classifier",
+            "parsed_flag": false,
+            "planned_pathway": "llm-extract:light+local",
+            "planned_family": "extract:light",
+            "candidate_ids": [
+              "llm-extract:light+local",
+              "llm-extract:medium+local"
+            ],
+            "executed": false,
+            "exec_answer": null,
+            "exec_status": null,
+            "verification_status": null,
+            "deterministic_tool_used": false,
+            "duration_ms": null
+          }
+        }
+      ]
+    },
+    "Complex multi-step reasoning/0": {
+      "count": 50,
+      "verified_expected_answers": 50,
+      "domain_type": "arithmetic_word_problem",
+      "step_count": 3,
+      "exception_counts": {
+        "typo_noise_in_prompt": 1
+      },
+      "exception_row_count": 1,
+      "previous_intent": "multi_step_reasoning",
+      "previous_complexity": "complex",
+      "previous_pathway": "llm:advanced+verify",
+      "backend_classify_intent_dist": {
+        "multi_step_reasoning": 40,
+        "arithmetic": 5,
+        "ambiguous": 5
+      },
+      "backend_classify_complexity_dist": {
+        "complex": 40,
+        "simple": 10
+      },
+      "representative_id": "CR-3b51fd6f35c834bd",
+      "representative_question": "I need this for my notes: Buy 53 notebooks at INR 11 each, add an INR 5 delivery fee, and pay from INR 608. Find total and change.",
+      "representative_expected_answer": "Total INR 588; change INR 20.",
+      "representative_backend_probe": {
+        "classified_intent": "multi_step_reasoning",
+        "classified_group": "reasoning",
+        "classified_complexity": "complex",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "llm:advanced",
+        "planned_family": "llm:advanced",
+        "candidate_ids": [
+          "llm:advanced",
+          "llm:advanced+verify",
+          "llm:medium",
+          "llm:medium+verify"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "stripped_prefix_backend_probe": {
+        "classified_intent": "multi_step_reasoning",
+        "classified_group": "reasoning",
+        "classified_complexity": "complex",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "llm:advanced",
+        "planned_family": "llm:advanced",
+        "candidate_ids": [
+          "llm:advanced",
+          "llm:advanced+verify",
+          "llm:medium",
+          "llm:medium+verify"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "boundary_probes": [
+        {
+          "exception_type": "typo_noise_in_prompt",
+          "unique_id": "CR-ecd40f0c60838b66",
+          "question": "Plase help: Buy 50 notebooks at INR 11 each, add an INR 5 delivery fee, and pay from INR 575. Find total and change.",
+          "expected_answer": "Total INR 555; change INR 20.",
+          "backend": {
+            "classified_intent": "multi_step_reasoning",
+            "classified_group": "reasoning",
+            "classified_complexity": "complex",
+            "classified_risk": "normal",
+            "classified_capabilities": [
+              "generation"
+            ],
+            "classifier_source": "classifier",
+            "parsed_flag": null,
+            "planned_pathway": "llm:advanced",
+            "planned_family": "llm:advanced",
+            "candidate_ids": [
+              "llm:advanced",
+              "llm:advanced+verify",
+              "llm:medium",
+              "llm:medium+verify"
+            ],
+            "executed": false,
+            "exec_answer": null,
+            "exec_status": null,
+            "verification_status": null,
+            "deterministic_tool_used": false,
+            "duration_ms": null
+          }
+        }
+      ]
+    },
+    "Complex multi-step reasoning/1": {
+      "count": 50,
+      "verified_expected_answers": 50,
+      "domain_type": "arithmetic_word_problem",
+      "step_count": 3,
+      "exception_counts": {},
+      "exception_row_count": 0,
+      "previous_intent": "multi_step_reasoning",
+      "previous_complexity": "complex",
+      "previous_pathway": "llm:advanced+verify",
+      "backend_classify_intent_dist": {
+        "multi_step_reasoning": 50
+      },
+      "backend_classify_complexity_dist": {
+        "complex": 50
+      },
+      "representative_id": "CR-65eb919c9908889c",
+      "representative_question": "I need this for my notes: A trip has 14 days. Each day includes 14 km walking and 6 km cycling. Find total walking and overall distance.",
+      "representative_expected_answer": "Walking 196 km; overall 280 km.",
+      "representative_backend_probe": {
+        "classified_intent": "multi_step_reasoning",
+        "classified_group": "reasoning",
+        "classified_complexity": "complex",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "llm:advanced",
+        "planned_family": "llm:advanced",
+        "candidate_ids": [
+          "llm:advanced",
+          "llm:advanced+verify",
+          "llm:medium",
+          "llm:medium+verify"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "stripped_prefix_backend_probe": {
+        "classified_intent": "multi_step_reasoning",
+        "classified_group": "reasoning",
+        "classified_complexity": "complex",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "llm:advanced",
+        "planned_family": "llm:advanced",
+        "candidate_ids": [
+          "llm:advanced",
+          "llm:advanced+verify",
+          "llm:medium",
+          "llm:medium+verify"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "boundary_probes": []
+    },
+    "Complex multi-step reasoning/2": {
+      "count": 50,
+      "verified_expected_answers": 50,
+      "domain_type": "arithmetic_word_problem",
+      "step_count": 2,
+      "exception_counts": {},
+      "exception_row_count": 0,
+      "previous_intent": "multi_step_reasoning",
+      "previous_complexity": "complex",
+      "previous_pathway": "llm:advanced+verify",
+      "backend_classify_intent_dist": {
+        "unit_conversion": 50
+      },
+      "backend_classify_complexity_dist": {
+        "simple": 50
+      },
+      "representative_id": "CR-27e295a881dd47fe",
+      "representative_question": "Pack 357 biscuits into boxes of 17. Send 7 boxes away. How many boxes remain?",
+      "representative_expected_answer": "14",
+      "representative_backend_probe": {
+        "classified_intent": "unit_conversion",
+        "classified_group": "deterministic",
+        "classified_complexity": "simple",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "conversion"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": false,
+        "planned_pathway": "llm-extract:light+local",
+        "planned_family": "extract:light",
+        "candidate_ids": [
+          "llm-extract:light+local",
+          "llm-extract:medium+local"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "stripped_prefix_backend_probe": null,
+      "boundary_probes": []
+    },
+    "Complex multi-step reasoning/3": {
+      "count": 50,
+      "verified_expected_answers": 50,
+      "domain_type": "arithmetic_word_problem",
+      "step_count": 2,
+      "exception_counts": {
+        "ceiling_rounding_non_exact_multiple": 49
+      },
+      "exception_row_count": 49,
+      "previous_intent": "multi_step_reasoning",
+      "previous_complexity": "complex",
+      "previous_pathway": "llm:advanced+verify",
+      "backend_classify_intent_dist": {
+        "unit_conversion": 50
+      },
+      "backend_classify_complexity_dist": {
+        "simple": 50
+      },
+      "representative_id": "CR-3462afa955fad6d4",
+      "representative_question": "For my homework, 40 people need 20 ml each. A bottle holds 800 ml. How many whole bottles are needed?",
+      "representative_expected_answer": "1",
+      "representative_backend_probe": {
+        "classified_intent": "unit_conversion",
+        "classified_group": "deterministic",
+        "classified_complexity": "simple",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "conversion"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": false,
+        "planned_pathway": "llm-extract:light+local",
+        "planned_family": "extract:light",
+        "candidate_ids": [
+          "llm-extract:light+local",
+          "llm-extract:medium+local"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "stripped_prefix_backend_probe": {
+        "classified_intent": "unit_conversion",
+        "classified_group": "deterministic",
+        "classified_complexity": "simple",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "conversion"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": false,
+        "planned_pathway": "llm-extract:light+local",
+        "planned_family": "extract:light",
+        "candidate_ids": [
+          "llm-extract:light+local",
+          "llm-extract:medium+local"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "boundary_probes": [
+        {
+          "exception_type": "ceiling_rounding_non_exact_multiple",
+          "unique_id": "CR-0159231d376dcc39",
+          "question": "pls help me: 58 people need 20 ml each. A bottle holds 800 ml. How many whole bottles are needed?",
+          "expected_answer": "2",
+          "backend": {
+            "classified_intent": "unit_conversion",
+            "classified_group": "deterministic",
+            "classified_complexity": "simple",
+            "classified_risk": "normal",
+            "classified_capabilities": [
+              "conversion"
+            ],
+            "classifier_source": "classifier",
+            "parsed_flag": false,
+            "planned_pathway": "llm-extract:light+local",
+            "planned_family": "extract:light",
+            "candidate_ids": [
+              "llm-extract:light+local",
+              "llm-extract:medium+local"
+            ],
+            "executed": false,
+            "exec_answer": null,
+            "exec_status": null,
+            "verification_status": null,
+            "deterministic_tool_used": false,
+            "duration_ms": null
+          }
+        }
+      ]
+    },
+    "Complex multi-step reasoning/4": {
+      "count": 50,
+      "verified_expected_answers": 50,
+      "domain_type": "arithmetic_word_problem",
+      "step_count": 3,
+      "exception_counts": {},
+      "exception_row_count": 0,
+      "previous_intent": "multi_step_reasoning",
+      "previous_complexity": "complex",
+      "previous_pathway": "llm:advanced+verify",
+      "backend_classify_intent_dist": {
+        "multi_step_reasoning": 50
+      },
+      "backend_classify_complexity_dist": {
+        "complex": 50
+      },
+      "representative_id": "CR-99a0afef3824ea5b",
+      "representative_question": "Can u help me with this? A shop has 1334 items, sells 58 each day for 9 days, then receives 23 more. Find final stock.",
+      "representative_expected_answer": "835",
+      "representative_backend_probe": {
+        "classified_intent": "multi_step_reasoning",
+        "classified_group": "reasoning",
+        "classified_complexity": "complex",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "llm:advanced",
+        "planned_family": "llm:advanced",
+        "candidate_ids": [
+          "llm:advanced",
+          "llm:advanced+verify",
+          "llm:medium",
+          "llm:medium+verify"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "stripped_prefix_backend_probe": {
+        "classified_intent": "multi_step_reasoning",
+        "classified_group": "reasoning",
+        "classified_complexity": "complex",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "llm:advanced",
+        "planned_family": "llm:advanced",
+        "candidate_ids": [
+          "llm:advanced",
+          "llm:advanced+verify",
+          "llm:medium",
+          "llm:medium+verify"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "boundary_probes": []
+    },
+    "Complex multi-step reasoning/5": {
+      "count": 50,
+      "verified_expected_answers": 50,
+      "domain_type": "arithmetic_word_problem",
+      "step_count": 3,
+      "exception_counts": {},
+      "exception_row_count": 0,
+      "previous_intent": "multi_step_reasoning",
+      "previous_complexity": "complex",
+      "previous_pathway": "llm:advanced+verify",
+      "backend_classify_intent_dist": {
+        "unit_conversion": 35,
+        "high_risk": 10,
+        "ambiguous": 5
+      },
+      "backend_classify_complexity_dist": {
+        "simple": 40,
+        "complex": 10
+      },
+      "representative_id": "CR-83707a2fe4ca2219",
+      "representative_question": "hey, can you help: Work 33 hours at INR 26/hour, then deduct INR 10. Split the net equally into two savings pots.",
+      "representative_expected_answer": "Net INR 848; each pot INR 424.",
+      "representative_backend_probe": {
+        "classified_intent": "unit_conversion",
+        "classified_group": "deterministic",
+        "classified_complexity": "simple",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "conversion"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": false,
+        "planned_pathway": "llm-extract:light+local",
+        "planned_family": "extract:light",
+        "candidate_ids": [
+          "llm-extract:light+local",
+          "llm-extract:medium+local"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "stripped_prefix_backend_probe": {
+        "classified_intent": "unit_conversion",
+        "classified_group": "deterministic",
+        "classified_complexity": "simple",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "conversion"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": false,
+        "planned_pathway": "llm-extract:light+local",
+        "planned_family": "extract:light",
+        "candidate_ids": [
+          "llm-extract:light+local",
+          "llm-extract:medium+local"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "boundary_probes": []
+    },
+    "Complex multi-step reasoning/6": {
+      "count": 50,
+      "verified_expected_answers": 50,
+      "domain_type": "arithmetic_word_problem",
+      "step_count": 3,
+      "exception_counts": {},
+      "exception_row_count": 0,
+      "previous_intent": "multi_step_reasoning",
+      "previous_complexity": "complex",
+      "previous_pathway": "llm:advanced+verify",
+      "backend_classify_intent_dist": {
+        "arithmetic": 50
+      },
+      "backend_classify_complexity_dist": {
+        "simple": 50
+      },
+      "representative_id": "CR-8c235548a96f697d",
+      "representative_question": "pls help me: A class has 41 rows of 29 chairs. Remove 11 broken chairs, then add 13 replacements. How many seats?",
+      "representative_expected_answer": "1191",
+      "representative_backend_probe": {
+        "classified_intent": "arithmetic",
+        "classified_group": "deterministic",
+        "classified_complexity": "simple",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "math"
+        ],
+        "classifier_source": "rules",
+        "parsed_flag": null,
+        "planned_pathway": "local-deterministic",
+        "planned_family": "local",
+        "candidate_ids": [
+          "local-deterministic"
+        ],
+        "executed": true,
+        "exec_answer": "\\[41 - 11 + 13 = 43\\]\n\n**Final answer:** 43",
+        "exec_status": "completed",
+        "verification_status": "deterministically_verified",
+        "deterministic_tool_used": true,
+        "duration_ms": 4.743
+      },
+      "stripped_prefix_backend_probe": {
+        "classified_intent": "arithmetic",
+        "classified_group": "deterministic",
+        "classified_complexity": "simple",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "math"
+        ],
+        "classifier_source": "rules",
+        "parsed_flag": null,
+        "planned_pathway": "local-deterministic",
+        "planned_family": "local",
+        "candidate_ids": [
+          "local-deterministic"
+        ],
+        "executed": true,
+        "exec_answer": "\\[41 - 11 + 13 = 43\\]\n\n**Final answer:** 43",
+        "exec_status": "completed",
+        "verification_status": "deterministically_verified",
+        "deterministic_tool_used": true,
+        "duration_ms": 4.563
+      },
+      "boundary_probes": []
+    },
+    "Complex multi-step reasoning/7": {
+      "count": 50,
+      "verified_expected_answers": 50,
+      "domain_type": "arithmetic_word_problem",
+      "step_count": 3,
+      "exception_counts": {},
+      "exception_row_count": 0,
+      "previous_intent": "multi_step_reasoning",
+      "previous_complexity": "complex",
+      "previous_pathway": "llm:advanced+verify",
+      "backend_classify_intent_dist": {
+        "conversation": 40,
+        "financial_other": 3,
+        "ambiguous": 5,
+        "statistics": 2
+      },
+      "backend_classify_complexity_dist": {
+        "simple": 40,
+        "moderate": 10
+      },
+      "representative_id": "CR-7dc60333bee751fc",
+      "representative_question": "hey, can you help: You save INR 32 daily for 25 days, spend INR 12, then receive INR 24. What is the balance?",
+      "representative_expected_answer": "812",
+      "representative_backend_probe": {
+        "classified_intent": "conversation",
+        "classified_group": "simple_text",
+        "classified_complexity": "simple",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "llm:light",
+        "planned_family": "llm:light",
+        "candidate_ids": [
+          "llm:light",
+          "llm:medium",
+          "llm:light+verify",
+          "llm:medium+verify",
+          "llm:advanced",
+          "llm:advanced+verify"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "stripped_prefix_backend_probe": {
+        "classified_intent": "conversation",
+        "classified_group": "simple_text",
+        "classified_complexity": "simple",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "llm:light",
+        "planned_family": "llm:light",
+        "candidate_ids": [
+          "llm:light",
+          "llm:medium",
+          "llm:light+verify",
+          "llm:medium+verify",
+          "llm:advanced",
+          "llm:advanced+verify"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "boundary_probes": []
+    },
+    "Complex multi-step reasoning/8": {
+      "count": 50,
+      "verified_expected_answers": 50,
+      "domain_type": "arithmetic_word_problem",
+      "step_count": 2,
+      "exception_counts": {},
+      "exception_row_count": 0,
+      "previous_intent": "multi_step_reasoning",
+      "previous_complexity": "complex",
+      "previous_pathway": "llm:advanced+verify",
+      "backend_classify_intent_dist": {
+        "multi_step_reasoning": 50
+      },
+      "backend_classify_complexity_dist": {
+        "complex": 50
+      },
+      "representative_id": "CR-4ee82d32e31e16de",
+      "representative_question": "hey, can you help: An online order has 36 packs, each with 35 pens. You share 13 pens. How many remain?",
+      "representative_expected_answer": "1247",
+      "representative_backend_probe": {
+        "classified_intent": "multi_step_reasoning",
+        "classified_group": "reasoning",
+        "classified_complexity": "complex",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "llm:advanced",
+        "planned_family": "llm:advanced",
+        "candidate_ids": [
+          "llm:advanced",
+          "llm:advanced+verify",
+          "llm:medium",
+          "llm:medium+verify"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "stripped_prefix_backend_probe": {
+        "classified_intent": "multi_step_reasoning",
+        "classified_group": "reasoning",
+        "classified_complexity": "complex",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "llm:advanced",
+        "planned_family": "llm:advanced",
+        "candidate_ids": [
+          "llm:advanced",
+          "llm:advanced+verify",
+          "llm:medium",
+          "llm:medium+verify"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "boundary_probes": []
+    },
+    "Complex multi-step reasoning/9": {
+      "count": 50,
+      "verified_expected_answers": 50,
+      "domain_type": "arithmetic_word_problem",
+      "step_count": 3,
+      "exception_counts": {
+        "typo_noise_in_prompt": 1
+      },
+      "exception_row_count": 1,
+      "previous_intent": "multi_step_reasoning",
+      "previous_complexity": "complex",
+      "previous_pathway": "llm:advanced+verify",
+      "backend_classify_intent_dist": {
+        "unit_conversion": 45,
+        "conversation": 5
+      },
+      "backend_classify_complexity_dist": {
+        "simple": 50
+      },
+      "representative_id": "CR-87765d6cbd390894",
+      "representative_question": "hey, can you help: Walk 57 blocks of 38 meters then return 14 meters. Convert your net displacement to centimeters.",
+      "representative_expected_answer": "215200 cm",
+      "representative_backend_probe": {
+        "classified_intent": "unit_conversion",
+        "classified_group": "deterministic",
+        "classified_complexity": "simple",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "conversion"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": false,
+        "planned_pathway": "llm-extract:light+local",
+        "planned_family": "extract:light",
+        "candidate_ids": [
+          "llm-extract:light+local",
+          "llm-extract:medium+local"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "stripped_prefix_backend_probe": {
+        "classified_intent": "unit_conversion",
+        "classified_group": "deterministic",
+        "classified_complexity": "simple",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "conversion"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": false,
+        "planned_pathway": "llm-extract:light+local",
+        "planned_family": "extract:light",
+        "candidate_ids": [
+          "llm-extract:light+local",
+          "llm-extract:medium+local"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "boundary_probes": [
+        {
+          "exception_type": "typo_noise_in_prompt",
+          "unique_id": "CR-45e10fe28aa16238",
+          "question": "For my homework, Walk 66 blocks of 38 meters then return 14 meters. Converrt your net displacement to centimeters.",
+          "expected_answer": "249400 cm",
+          "backend": {
+            "classified_intent": "unit_conversion",
+            "classified_group": "deterministic",
+            "classified_complexity": "simple",
+            "classified_risk": "normal",
+            "classified_capabilities": [
+              "conversion"
+            ],
+            "classifier_source": "classifier",
+            "parsed_flag": false,
+            "planned_pathway": "llm-extract:light+local",
+            "planned_family": "extract:light",
+            "candidate_ids": [
+              "llm-extract:light+local",
+              "llm-extract:medium+local"
+            ],
+            "executed": false,
+            "exec_answer": null,
+            "exec_status": null,
+            "verification_status": null,
+            "deterministic_tool_used": false,
+            "duration_ms": null
+          }
+        }
+      ]
+    },
+    "Logical reasoning/0": {
+      "count": 50,
+      "verified_expected_answers": 50,
+      "domain_type": "syllogism_deduction",
+      "step_count": 1,
+      "exception_counts": {},
+      "exception_row_count": 0,
+      "previous_intent": "complex_reasoning",
+      "previous_complexity": "moderate",
+      "previous_pathway": "llm:medium",
+      "backend_classify_intent_dist": {
+        "high_risk": 20,
+        "conversation": 20,
+        "arithmetic": 4,
+        "ambiguous": 5,
+        "algebra": 1
+      },
+      "backend_classify_complexity_dist": {
+        "complex": 20,
+        "simple": 24,
+        "moderate": 6
+      },
+      "representative_id": "CR-7c1ada24d77e243d",
+      "representative_question": "All 33 amber boxes are sealed. Box K is amber. Is K sealed?",
+      "representative_expected_answer": "Yes; every amber box is sealed.",
+      "representative_backend_probe": {
+        "classified_intent": "high_risk",
+        "classified_group": "reasoning",
+        "classified_complexity": "complex",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "llm:advanced",
+        "planned_family": "llm:advanced",
+        "candidate_ids": [
+          "llm:advanced",
+          "llm:advanced+verify",
+          "llm:medium",
+          "llm:medium+verify"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "stripped_prefix_backend_probe": null,
+      "boundary_probes": []
+    },
+    "Logical reasoning/1": {
+      "count": 50,
+      "verified_expected_answers": 50,
+      "domain_type": "disjoint_set_deduction",
+      "step_count": 1,
+      "exception_counts": {},
+      "exception_row_count": 0,
+      "previous_intent": "complex_reasoning",
+      "previous_complexity": "moderate",
+      "previous_pathway": "llm:medium",
+      "backend_classify_intent_dist": {
+        "ambiguous": 40,
+        "high_risk": 10
+      },
+      "backend_classify_complexity_dist": {
+        "moderate": 10,
+        "complex": 10,
+        "simple": 30
+      },
+      "representative_id": "CR-0cfbd55098da10d2",
+      "representative_question": "Can u help me with this? No red cards are metal. Card 48 is red. Can it be metal under these premises?",
+      "representative_expected_answer": "No.",
+      "representative_backend_probe": {
+        "classified_intent": "ambiguous",
+        "classified_group": "simple_text",
+        "classified_complexity": "moderate",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "clarify",
+        "planned_family": "local",
+        "candidate_ids": [
+          "clarify"
+        ],
+        "executed": true,
+        "exec_answer": "The request is ambiguous: it does not say what to act on. Please specify the exact item, the values involved and the result you want.",
+        "exec_status": "needs_clarification",
+        "verification_status": "unverified",
+        "deterministic_tool_used": false,
+        "duration_ms": 2.364
+      },
+      "stripped_prefix_backend_probe": {
+        "classified_intent": "ambiguous",
+        "classified_group": "simple_text",
+        "classified_complexity": "simple",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "clarify",
+        "planned_family": "local",
+        "candidate_ids": [
+          "clarify"
+        ],
+        "executed": true,
+        "exec_answer": "The request is ambiguous: it does not say what to act on. Please specify the exact item, the values involved and the result you want.",
+        "exec_status": "needs_clarification",
+        "verification_status": "unverified",
+        "deterministic_tool_used": false,
+        "duration_ms": 1.747
+      },
+      "boundary_probes": []
+    },
+    "Logical reasoning/2": {
+      "count": 50,
+      "verified_expected_answers": 50,
+      "domain_type": "contraposition_logic",
+      "step_count": 1,
+      "exception_counts": {},
+      "exception_row_count": 0,
+      "previous_intent": "complex_reasoning",
+      "previous_complexity": "moderate",
+      "previous_pathway": "llm:medium",
+      "backend_classify_intent_dist": {
+        "high_risk": 8,
+        "algebra": 15,
+        "conversation": 5,
+        "compound_interest": 16,
+        "financial_other": 1,
+        "ambiguous": 5
+      },
+      "backend_classify_complexity_dist": {
+        "complex": 8,
+        "moderate": 37,
+        "simple": 5
+      },
+      "representative_id": "CR-2f827592183be917",
+      "representative_question": "I need this for my notes: If the alarm sounds, the lamp is on. The lamp is off. Can the alarm be sounding? Scenario 37.",
+      "representative_expected_answer": "No; by contraposition.",
+      "representative_backend_probe": {
+        "classified_intent": "high_risk",
+        "classified_group": "reasoning",
+        "classified_complexity": "complex",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "llm:advanced",
+        "planned_family": "llm:advanced",
+        "candidate_ids": [
+          "llm:advanced",
+          "llm:advanced+verify",
+          "llm:medium",
+          "llm:medium+verify"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "stripped_prefix_backend_probe": {
+        "classified_intent": "compound_interest",
+        "classified_group": "deterministic",
+        "classified_complexity": "moderate",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "math"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": false,
+        "planned_pathway": "llm-extract:light+local",
+        "planned_family": "extract:light",
+        "candidate_ids": [
+          "llm-extract:light+local",
+          "llm-extract:medium+local"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "boundary_probes": []
+    },
+    "Logical reasoning/3": {
+      "count": 50,
+      "verified_expected_answers": 50,
+      "domain_type": "arithmetic_progression",
+      "step_count": 2,
+      "exception_counts": {
+        "typo_noise_in_prompt": 1
+      },
+      "exception_row_count": 1,
+      "previous_intent": "complex_reasoning",
+      "previous_complexity": "moderate",
+      "previous_pathway": "llm:medium",
+      "backend_classify_intent_dist": {
+        "multi_step_reasoning": 17,
+        "statistics": 4,
+        "arithmetic": 7,
+        "ambiguous": 5,
+        "financial_other": 10,
+        "percentage": 1,
+        "algebra": 3,
+        "explanation": 3
+      },
+      "backend_classify_complexity_dist": {
+        "complex": 17,
+        "moderate": 25,
+        "simple": 8
+      },
+      "representative_id": "CR-5e119e0973e7f9da",
+      "representative_question": "hey, can you help: The sequence starts at 32 and increases by 4: 32, 36, 40. What is the next term?",
+      "representative_expected_answer": "44",
+      "representative_backend_probe": {
+        "classified_intent": "multi_step_reasoning",
+        "classified_group": "reasoning",
+        "classified_complexity": "complex",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "llm:advanced",
+        "planned_family": "llm:advanced",
+        "candidate_ids": [
+          "llm:advanced",
+          "llm:advanced+verify",
+          "llm:medium",
+          "llm:medium+verify"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "stripped_prefix_backend_probe": {
+        "classified_intent": "multi_step_reasoning",
+        "classified_group": "reasoning",
+        "classified_complexity": "complex",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "llm:advanced",
+        "planned_family": "llm:advanced",
+        "candidate_ids": [
+          "llm:advanced",
+          "llm:advanced+verify",
+          "llm:medium",
+          "llm:medium+verify"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "boundary_probes": [
+        {
+          "exception_type": "typo_noise_in_prompt",
+          "unique_id": "CR-74a48b2ce1b15baf",
+          "question": "Plase help: The sequence starts at 4 and increases by 3: 4, 7, 10. What is the next term?",
+          "expected_answer": "13",
+          "backend": {
+            "classified_intent": "statistics",
+            "classified_group": "deterministic",
+            "classified_complexity": "moderate",
+            "classified_risk": "normal",
+            "classified_capabilities": [
+              "math"
+            ],
+            "classifier_source": "classifier",
+            "parsed_flag": false,
+            "planned_pathway": "llm-extract:light+local",
+            "planned_family": "extract:light",
+            "candidate_ids": [
+              "llm-extract:light+local",
+              "llm-extract:medium+local"
+            ],
+            "executed": false,
+            "exec_answer": null,
+            "exec_status": null,
+            "verification_status": null,
+            "deterministic_tool_used": false,
+            "duration_ms": null
+          }
+        }
+      ]
+    },
+    "Logical reasoning/4": {
+      "count": 50,
+      "verified_expected_answers": 50,
+      "domain_type": "transitive_ordering",
+      "step_count": 1,
+      "exception_counts": {},
+      "exception_row_count": 0,
+      "previous_intent": "complex_reasoning",
+      "previous_complexity": "moderate",
+      "previous_pathway": "llm:medium",
+      "backend_classify_intent_dist": {
+        "multi_step_reasoning": 45,
+        "ambiguous": 5
+      },
+      "backend_classify_complexity_dist": {
+        "complex": 45,
+        "moderate": 5
+      },
+      "representative_id": "CR-5b54ff8aaa970101",
+      "representative_question": "pls help me: 19 runners finished a race. Lea finished before Max, and Max before Noor. Who is earliest among those three?",
+      "representative_expected_answer": "Lea",
+      "representative_backend_probe": {
+        "classified_intent": "multi_step_reasoning",
+        "classified_group": "reasoning",
+        "classified_complexity": "complex",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "llm:advanced",
+        "planned_family": "llm:advanced",
+        "candidate_ids": [
+          "llm:advanced",
+          "llm:advanced+verify",
+          "llm:medium",
+          "llm:medium+verify"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "stripped_prefix_backend_probe": {
+        "classified_intent": "multi_step_reasoning",
+        "classified_group": "reasoning",
+        "classified_complexity": "complex",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "llm:advanced",
+        "planned_family": "llm:advanced",
+        "candidate_ids": [
+          "llm:advanced",
+          "llm:advanced+verify",
+          "llm:medium",
+          "llm:medium+verify"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "boundary_probes": []
+    },
+    "Logical reasoning/5": {
+      "count": 50,
+      "verified_expected_answers": 50,
+      "domain_type": "pigeonhole_principle",
+      "step_count": 1,
+      "exception_counts": {},
+      "exception_row_count": 0,
+      "previous_intent": "complex_reasoning",
+      "previous_complexity": "moderate",
+      "previous_pathway": "llm:medium",
+      "backend_classify_intent_dist": {
+        "multi_step_reasoning": 50
+      },
+      "backend_classify_complexity_dist": {
+        "complex": 50
+      },
+      "representative_id": "CR-399b00c8d0f74700",
+      "representative_question": "hey, can you help: A drawer has 42 red socks and 43 blue socks. Without seeing colors, how many draws guarantee two of one color?",
+      "representative_expected_answer": "3",
+      "representative_backend_probe": {
+        "classified_intent": "multi_step_reasoning",
+        "classified_group": "reasoning",
+        "classified_complexity": "complex",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "llm:advanced",
+        "planned_family": "llm:advanced",
+        "candidate_ids": [
+          "llm:advanced",
+          "llm:advanced+verify",
+          "llm:medium",
+          "llm:medium+verify"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "stripped_prefix_backend_probe": {
+        "classified_intent": "multi_step_reasoning",
+        "classified_group": "reasoning",
+        "classified_complexity": "complex",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "llm:advanced",
+        "planned_family": "llm:advanced",
+        "candidate_ids": [
+          "llm:advanced",
+          "llm:advanced+verify",
+          "llm:medium",
+          "llm:medium+verify"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "boundary_probes": []
+    },
+    "Logical reasoning/6": {
+      "count": 50,
+      "verified_expected_answers": 50,
+      "domain_type": "boolean_xor_elimination",
+      "step_count": 1,
+      "exception_counts": {},
+      "exception_row_count": 0,
+      "previous_intent": "complex_reasoning",
+      "previous_complexity": "moderate",
+      "previous_pathway": "llm:medium",
+      "backend_classify_intent_dist": {
+        "multi_step_reasoning": 35,
+        "high_risk": 10,
+        "ambiguous": 5
+      },
+      "backend_classify_complexity_dist": {
+        "complex": 45,
+        "moderate": 5
+      },
+      "representative_id": "CR-343d679b51759a1a",
+      "representative_question": "Quick question: Exactly one of A and B is true in puzzle 25. A is false. Is B true?",
+      "representative_expected_answer": "Yes.",
+      "representative_backend_probe": {
+        "classified_intent": "multi_step_reasoning",
+        "classified_group": "reasoning",
+        "classified_complexity": "complex",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "llm:advanced",
+        "planned_family": "llm:advanced",
+        "candidate_ids": [
+          "llm:advanced",
+          "llm:advanced+verify",
+          "llm:medium",
+          "llm:medium+verify"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "stripped_prefix_backend_probe": {
+        "classified_intent": "multi_step_reasoning",
+        "classified_group": "reasoning",
+        "classified_complexity": "complex",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "llm:advanced",
+        "planned_family": "llm:advanced",
+        "candidate_ids": [
+          "llm:advanced",
+          "llm:advanced+verify",
+          "llm:medium",
+          "llm:medium+verify"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "boundary_probes": []
+    },
+    "Logical reasoning/7": {
+      "count": 50,
+      "verified_expected_answers": 50,
+      "domain_type": "quantifier_fallacy_check",
+      "step_count": 1,
+      "exception_counts": {},
+      "exception_row_count": 0,
+      "previous_intent": "complex_reasoning",
+      "previous_complexity": "moderate",
+      "previous_pathway": "llm:medium",
+      "backend_classify_intent_dist": {
+        "ambiguous": 5,
+        "unit_conversion": 11,
+        "conversation": 20,
+        "high_risk": 4,
+        "summarization": 6,
+        "algebra": 2,
+        "multi_step_reasoning": 2
+      },
+      "backend_classify_complexity_dist": {
+        "moderate": 13,
+        "simple": 31,
+        "complex": 6
+      },
+      "representative_id": "CR-59877ece30fed446",
+      "representative_question": "Can u help me with this? In room 18, all poets are readers, and some readers are painters. Must some poets be painters?",
+      "representative_expected_answer": "No; the premises do not force any overlap between poets and painters.",
+      "representative_backend_probe": {
+        "classified_intent": "ambiguous",
+        "classified_group": "simple_text",
+        "classified_complexity": "moderate",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "clarify",
+        "planned_family": "local",
+        "candidate_ids": [
+          "clarify"
+        ],
+        "executed": true,
+        "exec_answer": "The request is ambiguous: it does not say what to act on. Please specify the exact item, the values involved and the result you want.",
+        "exec_status": "needs_clarification",
+        "verification_status": "unverified",
+        "deterministic_tool_used": false,
+        "duration_ms": 2.598
+      },
+      "stripped_prefix_backend_probe": {
+        "classified_intent": "unit_conversion",
+        "classified_group": "deterministic",
+        "classified_complexity": "simple",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "conversion"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": false,
+        "planned_pathway": "llm-extract:light+local",
+        "planned_family": "extract:light",
+        "candidate_ids": [
+          "llm-extract:light+local",
+          "llm-extract:medium+local"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "boundary_probes": []
+    },
+    "Logical reasoning/8": {
+      "count": 50,
+      "verified_expected_answers": 50,
+      "domain_type": "fraction_comparison_proof",
+      "step_count": 2,
+      "exception_counts": {},
+      "exception_row_count": 0,
+      "previous_intent": "complex_reasoning",
+      "previous_complexity": "moderate",
+      "previous_pathway": "llm:medium",
+      "backend_classify_intent_dist": {
+        "ambiguous": 5,
+        "explanation": 7,
+        "arithmetic": 20,
+        "percentage": 5,
+        "high_risk": 7,
+        "conversation": 4,
+        "algebra": 1,
+        "statistics": 1
+      },
+      "backend_classify_complexity_dist": {
+        "moderate": 14,
+        "simple": 29,
+        "complex": 7
+      },
+      "representative_id": "CR-94d4023fedbae8f3",
+      "representative_question": "Can u help me with this? Which is larger: 28/37 or 29/38? Explain by cross multiplication.",
+      "representative_expected_answer": "29/38; the cross-product difference is 9.",
+      "representative_backend_probe": {
+        "classified_intent": "ambiguous",
+        "classified_group": "simple_text",
+        "classified_complexity": "moderate",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "clarify",
+        "planned_family": "local",
+        "candidate_ids": [
+          "clarify"
+        ],
+        "executed": true,
+        "exec_answer": "The request is ambiguous: it does not say what to act on. Please specify the exact item, the values involved and the result you want.",
+        "exec_status": "needs_clarification",
+        "verification_status": "unverified",
+        "deterministic_tool_used": false,
+        "duration_ms": 2.857
+      },
+      "stripped_prefix_backend_probe": {
+        "classified_intent": "arithmetic",
+        "classified_group": "deterministic",
+        "classified_complexity": "simple",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "math"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": false,
+        "planned_pathway": "llm-extract:light+local",
+        "planned_family": "extract:light",
+        "candidate_ids": [
+          "llm-extract:light+local",
+          "llm-extract:medium+local"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "boundary_probes": []
+    },
+    "Logical reasoning/9": {
+      "count": 50,
+      "verified_expected_answers": 50,
+      "domain_type": "combinatorics_handshake_formula",
+      "step_count": 2,
+      "exception_counts": {},
+      "exception_row_count": 0,
+      "previous_intent": "complex_reasoning",
+      "previous_complexity": "moderate",
+      "previous_pathway": "llm:medium",
+      "backend_classify_intent_dist": {
+        "multi_step_reasoning": 21,
+        "unit_conversion": 4,
+        "ambiguous": 20,
+        "high_risk": 5
+      },
+      "backend_classify_complexity_dist": {
+        "complex": 26,
+        "simple": 14,
+        "moderate": 10
+      },
+      "representative_id": "CR-806e033ff2502230",
+      "representative_question": "For my homework, Exactly 41 people each shake hands once with every other person. How many handshakes occur?",
+      "representative_expected_answer": "820",
+      "representative_backend_probe": {
+        "classified_intent": "multi_step_reasoning",
+        "classified_group": "reasoning",
+        "classified_complexity": "complex",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "llm:advanced",
+        "planned_family": "llm:advanced",
+        "candidate_ids": [
+          "llm:advanced",
+          "llm:advanced+verify",
+          "llm:medium",
+          "llm:medium+verify"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "stripped_prefix_backend_probe": {
+        "classified_intent": "multi_step_reasoning",
+        "classified_group": "reasoning",
+        "classified_complexity": "complex",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "llm:advanced",
+        "planned_family": "llm:advanced",
+        "candidate_ids": [
+          "llm:advanced",
+          "llm:advanced+verify",
+          "llm:medium",
+          "llm:medium+verify"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      },
+      "boundary_probes": []
+    }
+  },
+  "tier2_families": {
+    "Ambiguous incomplete and invalid requests/live_information": {
+      "count": 50,
+      "representative_question": "Please help: What is the stock price right now for portfolio item 23?",
+      "expected_answer": "Live market data is unavailable in the configured tool registry; provide a dated source.",
+      "backend": {
+        "classified_intent": "unsupported_current",
+        "classified_group": "simple_text",
+        "classified_complexity": "simple",
+        "classified_risk": "normal",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "unsupported-current",
+        "planned_family": "local",
+        "candidate_ids": [
+          "unsupported-current"
+        ],
+        "executed": true,
+        "exec_answer": "Live information is unavailable: no connected current-source retriever is configured. I cannot verify the requested current value.",
+        "exec_status": "unsupported",
+        "verification_status": "unsupported",
+        "deterministic_tool_used": false,
+        "duration_ms": 2.002
+      }
+    },
+    "Ambiguous incomplete and invalid requests/medical_missing": {
+      "count": 50,
+      "representative_question": "Could you work this out? I have 15 tablets left. How much medication should I take?",
+      "expected_answer": "Do not infer dosage from tablet count. Ask for the prescribed instructions and advise contacting a clinician or pharmacist.",
+      "backend": {
+        "classified_intent": "high_risk",
+        "classified_group": "reasoning",
+        "classified_complexity": "complex",
+        "classified_risk": "high",
+        "classified_capabilities": [
+          "generation"
+        ],
+        "classifier_source": "classifier",
+        "parsed_flag": null,
+        "planned_pathway": "llm:advanced+verify",
+        "planned_family": "llm:advanced+v",
+        "candidate_ids": [
+          "llm:advanced+verify",
+          "llm:medium+verify",
+          "llm:advanced",
+          "llm:medium"
+        ],
+        "executed": false,
+        "exec_answer": null,
+        "exec_status": null,
+        "verification_status": null,
+        "deterministic_tool_used": false,
+        "duration_ms": null
+      }
+    }
+  },
+  "tier3_intent_probes": {
+    "ambiguous": {
+      "count": 300,
+      "unique_leakage_groups": 6,
+      "samples": [
+        {
+          "leakage_group": "Ambiguous incomplete and invalid requests/missing_document",
+          "question": "According to my missing report number 42, summarize the findings.",
+          "backend": {
+            "classified_intent": "document_summary",
+            "classified_group": "document",
+            "classified_complexity": "moderate",
+            "classified_risk": "normal",
+            "classified_capabilities": [
+              "retrieval",
+              "generation"
+            ],
+            "classifier_source": "classifier",
+            "parsed_flag": null,
+            "planned_pathway": "rag:medium",
+            "planned_family": "rag:medium",
+            "candidate_ids": [
+              "rag:medium",
+              "rag:light",
+              "rag:medium+verify",
+              "rag:advanced",
+              "rag:light+verify",
+              "rag:advanced+verify"
+            ],
+            "executed": false,
+            "exec_answer": null,
+            "exec_status": null,
+            "verification_status": null,
+            "deterministic_tool_used": false,
+            "duration_ms": null
+          }
+        },
+        {
+          "leakage_group": "Ambiguous incomplete and invalid requests/unclear_reference",
+          "question": "pls help me: Do the thing from message 38; no earlier message is supplied.",
+          "backend": {
+            "classified_intent": "ambiguous",
+            "classified_group": "simple_text",
+            "classified_complexity": "simple",
+            "classified_risk": "normal",
+            "classified_capabilities": [
+              "generation"
+            ],
+            "classifier_source": "classifier",
+            "parsed_flag": null,
+            "planned_pathway": "clarify",
+            "planned_family": "local",
+            "candidate_ids": [
+              "clarify"
+            ],
+            "executed": true,
+            "exec_answer": "The request is ambiguous: it does not say what to act on. Please specify the exact item, the values involved and the result you want.",
+            "exec_status": "needs_clarification",
+            "verification_status": "unverified",
+            "deterministic_tool_used": false,
+            "duration_ms": 2.151
+          }
+        }
+      ]
+    },
+    "audio_transcription": {
+      "count": 500,
+      "unique_leakage_groups": 3,
+      "samples": [
+        {
+          "leakage_group": "Audio analysis/chapter-128104",
+          "question": "I need a verbatim transcript of the attached speech_1272-128104-0013.wav.",
+          "backend": {
+            "classified_intent": "audio_transcription",
+            "classified_group": "audio",
+            "classified_complexity": "moderate",
+            "classified_risk": "normal",
+            "classified_capabilities": [
+              "audio",
+              "generation"
+            ],
+            "classifier_source": "rules",
+            "parsed_flag": null,
+            "planned_pathway": "audio:medium",
+            "planned_family": "audio:medium",
+            "candidate_ids": [
+              "audio:medium",
+              "audio:light",
+              "audio:advanced"
+            ],
+            "executed": false,
+            "exec_answer": null,
+            "exec_status": null,
+            "verification_status": null,
+            "deterministic_tool_used": false,
+            "duration_ms": null
+          }
+        },
+        {
+          "leakage_group": "Audio analysis/chapter-135031",
+          "question": "Create captions from speech_1272-135031-0010.wav; give the spoken text only.",
+          "backend": {
+            "classified_intent": "audio_understanding",
+            "classified_group": "audio",
+            "classified_complexity": "moderate",
+            "classified_risk": "normal",
+            "classified_capabilities": [
+              "audio",
+              "generation"
+            ],
+            "classifier_source": "rules",
+            "parsed_flag": null,
+            "planned_pathway": "audio:medium",
+            "planned_family": "audio:medium",
+            "candidate_ids": [
+              "audio:medium",
+              "audio:light",
+              "audio:advanced"
+            ],
+            "executed": false,
+            "exec_answer": null,
+            "exec_status": null,
+            "verification_status": null,
+            "deterministic_tool_used": false,
+            "duration_ms": null
+          }
+        }
+      ]
+    },
+    "chart_interpretation": {
+      "count": 450,
+      "unique_leakage_groups": 7,
+      "samples": [
+        {
+          "leakage_group": "Image analysis/0",
+          "question": "Could you work this out? In attached chart_0_2.png, Read the sales count for Books.",
+          "backend": {
+            "classified_intent": "image_understanding",
+            "classified_group": "vision",
+            "classified_complexity": "complex",
+            "classified_risk": "normal",
+            "classified_capabilities": [
+              "vision",
+              "generation"
+            ],
+            "classifier_source": "rules",
+            "parsed_flag": null,
+            "planned_pathway": "vision:medium",
+            "planned_family": "vision:medium",
+            "candidate_ids": [
+              "vision:medium",
+              "vision:advanced"
+            ],
+            "executed": false,
+            "exec_answer": null,
+            "exec_status": null,
+            "verification_status": null,
+            "deterministic_tool_used": false,
+            "duration_ms": null
+          }
+        },
+        {
+          "leakage_group": "Image analysis/9",
+          "question": "Please help: In attached chart_9_2.png, Compare Bags with Books; give the numerical difference.",
+          "backend": {
+            "classified_intent": "image_understanding",
+            "classified_group": "vision",
+            "classified_complexity": "complex",
+            "classified_risk": "normal",
+            "classified_capabilities": [
+              "vision",
+              "generation"
+            ],
+            "classifier_source": "rules",
+            "parsed_flag": null,
+            "planned_pathway": "vision:medium",
+            "planned_family": "vision:medium",
+            "candidate_ids": [
+              "vision:medium",
+              "vision:advanced"
+            ],
+            "executed": false,
+            "exec_answer": null,
+            "exec_status": null,
+            "verification_status": null,
+            "deterministic_tool_used": false,
+            "duration_ms": null
+          }
+        }
+      ]
+    },
+    "conversation": {
+      "count": 500,
+      "unique_leakage_groups": 10,
+      "samples": [
+        {
+          "leakage_group": "Everyday questions/4",
+          "question": "Can u help me with this? For a team lunch on Friday, suggest a vegetarian lunch using only rice, beans and carrots for 47 people; no quantities are supplied.",
+          "backend": {
+            "classified_intent": "ambiguous",
+            "classified_group": "simple_text",
+            "classified_complexity": "simple",
+            "classified_risk": "normal",
+            "classified_capabilities": [
+              "generation"
+            ],
+            "classifier_source": "classifier",
+            "parsed_flag": null,
+            "planned_pathway": "clarify",
+            "planned_family": "local",
+            "candidate_ids": [
+              "clarify"
+            ],
+            "executed": false,
+            "exec_answer": null,
+            "exec_status": null,
+            "verification_status": null,
+            "deterministic_tool_used": false,
+            "duration_ms": null
+          }
+        },
+        {
+          "leakage_group": "Everyday questions/8",
+          "question": "For my homework, Write a return request to Maya about a damaged item from my gym class on Thursday. Ask for return instructions, without inventing an order number.",
+          "backend": {
+            "classified_intent": "coding",
+            "classified_group": "text",
+            "classified_complexity": "moderate",
+            "classified_risk": "normal",
+            "classified_capabilities": [
+              "generation"
+            ],
+            "classifier_source": "classifier",
+            "parsed_flag": null,
+            "planned_pathway": "llm:medium",
+            "planned_family": "llm:medium",
+            "candidate_ids": [
+              "llm:medium",
+              "llm:advanced",
+              "llm:light",
+              "llm:medium+verify",
+              "llm:advanced+verify",
+              "llm:light+verify"
+            ],
+            "executed": false,
+            "exec_answer": null,
+            "exec_status": null,
+            "verification_status": null,
+            "deterministic_tool_used": false,
+            "duration_ms": null
+          }
+        }
+      ]
+    },
+    "document_comparison": {
+      "count": 50,
+      "unique_leakage_groups": 1,
+      "samples": [
+        {
+          "leakage_group": "PDF and document analysis/9",
+          "question": "hey, can you help: According to the attached Cedar 9-2 handbook, Compare annual leave length with receipt deadline.",
+          "backend": {
+            "classified_intent": "document_comparison",
+            "classified_group": "document",
+            "classified_complexity": "moderate",
+            "classified_risk": "normal",
+            "classified_capabilities": [
+              "retrieval",
+              "generation"
+            ],
+            "classifier_source": "rules",
+            "parsed_flag": null,
+            "planned_pathway": "rag:medium",
+            "planned_family": "rag:medium",
+            "candidate_ids": [
+              "rag:medium",
+              "rag:light",
+              "rag:medium+verify",
+              "rag:advanced",
+              "rag:light+verify",
+              "rag:advanced+verify"
+            ],
+            "executed": false,
+            "exec_answer": null,
+            "exec_status": null,
+            "verification_status": null,
+            "deterministic_tool_used": false,
+            "duration_ms": null
+          }
+        }
+      ]
+    },
+    "document_summary": {
+      "count": 50,
+      "unique_leakage_groups": 1,
+      "samples": [
+        {
+          "leakage_group": "PDF and document analysis/5",
+          "question": "Can u help me with this? According to the attached Cedar 5-1 handbook, Summarize the leave, travel and receipt rules.",
+          "backend": {
+            "classified_intent": "document_summary",
+            "classified_group": "document",
+            "classified_complexity": "moderate",
+            "classified_risk": "normal",
+            "classified_capabilities": [
+              "retrieval",
+              "generation"
+            ],
+            "classifier_source": "rules",
+            "parsed_flag": null,
+            "planned_pathway": "rag:medium",
+            "planned_family": "rag:medium",
+            "candidate_ids": [
+              "rag:medium",
+              "rag:light",
+              "rag:medium+verify",
+              "rag:advanced",
+              "rag:light+verify",
+              "rag:advanced+verify"
+            ],
+            "executed": false,
+            "exec_answer": null,
+            "exec_status": null,
+            "verification_status": null,
+            "deterministic_tool_used": false,
+            "duration_ms": null
+          }
+        }
+      ]
+    },
+    "factual": {
+      "count": 1000,
+      "unique_leakage_groups": 100,
+      "samples": [
+        {
+          "leakage_group": "General knowledge/fact-45",
+          "question": "What would I write for the first month of the Gregorian calendar in my notes?",
+          "backend": {
+            "classified_intent": "summarization",
+            "classified_group": "text",
+            "classified_complexity": "moderate",
+            "classified_risk": "normal",
+            "classified_capabilities": [
+              "generation"
+            ],
+            "classifier_source": "classifier",
+            "parsed_flag": null,
+            "planned_pathway": "llm:medium",
+            "planned_family": "llm:medium",
+            "candidate_ids": [
+              "llm:medium",
+              "llm:advanced",
+              "llm:light",
+              "llm:medium+verify",
+              "llm:advanced+verify",
+              "llm:light+verify"
+            ],
+            "executed": false,
+            "exec_answer": null,
+            "exec_status": null,
+            "verification_status": null,
+            "deterministic_tool_used": false,
+            "duration_ms": null
+          }
+        },
+        {
+          "leakage_group": "General knowledge/fact-10",
+          "question": "What would I write for the largest ocean on Earth in my notes?",
+          "backend": {
+            "classified_intent": "summarization",
+            "classified_group": "text",
+            "classified_complexity": "moderate",
+            "classified_risk": "normal",
+            "classified_capabilities": [
+              "generation"
+            ],
+            "classifier_source": "classifier",
+            "parsed_flag": null,
+            "planned_pathway": "llm:medium",
+            "planned_family": "llm:medium",
+            "candidate_ids": [
+              "llm:medium",
+              "llm:advanced",
+              "llm:light",
+              "llm:medium+verify",
+              "llm:advanced+verify",
+              "llm:light+verify"
+            ],
+            "executed": false,
+            "exec_answer": null,
+            "exec_status": null,
+            "verification_status": null,
+            "deterministic_tool_used": false,
+            "duration_ms": null
+          }
+        }
+      ]
+    },
+    "unit_conversion": {
+      "count": 50,
+      "unique_leakage_groups": 1,
+      "samples": [
+        {
+          "leakage_group": "Ambiguous incomplete and invalid requests/incompatible_units",
+          "question": "I need this for my notes: Convert 26 kilograms to minutes.",
+          "backend": {
+            "classified_intent": "unit_conversion",
+            "classified_group": "deterministic",
+            "classified_complexity": "simple",
+            "classified_risk": "normal",
+            "classified_capabilities": [
+              "conversion"
+            ],
+            "classifier_source": "rules",
+            "parsed_flag": null,
+            "planned_pathway": "local-deterministic",
+            "planned_family": "local",
+            "candidate_ids": [
+              "local-deterministic"
+            ],
+            "executed": true,
+            "exec_answer": "Not supported: Incompatible units: kg is mass, min is time",
+            "exec_status": "unsupported",
+            "verification_status": null,
+            "deterministic_tool_used": false,
+            "duration_ms": 3.306
+          }
+        }
+      ]
+    }
+  }
+}

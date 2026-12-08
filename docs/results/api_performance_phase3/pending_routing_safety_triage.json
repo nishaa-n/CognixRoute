@@ -1,0 +1,31 @@
+{
+  "pending_examined": 4050,
+  "by_split": {
+    "training": {
+      "total": 2110,
+      "answers_independently_verified": 500,
+      "answer_mismatches": 0,
+      "remaining_answer_review": 1610,
+      "route_human_review_required": 2110
+    },
+    "validation": {
+      "total": 1090,
+      "answers_independently_verified": 350,
+      "answer_mismatches": 0,
+      "remaining_answer_review": 740,
+      "route_human_review_required": 1090
+    },
+    "testing": {
+      "total": 850,
+      "answers_independently_verified": 200,
+      "answer_mismatches": 0,
+      "remaining_answer_review": 650,
+      "route_human_review_required": 850
+    }
+  },
+  "automatic_approvals": 0,
+  "fully_approved_labels": 0,
+  "pending_full_label_review": 4050,
+  "source_csv_modified": false,
+  "policy": "Answers verified deterministically are logged separately; routing, safety, open-ended quality, and attachment perception labels remain human_review_required without automatic approval."
+}

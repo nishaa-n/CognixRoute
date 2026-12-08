@@ -1,0 +1,164 @@
+{
+  "examples": 7500,
+  "category_counts": {
+    "Basic arithmetic": 500,
+    "Advanced mathematics": 500,
+    "Unit conversions": 500,
+    "Financial calculations": 500,
+    "Everyday questions": 500,
+    "General knowledge": 500,
+    "Science and technology": 500,
+    "Logical reasoning": 500,
+    "Programming": 500,
+    "Complex multi-step reasoning": 500,
+    "PDF and document analysis": 500,
+    "CSV and structured data analysis": 500,
+    "Image analysis": 500,
+    "Audio analysis": 500,
+    "Ambiguous incomplete and invalid requests": 500
+  },
+  "split_counts": {
+    "testing": 1550,
+    "validation": 1740,
+    "training": 4210
+  },
+  "split_by_category": {
+    "Advanced mathematics": {
+      "training": 300,
+      "testing": 150,
+      "validation": 50
+    },
+    "Ambiguous incomplete and invalid requests": {
+      "training": 250,
+      "testing": 150,
+      "validation": 100
+    },
+    "Audio analysis": {
+      "training": 150,
+      "validation": 180,
+      "testing": 170
+    },
+    "Basic arithmetic": {
+      "testing": 150,
+      "validation": 200,
+      "training": 150
+    },
+    "CSV and structured data analysis": {
+      "validation": 150,
+      "testing": 50,
+      "training": 300
+    },
+    "Complex multi-step reasoning": {
+      "validation": 200,
+      "training": 200,
+      "testing": 100
+    },
+    "Everyday questions": {
+      "testing": 50,
+      "training": 300,
+      "validation": 150
+    },
+    "Financial calculations": {
+      "testing": 50,
+      "training": 450
+    },
+    "General knowledge": {
+      "validation": 140,
+      "training": 260,
+      "testing": 100
+    },
+    "Image analysis": {
+      "training": 350,
+      "testing": 50,
+      "validation": 100
+    },
+    "Logical reasoning": {
+      "testing": 100,
+      "validation": 150,
+      "training": 250
+    },
+    "PDF and document analysis": {
+      "training": 300,
+      "validation": 100,
+      "testing": 100
+    },
+    "Programming": {
+      "training": 450,
+      "testing": 50
+    },
+    "Science and technology": {
+      "training": 250,
+      "testing": 130,
+      "validation": 120
+    },
+    "Unit conversions": {
+      "training": 250,
+      "validation": 100,
+      "testing": 150
+    }
+  },
+  "duplicates": 0,
+  "conflicting_identical_questions": 0,
+  "cross_split_leakage_groups": 0,
+  "cross_split_attachment_reuse": 0,
+  "checks": {
+    "independent_numeric_checks": 1950,
+    "symbolic_checks": 500
+  },
+  "assets": {
+    "pdf": 50,
+    "csv": 50,
+    "image": 50,
+    "audio": 50
+  },
+  "requires_human_validation": 4050,
+  "validation_claim": "Deterministic source data and typed answers checked; no production inference, ASR/OCR accuracy, model availability or benchmark performance has been measured.",
+  "training_run": null,
+  "evaluation_metrics": null,
+  "limitations": [
+    "Procedurally authored synthetic data; not 7500 independent real user queries.",
+    "Task-family and chapter grouping prevents known paraphrase/template families crossing splits; semantic leakage audit still requires human review.",
+    "General-knowledge/science/drafts/safety/vision/audio/routing labels require human review.",
+    "LibriSpeech is read audiobook speech, not everyday conversational audio. The small subset has limited speaker/chapter diversity; inspect split coverage before training.",
+    "Some desired tasks may require parsers or modalities not available in every configured provider; expected routes are supervised targets, not successful execution evidence.",
+    "Knowledge-base contains training references only. Never ingest validation/testing CSV answers or raw source transcripts into a shared retrieval index.",
+    "No guaranteed model accuracy or routing performance; final-test results must be measured once after review."
+  ],
+  "asset_integrity": {
+    "pdf_pages_rendered": 50,
+    "pdf_text_spans_within_page": true,
+    "png_files_opened": 50,
+    "csv_files_roundtrip_checked": 50,
+    "nonempty_real_speech_wavs_checked": 50,
+    "audio_total_seconds": 345.89493749999997,
+    "audio_source_speakers": 1,
+    "audio_source_chapters": 3
+  },
+  "normalized_grounded_template_cross_split_collisions": 0,
+  "training_only_knowledge_base": true,
+  "offline_workflow_smoke": {
+    "completed": true,
+    "targets": [
+      "intent_category",
+      "complexity_level",
+      "risk_level",
+      "expected_execution_pathway",
+      "preferred_model_or_tool",
+      "required_capabilities"
+    ],
+    "independent_test_scored": false,
+    "production_modified": false,
+    "provider_calls": 0,
+    "runtime_prediction_parity_cases": 100,
+    "runtime_prediction_parity_passed": true
+  },
+  "deterministically_validated_examples": 3450,
+  "pending_human_review_examples": 4050,
+  "production_files_modified": [],
+  "model_performance_claims": null,
+  "validation_notes": [
+    "Exact duplicate checks retain signs/operators.",
+    "Normalized template audit includes speech source chapters as grounding context; shared generic ASR instructions are not treated as duplicated speech content.",
+    "No unknown or unreviewed answer is presented as a measured provider response."
+  ]
+}

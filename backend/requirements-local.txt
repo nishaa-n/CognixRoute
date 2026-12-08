@@ -1,0 +1,4 @@
+# Optional local speech runtime; Ollama is a separate local service.
+faster-whisper==1.2.1
+# local_audio.py decodes with the current PyAV API before passing numpy audio to Whisper.
+av>=19,<20

@@ -1,0 +1,43 @@
+{
+  "providers": {
+    "gemini": {
+      "recorded_cases": 0,
+      "actual_attempts": 0,
+      "accuracy": null,
+      "mean_latency_ms": null,
+      "failure_rate": null,
+      "timeout_rate": null,
+      "verification_success_rate": null,
+      "tokens": null,
+      "estimated_cost_usd": null
+    },
+    "groq": {
+      "recorded_cases": 0,
+      "actual_attempts": 0,
+      "accuracy": null,
+      "mean_latency_ms": null,
+      "failure_rate": null,
+      "timeout_rate": null,
+      "verification_success_rate": null,
+      "tokens": null,
+      "estimated_cost_usd": null
+    },
+    "openrouter": {
+      "recorded_cases": 1,
+      "actual_attempts": 1,
+      "accuracy": 0.0,
+      "mean_latency_ms": 1503.692,
+      "failure_rate": 1.0,
+      "timeout_rate": 0.0,
+      "verification_success_rate": 0.0,
+      "tokens": null,
+      "estimated_cost_usd": null
+    }
+  },
+  "same_inputs": true,
+  "max_attempts_per_provider": 6,
+  "hidden_retries": 0,
+  "source": "real provider HTTP responses/errors only",
+  "quota_remaining": "Unknown unless returned by provider; collector caps are additional safety limits",
+  "production_activated": false
+}

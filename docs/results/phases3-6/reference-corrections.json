@@ -1,0 +1,32 @@
+{
+  "changes": [
+    {
+      "case": "p-pdf",
+      "before": [
+        "15,000",
+        "15000"
+      ],
+      "after": [
+        "18,500",
+        "18500"
+      ],
+      "reason": "Independent PDF extraction confirms certification reimbursement \u20b918,500 on page2. TXT fixture has a different limit.",
+      "pdf_sha256": "1d299c3cd229b3ea1a55ec7054e5411dc0dab8ec4cc6376108ff53d67c743f18"
+    },
+    {
+      "case": "p-reason",
+      "reason": "Accept semantically equivalent narrowing-search-space language in the explicit rubric; not a model performance gain."
+    },
+    {
+      "case": "p-text",
+      "reason": "Question requests a count, so numeric4 is correct with or without the optional word label. Initial baseline3 remains incorrect."
+    }
+  ],
+  "grading_fixes": [
+    "Prefer final claims over operands in intermediate CI equations",
+    "Parse bullet-prefixed final answers",
+    "Select requested population/sample variance instead of the last summary field",
+    "Accept a standalone final quantity after a formula without treating formula operands as the answer."
+  ],
+  "retained": "smoke30.json is the original unmodified raw evaluation"
+}

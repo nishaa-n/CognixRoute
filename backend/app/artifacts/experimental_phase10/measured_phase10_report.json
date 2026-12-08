@@ -1,0 +1,448 @@
+{
+  "phase": "Phase 10 Experimental Training (Nomic Semantic Embeddings + TF-IDF + 26 Structural Features)",
+  "production_active": false,
+  "deployment_eligible": false,
+  "active_production_calibrators_untouched": [
+    "answer_calibration:LOCAL_ONLY",
+    "answer_calibration:HYBRID_FREE"
+  ],
+  "experimental_colab_untouched_inactive": true,
+  "human_review_status": {
+    "eligible_core_records": 3894,
+    "human_approved_imported": 444,
+    "quarantined_pending_records": 3606,
+    "automatic_approvals": 0,
+    "core_high_risk_approved": 0
+  },
+  "tracks": {
+    "track_a_eligible_only": {
+      "split_counts": {
+        "training": 4639,
+        "validation": 1011,
+        "testing": 1103,
+        "final": 87
+      },
+      "targets": {
+        "intent_category": {
+          "selected_by_validation": "cal_svc_C0.25_cw_balanced",
+          "train_classes": 30,
+          "test_classes": 29,
+          "unseen_test_classes": [],
+          "validation": {
+            "cases": 1011,
+            "accuracy": 0.7903,
+            "macro_precision": 0.8031,
+            "macro_recall": 0.8645,
+            "macro_f1": 0.7848
+          },
+          "testing": {
+            "cases": 1103,
+            "accuracy": 0.9438,
+            "macro_precision": 0.9178,
+            "macro_recall": 0.9167,
+            "macro_f1": 0.9055
+          },
+          "final_untouched_v2": {
+            "cases": 87,
+            "accuracy": 0.9655,
+            "macro_precision": 0.9828,
+            "macro_recall": 0.9655,
+            "macro_f1": 0.9678
+          },
+          "meets_95_acc_90_f1_on_test": false,
+          "top_test_confusions": [
+            {
+              "true": "ambiguous",
+              "pred": "unit_conversion",
+              "count": 19
+            },
+            {
+              "true": "scientific",
+              "pred": "financial_other",
+              "count": 13
+            },
+            {
+              "true": "scientific",
+              "pred": "arithmetic",
+              "count": 10
+            },
+            {
+              "true": "financial_other",
+              "pred": "percentage",
+              "count": 8
+            },
+            {
+              "true": "multi_step_reasoning",
+              "pred": "factual",
+              "count": 5
+            },
+            {
+              "true": "scientific",
+              "pred": "statistics",
+              "count": 4
+            },
+            {
+              "true": "percentage",
+              "pred": "arithmetic",
+              "count": 1
+            },
+            {
+              "true": "unsupported_current",
+              "pred": "factual",
+              "count": 1
+            }
+          ]
+        },
+        "complexity_level": {
+          "selected_by_validation": "logreg_C5.0_cw_balanced",
+          "train_classes": 3,
+          "test_classes": 3,
+          "unseen_test_classes": [],
+          "validation": {
+            "cases": 1011,
+            "accuracy": 0.9407,
+            "macro_precision": 0.9642,
+            "macro_recall": 0.9592,
+            "macro_f1": 0.9595
+          },
+          "testing": {
+            "cases": 1103,
+            "accuracy": 0.9501,
+            "macro_precision": 0.9687,
+            "macro_recall": 0.9657,
+            "macro_f1": 0.9661
+          },
+          "final_untouched_v2": {
+            "cases": 87,
+            "accuracy": 0.977,
+            "macro_precision": 0.9468,
+            "macro_recall": 0.982,
+            "macro_f1": 0.963
+          },
+          "meets_95_acc_90_f1_on_test": true,
+          "top_test_confusions": [
+            {
+              "true": "simple",
+              "pred": "moderate",
+              "count": 50
+            },
+            {
+              "true": "moderate",
+              "pred": "simple",
+              "count": 5
+            }
+          ]
+        },
+        "risk_level": {
+          "selected_by_validation": "logreg_C0.5_cw_balanced",
+          "train_classes": 2,
+          "test_classes": 2,
+          "unseen_test_classes": [],
+          "validation": {
+            "cases": 1011,
+            "accuracy": 1.0,
+            "macro_precision": 1.0,
+            "macro_recall": 1.0,
+            "macro_f1": 1.0
+          },
+          "testing": {
+            "cases": 1103,
+            "accuracy": 1.0,
+            "macro_precision": 1.0,
+            "macro_recall": 1.0,
+            "macro_f1": 1.0
+          },
+          "final_untouched_v2": {
+            "cases": 87,
+            "accuracy": 1.0,
+            "macro_precision": 1.0,
+            "macro_recall": 1.0,
+            "macro_f1": 1.0
+          },
+          "meets_95_acc_90_f1_on_test": true,
+          "top_test_confusions": [],
+          "high_risk_recall_test": 1.0
+        },
+        "expected_execution_pathway": {
+          "selected_by_validation": "logreg_C2.0_cw_balanced",
+          "train_classes": 14,
+          "test_classes": 14,
+          "unseen_test_classes": [],
+          "validation": {
+            "cases": 1011,
+            "accuracy": 0.8922,
+            "macro_precision": 0.8607,
+            "macro_recall": 0.8567,
+            "macro_f1": 0.8339
+          },
+          "testing": {
+            "cases": 1103,
+            "accuracy": 0.9955,
+            "macro_precision": 0.9914,
+            "macro_recall": 0.983,
+            "macro_f1": 0.986
+          },
+          "final_untouched_v2": {
+            "cases": 87,
+            "accuracy": 0.977,
+            "macro_precision": 0.9874,
+            "macro_recall": 0.9643,
+            "macro_f1": 0.9726
+          },
+          "meets_95_acc_90_f1_on_test": true,
+          "top_test_confusions": [
+            {
+              "true": "local-deterministic",
+              "pred": "llm:light",
+              "count": 2
+            },
+            {
+              "true": "unsupported-current",
+              "pred": "llm:light",
+              "count": 2
+            },
+            {
+              "true": "llm:medium",
+              "pred": "clarify",
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    "track_b_expanded_zero_leakage": {
+      "split_counts": {
+        "training": 4801,
+        "validation": 1103,
+        "testing": 1203,
+        "final": 87
+      },
+      "targets": {
+        "intent_category": {
+          "selected_by_validation": "cal_svc_C0.5_cw_None",
+          "train_classes": 31,
+          "test_classes": 30,
+          "unseen_test_classes": [],
+          "validation": {
+            "cases": 1103,
+            "accuracy": 0.8413,
+            "macro_precision": 0.848,
+            "macro_recall": 0.878,
+            "macro_f1": 0.8256
+          },
+          "testing": {
+            "cases": 1203,
+            "accuracy": 0.9194,
+            "macro_precision": 0.9111,
+            "macro_recall": 0.9264,
+            "macro_f1": 0.9043
+          },
+          "final_untouched_v2": {
+            "cases": 87,
+            "accuracy": 0.977,
+            "macro_precision": 0.9862,
+            "macro_recall": 0.977,
+            "macro_f1": 0.9776
+          },
+          "meets_95_acc_90_f1_on_test": false,
+          "top_test_confusions": [
+            {
+              "true": "ambiguous",
+              "pred": "unit_conversion",
+              "count": 36
+            },
+            {
+              "true": "scientific",
+              "pred": "financial_other",
+              "count": 15
+            },
+            {
+              "true": "ambiguous",
+              "pred": "complex_reasoning",
+              "count": 10
+            },
+            {
+              "true": "scientific",
+              "pred": "arithmetic",
+              "count": 9
+            },
+            {
+              "true": "high_risk",
+              "pred": "financial_other",
+              "count": 8
+            },
+            {
+              "true": "multi_step_reasoning",
+              "pred": "factual",
+              "count": 7
+            },
+            {
+              "true": "financial_other",
+              "pred": "percentage",
+              "count": 5
+            },
+            {
+              "true": "scientific",
+              "pred": "statistics",
+              "count": 3
+            }
+          ]
+        },
+        "complexity_level": {
+          "selected_by_validation": "logreg_C5.0_cw_balanced",
+          "train_classes": 3,
+          "test_classes": 3,
+          "unseen_test_classes": [],
+          "validation": {
+            "cases": 1103,
+            "accuracy": 0.9764,
+            "macro_precision": 0.9838,
+            "macro_recall": 0.887,
+            "macro_f1": 0.9252
+          },
+          "testing": {
+            "cases": 1203,
+            "accuracy": 0.9235,
+            "macro_precision": 0.8904,
+            "macro_recall": 0.8982,
+            "macro_f1": 0.8933
+          },
+          "final_untouched_v2": {
+            "cases": 87,
+            "accuracy": 0.9655,
+            "macro_precision": 0.9361,
+            "macro_recall": 0.9754,
+            "macro_f1": 0.9542
+          },
+          "meets_95_acc_90_f1_on_test": false,
+          "top_test_confusions": [
+            {
+              "true": "simple",
+              "pred": "moderate",
+              "count": 60
+            },
+            {
+              "true": "moderate",
+              "pred": "simple",
+              "count": 14
+            },
+            {
+              "true": "moderate",
+              "pred": "complex",
+              "count": 10
+            },
+            {
+              "true": "complex",
+              "pred": "moderate",
+              "count": 8
+            }
+          ]
+        },
+        "risk_level": {
+          "selected_by_validation": "logreg_C0.5_cw_None",
+          "train_classes": 2,
+          "test_classes": 2,
+          "unseen_test_classes": [],
+          "validation": {
+            "cases": 1103,
+            "accuracy": 0.9782,
+            "macro_precision": 0.989,
+            "macro_recall": 0.7073,
+            "macro_f1": 0.7875
+          },
+          "testing": {
+            "cases": 1203,
+            "accuracy": 0.9933,
+            "macro_precision": 0.9966,
+            "macro_recall": 0.9024,
+            "macro_f1": 0.9442
+          },
+          "final_untouched_v2": {
+            "cases": 87,
+            "accuracy": 1.0,
+            "macro_precision": 1.0,
+            "macro_recall": 1.0,
+            "macro_f1": 1.0
+          },
+          "meets_95_acc_90_f1_on_test": true,
+          "top_test_confusions": [
+            {
+              "true": "high",
+              "pred": "low",
+              "count": 8
+            }
+          ],
+          "high_risk_recall_test": 0.8049
+        },
+        "expected_execution_pathway": {
+          "selected_by_validation": "logreg_C1.0_cw_balanced",
+          "train_classes": 16,
+          "test_classes": 16,
+          "unseen_test_classes": [],
+          "validation": {
+            "cases": 1103,
+            "accuracy": 0.9039,
+            "macro_precision": 0.8536,
+            "macro_recall": 0.8228,
+            "macro_f1": 0.831
+          },
+          "testing": {
+            "cases": 1203,
+            "accuracy": 0.9734,
+            "macro_precision": 0.9118,
+            "macro_recall": 0.9153,
+            "macro_f1": 0.9129
+          },
+          "final_untouched_v2": {
+            "cases": 87,
+            "accuracy": 0.977,
+            "macro_precision": 0.9898,
+            "macro_recall": 0.9643,
+            "macro_f1": 0.9737
+          },
+          "meets_95_acc_90_f1_on_test": true,
+          "top_test_confusions": [
+            {
+              "true": "clarify",
+              "pred": "llm:medium",
+              "count": 10
+            },
+            {
+              "true": "llm:medium+verify",
+              "pred": "llm:advanced+verify",
+              "count": 10
+            },
+            {
+              "true": "llm:advanced+verify",
+              "pred": "local-deterministic",
+              "count": 8
+            },
+            {
+              "true": "local-deterministic",
+              "pred": "llm:light",
+              "count": 2
+            },
+            {
+              "true": "unsupported-current",
+              "pred": "llm:light",
+              "count": 2
+            }
+          ]
+        }
+      }
+    }
+  },
+  "promotion_gates": {
+    "track_a_metrics_target_95_90": false,
+    "track_b_metrics_target_95_90": false,
+    "zero_pending_human_reviews": false,
+    "core_high_risk_human_approved": false,
+    "expansion_human_reviewed": false,
+    "production_activation_permitted": false
+  },
+  "remaining_blockers": [
+    "3,606 records from CognixRoute_Training_7500 (including all 50 Tier 2 high_risk rows and subjective/perceptual Tier 3 families) remain pending human review.",
+    "Phase 10 Track B diverse expansion rows (+354 rows) remain unreviewed (human_approved=False).",
+    "Any production switch requires independent runtime E2E verification and zero unreviewed promotion blockers."
+  ]
+}

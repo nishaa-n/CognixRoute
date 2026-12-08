@@ -1,0 +1,37 @@
+{
+  "cases": 30,
+  "scope": "30 new inputs/source values on supported deterministic-heavy task families; not a representative general-user or unseen-family accuracy estimate. Document question wording repeats a regression family with fresh source values. Risk classification/verification checks are reported separately.",
+  "summary": {
+    "experimental": {
+      "attempted": 30,
+      "answer_accuracy": 0.9666666666666667,
+      "mean_latency_ms": 462.73983333333337,
+      "median_latency_ms": 7.182,
+      "tokens": 570,
+      "model_calls": 5,
+      "tool_calls": 27,
+      "estimated_cost_usd": null,
+      "cost_complete": false,
+      "failure_rate": 0.03333333333333333,
+      "timeout_rate": 0.03333333333333333,
+      "verification_success_rate": 0.9
+    },
+    "fixed": {
+      "attempted": 30,
+      "answer_accuracy": 0.43333333333333335,
+      "mean_latency_ms": 795.4878666666666,
+      "median_latency_ms": 639.063,
+      "tokens": 5417,
+      "model_calls": 30,
+      "tool_calls": 4,
+      "estimated_cost_usd": 0.0,
+      "cost_complete": true,
+      "failure_rate": 0.0,
+      "timeout_rate": 0.0,
+      "verification_success_rate": 0.0
+    }
+  },
+  "fixed_pipeline": "Configured local light; identical inputs and 12-second/1-model-call budgets",
+  "production_activated": false,
+  "used_for_training": false
+}

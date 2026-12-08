@@ -1,0 +1,34 @@
+{
+  "backend/app/main.py": {
+    "before": "cfab648f08a71dbcc4ad6742a02f855611d324c5bf312549f3c1972a6a80698c",
+    "after": "3f9f788a887e1aa796f35c820745539874b1f52211543caeb1b4b6e91c587126"
+  },
+  "backend/app/auth/router.py": {
+    "before": "cddcf8ebf514196925aaf534d3107707d867fe08abc6f6cdbc9a7c38f60d46bd",
+    "after": "89baf571b2e0ef6ca08740760cc1a8ce60e3d1679ec201ee8242ad441f4f9757"
+  },
+  "backend/app/auth/service.py": {
+    "before": "d5797483a150ed6f3cb2f979f3eaa3a46354c8782cd6de9063c4dc30766a5dd0",
+    "after": "e3c7459e95108e67d6fd5b9119d54659f6d310c922e03698ad5243938ae00c68"
+  },
+  "frontend/src/auth/AuthContext.tsx": {
+    "before": "961706ab0678d5c166e2ec2e965b542d6398b8afb54471ddc692e0ab34e115a1",
+    "after": "afcea26fe7540a43c32119d85d5405e463d5c88d1726cfe6d154bf49b6e06df5"
+  },
+  "frontend/src/auth/AuthScreen.tsx": {
+    "before": "24d085b6a8cd52f894a081bc23fddd0d24376e2031a076111919a4d712dcd4e7",
+    "after": "2464bd105b9d9c141c4a5b611b40e01f71642f091bed6ba8557a858da826ae15"
+  },
+  "frontend/src/auth/authClient.ts": {
+    "before": "3d0bb5a54b1ca093da84a00864252c44dd9c03cb351c6f44f7a7a6bb3bcd9e39",
+    "after": "627972361ca4671cefbe021e8f8dfde66e32bc083938431dfe4b60b6f0757c22"
+  },
+  "frontend/src/auth/types.ts": {
+    "before": "1d344d1299c008a0ecf46bf41a6ef318b6e6708dc912b8ec28e7ac1c4e304e67",
+    "after": "c00804ec1c20229b6ef10a42a273e9a3833ef2b7499166d9be926af87870069e"
+  },
+  "frontend/src/main.tsx": {
+    "before": "330da9014b385e8d8add86beca10351850fa024382fa1c0d9ef0a03c80af0f21",
+    "after": "e66d4b6f8fa4ada515a85b634b1e04640526d72577f6b216e30100333d61481a"
+  }
+}

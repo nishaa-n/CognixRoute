@@ -1,0 +1,63 @@
+{
+  "suite_sha256": "9cd95616b1bbe77e2d5abaf5d764ac8635a1024c90d34c7aa90ae05051fbe181",
+  "cases": 32,
+  "exact_overlap_with_supervised_dataset": 0,
+  "independent_scope": "New question strings and values, not a representative real-user or new-family trial; no test feedback used to retrain candidates.",
+  "provider_mode": "LOCAL_ONLY",
+  "baseline": "fixed_light; one configured local light model with the same references and resource caps",
+  "budget": {
+    "seconds_per_arm": 12,
+    "model_calls_per_arm": 1,
+    "tool_calls_per_arm": 12,
+    "output_tokens": 192,
+    "max_external_api_cost_usd": 0
+  },
+  "order": "Alternating adaptive/fixed order per case",
+  "summary": {
+    "experimental": {
+      "attempted": 32,
+      "answer_accuracy": 0.6875,
+      "mean_latency_ms": 1365.12953125,
+      "median_latency_ms": 7.981999999999999,
+      "tokens": 795,
+      "model_calls": 7,
+      "tool_calls": 28,
+      "estimated_cost_usd": null,
+      "cost_complete": false,
+      "failure_rate": 0.1875,
+      "timeout_rate": 0.0625,
+      "verification_success_rate": 0.75
+    },
+    "fixed": {
+      "attempted": 32,
+      "answer_accuracy": 0.3125,
+      "mean_latency_ms": 990.992875,
+      "median_latency_ms": 443.392,
+      "tokens": 4435,
+      "model_calls": 32,
+      "tool_calls": 2,
+      "estimated_cost_usd": 0.0,
+      "cost_complete": true,
+      "failure_rate": 0.0,
+      "timeout_rate": 0.0,
+      "verification_success_rate": 0.0
+    }
+  },
+  "answer_calibration": {
+    "status": "Blocked: insufficient independent train/validation outcomes and/or both correctness classes",
+    "observations": 16,
+    "training": 8,
+    "validation": 8,
+    "correctness_classes": [
+      true
+    ],
+    "minimum_training": 50,
+    "minimum_validation": 15,
+    "active": false,
+    "production_calibration_changed": false,
+    "benchmark_test_rows_used_for_training": 0
+  },
+  "production_policy_activated": false,
+  "source_dataset_review_pending": 4050,
+  "note": "Accuracy is deterministic/reference-rubric grading, not confidence. Uncertain answers can match ground truth but are not independently verified. Cost is estimated provider pricing; local external API cost is zero, not electricity/hardware cost."
+}

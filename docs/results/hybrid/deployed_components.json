@@ -1,0 +1,186 @@
+{
+  "light": {
+    "model": "gemini-3.1-flash-lite",
+    "component": "light",
+    "at": 1796532899.097176,
+    "test": "role-specific functional input/output check",
+    "ok": true,
+    "output": {
+      "capital": "Tokyo"
+    },
+    "expected": {
+      "capital": "Tokyo"
+    },
+    "usage": {
+      "promptTokenCount": 76,
+      "candidatesTokenCount": 11,
+      "totalTokenCount": 190,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 76
+        }
+      ],
+      "thoughtsTokenCount": 103,
+      "serviceTier": "standard"
+    },
+    "estimated_api_cost_usd": 0.00019,
+    "attempts": 1,
+    "latency_ms": 13380.17,
+    "cached": true,
+    "primary_failures": []
+  },
+  "medium": {
+    "model": "gemini-3.5-flash-lite",
+    "component": "medium",
+    "at": 1796532912.4800708,
+    "test": "role-specific functional input/output check",
+    "ok": true,
+    "output": {
+      "evaporation_is_liquid_to_gas": true,
+      "condensation_is_gas_to_liquid": true
+    },
+    "expected": {
+      "evaporation_is_liquid_to_gas": true,
+      "condensation_is_gas_to_liquid": true
+    },
+    "usage": {
+      "promptTokenCount": 92,
+      "candidatesTokenCount": 33,
+      "totalTokenCount": 125,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 92
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "estimated_api_cost_usd": 0.00011009999999999999,
+    "attempts": 1,
+    "latency_ms": 913.89,
+    "cached": true,
+    "primary_failures": []
+  },
+  "advanced": {
+    "model": "gemini-3.6-flash",
+    "component": "advanced",
+    "at": 1796545083.0622232,
+    "test": "role-specific functional input/output check",
+    "ok": true,
+    "output": {
+      "full_packets": 39,
+      "leftover_pens": 0
+    },
+    "expected": {
+      "full_packets": 39,
+      "leftover_pens": 0
+    },
+    "usage": {
+      "promptTokenCount": 113,
+      "candidatesTokenCount": 18,
+      "totalTokenCount": 547,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 113
+        }
+      ],
+      "thoughtsTokenCount": 416,
+      "serviceTier": "standard"
+    },
+    "estimated_api_cost_usd": 0.0034245,
+    "attempts": 1,
+    "latency_ms": 2852.38,
+    "cached": true,
+    "primary_failures": []
+  },
+  "verifier": {
+    "model": "gemini-3.6-flash",
+    "component": "verifier",
+    "at": 1796544848.457257,
+    "test": "role-specific functional input/output check",
+    "ok": true,
+    "output": {
+      "claim_a_correct": true,
+      "claim_b_correct": false
+    },
+    "expected": {
+      "claim_a_correct": true,
+      "claim_b_correct": false
+    },
+    "usage": {
+      "promptTokenCount": 120,
+      "candidatesTokenCount": 24,
+      "totalTokenCount": 193,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 120
+        }
+      ],
+      "thoughtsTokenCount": 49,
+      "serviceTier": "standard"
+    },
+    "estimated_api_cost_usd": 0.0007275,
+    "attempts": 1,
+    "latency_ms": 1383.05,
+    "cached": true,
+    "primary_failures": []
+  },
+  "calculator": {
+    "ok": true,
+    "test": "functional input/output check",
+    "all": {
+      "calculator": true,
+      "conversion": true,
+      "csv": true,
+      "metadata": true,
+      "retriever": true
+    }
+  },
+  "conversion": {
+    "ok": true,
+    "test": "functional input/output check",
+    "all": {
+      "calculator": true,
+      "conversion": true,
+      "csv": true,
+      "metadata": true,
+      "retriever": true
+    }
+  },
+  "retriever": {
+    "ok": true,
+    "test": "functional input/output check",
+    "all": {
+      "calculator": true,
+      "conversion": true,
+      "csv": true,
+      "metadata": true,
+      "retriever": true
+    }
+  },
+  "csv": {
+    "ok": true,
+    "test": "functional input/output check",
+    "all": {
+      "calculator": true,
+      "conversion": true,
+      "csv": true,
+      "metadata": true,
+      "retriever": true
+    }
+  },
+  "metadata": {
+    "ok": true,
+    "test": "functional input/output check",
+    "all": {
+      "calculator": true,
+      "conversion": true,
+      "csv": true,
+      "metadata": true,
+      "retriever": true
+    }
+  }
+}

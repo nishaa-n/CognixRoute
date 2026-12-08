@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-06",
+  "scope": "Frontend Overview only; backend, routing, models, tools, credentials and execution data unchanged",
+  "root_cause": "Grid items stretched to equal row height; raw usage text was inside Component Health; component list had no bounded flex scroll area.",
+  "changes": [
+    "Independent graph/health sizing",
+    "Fixed responsive health card with list-only scrolling",
+    "Separate Model Usage and Tool Usage tables after full-width Recent Executions",
+    "Human-readable identifiers and actual counts; each usage percentage is count divided by total recorded uses of that kind"
+  ],
+  "browser": {
+    "running_url": "http://127.0.0.1:5173/",
+    "desktop_1280x720": {
+      "graph_height": 420.1484375,
+      "health_height": 360,
+      "graph_bottom_padding": 22,
+      "recent_gap": 16,
+      "health_list_scroll_top": 439.5,
+      "health_list_scroll_max": 440,
+      "registered_components": 9,
+      "heading_summary_manage_button_stationary": true
+    },
+    "desktop_1440x900": {
+      "graph_height": 420.1484375,
+      "health_height": 400,
+      "horizontal_overflow": false
+    },
+    "mobile_390x844": {
+      "health_height": 360,
+      "usage_card_widths": [
+        358,
+        358
+      ],
+      "horizontal_overflow": false
+    }
+  },
+  "actual_live_tool_counts_observed": {
+    "calculator": 3,
+    "conversion": 2,
+    "retriever": 2,
+    "csv": 1
+  },
+  "actual_live_model_counts_observed": {},
+  "note": "Empty model telemetry remains an honest empty state. Nonempty model percentages and refresh behavior are covered by component tests; no model calls or fake production values were introduced.",
+  "frontend_checks": {
+    "tests_passed": 24,
+    "lint": "passed",
+    "typescript_production_build": "passed"
+  },
+  "backend_first_run": "190 passed, 1 failed: optional test dependency reportlab absent from application venv; rerun in full test environment pending."
+}

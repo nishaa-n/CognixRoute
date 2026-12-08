@@ -1,0 +1,67 @@
+{
+  "production_active": false,
+  "deployment_eligible": false,
+  "embed_model": "BAAI/bge-small-en-v1.5",
+  "results": {
+    "intent_category": {
+      "model": "logreg_C10.0_None",
+      "val": {
+        "acc": 0.8422484134179511,
+        "macro_f1": 0.8093204434011139
+      },
+      "test": {
+        "acc": 0.8778054862842892,
+        "macro_f1": 0.893663672081751
+      },
+      "final": {
+        "acc": 0.9655172413793104,
+        "macro_f1": 0.9645320197044335
+      }
+    },
+    "complexity_level": {
+      "model": "logreg_C1.0_None",
+      "val": {
+        "acc": 0.9211242067089755,
+        "macro_f1": 0.9016873496873496
+      },
+      "test": {
+        "acc": 0.9393183707398172,
+        "macro_f1": 0.9311622671049299
+      },
+      "final": {
+        "acc": 0.9195402298850575,
+        "macro_f1": 0.8621606615820695
+      }
+    },
+    "risk_level": {
+      "model": "logreg_C5.0_balanced",
+      "val": {
+        "acc": 0.985494106980961,
+        "macro_f1": 0.8750495610308695
+      },
+      "test": {
+        "acc": 0.9891936824605154,
+        "macro_f1": 0.9149282228979563
+      },
+      "final": {
+        "acc": 0.9885057471264368,
+        "macro_f1": 0.9414141414141414
+      }
+    },
+    "expected_execution_pathway": {
+      "model": "logreg_C10.0_balanced",
+      "val": {
+        "acc": 0.914777878513146,
+        "macro_f1": 0.7678030363937531
+      },
+      "test": {
+        "acc": 0.9110556940980881,
+        "macro_f1": 0.8682419139017347
+      },
+      "final": {
+        "acc": 0.9540229885057471,
+        "macro_f1": 0.9560184337344219
+      }
+    }
+  }
+}

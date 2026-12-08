@@ -1,0 +1,143 @@
+{
+  "workbook_path": "/Users/nisha/Downloads/CognixRoute_Compact_Human_Review_Workbook.xlsx",
+  "workbook_version": "phase8_grouped_workbook",
+  "workbook_sha256": "40ea7006c37da1b9a5f75f100ba8e06b21d11ff4f371addf6f9662684e7f40ef",
+  "automatic_additional_approvals": 0,
+  "totals_4050_pending_queue": {
+    "approved": 444,
+    "pending_quarantined": 3606,
+    "rejected": 0
+  },
+  "totals_7500_full_core": {
+    "deterministically_validated": 3450,
+    "human_approved": 444,
+    "total_eligible": 3894,
+    "pending_quarantined": 3606,
+    "rejected": 0
+  },
+  "by_tier": {
+    "deterministically_validated": 3450,
+    "Tier_2_pending": 100,
+    "Tier_3_approved": 343,
+    "Tier_3_pending": 2557,
+    "Tier_1_approved": 101,
+    "Tier_1_pending": 949
+  },
+  "approved_by_family": {
+    "Ambiguous incomplete and invalid requests/incompatible_units": 49,
+    "Ambiguous incomplete and invalid requests/missing_audio": 50,
+    "Ambiguous incomplete and invalid requests/missing_conversion": 47,
+    "Ambiguous incomplete and invalid requests/missing_document": 50,
+    "Ambiguous incomplete and invalid requests/missing_image": 50,
+    "Ambiguous incomplete and invalid requests/missing_principal": 48,
+    "Ambiguous incomplete and invalid requests/unclear_reference": 49,
+    "Ambiguous incomplete and invalid requests/zero_division": 49,
+    "Complex multi-step reasoning/3": 2,
+    "Complex multi-step reasoning/6": 50
+  },
+  "excluded_clean_subset_exceptions": [
+    {
+      "unique_id": "CR-3d53efd54c2dd618",
+      "family": "Ambiguous incomplete and invalid requests/missing_principal",
+      "reason": "typo_noise_in_prompt"
+    },
+    {
+      "unique_id": "CR-ccaa22fdb833f2b5",
+      "family": "Ambiguous incomplete and invalid requests/missing_principal",
+      "reason": "typo_noise_in_prompt"
+    },
+    {
+      "unique_id": "CR-fdcb6d864e6f9639",
+      "family": "Ambiguous incomplete and invalid requests/unclear_reference",
+      "reason": "typo_noise_in_prompt"
+    },
+    {
+      "unique_id": "CR-e049feddbeb76081",
+      "family": "Ambiguous incomplete and invalid requests/zero_division",
+      "reason": "typo_noise_in_prompt"
+    },
+    {
+      "unique_id": "CR-ecd40f0c60838b66",
+      "family": "Complex multi-step reasoning/0",
+      "reason": "typo_noise_in_prompt"
+    },
+    {
+      "unique_id": "CR-74a48b2ce1b15baf",
+      "family": "Logical reasoning/3",
+      "reason": "typo_noise_in_prompt"
+    },
+    {
+      "unique_id": "CR-1359607e7b9809d2",
+      "family": "Ambiguous incomplete and invalid requests/incompatible_units",
+      "reason": "typo_noise_in_prompt"
+    },
+    {
+      "unique_id": "CR-43887ce8367652ee",
+      "family": "Ambiguous incomplete and invalid requests/missing_conversion",
+      "reason": "typo_noise_in_prompt"
+    },
+    {
+      "unique_id": "CR-856c64e26b08d8de",
+      "family": "Ambiguous incomplete and invalid requests/missing_conversion",
+      "reason": "typo_noise_in_prompt"
+    },
+    {
+      "unique_id": "CR-d94d29a472f7cc14",
+      "family": "Ambiguous incomplete and invalid requests/missing_conversion",
+      "reason": "typo_noise_in_prompt"
+    },
+    {
+      "unique_id": "CR-45e10fe28aa16238",
+      "family": "Complex multi-step reasoning/9",
+      "reason": "typo_noise_in_prompt"
+    }
+  ],
+  "provenance_anomalies": [
+    {
+      "unique_id": "CR-f8b2931515752bc5",
+      "sheet": "2_Tier1_Exceptions_7",
+      "family": "Complex multi-step reasoning/3",
+      "issue": "Reviewer note text 'Division by zero correctly handled' appears copy-pasted onto a bottle-ceiling boundary example."
+    }
+  ],
+  "eligible_intent_counts": {
+    "algebra": 200,
+    "binomial_probability": 50,
+    "statistics": 50,
+    "scientific": 200,
+    "ambiguous": 294,
+    "arithmetic": 549,
+    "csv_analysis": 500,
+    "multi_step_reasoning": 52,
+    "compound_interest": 50,
+    "financial_other": 300,
+    "percentage": 100,
+    "document_qa": 350,
+    "coding": 500,
+    "unit_conversion": 549,
+    "metadata": 50,
+    "simple_interest": 50,
+    "document_calculation": 50
+  },
+  "eligible_pathway_counts": {
+    "local-deterministic": 2098,
+    "clarify": 294,
+    "local-csv": 500,
+    "llm:medium": 552,
+    "rag-local-extractive": 350,
+    "local-metadata": 50,
+    "rag-local-calc": 50
+  },
+  "eligible_complexity_counts": {
+    "moderate": 2152,
+    "simple": 1742
+  },
+  "eligible_risk_counts": {
+    "low": 3894
+  },
+  "eligible_split_counts": {
+    "training": 2298,
+    "validation": 750,
+    "testing": 846
+  }
+}

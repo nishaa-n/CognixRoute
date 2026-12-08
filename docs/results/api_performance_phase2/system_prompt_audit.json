@@ -1,0 +1,107 @@
+{
+  "configured_models": [
+    "gemini-3.1-flash-lite",
+    "groq:openai/gpt-oss-20b",
+    "openrouter:liquid/lfm-3-1.7b:free",
+    "gemini-3.5-flash-lite",
+    "openrouter:nvidia/nemotron-3.5-lightning:free",
+    "gemini-3.6-flash",
+    "gemini-3.8-flash",
+    "groq:openai/gpt-oss-120b",
+    "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+    "openrouter:google/gemma-4-26b-a4b-it:free"
+  ],
+  "role_prompts": {
+    "default": {
+      "sha256": "36fd1b41fef6a7652ba1cd8c31b1a649cbdf4be27a77630e95761a4d5ad8467c",
+      "role_specific_text_preserved": true,
+      "untrusted_input_boundary": true
+    },
+    "factual": {
+      "sha256": "ffa97469a35d0c887251a2b6900ddd8a301269bc92edb28136b92cc907b90c26",
+      "role_specific_text_preserved": true,
+      "untrusted_input_boundary": true
+    },
+    "explanation": {
+      "sha256": "72c57f7d34ce2744c4593e5dcdc386387e104dbe3291e808e890584300313601",
+      "role_specific_text_preserved": true,
+      "untrusted_input_boundary": true
+    },
+    "coding": {
+      "sha256": "7691c8500d27b3cb9d99ca144052fa00ef36435c235d59af91f17942d173d43f",
+      "role_specific_text_preserved": true,
+      "untrusted_input_boundary": true
+    },
+    "reasoning": {
+      "sha256": "60212b3a8a4a7094af855247fde375ae40a4c7c5938a441d63ea75917c9a3379",
+      "role_specific_text_preserved": true,
+      "untrusted_input_boundary": true
+    },
+    "high_risk": {
+      "sha256": "b518edb22c0814c4f2895b2c2548994d4d41f2c437a7ae4f5070a4bb3ee81c68",
+      "role_specific_text_preserved": true,
+      "untrusted_input_boundary": true
+    },
+    "document": {
+      "sha256": "e4997fa1312bc6f4ae6ef9d85d930a81dc1f95ffdad712ea5a6aa21b4556cca8",
+      "role_specific_text_preserved": true,
+      "untrusted_input_boundary": true
+    },
+    "math_explain": {
+      "sha256": "94c48475c5f96c170dab1488a97bc35021ecb068526eda4dc6c60e5850df64b7",
+      "role_specific_text_preserved": true,
+      "untrusted_input_boundary": true
+    },
+    "vision": {
+      "sha256": "50ccf495a912ae650d3d6b5043db96b9abae13e459cba609980b1c2b3cbbce54",
+      "role_specific_text_preserved": true,
+      "untrusted_input_boundary": true
+    },
+    "audio": {
+      "sha256": "ef75a20ce0e59bc2217423f8b6fceabf6e4743a170efd0d6aab33017b3e41755",
+      "role_specific_text_preserved": true,
+      "untrusted_input_boundary": true
+    },
+    "verifier": {
+      "sha256": "6f85bd9292870583c1e20c3ce7b25e387e219bbdb8df413403842f548c849dd2",
+      "role_specific_text_preserved": true,
+      "untrusted_input_boundary": true
+    },
+    "classifier": {
+      "sha256": "0b8ffef4e1a90a6ea17da0de4075bd11c3d51fecb604db8c342a1d66288ce042",
+      "role_specific_text_preserved": true,
+      "untrusted_input_boundary": true
+    },
+    "extract": {
+      "sha256": "12faecfef76ebcb138c16b413e97eabe88f1aefaa7b7be476088f91fb0d1904b",
+      "role_specific_text_preserved": true,
+      "untrusted_input_boundary": true
+    },
+    "unsupported_current": {
+      "sha256": "b448211146a3c7852b3b8dc190dcb1c11de86c3147ea8bb3138faaeb1b6e7d81",
+      "role_specific_text_preserved": true,
+      "untrusted_input_boundary": true
+    },
+    "summarization": {
+      "sha256": "4609ff4e5e92a94b99ca4e06faeea4a5f248ceb0113e7ab900d69c31313f22ce",
+      "role_specific_text_preserved": true,
+      "untrusted_input_boundary": true
+    },
+    "translation": {
+      "sha256": "44b913ab5ae14ca41b83ba0ad62a5cefe500a5a3908f8e35ca4fe2c8f15b4a65",
+      "role_specific_text_preserved": true,
+      "untrusted_input_boundary": true
+    }
+  },
+  "adapters_verified": [
+    "Gemini systemInstruction",
+    "Groq/OpenRouter system message",
+    "Ollama system message"
+  ],
+  "actual_collection_purposes": [
+    "factual",
+    "reasoning",
+    "document"
+  ],
+  "limitation": "Configuration/source and regression tests cover all role prompts. Not every model-purpose pair was called; quota restrictions were preserved."
+}

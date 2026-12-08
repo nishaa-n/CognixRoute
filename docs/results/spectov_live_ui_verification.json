@@ -1,0 +1,491 @@
+{
+  "url": "http://127.0.0.1:5173",
+  "timestamp": "2026-12-07T08:28:22.890Z",
+  "checks": [
+    {
+      "name": "auth_register_and_overview",
+      "passed": true,
+      "email": "spectov.verify.1796632104342@example.com"
+    },
+    {
+      "name": "model_registry",
+      "passed": true,
+      "cards": 9,
+      "api_components": 9
+    },
+    {
+      "name": "adaptive_learning_safeguards",
+      "passed": true,
+      "ui_has_text": true,
+      "provider_calibration_hybrid": {
+        "status": "active",
+        "provider_mode": "HYBRID_FREE",
+        "feature_names": [
+          "complexity",
+          "deterministic",
+          "source",
+          "independent_model",
+          "model_check",
+          "failure",
+          "missing_evidence",
+          "ambiguous",
+          "route_quality"
+        ],
+        "coef": [
+          -0.05147218479782823,
+          0,
+          0.11839760732845368,
+          0.0535770864376667,
+          0.0535770864376667,
+          -4.021955955408074,
+          -2.18684963003521,
+          0.006417258159065206,
+          2.0564832230514143
+        ],
+        "intercept": 2.1492843441608396,
+        "isotonic_x": [
+          0.12901101025519965,
+          0.4888733295242865,
+          0.7665833791165948,
+          0.98453914819188
+        ],
+        "isotonic_y": [
+          0.02,
+          0.02,
+          0.95,
+          0.95
+        ],
+        "selected_method": "logreg_C2.0_isotonic",
+        "supported_intent_groups": [
+          "document",
+          "reasoning",
+          "simple_text",
+          "text"
+        ],
+        "feature_min": [
+          0.128,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "feature_max": [
+          0.813,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0.94
+        ],
+        "dataset_sha256": "d7b85614fc5e9f474e9ad196386bbc017218afd839bcaed537d8be3095ac2c02",
+        "training_samples": 180,
+        "validation_samples": 135,
+        "test_samples": 80,
+        "validation": {
+          "samples": 135,
+          "positive": 109,
+          "negative": 26,
+          "brier": 0.03575,
+          "nll": 0.15787,
+          "ece_10_bins": 0.01062,
+          "reliability_bins": [
+            {
+              "low": 0,
+              "high": 0.1,
+              "count": 21,
+              "accuracy": 0,
+              "confidence": 0.02
+            },
+            {
+              "low": 0.9,
+              "high": 1,
+              "count": 114,
+              "accuracy": 0.9561,
+              "confidence": 0.9473
+            }
+          ]
+        },
+        "test": {
+          "samples": 80,
+          "positive": 57,
+          "negative": 23,
+          "brier": 0.06955,
+          "nll": 0.26552,
+          "ece_10_bins": 0.03988,
+          "reliability_bins": [
+            {
+              "low": 0,
+              "high": 0.1,
+              "count": 17,
+              "accuracy": 0,
+              "confidence": 0.02
+            },
+            {
+              "low": 0.9,
+              "high": 1,
+              "count": 63,
+              "accuracy": 0.9048,
+              "confidence": 0.95
+            }
+          ]
+        },
+        "validation_base_rate_brier": 0.15617,
+        "test_base_rate_brier": 0.21944,
+        "gates": {
+          "min_train_50": true,
+          "min_val_15": true,
+          "min_test_15": true,
+          "both_classes_train": true,
+          "both_classes_val": true,
+          "both_classes_test": true,
+          "val_beats_prior_brier": true,
+          "test_beats_prior_brier": true,
+          "val_ece_below_0_05": true,
+          "test_ece_below_0_05": true
+        },
+        "trained": 1796630739.6322591,
+        "method": "logreg_C2.0_isotonic over 9 runtime features; selected via OOF validation only, evaluated once on fresh untouched test"
+      },
+      "provider_calibration_local_status": "active",
+      "experimental_production_active": false,
+      "experimental_deployment_eligible": false,
+      "pending_review_labels": 4050,
+      "answer_calibration_active": true
+    },
+    {
+      "name": "knowledge_base_pdf_and_retrieve",
+      "passed": true,
+      "uploaded": "sample_company_policy.pdf",
+      "hit": "90 days"
+    },
+    {
+      "name": "studio_text_factual",
+      "passed": true,
+      "prompt": "What does HTTP stand for in computer networking?",
+      "status": "completed",
+      "route": "llm:light",
+      "provider_attempts": 1,
+      "duration_ms": 653.753,
+      "tokens": 409,
+      "confidence_status": "heuristic",
+      "confidence_score": 0.95,
+      "has_graph": true,
+      "ui_snippet": "HTTP stands for Hypertext Transfer Protocol. Response feedback Not independently verified Execution performance Complexity estimation Routin"
+    },
+    {
+      "name": "studio_math_deterministic",
+      "passed": true,
+      "prompt": "Calculate (420 + 180) * 5.",
+      "status": "completed",
+      "route": "local-deterministic",
+      "provider_attempts": 0,
+      "duration_ms": 4.133,
+      "tokens": 0,
+      "confidence_status": "deterministically_verified",
+      "confidence_score": 1,
+      "has_graph": true,
+      "ui_snippet": "( 420 + 180 ) × 5 = 3000 (420+180)×5=3000 Final answer: 3,000 Response feedback Deterministically verified Calculation details Execution per"
+    },
+    {
+      "name": "studio_reasoning_syllogism",
+      "passed": true,
+      "prompt": "If all Rons are Rans and no Rans are Rens, can any Ron be a Ren? Explain",
+      "status": "completed",
+      "route": "llm:medium+verify",
+      "provider_attempts": 3,
+      "duration_ms": 34786.042,
+      "tokens": 1296,
+      "confidence_status": "model_verified",
+      "confidence_score": 0.95,
+      "has_graph": true,
+      "ui_snippet": "No. Explanation This is a classic syllogism involving set theory: Premise 1: All Rons are Rans ( 𝑅 ⊆ 𝐴 R⊆A). Premise 2: No Rans are Rens ("
+    },
+    {
+      "name": "studio_pdf_grounded_calc",
+      "passed": true,
+      "prompt": "According to the attached company policy, compute the annual professiona",
+      "status": "completed",
+      "route": "rag-local-calc",
+      "provider_attempts": 0,
+      "duration_ms": 213.504,
+      "tokens": 0,
+      "confidence_status": "deterministically_verified",
+      "confidence_score": 1,
+      "has_graph": true,
+      "ui_snippet": "₹1,85,000.00 [sample_company_policy.pdf, p. 2, Learning and Development] Evidence: \"Annual professional certification reimbursement: ₹18,500"
+    },
+    {
+      "name": "studio_pdf_early_termination_missing_evidence",
+      "passed": true,
+      "prompt": "According to the attached company policy, what is the CEO's personal yac",
+      "status": "uncertain",
+      "route": "rag-local-extractive",
+      "provider_attempts": 0,
+      "duration_ms": 54.831,
+      "tokens": 0,
+      "confidence_status": "unverified",
+      "confidence_score": 0.95,
+      "has_graph": true,
+      "ui_snippet": "The uploaded document does not contain this information. Response feedback Not independently verified [sample_company_policy.pdf, p. 1] [sam"
+    },
+    {
+      "name": "studio_csv_deterministic",
+      "passed": true,
+      "prompt": "What is the total Sales in the attached CSV?",
+      "status": "completed",
+      "route": "local-csv",
+      "provider_attempts": 0,
+      "duration_ms": 9.768,
+      "tokens": 0,
+      "confidence_status": "deterministically_verified",
+      "confidence_score": 1,
+      "has_graph": true,
+      "ui_snippet": "Total Sales: 90,000 Response feedback Deterministically verified Calculation details Execution performance Complexity estimation Routing CSV"
+    },
+    {
+      "name": "studio_vision_image",
+      "passed": true,
+      "prompt": "Read all four bar values from this chart and compute their total sum.",
+      "status": "uncertain",
+      "route": "vision:advanced",
+      "provider_attempts": 1,
+      "duration_ms": 25174.01,
+      "tokens": 1357,
+      "confidence_status": "arithmetic_verified",
+      "confidence_score": null,
+      "has_graph": true,
+      "ui_snippet": "Chart analysis Item Value Product A 120 Product B 180 Product C 90 Product D 210 Highest: Product D — 210 Units sold Lowest: Product C — 90 "
+    },
+    {
+      "name": "studio_audio_whisper",
+      "passed": true,
+      "prompt": "Transcribe the attached audio recording.",
+      "status": "uncertain",
+      "route": "audio:local-whisper",
+      "provider_attempts": 0,
+      "duration_ms": 1468.235,
+      "tokens": 0,
+      "confidence_status": "heuristic",
+      "confidence_score": null,
+      "has_graph": true,
+      "ui_snippet": "And so my fellow Americans ask not what your country can do for you ask what you can do for your country. Response feedback Not independentl"
+    },
+    {
+      "name": "studio_budget_max_calls_0",
+      "passed": true,
+      "prompt": "Explain why DNS uses caching.",
+      "status": "no_feasible_route",
+      "route": null,
+      "provider_attempts": 0,
+      "duration_ms": 64.337,
+      "tokens": 0,
+      "has_graph": false,
+      "ui_snippet": "No final answer. No feasible route among 6 candidate graphs. Reasons: needs 1 model calls > budget 0; needs 2 model calls > budget 0 Respons"
+    },
+    {
+      "name": "studio_sandbox_automatic_escalation",
+      "passed": true,
+      "prompt": "Calculate 14 * 15.",
+      "status": "completed",
+      "route": "llm-extract:light+local",
+      "provider_attempts": 1,
+      "duration_ms": 51.277,
+      "tokens": 0,
+      "confidence_status": "deterministically_verified",
+      "confidence_score": 1,
+      "has_graph": true,
+      "ui_snippet": "14 × 15 = 210 14×15=210 Final answer: 210 Response feedback Deterministically verified Calculation details Execution performance Sandbox sim"
+    },
+    {
+      "name": "execution_traces_and_backend_origin",
+      "passed": true,
+      "ui_rows": 9,
+      "live_runs": 9,
+      "sandbox_runs": 1,
+      "unique_routes": [
+        null,
+        "audio:local-whisper",
+        "vision:advanced",
+        "local-csv",
+        "rag-local-extractive",
+        "rag-local-calc",
+        "llm:medium+verify",
+        "local-deterministic",
+        "llm:light",
+        "llm-extract:light+local"
+      ]
+    },
+    {
+      "name": "benchmark_arena_fresh_live_run",
+      "passed": true,
+      "benchmark_runs_saved": 1,
+      "latest_adaptive_acc": 0.5,
+      "latest_fixed_acc": 0.25,
+      "latest_adaptive_mean_ms": 1705.36,
+      "latest_fixed_mean_ms": 7679.65
+    },
+    {
+      "name": "persistence_relogin_history",
+      "passed": true,
+      "runs_before": 9,
+      "runs_after": 17
+    }
+  ],
+  "api_cross_check": {
+    "learning": {
+      "provider_calibration_hybrid": {
+        "status": "active",
+        "provider_mode": "HYBRID_FREE",
+        "feature_names": [
+          "complexity",
+          "deterministic",
+          "source",
+          "independent_model",
+          "model_check",
+          "failure",
+          "missing_evidence",
+          "ambiguous",
+          "route_quality"
+        ],
+        "coef": [
+          -0.05147218479782823,
+          0,
+          0.11839760732845368,
+          0.0535770864376667,
+          0.0535770864376667,
+          -4.021955955408074,
+          -2.18684963003521,
+          0.006417258159065206,
+          2.0564832230514143
+        ],
+        "intercept": 2.1492843441608396,
+        "isotonic_x": [
+          0.12901101025519965,
+          0.4888733295242865,
+          0.7665833791165948,
+          0.98453914819188
+        ],
+        "isotonic_y": [
+          0.02,
+          0.02,
+          0.95,
+          0.95
+        ],
+        "selected_method": "logreg_C2.0_isotonic",
+        "supported_intent_groups": [
+          "document",
+          "reasoning",
+          "simple_text",
+          "text"
+        ],
+        "feature_min": [
+          0.128,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "feature_max": [
+          0.813,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0.94
+        ],
+        "dataset_sha256": "d7b85614fc5e9f474e9ad196386bbc017218afd839bcaed537d8be3095ac2c02",
+        "training_samples": 180,
+        "validation_samples": 135,
+        "test_samples": 80,
+        "validation": {
+          "samples": 135,
+          "positive": 109,
+          "negative": 26,
+          "brier": 0.03575,
+          "nll": 0.15787,
+          "ece_10_bins": 0.01062,
+          "reliability_bins": [
+            {
+              "low": 0,
+              "high": 0.1,
+              "count": 21,
+              "accuracy": 0,
+              "confidence": 0.02
+            },
+            {
+              "low": 0.9,
+              "high": 1,
+              "count": 114,
+              "accuracy": 0.9561,
+              "confidence": 0.9473
+            }
+          ]
+        },
+        "test": {
+          "samples": 80,
+          "positive": 57,
+          "negative": 23,
+          "brier": 0.06955,
+          "nll": 0.26552,
+          "ece_10_bins": 0.03988,
+          "reliability_bins": [
+            {
+              "low": 0,
+              "high": 0.1,
+              "count": 17,
+              "accuracy": 0,
+              "confidence": 0.02
+            },
+            {
+              "low": 0.9,
+              "high": 1,
+              "count": 63,
+              "accuracy": 0.9048,
+              "confidence": 0.95
+            }
+          ]
+        },
+        "validation_base_rate_brier": 0.15617,
+        "test_base_rate_brier": 0.21944,
+        "gates": {
+          "min_train_50": true,
+          "min_val_15": true,
+          "min_test_15": true,
+          "both_classes_train": true,
+          "both_classes_val": true,
+          "both_classes_test": true,
+          "val_beats_prior_brier": true,
+          "test_beats_prior_brier": true,
+          "val_ece_below_0_05": true,
+          "test_ece_below_0_05": true
+        },
+        "trained": 1796630739.6322591,
+        "method": "logreg_C2.0_isotonic over 9 runtime features; selected via OOF validation only, evaluated once on fresh untouched test"
+      },
+      "provider_calibration_local_status": "active",
+      "experimental_production_active": false,
+      "experimental_deployment_eligible": false,
+      "pending_review_labels": 4050,
+      "answer_calibration_active": true
+    }
+  },
+  "failures": [],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "recorded_before_traces": 69,
+  "actual_initial_http_cases": 36,
+  "post_safeguard_http_cases": 10,
+  "same_evidence_replay_cases": 35,
+  "all_five_targets_invariant": true,
+  "production_calibration_configs_unchanged": true,
+  "browser": {
+    "origin": "http://127.0.0.1:5198",
+    "backend": "http://127.0.0.1:8021",
+    "method": "CUA real browser; real cookie login; actual SSE runs",
+    "observed": [
+      "arithmetic target 99%: Exact checks passed; independently deterministic; 0 model calls",
+      "before final missing-input safeguard: clarification wrongly displayed 95.00%",
+      "after safeguard: clarification target95% displays Unavailable, Not independently verified, 0 model calls",
+      "reload retained authenticated test session"
+    ],
+    "console_errors": [],
+    "notes": "Native slider Home reached10%, End reached99%. A fill attempt did not update React slider state; neither is claimed as a70% browser test. Five required targets are covered by recorded HTTP runs and evidence replay. Browser prompt initially appended text; exact payload is preserved in http.jsonl."
+  },
+  "final_reasoning": "generation and independent verification completed; calibration correctly unavailable outside validated domain",
+  "repair_status": "PASS"
+}

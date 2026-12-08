@@ -1,0 +1,19 @@
+
+> cognixroute-studio@0.2.0 test
+> vitest run --run
+
+
+ RUN  v3.2.7 /Users/nisha/Downloads/CognixRoute/frontend
+
+ ✓ src/UsageTable.test.tsx (3 tests) 119ms
+ ✓ src/currency.test.tsx (3 tests) 41ms
+ ✓ src/RouteIntelligence.test.tsx (3 tests) 38ms
+ ✓ src/Response.test.tsx (5 tests) 145ms
+ ✓ src/auth/AuthScreen.test.tsx (6 tests) 534ms
+ ✓ src/App.test.tsx (10 tests) 506ms
+
+ Test Files  6 passed (6)
+      Tests  30 passed (30)
+   Start at  19:17:08
+   Duration  1.81s (transform 519ms, setup 0ms, collect 2.55s, tests 1.38s, environment 2.50s, prepare 398ms)
+

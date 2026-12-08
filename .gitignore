@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+data/
+benchmark-local.json
+.DS_Store
+frontend/test-results/
+frontend/playwright-report/
+
+/data/neuroroute.db*

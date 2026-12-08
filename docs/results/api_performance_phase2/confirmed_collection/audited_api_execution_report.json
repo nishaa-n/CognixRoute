@@ -1,0 +1,27 @@
+{
+  "providers": {
+    "gemini": {
+      "cases": 18,
+      "answer_accuracy": 1.0,
+      "corrected_grader_cases": 1,
+      "failure_rate": 0.0,
+      "timeout_rate": 0.0
+    },
+    "groq": {
+      "cases": 18,
+      "answer_accuracy": 0.8333333333333334,
+      "corrected_grader_cases": 0,
+      "failure_rate": 0.05555555555555555,
+      "timeout_rate": 0.0
+    },
+    "openrouter": {
+      "cases": 1,
+      "answer_accuracy": 0.0,
+      "corrected_grader_cases": 0,
+      "failure_rate": 1.0,
+      "timeout_rate": 0.0
+    }
+  },
+  "original_records_preserved": true,
+  "basis": "Uniform current numeric grader; final displayed LaTeX results take precedence over conversion factors. No reference targets changed."
+}

@@ -1,0 +1,156 @@
+{
+  "status": "rejected_calibration_gate_failed",
+  "provider_mode": "HYBRID_FREE",
+  "feature_names": [
+    "complexity",
+    "deterministic",
+    "source",
+    "independent_model",
+    "model_check",
+    "failure",
+    "missing_evidence",
+    "ambiguous",
+    "route_quality"
+  ],
+  "coef": [
+    1.0953843578939262,
+    -0.25716344634164656,
+    0.5530838201576829,
+    1.107276926337254,
+    1.107276926337254,
+    -3.7558356778980477,
+    0.0,
+    0.6970599105801668,
+    0.11236302106868286
+  ],
+  "intercept": 0.8927789218650122,
+  "selected_C": 5.0,
+  "supported_intent_groups": [
+    "deterministic",
+    "document",
+    "document_calc",
+    "reasoning",
+    "simple_text",
+    "text"
+  ],
+  "feature_min": [
+    0.088,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "feature_max": [
+    0.727,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.99
+  ],
+  "dataset_sha256": "7cf3ff3fc9db2789fc74abffde5a0b9f68573f59de37b93f77e4dc8e59a2703a",
+  "training_samples": 63,
+  "validation_samples": 27,
+  "test_samples": 28,
+  "validation": {
+    "samples": 27,
+    "positive": 17,
+    "negative": 10,
+    "brier": 0.13268,
+    "nll": 0.41363,
+    "ece_10_bins": 0.04296,
+    "reliability_bins": [
+      {
+        "low": 0.0,
+        "high": 0.1,
+        "count": 5,
+        "accuracy": 0.0,
+        "confidence": 0.0701
+      },
+      {
+        "low": 0.6,
+        "high": 0.7,
+        "count": 1,
+        "accuracy": 1.0,
+        "confidence": 0.6996
+      },
+      {
+        "low": 0.7,
+        "high": 0.8,
+        "count": 15,
+        "accuracy": 0.7333,
+        "confidence": 0.748
+      },
+      {
+        "low": 0.8,
+        "high": 0.9,
+        "count": 4,
+        "accuracy": 0.75,
+        "confidence": 0.8069
+      },
+      {
+        "low": 0.9,
+        "high": 1.0,
+        "count": 2,
+        "accuracy": 1.0,
+        "confidence": 0.9695
+      }
+    ]
+  },
+  "test": {
+    "samples": 28,
+    "positive": 17,
+    "negative": 11,
+    "brier": 0.19568,
+    "nll": 0.56142,
+    "ece_10_bins": 0.11943,
+    "reliability_bins": [
+      {
+        "low": 0.0,
+        "high": 0.1,
+        "count": 3,
+        "accuracy": 0.0,
+        "confidence": 0.0668
+      },
+      {
+        "low": 0.6,
+        "high": 0.7,
+        "count": 2,
+        "accuracy": 0.5,
+        "confidence": 0.699
+      },
+      {
+        "low": 0.7,
+        "high": 0.8,
+        "count": 13,
+        "accuracy": 0.6923,
+        "confidence": 0.7627
+      },
+      {
+        "low": 0.8,
+        "high": 0.9,
+        "count": 7,
+        "accuracy": 0.5714,
+        "confidence": 0.8214
+      },
+      {
+        "low": 0.9,
+        "high": 1.0,
+        "count": 3,
+        "accuracy": 1.0,
+        "confidence": 0.9734
+      }
+    ]
+  },
+  "validation_base_rate_brier": 0.23793,
+  "test_base_rate_brier": 0.24685,
+  "trained": 1796619644.364641,
+  "method": "Regularized logistic regression over 9 runtime answer_calibration features (group-disjoint splits)"
+}

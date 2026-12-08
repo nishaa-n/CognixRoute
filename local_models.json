@@ -1,0 +1,49 @@
+{
+  "hardware_profile": "Apple M2 / 8 GB unified memory",
+  "default_context_tokens": 4096,
+  "scheduling": "one local GPU model at a time; CPU Whisper uses two threads",
+  "models": {
+    "light": {
+      "tag": "gemma3:1b",
+      "validation": "factual role check passed"
+    },
+    "medium": {
+      "tag": "qwen3.5:4b",
+      "validation": "medium concept role check passed; measured resident allocation 4,065,424,912 bytes; advanced-role validation failed, so it is not assigned Advanced"
+    },
+    "advanced": {
+      "tag": null,
+      "validation": "No local candidate passed all role/runtime checks on this hardware; Gemini remains configured"
+    },
+    "verifier": {
+      "tag": "gemma3:4b",
+      "validation": "true/false verification role check passed"
+    },
+    "vision": {
+      "tag": "qwen2.5vl:3b",
+      "validation": "actual four-bar chart read correctly"
+    },
+    "embeddings": {
+      "tag": "nomic-embed-text",
+      "validation": "actual local semantic retrieval evaluation executed"
+    },
+    "speech": {
+      "tag": "Whisper tiny.en / CPU int8",
+      "validation": "actual 11-second public JFK speech clip transcribed"
+    }
+  },
+  "rejected_or_deferred": {
+    "qwen3.5:9b": "Not downloaded: unsuitable initial size for available 8 GB memory",
+    "gemma4:latest": "Already installed but not loaded: exceeds configured memory-safe size",
+    "qwen3.5:4b": "Validated for Medium without expensive thinking; rejected for Advanced after failed functional/runtime checks",
+    "gemma3:1b verifier": "Rejected: failed correct/incorrect claim test",
+    "qwen3:4b verifier": "Rejected: failed correct/incorrect claim test",
+    "qwen3:4b": "Retained installed; superseded as Medium after observed verbose thinking and poor bounded numeric collection outcomes"
+  },
+  "licenses": {
+    "qwen3.5": "https://huggingface.co/Qwen/Qwen3.5-4B",
+    "gemma3": "https://ai.google.dev/gemma/terms",
+    "ollama_api": "https://docs.ollama.com/api",
+    "faster_whisper": "https://github.com/SYSTRAN/faster-whisper"
+  }
+}

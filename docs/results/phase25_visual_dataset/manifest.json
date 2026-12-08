@@ -1,0 +1,16 @@
+{
+  "total_examples": 1200,
+  "splits": {
+    "training": 720,
+    "validation": 240,
+    "testing": 240
+  },
+  "template_shortcuts": 0,
+  "split_prefix_leakage": 0,
+  "zero_group_leakage": true,
+  "unique_questions_per_split": {
+    "training": 64,
+    "validation": 63,
+    "testing": 64
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "provider_mode": "HYBRID_FREE",
+  "feature_names": [
+    "complexity",
+    "deterministic",
+    "source",
+    "independent_model",
+    "model_check",
+    "failure",
+    "missing_evidence",
+    "ambiguous",
+    "route_quality"
+  ],
+  "dataset_sha256": "2501d04d0f2c734273df07a43ef3586a3d6d0b5dd0d3681aabcf3a4c8100f318",
+  "split_counts": {
+    "train": 178,
+    "validation": 135,
+    "test": 94
+  },
+  "outcome_breakdown": {
+    "train": {
+      "correct": 147,
+      "incorrect_or_failed": 31,
+      "uncertain_status": 155,
+      "failed_status": 19
+    },
+    "validation": {
+      "correct": 108,
+      "incorrect_or_failed": 27,
+      "uncertain_status": 117,
+      "failed_status": 13
+    },
+    "test": {
+      "correct": 68,
+      "incorrect_or_failed": 26,
+      "uncertain_status": 80,
+      "failed_status": 11
+    }
+  },
+  "gates": {
+    "min_train_50": true,
+    "min_val_15": true,
+    "min_test_15": true,
+    "both_classes_train": true,
+    "both_classes_val": true,
+    "both_classes_test": true,
+    "val_beats_prior_brier": true,
+    "test_beats_prior_brier": true,
+    "val_ece_below_0_05": true,
+    "test_ece_below_0_05": false
+  },
+  "active": false,
+  "status": "rejected_calibration_gate_failed",
+  "selected_method": "logreg_C0.5_isotonic",
+  "candidates_evaluated_on_validation": 18,
+  "validation_oof": {
+    "samples": 135,
+    "positive": 108,
+    "negative": 27,
+    "brier": 0.07941,
+    "nll": 0.28494,
+    "ece_10_bins": 0.00787,
+    "reliability_bins": [
+      {
+        "low": 0.0,
+        "high": 0.1,
+        "count": 15,
+        "accuracy": 0.0,
+        "confidence": 0.0205
+      },
+      {
+        "low": 0.8,
+        "high": 0.9,
+        "count": 85,
+        "accuracy": 0.8706,
+        "confidence": 0.8705
+      },
+      {
+        "low": 0.9,
+        "high": 1.0,
+        "count": 35,
+        "accuracy": 0.9714,
+        "confidence": 0.95
+      }
+    ]
+  },
+  "test": {
+    "samples": 94,
+    "positive": 68,
+    "negative": 26,
+    "brier": 0.11458,
+    "nll": 0.37203,
+    "ece_10_bins": 0.057,
+    "reliability_bins": [
+      {
+        "low": 0.0,
+        "high": 0.1,
+        "count": 13,
+        "accuracy": 0.0,
+        "confidence": 0.02
+      },
+      {
+        "low": 0.8,
+        "high": 0.9,
+        "count": 55,
+        "accuracy": 0.7818,
+        "confidence": 0.869
+      },
+      {
+        "low": 0.9,
+        "high": 1.0,
+        "count": 26,
+        "accuracy": 0.9615,
+        "confidence": 0.95
+      }
+    ]
+  },
+  "validation_base_rate_brier": 0.16067,
+  "test_base_rate_brier": 0.21058,
+  "deployment_eligible": false,
+  "artifact": {
+    "status": "rejected_calibration_gate_failed",
+    "provider_mode": "HYBRID_FREE",
+    "feature_names": [
+      "complexity",
+      "deterministic",
+      "source",
+      "independent_model",
+      "model_check",
+      "failure",
+      "missing_evidence",
+      "ambiguous",
+      "route_quality"
+    ],
+    "coef": [
+      -0.24652473968203298,
+      0.0,
+      0.2840782381010312,
+      0.590879426313191,
+      0.590879426313191,
+      -2.270390729017943,
+      -1.0327235434885136,
+      -0.023954293299370443,
+      0.14624911608379304
+    ],
+    "intercept": 1.7544775427291084,
+    "isotonic_x": [
+      0.3348102675301968,
+      0.6656271874285449,
+      0.684599342248617,
+      0.8592940855143069,
+      0.8864605476220393,
+      0.9541444717618284
+    ],
+    "isotonic_y": [
+      0.02,
+      0.02,
+      0.8690476190476191,
+      0.8690476190476191,
+      0.95,
+      0.95
+    ],
+    "selected_method": "logreg_C0.5_isotonic",
+    "supported_intent_groups": [
+      "document",
+      "document_calc",
+      "reasoning",
+      "simple_text",
+      "text"
+    ],
+    "feature_min": [
+      0.128,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "feature_max": [
+      0.813,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.94
+    ],
+    "dataset_sha256": "2501d04d0f2c734273df07a43ef3586a3d6d0b5dd0d3681aabcf3a4c8100f318",
+    "training_samples": 178,
+    "validation_samples": 135,
+    "test_samples": 94,
+    "validation": {
+      "samples": 135,
+      "positive": 108,
+      "negative": 27,
+      "brier": 0.07941,
+      "nll": 0.28494,
+      "ece_10_bins": 0.00787,
+      "reliability_bins": [
+        {
+          "low": 0.0,
+          "high": 0.1,
+          "count": 15,
+          "accuracy": 0.0,
+          "confidence": 0.0205
+        },
+        {
+          "low": 0.8,
+          "high": 0.9,
+          "count": 85,
+          "accuracy": 0.8706,
+          "confidence": 0.8705
+        },
+        {
+          "low": 0.9,
+          "high": 1.0,
+          "count": 35,
+          "accuracy": 0.9714,
+          "confidence": 0.95
+        }
+      ]
+    },
+    "test": {
+      "samples": 94,
+      "positive": 68,
+      "negative": 26,
+      "brier": 0.11458,
+      "nll": 0.37203,
+      "ece_10_bins": 0.057,
+      "reliability_bins": [
+        {
+          "low": 0.0,
+          "high": 0.1,
+          "count": 13,
+          "accuracy": 0.0,
+          "confidence": 0.02
+        },
+        {
+          "low": 0.8,
+          "high": 0.9,
+          "count": 55,
+          "accuracy": 0.7818,
+          "confidence": 0.869
+        },
+        {
+          "low": 0.9,
+          "high": 1.0,
+          "count": 26,
+          "accuracy": 0.9615,
+          "confidence": 0.95
+        }
+      ]
+    },
+    "validation_base_rate_brier": 0.16067,
+    "test_base_rate_brier": 0.21058,
+    "trained": 1796622889.10393,
+    "method": "logreg_C0.5_isotonic over 9 runtime features; selected via OOF validation only, evaluated once on fresh untouched test"
+  }
+}

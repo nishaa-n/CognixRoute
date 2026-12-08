@@ -1,0 +1,16 @@
+{
+  "captured": 1796539518.765553,
+  "platform": "macOS 27.2.1",
+  "architecture": "arm64",
+  "chip": "Apple M2",
+  "memory_gb": 8,
+  "storage_available_gib": 29,
+  "system_free_memory_percent": 31,
+  "ollama_version": "0.40.17",
+  "decision": "Sequential local inference; 4096-token default context; do not load/download 9B model or installed 6.6 GB Gemma4 under current memory constraints",
+  "installed_models": [
+    "qwen3:4b",
+    "qwen2.5vl:3b",
+    "gemma4:latest"
+  ]
+}

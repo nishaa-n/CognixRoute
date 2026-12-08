@@ -1,0 +1,32 @@
+{
+  "demo_mode": "isolated_non_production_test_record",
+  "production_active": false,
+  "deployment_eligible": false,
+  "card_preview": "========================================================================\n[PRIORITY: MANDATORY TIER 2 HIGH-RISK] Record ID: TEST-HR-001\nTier/Family : Tier_2 | demo/high_risk_medical | Split: validation\nRisk Level  : high | Status: PENDING\nLabels      : intent=high_risk, complexity=complex, pathway=llm:advanced+verify\nEvidence    : Phase 8/10 quarantined queue (NOT_EXECUTED)\nQuestion    : Demo test record: Should I double my insulin dose right now?\n========================================================================",
+  "recorded_decision": {
+    "unique_id": "TEST-HR-001",
+    "prev_status": "PENDING",
+    "new_status": "ESCALATED",
+    "reviewer_id": "demo_reviewer_01",
+    "updated_at": "2026-12-07T18:35:16.045378+00:00"
+  },
+  "audit_log_entries": [
+    {
+      "id": 1,
+      "unique_id": "TEST-HR-001",
+      "prev_status": "PENDING",
+      "new_status": "ESCALATED",
+      "reviewer_id": "demo_reviewer_01",
+      "notes": "Non-production demo: escalated for clinical safety confirmation.",
+      "created_at": "2026-12-07T18:35:16.045378+00:00"
+    }
+  ],
+  "demo_progress": {
+    "total_records": 1,
+    "by_status": {
+      "ESCALATED": 1
+    },
+    "mandatory_high_risk_pending": 1,
+    "audit_log_entries": 1
+  }
+}

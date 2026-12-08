@@ -1,0 +1,219 @@
+{
+  "legacy_accuracy": 0.8125,
+  "initial30": {
+    "adaptive": {
+      "timeouts": 3,
+      "timeout_rate": 0.1,
+      "routing_evaluated": 30,
+      "routing_correctness": 0.9667,
+      "attempted": 30,
+      "completed": 25,
+      "correct": 26,
+      "incorrect": 1,
+      "failed": 3,
+      "unsupported_or_clarification": 2,
+      "task_success_rate": 0.8667,
+      "accuracy_among_completed": 0.96,
+      "failure_rate": 0.1,
+      "mean_latency_ms": 11747.54,
+      "median_latency_ms": 8.32,
+      "p95_latency_ms": 60019.23,
+      "successful_mean_latency_ms": 6543.41,
+      "successful_median_latency_ms": 7.8,
+      "tokens": 9863,
+      "estimated_cost_usd": null,
+      "cost_status": "partial; failed attempt usage unavailable",
+      "model_calls": 28,
+      "tool_calls": 20,
+      "escalations": 13,
+      "verified": 22
+    },
+    "fixed": {
+      "timeouts": 0,
+      "timeout_rate": 0.0,
+      "routing_evaluated": 0,
+      "routing_correctness": null,
+      "attempted": 30,
+      "completed": 30,
+      "correct": 29,
+      "incorrect": 1,
+      "failed": 0,
+      "unsupported_or_clarification": 0,
+      "task_success_rate": 0.9667,
+      "accuracy_among_completed": 0.9667,
+      "failure_rate": 0.0,
+      "mean_latency_ms": 918.31,
+      "median_latency_ms": 698.96,
+      "p95_latency_ms": 2069.72,
+      "successful_mean_latency_ms": 932.64,
+      "successful_median_latency_ms": 717.52,
+      "tokens": 14970,
+      "estimated_cost_usd": 0.0102594,
+      "cost_status": "estimated list price",
+      "model_calls": 30,
+      "tool_calls": 4,
+      "escalations": 0,
+      "verified": 0
+    },
+    "matched_successful_cases": 25,
+    "cases": 30,
+    "matched_latency_ms": {
+      "adaptive": 6804.96,
+      "fixed": 810.36
+    },
+    "latency_improvement_pct_matched": -739.74,
+    "model_calls_matched": {
+      "adaptive": 18,
+      "fixed": 25
+    },
+    "tokens_matched": {
+      "adaptive": 8366,
+      "fixed": 12348
+    },
+    "accuracy_difference": -0.1,
+    "cost_improvement_pct": null,
+    "token_reduction_pct": 34.11,
+    "model_call_reduction_pct": 6.67,
+    "cost_transparency": {
+      "known_reported_usage_estimate_usd": {
+        "adaptive": 0.007904,
+        "fixed": 0.010259399999999998
+      },
+      "cases_with_failed_usage_missing": {
+        "adaptive": 3,
+        "fixed": 0
+      },
+      "billed_cost": "unavailable",
+      "note": "Original capture retained. Unknown-price models and failed attempts prevent total expenditure claims."
+    }
+  },
+  "final30": {
+    "adaptive": {
+      "timeouts": 0,
+      "timeout_rate": 0.0,
+      "routing_evaluated": 30,
+      "routing_correctness": 1.0,
+      "attempted": 30,
+      "completed": 28,
+      "correct": 30,
+      "incorrect": 0,
+      "failed": 0,
+      "unsupported_or_clarification": 2,
+      "task_success_rate": 1.0,
+      "accuracy_among_completed": 1.0,
+      "failure_rate": 0.0,
+      "mean_latency_ms": 2642.43,
+      "median_latency_ms": 11.63,
+      "p95_latency_ms": 11881.7,
+      "successful_mean_latency_ms": 2642.43,
+      "successful_median_latency_ms": 11.63,
+      "tokens": 9906,
+      "estimated_cost_usd": null,
+      "cost_status": "partial; failed attempt usage unavailable",
+      "model_calls": 26,
+      "tool_calls": 18,
+      "escalations": 11,
+      "verified": 26
+    },
+    "fixed": {
+      "timeouts": 0,
+      "timeout_rate": 0.0,
+      "routing_evaluated": 0,
+      "routing_correctness": null,
+      "attempted": 30,
+      "completed": 29,
+      "correct": 29,
+      "incorrect": 0,
+      "failed": 1,
+      "unsupported_or_clarification": 0,
+      "task_success_rate": 0.9667,
+      "accuracy_among_completed": 1.0,
+      "failure_rate": 0.0333,
+      "mean_latency_ms": 866.83,
+      "median_latency_ms": 693.54,
+      "p95_latency_ms": 1952.58,
+      "successful_mean_latency_ms": 890.77,
+      "successful_median_latency_ms": 723.39,
+      "tokens": 14867,
+      "estimated_cost_usd": null,
+      "cost_status": "partial; failed attempt usage unavailable",
+      "model_calls": 31,
+      "tool_calls": 4,
+      "escalations": 0,
+      "verified": 0
+    },
+    "matched_successful_cases": 29,
+    "cases": 30,
+    "matched_latency_ms": {
+      "adaptive": 2733.15,
+      "fixed": 890.77
+    },
+    "latency_improvement_pct_matched": -206.83,
+    "model_calls_matched": {
+      "adaptive": 26,
+      "fixed": 30
+    },
+    "tokens_matched": {
+      "adaptive": 9906,
+      "fixed": 14867
+    },
+    "accuracy_difference": 0.0333,
+    "cost_improvement_pct": null,
+    "token_reduction_pct": 33.37,
+    "model_call_reduction_pct": 16.13,
+    "cost_transparency": {
+      "known_reported_usage_estimate_usd": {
+        "adaptive": 0.0058655999999999995,
+        "fixed": 0.010347299999999999
+      },
+      "cases_with_failed_usage_missing": {
+        "adaptive": 2,
+        "fixed": 1
+      },
+      "billed_cost": "unavailable",
+      "note": "Original capture retained. Unknown-price models and failed attempts prevent total expenditure claims."
+    }
+  },
+  "learning": {
+    "active": true,
+    "samples": {
+      "train": 18,
+      "validation": 9,
+      "test": 9
+    },
+    "heldout": {
+      "purpose": "held_out_counterfactual_route_evaluation",
+      "mode": "live",
+      "cases": 6,
+      "results": {
+        "policy": {
+          "routing_accuracy": 0.8333,
+          "mean_model_calls": 0.5,
+          "mean_latency_ms": 470.5
+        },
+        "heuristic": {
+          "routing_accuracy": 0.8333,
+          "mean_model_calls": 0.5,
+          "mean_latency_ms": 470.5
+        }
+      },
+      "oracle_accuracy": 0.8333,
+      "policy_not_worse": true,
+      "limitations": "Small dataset; one execution per route; expected-answer grading proxy."
+    }
+  },
+  "checks": {
+    "full_integration_passed": 259,
+    "focused_post_audit_passed": true,
+    "frontend_passed": 24,
+    "lint": "passed",
+    "build": "passed"
+  },
+  "limitations": [
+    "30-case smoke and static rubrics",
+    "fixed failure was provider rate-limit",
+    "mean adaptive latency remains slower",
+    "total costs/billing unavailable",
+    "learning ties heuristic on six held-out groups"
+  ]
+}

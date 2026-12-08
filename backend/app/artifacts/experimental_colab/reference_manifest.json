@@ -1,0 +1,7 @@
+{
+  "validated_training_prompt_count": 7,
+  "source_checked_training_pdf_count": 30,
+  "validation_test_answers_injected": false,
+  "automatic_global_knowledge_ingestion": false,
+  "use": "Experimental references require explicit experimental_reference_ids; no expected-answer fields are loaded into inference."
+}

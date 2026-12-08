@@ -1,0 +1,40 @@
+{
+  "source_sha256": "07cdf1334dcc0a4ad7f658e6ead77834ddd842b878dd9e500ac1659bffe7a4ed",
+  "source": "real live route collection; no new execution or simulated telemetry",
+  "samples": {
+    "train": 43,
+    "validation": 22,
+    "test": 31
+  },
+  "created": 1796500838.7867289,
+  "components": {
+    "latency_ms": {
+      "algorithm": "Ridge regression on log(1+outcome)",
+      "alpha": 1,
+      "validation_mae": 868.6648097936824,
+      "constant_prior_validation_mae": 2055.971590909091,
+      "test_mae": 2162.1638100808245,
+      "test_samples": 31,
+      "active": true,
+      "limitations": "Small historical dataset; provider/model availability and hardware drift. No inference-time success guarantee."
+    },
+    "tokens": {
+      "algorithm": "Ridge regression on log(1+outcome)",
+      "alpha": 1,
+      "validation_mae": 53.25211823900898,
+      "constant_prior_validation_mae": 263.59090909090907,
+      "test_mae": 91.66319204465051,
+      "test_samples": 31,
+      "active": true,
+      "limitations": "Small historical dataset; provider/model availability and hardware drift. No inference-time success guarantee."
+    },
+    "route_success": {
+      "algorithm": "L2 logistic regression",
+      "validation_brier": 0.06161112597083249,
+      "prior_validation_brier": 0.15664486946260878,
+      "test_brier": 0.07896668224707913,
+      "active": true,
+      "limitations": "Correctness rubric is a proxy, not a separately labelled provider-failure or calibrated final-answer model."
+    }
+  }
+}
